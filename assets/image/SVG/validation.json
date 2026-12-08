@@ -1,12 +1,12 @@
 {
-  "svgFiles": 183,
+  "svgFiles": 194,
   "gameCards": 40,
-  "objects": 124,
+  "objects": 135,
   "pirateObjects": 17,
-  "bytes": 15484501,
+  "bytes": 17418057,
   "vectorOnly": true,
   "sourceModelsExist": true,
   "gameEntryPoints": 40,
   "generator": "3DSVG convert_model.py + blockie-svg.js",
-  "reviewedFrontDirections": 143
+  "reviewedFrontDirections": 154
 }

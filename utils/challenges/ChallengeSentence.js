@@ -1,6 +1,8 @@
 window.HYChallenges = window.HYChallenges || {};
 
-window.HYChallenges.Sentence = function({ level, isSuccess, shakeWrong, wrongAnswers, onAnswer, onDragStart, onDragOver, onDrop }) {
+window.HYChallenges.Sentence = function({ level, isSuccess, shakeWrong, wrongAnswers, onAnswer, onDragStart, onDragOver, onDrop, touchDrag }) {
+  // touchDrag (opcional): arrastar também por toque (usePointerDrag, em ChallengeMatch.js).
+  const pd = window.HYChallenges.usePointerDrag ? window.HYChallenges.usePointerDrag(!!touchDrag, onAnswer) : { bind: () => ({}), dropRef: null, ghost: null, renderGhost: () => null };
   return (
     <div className="flex flex-col items-center w-full">
       <div className="text-[5rem] mb-4 pop-anim">{level.emoji}</div>
@@ -15,7 +17,8 @@ window.HYChallenges.Sentence = function({ level, isSuccess, shakeWrong, wrongAns
             isSuccess
               ? 'bg-emerald-600 border-emerald-400 text-white pop-anim shadow-lg'
               : 'bg-slate-900 border-amber-500 border-dashed text-amber-500'
-          } ${shakeWrong ? 'shake-anim border-red-500 bg-red-900/80 text-red-200' : ''}`}
+          } ${shakeWrong ? 'shake-anim border-red-500 bg-red-900/80 text-red-200' : ''} ${pd.ghost && pd.ghost.over ? 'ring-8 ring-sky-300' : ''}`}
+          ref={pd.dropRef}
           onDragOver={onDragOver}
           onDrop={onDrop}
           onClick={() => {
@@ -52,13 +55,15 @@ window.HYChallenges.Sentence = function({ level, isSuccess, shakeWrong, wrongAns
               onDragStart={(e) => onDragStart(e, opt)}
               onClick={() => onAnswer(opt)}
               disabled={isWrong || isSuccess}
-              className={`px-4 py-4 md:px-8 md:py-5 rounded-2xl md:rounded-[2rem] flex items-center justify-center transition-all duration-300 ${btnClass} ${shakeWrong === opt ? 'shake-anim' : ''}`}
+              {...pd.bind(opt, isWrong || isSuccess)}
+              className={`${pd.ghost && pd.ghost.opt === opt ? 'opacity-40' : ''} px-4 py-4 md:px-8 md:py-5 rounded-2xl md:rounded-[2rem] flex items-center justify-center transition-all duration-300 ${btnClass} ${shakeWrong === opt ? 'shake-anim' : ''}`}
             >
               <span className="text-xl md:text-3xl font-black uppercase tracking-wider">{opt}</span>
             </button>
           );
         })}
       </div>
+      {pd.renderGhost()}
     </div>
   );
 };

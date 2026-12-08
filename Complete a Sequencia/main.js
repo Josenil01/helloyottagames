@@ -184,7 +184,8 @@ function verifySequence() {
 --------------------------------------------------------- */
 function nextChallenge() {
     challengeIdx++;
-    loadChallenge();
+    // fade-out/fade-in entre desafios (utils/elapsed.js)
+    HY.transition.next(loadChallenge);
 }
 
 function finishTrack() {

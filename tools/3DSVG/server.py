@@ -17,6 +17,7 @@ from urllib.parse import urlparse, parse_qs, unquote
 sys.path.insert(0,str(Path(__file__).resolve().parent))
 from repository import discover, public
 from pose_support import validate_pose
+from word_collection import word_entries
 
 TOOL=Path(__file__).resolve().parent
 PROJECT=TOOL.parents[1]
@@ -79,6 +80,8 @@ def scan():
         if not models.is_dir():continue
         for key,item in discover(models,pack_hint=folder.name).items():
             if (item['pack'],item['name']) not in existing:result[key]=item
+    # Word-bank collection (utils/words.js): same source models, exported SVG as thumbnail.
+    result.update(word_entries())
     bind_previews(result)
     catalog.clear();catalog.update(result)
     return result

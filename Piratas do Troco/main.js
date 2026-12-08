@@ -195,7 +195,7 @@ const LEVELS = [
             const remaining = total - cost;
 
             if(challengeInTrack < 4) {
-                setTimeout(nextChallenge, 1000);
+                setTimeout(() => HY.transition.next(nextChallenge), 1000); // fade-out/fade-in entre desafios
             } else {
                 const modal = document.getElementById('result-modal');
                 document.getElementById('result-msg').textContent = `Pagaste o pirata e guardaste as tuas ${remaining} moedas no BAU!`;

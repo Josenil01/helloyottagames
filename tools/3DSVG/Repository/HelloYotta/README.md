@@ -1,5 +1,9 @@
 # Esfinge Blockie — Hello Yotta
 
+## Palavras Blockie
+
+`palavras/` reúne 84 modelos originais para as palavras de `utils/words.js` sem equivalente Kenney (animais, objetos, expressões e símbolos). Pacote **Hello Yotta · Palavras Blockie**. Cada pasta tem GLB, OBJ + MTL, FBX, `model.json` e `Preview.png`; frente no Blender -Y, no 3DSVG +Z. Gerados por `scripts/build-word-blockie.py`; ver `docs/biblioteca-visual.md`.
+
 ## Outros modelos do pacote
 
 - `zombie-female-d-blockie/`: zumbi derivado do `character-female-d` do Kenney Mini Characters, com pele verde, penteado preservado, braços estendidos, olhos assimétricos e roupas desgastadas. Inclui Blender, FBX, GLB, OBJ, textura, preview e SVG; veja seu `README.md` e `Overview.html`.

@@ -63,8 +63,11 @@ const { useState, useEffect } = React;
         setTimeout(() => {
           const phaseInTrack = (currentPhaseIndex - currentTrack * 5);
           if (phaseInTrack + 1 < 5) {
-            setCurrentPhaseIndex(prev => prev + 1);
-            resetTurn();
+            // fade-out/fade-in entre desafios (utils/elapsed.js)
+            HY.transition.next(() => {
+              setCurrentPhaseIndex(prev => prev + 1);
+              resetTurn();
+            });
           } else {
             if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
             setUnlockedTracks(prev => Math.max(prev, currentTrack + 2));
@@ -235,13 +238,15 @@ const { useState, useEffect } = React;
 
           {/* CABEÇALHO */}
           <div className="w-full h-[60px] flexjustify-between items-center p-6 z-10 bg-stone-900/80 backdrop-blur-sm shadow-lg rounded-b-3xl border-b-4 border-stone-700">
-            <button onClick={() => setGameState('trackSelect')} className="bg-white text-slate-800 px-4 py-2 rounded-full font-bold">← Voltar</button>
+            <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
           </div>
 
           <div className="flex-1 flex flex-col items-center justify-center p-4 z-10 w-full max-w-8xl mx-auto">
               <span className="text-2xl md:text-3xl font-black uppercase p-4 text-black-200 drop-shadow-md">{level.instruction}</span>
             {level.type === 'match' && (
               <HYChallenges.Match
+                layout="split"
+                touchDrag
                 level={level}
                 isSuccess={isSuccess}
                 shakeWrong={shakeWrong}
@@ -255,6 +260,8 @@ const { useState, useEffect } = React;
 
             {level.type === 'connect' && (
               <HYChallenges.Connect
+                layout="compact"
+                touchDrag
                 level={level}
                 shakeWrong={shakeWrong}
                 solvedPairs={solvedPairs}
@@ -276,6 +283,7 @@ const { useState, useEffect } = React;
 
             {level.type === 'sentence' && (
               <HYChallenges.Sentence
+                touchDrag
                 level={level}
                 isSuccess={isSuccess}
                 shakeWrong={shakeWrong}

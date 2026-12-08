@@ -1,0 +1,22 @@
+{
+  "name": "pe",
+  "pack": "Hello Yotta · Palavras Blockie",
+  "status": "ready",
+  "style": "Blockie, cubic volumes, single-segment chamfers, flat faces, matte pastel palette",
+  "author": "Hello Yotta / authored locally with Blender (scripts/build-word-blockie.py)",
+  "statistics": {
+    "vertices": 256,
+    "triangles": 456,
+    "dimensions": [
+      1.44,
+      0.525,
+      1.17
+    ]
+  },
+  "front": "Blender -Y / 3DSVG +Z",
+  "formats": [
+    "fbx",
+    "glb",
+    "obj"
+  ]
+}

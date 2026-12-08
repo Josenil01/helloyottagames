@@ -136,7 +136,7 @@ window.addEventListener('keydown', (e) => {
 function nextPhase() {
     challengeInTrack++;
     if (challengeInTrack < 5) {
-        initPhase();
+        HY.transition.next(initPhase); // fade-out/fade-in entre desafios
     } else {
         HY.stars.trackComplete(currentTrack);
         unlockedTracks = HY.stars.getUnlocked();

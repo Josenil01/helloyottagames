@@ -186,7 +186,7 @@ const levels = (function () {
         function handleNextLevel() {
             document.getElementById('win-modal').classList.add('hidden');
             if (challengeInTrack < 5) {
-                initLevel();
+                HY.transition.next(initLevel); // fade-out/fade-in entre desafios
             } else {
                 showScreen('screen-levels');
             }

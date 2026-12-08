@@ -68,6 +68,7 @@ window.HY = window.HY || {};
       match:    'Qual é o coletivo deste grupo?',
       connect:  'Ligue o animal ao seu coletivo!',
       intruder: 'Qual dessas palavras NÃO é um coletivo?',
+      intruderPositivo: 'Qual dessas palavras É um coletivo?',
       sentence: 'Substitua pelo coletivo correspondente!',
     },
   };
@@ -154,6 +155,59 @@ window.HY = window.HY || {};
     };
   }
 
+  // Atributos em que o intruso é relacional: "palavra" x valor do atributo.
+  var INTRUDER_RELACIONAL = { coletivo: true };
+
+  // O texto é valor do atributo em QUALQUER registro do banco?
+  function _ehValorDoAtributo(texto, atributo, banco) {
+    return banco.some(function (w) {
+      var v = w[atributo];
+      if (v === null || v === undefined) return false;
+      return (Array.isArray(v) ? v : [v]).indexOf(texto) !== -1;
+    });
+  }
+
+  // modo 'negativo': 3 coletivos + 1 palavra → "Qual NÃO é um coletivo?" (resposta = palavra)
+  // modo 'positivo': 3 palavras + 1 coletivo → "Qual É um coletivo?"     (resposta = coletivo)
+  function gerarIntruderRelacional(atributo, banco, modo) {
+    var pool = _eligible(banco, atributo);
+    if (pool.length < 4) return null;
+    modo = modo || (Math.random() < 0.5 ? 'negativo' : 'positivo');
+
+    for (var tentativa = 0; tentativa < 20; tentativa++) {
+      var sorteio = _shuffle(pool);
+      var grupo = sorteio.slice(0, 3); // registros da "maioria"
+      var outro = sorteio[3];          // registro do intruso
+
+      var maioria = grupo.map(function (w) {
+        return modo === 'negativo' ? _attrValue(w, atributo) : w.palavra;
+      });
+      var intruso = modo === 'negativo' ? outro.palavra : _attrValue(outro, atributo);
+
+      // Evita duas respostas certas: as "não coletivas" não podem ser coletivo de ninguém
+      var naoColetivas = modo === 'negativo' ? [intruso] : maioria;
+      var conflito = naoColetivas.some(function (p) {
+        return _ehValorDoAtributo(p, atributo, banco);
+      });
+      if (conflito) continue;
+
+      // Sem textos repetidos entre as 4 opções (ex.: BANDO vale para vários registros)
+      var todas = maioria.concat([intruso]);
+      var repetida = todas.some(function (t, i) { return todas.indexOf(t) !== i; });
+      if (repetida) continue;
+
+      return {
+        type: 'intruder',
+        modo: modo,
+        words: _shuffle(todas),
+        answer: intruso,
+        emoji: '🔍', // neutro: o emoji de um registro entregaria a resposta
+        instruction: _instr(atributo, modo === 'negativo' ? 'intruder' : 'intruderPositivo'),
+      };
+    }
+    return null;
+  }
+
   function gerarSentence(palavra, atributo, banco) {
     var word = banco.find(function (w) { return w.palavra === palavra; });
     if (!word || !word.frases || !word.frases.length) return null;
@@ -223,7 +277,11 @@ window.HY = window.HY || {};
       // Exceção: 'oposto' — intruder não faz sentido pedagógico com palavra aleatória sem oposto;
       // usa match adicional como fallback garantido.
       var intr;
-      if (atributo === 'oposto') {
+      if (INTRUDER_RELACIONAL[atributo]) {
+        // Alterna entre "NÃO é um coletivo" e "É um coletivo" a cada trilha
+        intr = gerarIntruderRelacional(atributo, banco, t % 2 === 0 ? 'negativo' : 'positivo')
+          || gerarMatch(w3.palavra, atributo, banco);
+      } else if (atributo === 'oposto') {
         intr = gerarMatch(w4 ? w4.palavra : w3.palavra, atributo, banco) || gerarMatch(w3.palavra, atributo, banco);
       } else {
         var intruderWord = noAttr[Math.floor(Math.random() * noAttr.length)];
@@ -285,6 +343,7 @@ window.HY = window.HY || {};
     gerarMatch:   gerarMatch,
     gerarConnect: gerarConnect,
     gerarIntruder: gerarIntruder,
+    gerarIntruderRelacional: gerarIntruderRelacional,
     gerarSentence: gerarSentence,
     buildLevels:  buildLevels,
   };

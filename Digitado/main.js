@@ -105,7 +105,8 @@ function App() {
         HY.playWin();
         HY.score.correct();
         setIsSuccess(true);
-        setTimeout(() => advanceWord(currentTrack, wordInTrack), 1200);
+        // fade-out/fade-in entre desafios (utils/elapsed.js)
+        setTimeout(() => HY.transition.next(() => advanceWord(currentTrack, wordInTrack)), 1200);
       }
     } else {
       HY.playLose();
@@ -184,7 +185,7 @@ function App() {
       />
       <div className="w-full max-w-lg">
         <div className="flex justify-between items-center mb-6">
-          <button onClick={() => setGameState('trackSelect')} className="bg-white/20 text-white px-4 py-2 rounded-full font-bold">← Voltar</button>
+          <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
         </div>
 
         <div className="text-center mb-8">

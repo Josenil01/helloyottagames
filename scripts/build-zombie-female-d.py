@@ -3,11 +3,19 @@ import bpy,json,math,colorsys,shutil,sys,runpy
 from pathlib import Path
 from mathutils import Vector
 ROOT=Path(__file__).resolve().parents[1];TOOL=ROOT/'tools/3DSVG'
-SOURCE=TOOL/'Repository/Kenney/kenney_mini-characters/character-female-d'
-NAME='zombie-female-d-blockie';OUT=TOOL/'Repository/HelloYotta'/NAME
+# Variantes (Defesa do Castelo): sem argumento gera o zumbi original; com '-- <nome>' gera a variante.
+# Cada variante parte de outro personagem real do Kenney Mini Characters e troca cabelo/sapatos (2),
+# camisa (3) e calca/roupa (4) na paleta, mantendo o mesmo tratamento zumbi nao-grafico.
+VARIANTS={'zombie-female-d-blockie':('character-female-d',{}),
+ 'zombie-male-a-blockie':('character-male-a',{2:(.62,.36,.14,1),3:(.55,.42,.16,1),4:(.17,.3,.52,1)}),
+ 'zombie-male-c-blockie':('character-male-c',{2:(.13,.11,.1,1),3:(.2,.33,.4,1),4:(.55,.2,.18,1)})}
+ARGS=sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []
+NAME=ARGS[0] if ARGS else 'zombie-female-d-blockie';CHAR,OVERRIDES=VARIANTS[NAME]
+SOURCE=TOOL/'Repository/Kenney/kenney_mini-characters'/CHAR
+OUT=TOOL/'Repository/HelloYotta'/NAME
 for d in ['Blender','FBX format','GLB format','OBJ format','Textures','Previews']:(OUT/d).mkdir(parents=True,exist_ok=True)
 bpy.ops.wm.read_factory_settings(use_empty=True)
-bpy.ops.import_scene.gltf(filepath=str(SOURCE/'GLB format/character-female-d.glb'))
+bpy.ops.import_scene.gltf(filepath=str(SOURCE/'GLB format'/(CHAR+'.glb')))
 for image in bpy.data.images:
  if image.type=='IMAGE' and not image.size[0] and image.filepath:
   image.filepath=str(SOURCE/'Textures/GLB'/Path(image.filepath).name);image.reload()
@@ -25,6 +33,7 @@ for obj in meshes:
  evaluated=obj.evaluated_get(deps);mesh=bpy.data.meshes.new_from_object(evaluated,preserve_all_data_layers=True,depsgraph=deps);matrix=evaluated.matrix_world.copy()
  obj.modifiers.clear();obj.parent=None;obj.data=mesh;obj.matrix_world=matrix
 palette=[(.39,.57,.25,1),(.25,.36,.16,1),(.27,.18,.13,1),(.18,.28,.22,1),(.28,.23,.35,1),(.075,.09,.07,1),(.94,.91,.66,1),(.69,.78,.29,1)]
+for index,colour in OVERRIDES.items():palette[index]=colour
 texture=bpy.data.images.new('Zombie_Blockie_Palette',width=512,height=64,alpha=True);texture.colorspace_settings.name='sRGB'
 texture.pixels.foreach_set([v for y in range(64) for x in range(512) for v in palette[x//64]])
 texture.filepath_raw=str(OUT/'Textures/zombie-palette.png');texture.file_format='PNG';texture.save()
@@ -101,7 +110,7 @@ scene.render.engine='CYCLES';scene.cycles.samples=32;scene.cycles.use_denoising=
 texture.pack();bpy.ops.wm.save_as_mainfile(filepath=str(OUT/'Blender'/(NAME+'.blend')))
 scene.render.filepath=str(OUT/'Preview.png');bpy.ops.render.render(write_still=True);shutil.copy2(OUT/'Preview.png',OUT/'Previews'/(NAME+'.png'))
 shutil.copy2(SOURCE.parent/'License.txt',OUT/'License-Kenney.txt')
-(OUT/'model.json').write_text(json.dumps({'name':NAME,'pack':'Hello Yotta · Blockie','status':'ready','sourceModel':'Kenney Mini Characters / character-female-d','sourceLicense':'CC0','changes':'Zombie palette, forward arm pose, asymmetric pale eyes, missing-tooth smile, worn shirt and patches. Non-gory.','statistics':stats,'formats':['blend','fbx','glb','obj'],'front':'Blender -Y / 3DSVG +Z'},ensure_ascii=False,indent=2),encoding='utf-8')
-sys.argv=['blender','--',str(OUT/'GLB format'/(NAME+'.glb')),str(TOOL/'.cache/zombie-model.json'),'--root',str(OUT)]
+(OUT/'model.json').write_text(json.dumps({'name':NAME,'pack':'Hello Yotta · Blockie','status':'ready','sourceModel':'Kenney Mini Characters / '+CHAR,'sourceLicense':'CC0','changes':'Zombie palette, forward arm pose, asymmetric pale eyes, missing-tooth smile, worn shirt and patches. Non-gory.','statistics':stats,'formats':['blend','fbx','glb','obj'],'front':'Blender -Y / 3DSVG +Z'},ensure_ascii=False,indent=2),encoding='utf-8')
+sys.argv=['blender','--',str(OUT/'GLB format'/(NAME+'.glb')),str(TOOL/'.cache'/('zombie-model.json' if NAME=='zombie-female-d-blockie' else NAME+'-model.json')),'--root',str(OUT)]
 runpy.run_path(str(TOOL/'convert_model.py'),run_name='__main__')
 print('ZOMBIE_EXPORT_OK',stats,flush=True)

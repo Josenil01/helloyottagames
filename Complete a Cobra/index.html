@@ -123,6 +123,136 @@
             justify-content: center;
             font-size: calc(var(--cell-size) * 0.55);
         }
+        /* ---- Lingua da cobra (sai da cabeca; rotacionada em main.js) ---- */
+        /* A lingua e desenhada apontando para baixo, com a base no topo;
+           cada direcao gira a peca em torno da base (transform-origin). */
+        .snake-tongue {
+            position: absolute;
+            z-index: 3;
+            left: calc(50% - var(--cell-size) * 0.11);
+            top: calc(100% + 1px);
+            width: calc(var(--cell-size) * 0.22);
+            height: calc(var(--cell-size) * 0.5);
+            max-width: none; /* game-viewport.css limita span a 100% */
+            transform-origin: 50% 0;
+            filter: drop-shadow(0 0 1px rgba(0,0,0,0.45));
+            pointer-events: none;
+        }
+        /* A lingua sai do meio do lado da frente, entre os olhos */
+        .snake-tongue.to-down { left: calc(50% - var(--cell-size) * 0.11); top: calc(100% + 1px); }
+        .snake-tongue.to-right { left: calc(100% + 1px - var(--cell-size) * 0.11); top: 50%; transform: rotate(-90deg); }
+        .snake-tongue.to-left { left: calc(-1px - var(--cell-size) * 0.11); top: 50%; transform: rotate(90deg); }
+        .snake-tongue.to-up { left: calc(50% - var(--cell-size) * 0.11); top: -1px; transform: rotate(180deg); }
+        .snake-tongue { height: calc(var(--cell-size) * 0.62); }
+
+        /* Olhos: desenhados "olhando para cima", dentro do quadrado junto da borda de cima;
+           .face-* gira o conjunto em torno do centro da cabeca, para ficarem do
+           lado da lingua e com as pupilas apontando para ela. */
+        .snake-cell.head { z-index: 2; }
+        .snake-cell.head::after { content: none; } /* substitui o emoji 👀 */
+        .snake-eyes {
+            position: absolute;
+            z-index: 2;
+            top: 0; /* olhos inteiros dentro do quadrado, junto da borda da frente */
+            left: calc(50% - var(--cell-size) * 0.44);
+            width: calc(var(--cell-size) * 0.88);
+            height: calc(var(--cell-size) * 0.5);
+            max-width: none; /* game-viewport.css limita span a 100% */
+            transform-origin: calc(var(--cell-size) * 0.44) calc(var(--cell-size) * 0.5 - 2px); /* centro da cabeca */
+            pointer-events: none;
+        }
+        .snake-eyes.face-up { transform: rotate(0deg); }
+        .snake-eyes.face-right { transform: rotate(90deg); }
+        .snake-eyes.face-down { transform: rotate(180deg); }
+        .snake-eyes.face-left { transform: rotate(-90deg); }
+        .snake-eyes i {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background:
+                radial-gradient(ellipse 9% 17% at 22% 30%, #1a1a1a 96%, transparent 100%),
+                radial-gradient(ellipse 9% 17% at 78% 30%, #1a1a1a 96%, transparent 100%),
+                radial-gradient(ellipse 18% 40% at 22% 50%, #fff 95%, transparent 100%),
+                radial-gradient(ellipse 18% 40% at 78% 50%, #fff 95%, transparent 100%),
+                radial-gradient(ellipse 21% 46% at 22% 50%, rgba(0,0,0,0.55) 95%, transparent 100%),
+                radial-gradient(ellipse 21% 46% at 78% 50%, rgba(0,0,0,0.55) 95%, transparent 100%);
+            transform-origin: 50% 50%;
+            animation: snakeBlink 3.8s ease-in-out infinite;
+        }
+        /* piscar: fecha e abre rapido; uma piscada dupla de vez em quando */
+        @keyframes snakeBlink {
+            0%, 40%, 46%, 88%, 94%, 100% { transform: scaleY(1); }
+            43% { transform: scaleY(0.08); }
+            91% { transform: scaleY(0.08); }
+            97% { transform: scaleY(0.08); }
+        }
+        .snake-tongue i {
+            display: block;
+            width: 100%;
+            height: 100%;
+            background: #ff3041;
+            clip-path: polygon(50% 0, 100% 12%, 100% 100%, 50% 74%, 0 100%, 0 12%);
+            transform-origin: 50% 0;
+            animation: tongueFlick 2.4s ease-in-out infinite;
+        }
+        @keyframes tongueFlick {
+            0%, 55%, 100% { transform: scaleY(1); }
+            65% { transform: scaleY(0.35); }
+            75% { transform: scaleY(1.1); }
+            85% { transform: scaleY(0.5); }
+        }
+
+        /* ---- Area de jogo: areia da praia ---- */
+        .container:has(#screen-game.active) { max-width: 1280px; }
+        #screen-game { padding-bottom: 12px; }
+        .beach {
+            flex: 1 0 auto;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(14px, 3vh, 32px) clamp(10px, 3vw, 40px);
+            border-radius: 28px;
+            border: 4px solid #dcbf86;
+            background:
+                radial-gradient(circle at 20% 30%, rgba(160,120,60,0.10) 0 2px, transparent 3px) 0 0 / 38px 38px,
+                radial-gradient(circle at 70% 75%, rgba(255,255,255,0.35) 0 1.5px, transparent 2.5px) 0 0 / 29px 29px,
+                linear-gradient(170deg, #f6e4bd 0%, #efd6a2 100%);
+            box-shadow: 0 8px 0 rgba(0,0,0,0.12), inset 0 0 40px rgba(170,130,70,0.18);
+        }
+        .beach .instruction { color: #000; text-shadow: none; }
+        .beach .game-layout { padding-bottom: 0; }
+        .beach #snake-area { background: rgba(150,105,45,0.10); }
+        .beach .snake-cell.pending { border-color: rgba(0,0,0,0.45); }
+        .beach .snake-cell.active {
+            border-color: #000;
+            animation-name: pulseActiveDark;
+        }
+        @keyframes pulseActiveDark {
+            0%, 100% { box-shadow: 0 0 0 0 rgba(0,0,0,0.35); }
+            50% { box-shadow: 0 0 0 6px rgba(0,0,0,0); }
+        }
+
+        /* ---- Decoracao da praia nas laterais (nao interage com o jogo) ---- */
+        .beach { position: relative; overflow: hidden; }
+        .beach > .instruction, .beach > .game-layout { position: relative; z-index: 1; }
+        .beach-decor { position: absolute; inset: 0; pointer-events: none; z-index: 0; }
+        .beach-deco {
+            position: absolute;
+            aspect-ratio: 1;
+            filter: drop-shadow(0 6px 4px rgba(120,80,30,0.28));
+        }
+        /* posicoes e tamanhos em % da area de areia: so nas faixas livres das laterais */
+        .deco-palm-l    { left: 1%;   top: 3%;     width: 19%; max-width: 280px; transform: rotate(14deg); }
+        .deco-coconut-l { left: 15%;  top: 34%;    width: 4.5%; max-width: 66px; transform: rotate(-20deg); }
+        .deco-shell-l   { left: 7%;   bottom: 9%;  width: 6.5%; max-width: 96px; transform: rotate(-16deg); }
+        .deco-shell-r   { right: 6%;  top: 9%;     width: 5%;   max-width: 74px; transform: rotate(22deg); }
+        .deco-crab-r    { right: 9%;  top: 38%;    width: 9%;   max-width: 130px; transform: rotate(-8deg); }
+        .deco-coconut-r1 { right: 16%; bottom: 10%; width: 4.8%; max-width: 70px; transform: rotate(12deg); }
+        .deco-coconut-r2 { right: 11%; bottom: 6%;  width: 4.2%; max-width: 62px; transform: rotate(-24deg); }
+        /* em telas estreitas nao sobra lateral livre: a areia fica limpa */
+        @media (max-width: 900px) { .beach-decor { display: none; } }
         @keyframes pulseActive {
             0%, 100% { box-shadow: 0 0 0 0 rgba(255,255,255,0.5); }
             50% { box-shadow: 0 0 0 6px rgba(255,255,255,0); }
@@ -158,6 +288,50 @@
             z-index: 9999;
             box-shadow: 0 10px 24px rgba(0,0,0,0.35);
         }
+
+        /* ---- Feedback de erro: a casa mostra a cor errada com um X vermelho e treme;
+           a cor escolhida treme em vermelho e a area pisca em vermelho ---- */
+        .snake-cell.active.wrong-try,
+        .beach .snake-cell.active.wrong-try {
+            border: 3px solid var(--hy-red, #ff3041);
+            background: var(--wrong-color);
+            animation: cobraWrongShake 0.5s ease-in-out;
+            z-index: 3;
+        }
+        .snake-cell.wrong-try::before {
+            content: '✖';
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: calc(var(--cell-size) * 0.55);
+            font-weight: 900;
+            line-height: 1;
+            color: #fff;
+            text-shadow: 0 0 3px var(--hy-red, #ff3041), 0 0 6px var(--hy-red, #ff3041);
+        }
+        @keyframes cobraWrongShake {
+            0%, 100% { transform: translateX(0) rotate(0); }
+            20% { transform: translateX(-6px) rotate(-6deg); }
+            40% { transform: translateX(6px) rotate(6deg); }
+            60% { transform: translateX(-4px) rotate(-3deg); }
+            80% { transform: translateX(4px) rotate(3deg); }
+        }
+        #snake-area.wrong-flash { animation: cobraAreaFlash 0.6s ease-out; }
+        @keyframes cobraAreaFlash {
+            0% { box-shadow: 0 0 0 0 rgba(255,48,65,0.75), inset 0 0 0 999px rgba(255,48,65,0.18); }
+            100% { box-shadow: 0 0 0 14px rgba(255,48,65,0), inset 0 0 0 999px rgba(255,48,65,0); }
+        }
+        .color-swatch.wrong-pick {
+            border-color: var(--hy-red, #ff3041);
+            animation: cobraWrongShake 0.5s ease-in-out;
+        }
+        .instruction.wrong-msg { color: var(--hy-red, #ff3041) !important; }
+
+        /* ---- Comemoracao: a cobra completa passeia pela area por 3 s ---- */
+        #snake-area.slithering .snake-cell.filled { transition: none; }
+        #snake-area.slithering { box-shadow: 0 0 0 4px rgba(108,230,125,0.8); }
 
         /* ---- Modal ---- */
         .modal {
@@ -204,13 +378,25 @@
 
         <!-- TELA DE JOGO -->
         <div id="screen-game" class="screen">
-            <button aria-label="Voltar" title="Voltar" class="game-back-btn" onclick="changeScreen('tracks')">←</button>
+            <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
-            <div class="instruction">Continue pintando a cobra com o mesmo padrão!</div>
+            <div class="beach">
+                <!-- Decoracao da praia (so visual): arte 3D pintada pela camada visual compartilhada (utils/visual-assets) -->
+                <div class="beach-decor" aria-hidden="true">
+                    <div class="beach-deco deco-palm-l" data-hy-object="beach-palm"></div>
+                    <div class="beach-deco deco-coconut-l" data-hy-object="beach-coconut"></div>
+                    <div class="beach-deco deco-shell-l" data-hy-object="beach-shell"></div>
+                    <div class="beach-deco deco-shell-r" data-hy-object="beach-shell"></div>
+                    <div class="beach-deco deco-crab-r" data-hy-object="crab"></div>
+                    <div class="beach-deco deco-coconut-r1" data-hy-object="beach-coconut"></div>
+                    <div class="beach-deco deco-coconut-r2" data-hy-object="beach-coconut"></div>
+                </div>
+                <div class="instruction">Continue pintando a cobra com o mesmo padrão!</div>
 
-            <div class="game-layout">
-                <div id="snake-area"></div>
-                <div id="color-tray"></div>
+                <div class="game-layout">
+                    <div id="snake-area"></div>
+                    <div id="color-tray"></div>
+                </div>
             </div>
         </div>
     </div>

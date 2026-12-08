@@ -402,7 +402,8 @@ function nextChallenge() {
     const foundEl = document.querySelector('#map-grid .map-cell.found');
     if (foundEl) foundEl.classList.remove('found');
     challengeIdx++;
-    loadChallenge();
+    // fade-out/fade-in entre desafios (utils/elapsed.js)
+    HY.transition.next(loadChallenge);
 }
 
 function finishTrack() {

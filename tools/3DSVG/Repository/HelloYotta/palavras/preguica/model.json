@@ -1,0 +1,22 @@
+{
+  "name": "preguica",
+  "pack": "Hello Yotta · Palavras Blockie",
+  "status": "ready",
+  "style": "Blockie, cubic volumes, single-segment chamfers, flat faces, matte pastel palette",
+  "author": "Hello Yotta / authored locally with Blender (scripts/build-word-blockie.py)",
+  "statistics": {
+    "vertices": 608,
+    "triangles": 1108,
+    "dimensions": [
+      2.4,
+      1.135,
+      1.97
+    ]
+  },
+  "front": "Blender -Y / 3DSVG +Z",
+  "formats": [
+    "fbx",
+    "glb",
+    "obj"
+  ]
+}

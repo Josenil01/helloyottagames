@@ -38,6 +38,8 @@
       const packet=item.builtin?builtin.find(m=>m.id===item.id):await request('/api/model/'+item.id+'?'+query.toString());
       if(token!==sequence)return;
       window.ThreeDSVGViewer.load(packet,preserveView);$('model-title').textContent=item.name;
+      // Word-bank items open on the reviewed front view used for their exported SVG.
+      if(item.view&&!preserveView)window.ThreeDSVGViewer.view(item.view[0],item.view[1]);
       currentItem=item;
       const formats=$('source-variant');formats.replaceChildren();
       (item.variants||[]).forEach(v=>formats.add(new Option(v.format.toUpperCase()+' · '+v.name,v.id)));

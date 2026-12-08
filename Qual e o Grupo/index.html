@@ -60,7 +60,7 @@
         #track-grid { width: 100%; margin-top: 10px; padding-bottom: 20px; }
 
         /* ---- Tela de jogo ---- */
-        #screen-game { justify-content: flex-start; padding-top: clamp(40px, 5vh, 56px); overflow-y: auto; }
+        #screen-game { justify-content: flex-start; padding-top: clamp(56px, 8vh, 68px); overflow-y: auto; } /* abaixo do painel #hy-hud e do botao voltar */
         .game-back-btn {
             position: absolute; top: 16px; left: 16px; z-index: 40;
             background: #fff; border: 2px solid #48076a; color: #48076a;
@@ -208,7 +208,7 @@
 
         <!-- TELA DE JOGO -->
         <div id="screen-game" class="screen">
-            <button aria-label="Voltar" title="Voltar" class="game-back-btn" onclick="changeScreen('tracks')">←</button>
+            <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
             <div class="game-content">
                 <div class="instruction" id="instruction">Arraste cada objeto para a área certa do diagrama!</div>

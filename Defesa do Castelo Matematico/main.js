@@ -39,6 +39,53 @@ const LEVELS = [
         let wolfScale = 1;
         let lastResultSuccess = false;
 
+        // Cada desafio tem 3 contas: cada conta certa faz o canhao derrubar um dos 3 zumbis.
+        const CALCS_PER_CHALLENGE = 3;
+        // A cada zumbi derrotado, os que restam se aproximam do castelo 50% mais rapido (acumulativo).
+        const SPEEDUP_PER_ZOMBIE = 1.5;
+        // Velocidade geral de aproximacao (vale para as 3 contas): +50% sobre a anterior.
+        const BASE_SPEED = 1.5;
+        let approachSpeed = 1;
+        let challengeCalcs = [];
+        let calcIdx = 0;
+
+        // Gera as 3 contas do desafio: a primeira e a do banco LEVELS; as outras duas seguem
+        // a mesma faixa da trilha (operacoes e tamanho dos numeros dos 5 itens da trilha).
+        function buildChallengeCalcs(trackIdx, levelIdx) {
+            const base = LEVELS[levelIdx];
+            const items = LEVELS.slice(trackIdx * 5, trackIdx * 5 + 5);
+            const calcs = [base];
+            const seen = new Set([base.join('')]);
+            let guard = 0;
+            while (calcs.length < CALCS_PER_CHALLENGE && guard++ < 200) {
+                const model = items[Math.floor(Math.random() * items.length)];
+                const op = model[1];
+                const same = items.filter(it => it[1] === op);
+                const aMin = Math.min(...same.map(it => it[0])), aMax = Math.max(...same.map(it => it[0]));
+                const bMin = Math.min(...same.map(it => it[2])), bMax = Math.max(...same.map(it => it[2]));
+                const a = aMin + Math.floor(Math.random() * (aMax - aMin + 1));
+                const b = bMin + Math.floor(Math.random() * (bMax - bMin + 1));
+                if (op === '-' && b >= a) continue;
+                const key = [a, op, b].join('');
+                if (seen.has(key)) continue;
+                seen.add(key);
+                calcs.push([a, op, b]);
+            }
+            while (calcs.length < CALCS_PER_CHALLENGE) calcs.push(items[calcs.length % items.length]);
+            return calcs;
+        }
+
+        function resetWolves() {
+            document.querySelectorAll('#wolf-pack .wolf').forEach(w => w.classList.remove('defeated'));
+        }
+
+        function setupChallenge() {
+            challengeCalcs = buildChallengeCalcs(currentTrack, currentLevel);
+            calcIdx = 0;
+            approachSpeed = 1;
+            resetWolves();
+        }
+
         const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
         function playTone(freq, type, duration) {
             try {
@@ -140,6 +187,7 @@ const LEVELS = [
             cannon.style.transform = 'rotate(0deg)'; // Reset rotacao
 
             changeScreen('game');
+            setupChallenge();
             loadQuestion();
             startTimer();
         }
@@ -151,7 +199,7 @@ const LEVELS = [
 
             timerInterval = setInterval(() => {
                 if(isLocked) return;
-                timeLeft -= 0.5;
+                timeLeft -= (0.5 / CALCS_PER_CHALLENGE) * BASE_SPEED * approachSpeed; // tempo do desafio vale para as 3 contas
                 bar.style.width = timeLeft + '%';
 
                 const advance = (100 - timeLeft) * 0.7;
@@ -171,7 +219,7 @@ const LEVELS = [
         }
 
         function loadQuestion() {
-            const [a, op, b] = LEVELS[currentLevel];
+            const [a, op, b] = challengeCalcs[calcIdx] || LEVELS[currentLevel];
             const wall = document.getElementById('active-wall');
             wall.innerHTML = `
                 <div class="stone">${a}</div>
@@ -205,10 +253,13 @@ const LEVELS = [
 
             if(selected === correct) {
                 isLocked = true;
-                clearInterval(timerInterval);
+                const lastCalc = calcIdx >= CALCS_PER_CHALLENGE - 1;
+                if (lastCalc) clearInterval(timerInterval);
                 SFX.correct();
                 HY.playWin();
                 HY.score.correct();
+                // Barra de etapas = desafios da trilha (5), nao contas: so avanca ao derrubar o 3o zumbi.
+                if (window.HY && HY.progress) HY.progress.show(challengeInTrack + (lastCalc ? 1 : 0), 5);
 
                 const target = document.getElementById('target-stone');
                 target.textContent = selected;
@@ -237,19 +288,21 @@ const LEVELS = [
             const flash = document.getElementById('flash');
             const ball = document.getElementById('cannon-ball');
             const wolves = document.getElementById('wolf-pack');
+            // Alvo: o zumbi da vez (o mais proximo do castelo ainda de pe).
+            const target = document.querySelectorAll('#wolf-pack .wolf')[calcIdx] || wolves;
 
             // Posicao inicial (boca do canhao)
             const cannonRect = cannon.getBoundingClientRect();
             const startX = cannonRect.right - 20;
-            const startY = cannonRect.top + 5;
+            const startY = cannonRect.top + cannonRect.height * 0.3;
 
-            // Posicao final (alvo lobos)
-            const wolfRect = wolves.getBoundingClientRect();
+            // Posicao final (alvo: zumbi)
+            const wolfRect = target.getBoundingClientRect();
             const endX = wolfRect.left + (wolfRect.width / 2);
             const endY = wolfRect.top + (wolfRect.height / 2);
 
-            // Girar o canhao para cima antes do tiro (-35 graus para mirar o arco)
-            cannon.style.transform = 'rotate(-35deg)';
+            // Girar o canhao para cima antes do tiro (inclinacao leve: o SVG inclui a base)
+            cannon.style.transform = 'rotate(-14deg)';
 
             setTimeout(() => {
                 // Preparar bala
@@ -283,8 +336,23 @@ const LEVELS = [
                         ball.style.display = 'none';
                         flash.style.opacity = '0';
                         cannon.classList.remove('firing-recoil');
-                        wolves.classList.add('defeated');
-                        setTimeout(() => endLevel(true), 1500);
+                        target.classList.add('defeated');
+                        if (calcIdx >= CALCS_PER_CHALLENGE - 1) {
+                            setTimeout(() => endLevel(true), 1500);
+                        } else {
+                            // Proxima conta do mesmo desafio: o canhao volta a posicao e o tempo segue,
+                            // agora com os zumbis restantes 50% mais rapidos.
+                            approachSpeed *= SPEEDUP_PER_ZOMBIE;
+                            setTimeout(() => {
+                                cannon.style.transform = 'rotate(0deg)';
+                                // fade-out/fade-in entre contas; o destravamento fica dentro da troca
+                                HY.transition.next(() => {
+                                    calcIdx++;
+                                    isLocked = false;
+                                    loadQuestion();
+                                });
+                            }, 700);
+                        }
                     }
                 }
 
@@ -311,7 +379,7 @@ const LEVELS = [
 
                     starDiv.textContent = "⭐".repeat(earned) + "☆".repeat(3-earned);
                     document.getElementById('result-title').textContent = "Trilha Completa!";
-                    document.getElementById('result-msg').textContent = "Todos os desafios vencidos! Os lobos fugiram!";
+                    document.getElementById('result-msg').textContent = "Todos os desafios vencidos! Os zumbis fugiram!";
                     btn.textContent = (currentTrack < 11) ? "PROXIMA TRILHA" : "MENU";
                 } else {
                     // Desafio intermediario: nao salvar estrelas ainda
@@ -323,7 +391,7 @@ const LEVELS = [
             } else {
                 document.getElementById('result-title').textContent = "Derrota!";
                 starDiv.textContent = "☆☆☆";
-                document.getElementById('result-msg').textContent = message || "Os lobos invadiram!";
+                document.getElementById('result-msg').textContent = message || "Os zumbis invadiram!";
                 btn.textContent = "RECONSTRUIR";
             }
 
@@ -338,7 +406,7 @@ const LEVELS = [
             } else if (lastResultSuccess && challengeInTrack < 4) {
                 challengeInTrack++;
                 currentLevel = currentTrack * 5 + challengeInTrack;
-                startNextChallenge();
+                HY.transition.next(startNextChallenge); // fade-out/fade-in entre desafios
             } else {
                 changeScreen('levels');
             }
@@ -362,6 +430,7 @@ const LEVELS = [
             cannon.style.transform = 'rotate(0deg)';
 
             changeScreen('game');
+            setupChallenge();
             loadQuestion();
             startTimer();
         }

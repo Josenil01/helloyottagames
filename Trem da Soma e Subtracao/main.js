@@ -269,7 +269,7 @@
                     challengeInTrack++;
                     document.getElementById('result-modal').style.display = 'none';
                     SFX.click();
-                    startNextChallenge();
+                    HY.transition.next(startNextChallenge); // fade-out/fade-in entre desafios
                 } else {
                     document.getElementById('result-modal').style.display = 'none';
                     SFX.click();

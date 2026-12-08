@@ -102,6 +102,22 @@ O `index.html` carrega o Babel, que transpila `main.js` em tempo de execução. 
 
 ---
 
+## Calibragem pedagógica — trilhas por ano
+
+Definição da equipe pedagógica, válida para **todos os jogos** (12 trilhas, Ensino Fundamental — anos iniciais):
+
+| Trilhas | Ano |
+| ------- | --- |
+| 1–4     | 1º ano |
+| 5–8     | 2º ano |
+| 9–12    | 3º ano |
+
+Ao ajustar dificuldade, calibre cada trilha para o ano correspondente e mantenha a progressão crescente dentro de cada ano. Os parâmetros por jogo ficam no próprio jogo e são registrados em `docs/jogos-mecanicas.md` e `docs/jogos-pedagogia.md`.
+
+Situação da calibragem: **Complete a Cobra** — 1º ano calibrado (trilhas 1–4); 2º e 3º anos pendentes. Demais jogos — pendentes.
+
+---
+
 ## Escopo de trabalho
 
 Trabalhe **apenas dentro deste repositório**. Novas funcionalidades se limitam a gameplay individual ou multiplayer local dentro dos próprios jogos. Não toque em autenticação, progresso de alunos, analytics ou qualquer serviço externo do ecossistema helloyotta.com.
@@ -213,9 +229,15 @@ Cronômetro. Deve ser carregado **após `score.js`** — wrapa `HY.score` automa
 | `HY.elapsed.getTotal()`     | Retorna ms da trilha atual ou última.                        |
 | `HY.elapsed.formatTime(ms)` | Formata em `Xs` ou `Xm Ys`.                                  |
 
+**Botão voltar padrão do gameplay — `.hy-back-btn`** (estilo injetado por `elapsed.js`, padrão em todos os jogos junto com o painel `#hy-hud`): cápsula branca com borda e seta vermelhas e grossas, fixa no canto superior esquerdo. Cada jogo apenas marca o seu botão de voltar da tela de jogo com `class="hy-back-btn"` (React: `className`) e `aria-label="Voltar"`; a ação (`onclick`/`onClick`) continua a do jogo, e o texto interno fica oculto. Como o botão sai do fluxo, se ele ocupava um lugar numa linha `justify-between`, coloque `<span class="hy-back-spacer" aria-hidden="true"></span>` nesse lugar (ou ajuste o alinhamento) para o restante do cabeçalho não deslizar para baixo do botão. Não usar em botões de capa ou de seleção de trilha. O botão e os dois selos do painel (⭐ pontuação e ⏱ tempo) têm 44 px de altura (40 px no celular) e ficam na mesma linha, logo abaixo da barra de etapas.
+
+**Faixa do topo do gameplay (padrão em todos os jogos, máximo 20% da altura):** barra de etapas (`progress.js`) no alto e, abaixo dela, botão voltar à esquerda e painel ⭐/⏱ ao centro. A altura da faixa é a variável CSS `--hy-band` (106 px; 94 px com largura ≤420 px; 80 px com altura ≤520 px), definida em `elapsed.js` junto com `--hy-bar-top`, `--hy-bar-h` e `--hy-row-top`. Enquanto um `.hy-back-btn` estiver visível, `elapsed.js` marca `html.hy-playing` e aplica `.hy-play-root` à raiz da tela de jogo (`#screen-game`, `#geo-game` ou o filho direto de `#root` no React), com `padding-top` suficiente para todo o conteúdo começar abaixo da faixa — nenhum código por jogo é necessário. Ancestrais do botão perdem `transform`/`filter`/`backdrop-filter` no gameplay para não prenderem o botão fixo. Não posicione elementos do jogo (absolute/fixed) dentro da faixa.
+
+**Transição entre desafios — `HY.transition` (em `elapsed.js`, padrão em todos os jogos):** `HY.transition.next(fn)` esmaece o desafio atual (fade-out, 260 ms), chama `fn()` uma vez para montar o próximo e o faz aparecer (fade-in, 340 ms). Esmaece o conteúdo da raiz do gameplay (`.hy-play-root`), menos o botão voltar e os blocos que o contêm; um jogo pode limitar o efeito marcando elementos com `data-hy-fade`. Chamadas repetidas durante a transição são ignoradas (clique duplo não pula desafio). Sem tela de jogo visível, chama `fn()` direto. Fallback: todo `HY.score.startChallenge()` a partir do 2º desafio da trilha faz fade-in. Integração: envolver **a chamada que monta o próximo desafio** — Vanilla: `HY.transition.next(loadChallenge)`; React: `HY.transition.next(() => { setCurrentPhaseIndex(prev => prev + 1); resetTurn(); })`. Destravamentos de resposta (`isLocked = false`, `answerLocked.current = false`) ficam **dentro** de `fn`, senão o desafio antigo volta a aceitar cliques durante o fade-out. Organiza Tudo não troca de tela entre itens e não usa a transição.
+
 ### `utils/progress.js` — `window.HY.progress`
 
-Barra de progresso de trilha (5 desafios por padrão), fixa no topo. **Não requer código adicional por jogo** — wrapa `HY.score` automaticamente: `reset()` → barra vai a 0%, `correct()` → avança 1/5.
+Barra de **etapas** da trilha (5 desafios = 5 blocos com divisórias inclinadas, contorno roxo da marca; etapa concluída fica laranja), fixa no topo da faixa do gameplay e visível só durante o gameplay (`html.hy-playing`); some na capa, na seleção de trilha e nas telas sem `.hy-back-btn`. **Não requer código adicional por jogo** — wrapa `HY.score` automaticamente: `reset()` → todas as etapas apagadas, `correct()` → acende a próxima etapa.
 
 | Método                          | Efeito                                          |
 | ------------------------------- | ----------------------------------------------- |

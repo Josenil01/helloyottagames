@@ -8,7 +8,9 @@
 
 A finalidade principal é a avaliação **formativa**: identificar o que a criança consegue fazer, em quais condições e qual intervenção pode ajudá-la. Uma resposta correta é uma evidência situada, não uma comprovação isolada de domínio. Repetições do mesmo item, pistas visuais, alternativas eliminadas e ajuda de adultos mudam o significado do resultado.
 
-As faixas de anos sugeridas abaixo são recomendações de entrada, baseadas nas demandas das tarefas. Não são classificação oficial por ano, pré-requisito rígido ou equivalência entre trilha e série. Uma criança de ano posterior pode usar uma atividade inicial para recomposição de aprendizagem.
+As faixas de anos sugeridas abaixo são recomendações de entrada, baseadas nas demandas das tarefas. Não são classificação oficial por ano nem pré-requisito rígido. Uma criança de ano posterior pode usar uma atividade inicial para recomposição de aprendizagem.
+
+**Trilhas por ano (definição da equipe pedagógica, 08/12/2026):** em todos os jogos, as trilhas 1–4 correspondem ao 1º ano, as trilhas 5–8 ao 2º ano e as trilhas 9–12 ao 3º ano do Ensino Fundamental — anos iniciais. A dificuldade de cada trilha deve ser calibrada para o ano correspondente. A calibragem está sendo feita jogo a jogo; enquanto um jogo não for calibrado, a progressão descrita na sua seção é a original e pode não corresponder a essa divisão. Situação: Complete a Cobra com o 1º ano calibrado; demais trilhas e jogos pendentes.
 
 A referência curricular geral é a [BNCC — Educação Infantil e Ensino Fundamental, MEC](https://basenacionalcomum.mec.gov.br/images/BNCC_EI_EF_110518_versaofinal_site.pdf), especialmente Língua Portuguesa e Matemática nos anos iniciais. A análise dialoga com alfabetização, análise linguística, números, álgebra, geometria, grandezas e medidas e probabilidade e estatística. Os enquadramentos por jogo são interpretações pedagógicas deste documento; não constituem certificação de alinhamento nem mapeamento validado de códigos de habilidades.
 
@@ -124,7 +126,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** exercitar fatos aditivos e subtrativos e manter a operação em foco durante a seleção de resposta. O resultado informa desempenho de cálculo sob prazo, não capacidade geral de concentração.
 
-**Progressão efetiva:** adições nas trilhas 1–4, subtrações em 5–8 e alternância posterior, com números maiores. O avanço dos lobos acrescenta pressão temporal e visual, distinta da dificuldade matemática.
+**Progressão efetiva:** adições nas trilhas 1–4, subtrações em 5–8 e alternância posterior, com números maiores. O avanço dos zumbis acrescenta pressão temporal e visual, distinta da dificuldade matemática.
 
 **Indicadores individuais:**
 
@@ -132,7 +134,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 - **[E] Proporção de tempos esgotados**, separada da proporção de respostas matematicamente erradas.
 - **[M] Comparação do raciocínio em itens equivalentes sem prazo**, para verificar se a dificuldade está no cálculo ou nas condições de execução.
 
-**Limite:** derrota ou lentidão não demonstram desconhecimento da operação. O jogo ainda apresenta três lobos, não a progressão de cinco adversários prevista em outro documento.
+**Limite:** derrota ou lentidão não demonstram desconhecimento da operação. Cada desafio pede 3 contas da mesma faixa (um zumbi derrubado por conta certa); o prazo do desafio cobre as 3 contas e encurta a cada acerto, porque os zumbis restantes avançam 50% mais rápido.
 
 **Base local:** `Defesa do Castelo Matematico/main.js` e `index.html`.
 
@@ -653,7 +655,19 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** identificar unidade de repetição e continuar um padrão ao longo de um percurso. Observa manutenção da regra em mudanças de direção.
 
-**Progressão efetiva:** blocos de três trilhas usam padrões de 3, 4, 5 e 6 cores e cobras de 12, 16, 20 e 24 células, com malhas maiores. A demanda aumenta tanto pela regra quanto pela extensão do trabalho.
+**Progressão efetiva:** a cobra mostra o padrão pintado duas vezes e a criança pinta os pedaços seguintes. A demanda aumenta tanto pela regra (número de cores) quanto pela extensão do trabalho (pedaços a pintar).
+
+| Trilha | Ano | Cores no padrão | Pedaços a pintar | Cobra (células) |
+| --- | --- | --- | --- | --- |
+| 1 | 1º | 2 | 2 | 6 |
+| 2 | 1º | 3 | 4 | 10 |
+| 3 | 1º | 4 | 6 | 14 |
+| 4 | 1º | 5 | 8 | 18 |
+| 5–6 | 2º | 4 | 8 | 16 |
+| 7–9 | 2º–3º | 5 | 10 | 20 |
+| 10–12 | 3º | 6 | 12 | 24 |
+
+As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica. As trilhas 5–12 mantêm a progressão original por blocos (ainda pendente de calibragem para o 2º e o 3º ano); por isso a trilha 5 tem hoje menos cores que a trilha 4.
 
 **Indicadores individuais:**
 

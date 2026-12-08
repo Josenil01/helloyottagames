@@ -126,7 +126,7 @@
     function nextChallenge() {
         if (!completed) return;
         if (phase === 4) { if (track === 11) showScene('levels'); else startTrack(track + 1); }
-        else { phase++; startChallenge(); }
+        else { HY.transition.next(() => { phase++; startChallenge(); }); } // fade-out/fade-in entre desafios
     }
     function currentTarget() { return flight.targets[G.targetIndex(track, flight.collected)]; }
     function updateTarget() {

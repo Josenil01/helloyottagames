@@ -1,0 +1,22 @@
+{
+  "name": "relogio",
+  "pack": "Hello Yotta · Palavras Blockie",
+  "status": "ready",
+  "style": "Blockie, cubic volumes, single-segment chamfers, flat faces, matte pastel palette",
+  "author": "Hello Yotta / authored locally with Blender (scripts/build-word-blockie.py)",
+  "statistics": {
+    "vertices": 498,
+    "triangles": 896,
+    "dimensions": [
+      1.4,
+      0.455,
+      1.73
+    ]
+  },
+  "front": "Blender -Y / 3DSVG +Z",
+  "formats": [
+    "fbx",
+    "glb",
+    "obj"
+  ]
+}

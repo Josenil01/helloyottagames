@@ -1,0 +1,19 @@
+{
+  "name": "zombie-male-c-blockie",
+  "pack": "Hello Yotta · Blockie",
+  "status": "ready",
+  "sourceModel": "Kenney Mini Characters / character-male-c",
+  "sourceLicense": "CC0",
+  "changes": "Zombie palette, forward arm pose, asymmetric pale eyes, missing-tooth smile, worn shirt and patches. Non-gory.",
+  "statistics": {
+    "vertices": 1911,
+    "triangles": 1629
+  },
+  "formats": [
+    "blend",
+    "fbx",
+    "glb",
+    "obj"
+  ],
+  "front": "Blender -Y / 3DSVG +Z"
+}

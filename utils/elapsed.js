@@ -6,6 +6,61 @@ window.HY = window.HY || {};
   var _running = false;
   var _total = 0;
 
+  // Botao voltar padrao do gameplay (classe .hy-back-btn), parceiro do painel #hy-hud:
+  // capsula branca com borda e seta vermelhas e grossas, fixa no canto superior esquerdo.
+  // Cada jogo so marca o seu botao de voltar do gameplay com essa classe (a acao continua a do jogo).
+  (function () {
+    if (document.getElementById('hy-back-style')) return;
+    var arrow = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 24'><path d='M29 12H5M13 3.5L4.5 12l8.5 8.5' fill='none' stroke='black' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+    var mask = 'url("data:image/svg+xml,' + encodeURIComponent(arrow) + '") center / contain no-repeat';
+    var css = [
+      // Faixa padrao do topo do gameplay (no maximo 20% da altura): barra de etapas (progress.js)
+      // em cima e, logo abaixo, botao voltar + painel de pontos/tempo. O resto do jogo fica abaixo de --hy-band.
+      ':root{--hy-bar-top:10px;--hy-bar-h:24px;--hy-row-top:50px;--hy-band:106px}',
+      '@media (max-width:420px){:root{--hy-bar-top:8px;--hy-bar-h:20px;--hy-row-top:44px;--hy-band:94px}}',
+      '@media (max-height:520px){:root{--hy-bar-top:6px;--hy-bar-h:16px;--hy-row-top:32px;--hy-band:80px}}',
+      '.hy-play-root{padding-top:var(--hy-root-pad,0px)!important;box-sizing:border-box!important}',
+      // Transicao entre desafios (HY.transition): o conteudo da tela de jogo some e reaparece suave.
+      // Alvo: elementos [data-hy-fade] da raiz, se o jogo marcar; senao todo o conteudo da raiz,
+      // exceto o botao voltar (fixo) e os blocos que o contem.
+      // Em cada ancestral do botao (dentro da raiz), esmaecem os filhos que nao contem o botao.
+      '.hy-fade-out [data-hy-fade],.hy-fade-out:not(:has([data-hy-fade])) > :not(.hy-back-btn):not(:has(.hy-back-btn)),',
+      '.hy-fade-out:not(:has([data-hy-fade])) :has(.hy-back-btn) > :not(.hy-back-btn):not(:has(.hy-back-btn)){animation:hyFadeOut var(--hy-fade-out-ms,260ms) ease-in forwards!important}',
+      '.hy-fade-in [data-hy-fade],.hy-fade-in:not(:has([data-hy-fade])) > :not(.hy-back-btn):not(:has(.hy-back-btn)),',
+      '.hy-fade-in:not(:has([data-hy-fade])) :has(.hy-back-btn) > :not(.hy-back-btn):not(:has(.hy-back-btn)){animation:hyFadeIn var(--hy-fade-in-ms,340ms) ease-out both!important}',
+      '@keyframes hyFadeOut{from{opacity:1}to{opacity:0}}',
+      '@keyframes hyFadeIn{from{opacity:0}to{opacity:1}}', // so opacidade: transform quebraria elementos centralizados por translate
+      '@media (prefers-reduced-motion:reduce){.hy-fade-out *,.hy-fade-in *{animation-duration:1ms!important}}',
+      // transform/filter/backdrop-filter num ancestral prenderiam o botao fixo a esse ancestral (que agora
+      // desce com o padding da faixa): no gameplay, os ancestrais do botao nao criam esse contexto.
+      'html.hy-playing *:has(> .hy-back-btn),html.hy-playing *:has(.hy-back-btn){transform:none!important;filter:none!important;',
+      'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important}',
+      '.hy-back-btn{position:fixed!important;top:var(--hy-row-top,50px)!important;left:16px!important;right:auto!important;bottom:auto!important;z-index:10000!important;',
+      'display:inline-flex!important;align-items:center;justify-content:center;width:78px!important;height:44px!important;',
+      'min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;',
+      'border-radius:999px!important;background:#fff!important;border:3px solid #ff3041!important;',
+      'box-shadow:0 4px 0 rgba(0,0,0,.18)!important;font-size:0!important;line-height:0!important;color:transparent!important;',
+      'text-decoration:none!important;cursor:pointer;opacity:1!important;transition:transform .12s,box-shadow .12s}',
+      '.hy-back-btn::before{content:"";display:block;width:40px;height:28px;background:#ff3041;-webkit-mask:' + mask + ';mask:' + mask + '}',
+      '.hy-back-btn > *{display:none!important}',
+      '.hy-back-btn:hover{transform:scale(1.06)}',
+      '.hy-back-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)!important}',
+      '.hy-back-btn:focus-visible{outline:3px solid #004b9a;outline-offset:3px}',
+      // .hy-back-spacer: ocupa no cabecalho do jogo o lugar que o botao (agora fixo) ocupava no fluxo.
+      '.hy-back-spacer{display:block;flex:0 0 86px;width:86px;height:1px;pointer-events:none}',
+      // Painel de pontuacao e tempo (#hy-hud) no mesmo tamanho e linha do botao voltar: 44px de altura,
+      // icone e texto do tamanho da seta. O display continua controlado por score.js/elapsed.js.
+      '#hy-score-badge,#hy-elapsed-badge{box-sizing:border-box!important;height:44px!important;line-height:38px!important;padding:0 18px!important;min-width:120px!important;text-align:center!important;font-size:26px!important;border-width:3px!important;box-shadow:0 4px 0 rgba(0,0,0,.18)!important}',
+      '@media (max-width:420px){.hy-back-btn{left:10px!important;width:64px!important;height:40px!important}.hy-back-btn::before{width:34px;height:24px}.hy-back-spacer{flex-basis:68px;width:68px}'
+        + '#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;padding:0 12px!important;min-width:92px!important;font-size:21px!important}}',
+      '@media (max-height:520px){.hy-back-btn{height:40px!important}#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;font-size:21px!important}}'
+    ].join('');
+    var style = document.createElement('style');
+    style.id = 'hy-back-style';
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+  })();
+
   var _badge = document.createElement('div');
   _badge.id = 'hy-elapsed-badge';
   _badge.style.cssText = [
@@ -19,8 +74,8 @@ window.HY = window.HY || {};
     var hud = document.createElement('div');
     hud.id = 'hy-hud';
     hud.style.cssText = [
-      'position:fixed', 'top:24px', 'left:50%', 'transform:translateX(-50%)',
-      'z-index:9999', 'display:flex', 'gap:8px', 'align-items:center',
+      'position:fixed', 'top:var(--hy-row-top,50px)', 'left:50%', 'transform:translateX(-50%)',
+      'z-index:9999', 'display:flex', 'gap:12px', 'align-items:center',
       'pointer-events:none'
     ].join(';');
 
@@ -34,6 +89,76 @@ window.HY = window.HY || {};
 
     hud.appendChild(_badge);
     document.body.appendChild(hud);
+  });
+
+  // Faixa do topo: enquanto o botao .hy-back-btn do gameplay estiver visivel, a raiz da tela
+  // de jogo (#screen-game, #geo-game ou o filho direto de #root no React) recebe padding-top
+  // suficiente para todo o conteudo comecar abaixo de --hy-band. Nenhum codigo por jogo e necessario.
+  var _playRoot = null;
+  var _queued = false;
+
+  function _bandPx() {
+    var v = parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--hy-band'));
+    return isNaN(v) ? 106 : v;
+  }
+
+  function _findRoot(btn) {
+    var el = btn.parentElement, top = null;
+    while (el && el !== document.body && el !== document.documentElement) {
+      if (el.id === 'screen-game' || el.id === 'geo-game') return el;
+      if (el.parentElement && el.parentElement.id === 'root') return el;
+      top = el;
+      el = el.parentElement;
+    }
+    return top;
+  }
+
+  function _release() {
+    if (!_playRoot) return;
+    _playRoot.classList.remove('hy-play-root');
+    _playRoot.style.removeProperty('--hy-root-pad');
+    _playRoot = null;
+    document.documentElement.classList.remove('hy-playing');
+  }
+
+  function _layoutBand() {
+    _queued = false;
+    var btn = null;
+    var list = document.querySelectorAll('.hy-back-btn');
+    for (var i = 0; i < list.length; i++) {
+      if (list[i].getClientRects().length) { btn = list[i]; break; }
+    }
+    var root = btn ? _findRoot(btn) : null;
+    if (root !== _playRoot) _release();
+    if (!root) return;
+    if (!root.hasAttribute('data-hy-pad0')) {
+      root.setAttribute('data-hy-pad0', String(parseFloat(getComputedStyle(root).paddingTop) || 0));
+    }
+    var top = root.getBoundingClientRect().top + (window.scrollY || 0);
+    var pad = Math.max(parseFloat(root.getAttribute('data-hy-pad0')) || 0, Math.ceil(_bandPx() - top));
+    var val = pad + 'px';
+    if (root.style.getPropertyValue('--hy-root-pad') !== val) root.style.setProperty('--hy-root-pad', val);
+    if (!root.classList.contains('hy-play-root')) root.classList.add('hy-play-root');
+    document.documentElement.classList.add('hy-playing');
+    _playRoot = root;
+  }
+
+  function _queueBand() {
+    if (_queued) return;
+    _queued = true;
+    (window.requestAnimationFrame || setTimeout)(_layoutBand);
+  }
+
+  document.addEventListener('DOMContentLoaded', function () {
+    new MutationObserver(_queueBand).observe(document.body, {
+      childList: true, subtree: true, attributes: true, attributeFilter: ['class', 'style', 'hidden']
+    });
+    window.addEventListener('resize', function () {
+      if (_playRoot) _playRoot.removeAttribute('data-hy-pad0');
+      _release();
+      _queueBand();
+    });
+    _queueBand();
   });
 
   function _fmt(ms) {
@@ -64,6 +189,71 @@ window.HY = window.HY || {};
   HY.score.startChallenge = function () {
     _origStartChallenge.call(HY.score);
     _challengeStart = Date.now();
+  };
+
+  // Transicao entre desafios, padrao em todos os jogos.
+  // HY.transition.next(fn): esmaece o desafio atual (fade-out), chama fn() uma vez para montar o proximo
+  // e o faz aparecer (fade-in). Sem tela de jogo visivel, chama fn() direto.
+  // Fallback automatico: todo HY.score.startChallenge() a partir do 2o desafio da trilha faz fade-in,
+  // mesmo em jogos que nao chamam HY.transition.next.
+  var FADE_OUT_MS = 260, FADE_IN_MS = 340;
+  var _inTransition = false;
+  var _challengeCount = 0;
+  var _fadeInTimer = null;
+
+  function _fadeRoot() {
+    var root = document.querySelector('.hy-play-root');
+    return root && root.getClientRects().length ? root : null;
+  }
+
+  function _fadeIn(root) {
+    root = root || _fadeRoot();
+    if (!root) return;
+    root.classList.remove('hy-fade-out', 'hy-fade-in');
+    void root.offsetWidth; // reinicia a animacao
+    root.classList.add('hy-fade-in');
+    clearTimeout(_fadeInTimer);
+    _fadeInTimer = setTimeout(function () { root.classList.remove('hy-fade-in'); }, FADE_IN_MS + 60);
+  }
+
+  window.HY.transition = {
+    next: function (fn) {
+      // Chamada repetida durante a transicao (ex.: clique duplo em "Proximo") e ignorada,
+      // para nao pular desafios.
+      if (_inTransition) return;
+      var root = _fadeRoot();
+      if (!root) { fn(); return; }
+      _inTransition = true;
+      root.classList.remove('hy-fade-in');
+      root.classList.add('hy-fade-out');
+      // conta o tempo do fade-out a partir do proximo quadro (paginas pesadas iniciam a animacao com atraso)
+      var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+      raf(function () { setTimeout(function () {
+        try { fn(); }
+        finally {
+          // espera o jogo (inclusive React) desenhar o novo desafio antes de mostrar
+          requestAnimationFrame(function () {
+            var current = _fadeRoot() || root;
+            root.classList.remove('hy-fade-out');
+            if (current !== root) current.classList.remove('hy-fade-out');
+            _inTransition = false;
+            _fadeIn(current);
+          });
+        }
+      }, FADE_OUT_MS); });
+    },
+    fadeIn: function () { _fadeIn(); },
+    isRunning: function () { return _inTransition; }
+  };
+
+  var _origResetForFade = HY.score.reset;
+  HY.score.reset = function () { _challengeCount = 0; return _origResetForFade.apply(HY.score, arguments); };
+  var _origStartForFade = HY.score.startChallenge;
+  HY.score.startChallenge = function () {
+    var r = _origStartForFade.apply(HY.score, arguments);
+    _challengeCount++;
+    if (_challengeCount > 1 && !_inTransition) _fadeIn();
+    return r;
   };
 
   window.HY.elapsed = {

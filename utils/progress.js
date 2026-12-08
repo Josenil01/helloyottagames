@@ -1,7 +1,7 @@
 // utils/progress.js — HY.progress
-// Barra de progresso de trilha (5 desafios). Wrapa HY.score automaticamente:
+// Barra de ETAPAS da trilha (5 desafios = 5 blocos). Wrapa HY.score automaticamente:
 //   reset()   → barra vai a 0%
-//   correct() → barra avança 1/5
+//   correct() → acende a próxima etapa (1/5)
 // Não requer nenhuma mudança de código nos jogos além de carregar este script.
 window.HY = window.HY || {};
 
@@ -11,46 +11,44 @@ window.HY = window.HY || {};
   var TOTAL = 5;
   var count = 0;
   var wrapper = null;
-  var fill = null;
+  var track = null;
+  var segs = [];
+  var built = 0; // quantas etapas a barra desenha agora
+
+  /* Barra de ETAPAS (nao de tempo): um bloco por desafio, separados por divisorias
+   * inclinadas, contorno roxo da marca e etapas concluidas em laranja. Fica no topo
+   * da faixa padrao do gameplay (ver utils/elapsed.js: --hy-band). */
+  function injectStyle() {
+    if (document.getElementById('hy-progress-style')) return;
+    var css = [
+      '#hy-progress{position:fixed;top:var(--hy-bar-top,8px);left:0;right:0;z-index:9999;padding:0 16px;pointer-events:none}',
+      // So aparece durante o gameplay (html.hy-playing, marcado por elapsed.js quando o .hy-back-btn esta visivel).
+      'html:not(.hy-playing) #hy-progress{display:none!important}',
+      '#hy-progress .hy-steps{display:flex;gap:6px;width:100%;max-width:720px;height:var(--hy-bar-h,24px);margin:0 auto;padding:0;',
+      'background:#48076a;border:3px solid #48076a;border-radius:999px;overflow:hidden;box-sizing:content-box;',
+      'box-shadow:0 4px 0 rgba(0,0,0,.18)}',
+      '#hy-progress .hy-step{flex:1 1 0;background:#fff;transform:skewX(-24deg);transition:background .35s ease,box-shadow .35s ease}',
+      '#hy-progress .hy-step:first-child{margin-left:-14px;padding-left:14px}',
+      '#hy-progress .hy-step:last-child{margin-right:-14px;padding-right:14px}',
+      '#hy-progress .hy-step.done{background:linear-gradient(180deg,#ffc240 0%,#ffa800 55%,#e08e00 100%);box-shadow:inset 0 -4px 0 rgba(0,0,0,.12)}',
+      '#hy-progress .hy-step.just-done{animation:hyStepPop .45s ease}',
+      '@keyframes hyStepPop{0%{filter:brightness(1.6)}100%{filter:brightness(1)}}'
+    ].join('');
+    var style = document.createElement('style');
+    style.id = 'hy-progress-style';
+    style.textContent = css;
+    (document.head || document.documentElement).appendChild(style);
+  }
 
   function build() {
+    injectStyle();
     wrapper = document.createElement('div');
     wrapper.id = 'hy-progress';
-    wrapper.setAttribute('style', [
-      'position:fixed',
-      'top:0',
-      'left:0',
-      'right:0',
-      'z-index:9999',
-      'display:none',
-      'padding:5px 16px',
-      'pointer-events:none',
-    ].join(';'));
-
-    var track = document.createElement('div');
-    track.setAttribute('style', [
-      'width:100%',
-      'max-width:640px',
-      'margin:0 auto',
-      'height:14px',
-      'background:rgba(255,255,255,0.30)',
-      'border-radius:999px',
-      'overflow:hidden',
-      'border:2px solid rgba(255,255,255,0.55)',
-      'box-shadow:inset 0 1px 4px rgba(0,0,0,0.12)',
-    ].join(';'));
-
-    fill = document.createElement('div');
-    fill.setAttribute('style', [
-      'height:100%',
-      'background:#ffa800',
-      'border-radius:999px',
-      'width:0%',
-      'transition:width 0.45s cubic-bezier(0.4,0,0.2,1)',
-      'box-shadow:0 0 10px rgba(255,168,0,0.75)',
-    ].join(';'));
-
-    track.appendChild(fill);
+    wrapper.style.display = 'none';
+    wrapper.setAttribute('role', 'progressbar');
+    wrapper.setAttribute('aria-label', 'Etapas da trilha');
+    track = document.createElement('div');
+    track.className = 'hy-steps';
     wrapper.appendChild(track);
 
     var attach = function () { document.body.appendChild(wrapper); };
@@ -58,10 +56,37 @@ window.HY = window.HY || {};
     else { document.addEventListener('DOMContentLoaded', attach); }
   }
 
-  function _setPercent(pct) {
+  function buildSteps(total) {
+    track.innerHTML = '';
+    segs = [];
+    for (var i = 0; i < total; i++) {
+      var seg = document.createElement('div');
+      seg.className = 'hy-step';
+      track.appendChild(seg);
+      segs.push(seg);
+    }
+    built = total;
+  }
+
+  function _setSteps(n, total) {
     if (!wrapper) build();
-    fill.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    total = Math.max(1, Math.round(total || TOTAL));
+    n = Math.min(total, Math.max(0, Math.round(n)));
+    if (built !== total) buildSteps(total);
+    segs.forEach(function (seg, i) {
+      var was = seg.classList.contains('done');
+      seg.classList.toggle('done', i < n);
+      seg.classList.toggle('just-done', !was && i < n);
+    });
+    wrapper.setAttribute('aria-valuemin', '0');
+    wrapper.setAttribute('aria-valuemax', String(total));
+    wrapper.setAttribute('aria-valuenow', String(n));
     wrapper.style.display = 'block';
+  }
+
+  // Compatibilidade: chamadas antigas por porcentagem viram etapas de TOTAL.
+  function _setPercent(pct) {
+    _setSteps(Math.round((Math.min(100, Math.max(0, pct)) / 100) * TOTAL), TOTAL);
   }
 
   function _hide() {
@@ -81,13 +106,13 @@ window.HY = window.HY || {};
 
     s.reset = function () {
       count = 0;
-      _setPercent(0);
+      _setSteps(0, TOTAL);
       return _reset();
     };
 
     s.correct = function () {
       count = Math.min(TOTAL, count + 1);
-      _setPercent((count / TOTAL) * 100);
+      _setSteps(count, TOTAL);
       return _correct();
     };
 
@@ -99,8 +124,8 @@ window.HY = window.HY || {};
   wrapScore();
 
   window.HY.progress = {
-    show: function (n, total) { _setPercent((n / (total || TOTAL)) * 100); },
+    show: function (n, total) { _setSteps(n, total || TOTAL); },
     hide: _hide,
-    reset: function () { count = 0; _setPercent(0); },
+    reset: function () { count = 0; _setSteps(0, TOTAL); },
   };
 })();

@@ -83,8 +83,11 @@ function App() {
       setTimeout(() => {
         const nextLIdx = letterInTrack + 1;
         if (nextLIdx < 5) {
-          setLetterInTrack(nextLIdx);
-          startLetter(currentTrack, nextLIdx, mode);
+          // fade-out/fade-in entre desafios (utils/elapsed.js)
+          HY.transition.next(() => {
+            setLetterInTrack(nextLIdx);
+            startLetter(currentTrack, nextLIdx, mode);
+          });
         } else {
           if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
           HY.elapsed.stopTrail();
@@ -159,7 +162,7 @@ function App() {
     <div className="min-h-screen flex flex-col items-center justify-center p-6" style={{background: 'linear-gradient(135deg, #48076a 0%, #d046d9 100%)'}}>
       <div className="w-full max-w-lg">
         <div className="flex justify-between items-center mb-6">
-          <button onClick={() => setGameState('trackSelect')} className="bg-white/20 text-white px-4 py-2 rounded-full font-bold">← Voltar</button>
+          <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
           <span className="text-white font-black">Trilha {currentTrack + 1} — {letterInTrack + 1}/5</span>
         </div>
 

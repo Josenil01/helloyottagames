@@ -1,0 +1,22 @@
+{
+  "name": "pente",
+  "pack": "Hello Yotta · Palavras Blockie",
+  "status": "ready",
+  "style": "Blockie, cubic volumes, single-segment chamfers, flat faces, matte pastel palette",
+  "author": "Hello Yotta / authored locally with Blender (scripts/build-word-blockie.py)",
+  "statistics": {
+    "vertices": 392,
+    "triangles": 716,
+    "dimensions": [
+      1.5,
+      0.12,
+      0.76
+    ]
+  },
+  "front": "Blender -Y / 3DSVG +Z",
+  "formats": [
+    "fbx",
+    "glb",
+    "obj"
+  ]
+}

@@ -156,7 +156,7 @@ const MONSTERS = [
                     }, 800);
                 } else {
                     setTimeout(() => {
-                        nextChallenge();
+                        HY.transition.next(nextChallenge); // fade-out/fade-in entre desafios
                     }, 800);
                 }
             } else {

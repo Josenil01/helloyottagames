@@ -16,16 +16,89 @@
   const normalize = value => value.replace(/\uFE0F/g, '').trim();
   const symbols = new Map(Object.entries(library.emoji).map(([symbol, key]) => [normalize(symbol), key]));
 
+  /* Word bank (utils/words.js) in 3D: utils/word-visuals.js maps every word to its SVG.
+   * Shared emojis are resolved by the word written nearby (e.g. 🌙 LUA / NOITE).
+   * Interface symbols and abstract-only emojis change only when the word is written nearby,
+   * so arrows, checks, hearts and feedback faces in buttons and messages stay as they are. */
+  const wordEmoji = new Map();
+  const UI_SYMBOLS = new Set(['⬆', '⬇', '✅', '⏩', '⭐', '🌟', '❤', '🔛', '💬', '🎉', '⚡', '💡', '🎯', '🎮', '🔧', '⚙', '📊', '📍', '🎵', '👀', '🔭', '🧠']);
+  const PREFERRED = {'👟': 'TÊNIS'};
+  const strip = value => value.normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase();
+  function buildWordArt() {
+    const art = window.HYWordArt;
+    if (!art || wordEmoji.size) return;
+    Object.entries(art.words).forEach(([word, item]) => {
+      if (!item.emoji) return;
+      const key = normalize(item.emoji);
+      if (!wordEmoji.has(key)) wordEmoji.set(key, []);
+      wordEmoji.get(key).push({word, token: strip(word), file: item.file, abstract: !!item.abstrato, exact: item.match === 'exato'});
+    });
+    wordEmoji.forEach((list, key) => {
+      list.fallback = list.find(w => w.word === PREFERRED[key]) || list.find(w => !w.abstract && w.exact) || list.find(w => !w.abstract) || list[0];
+      list.contextOnly = UI_SYMBOLS.has(key) || list.every(w => w.abstract);
+    });
+  }
+  function wordFile(element, text) {
+    if (!config) return null; // the catalog keeps its game cards
+    const list = wordEmoji.get(normalize(text));
+    if (!list) return null;
+    let node = element.parentElement;
+    for (let depth = 0; node && depth < 4; depth++, node = node.parentElement) {
+      const context = node.textContent;
+      if (context.length > 600) break;
+      const tokens = new Set(strip(context).split(/[^A-Z]+/));
+      const hit = list.find(w => tokens.has(w.token));
+      if (hit) return hit.file;
+    }
+    // Without the word nearby, emojis already in the game library keep their approved art.
+    if (symbols.has(normalize(text))) return null;
+    return list.contextOnly ? null : list.fallback.file;
+  }
+
   function imageUrl(file) { return new URL(file, base).href; }
   function objectFile(key) { return library.assets[key] && library.assets[key].file; }
+  function probe(url) {
+    return new Promise(resolve => {
+      const image = new Image();
+      image.onload = () => resolve(true);
+      image.onerror = () => resolve(false);
+      image.src = url;
+    });
+  }
+  /* Live Server (VS Code) injeta seu script de recarregamento também em .svg e mantém o
+   * Content-Length original: o SVG chega truncado e a imagem falha. Só nesse caso de falha,
+   * baixa o arquivo, remove o trecho injetado, fecha as tags <svg> cortadas e usa um blob.
+   * Em produção (GitHub Pages) a imagem carrega direto e este caminho não é usado. */
+  function repairLiveServerSvg(url) {
+    return fetch(url).then(r => r.ok ? r.text() : '').then(text => {
+      const marker = text.indexOf('<!-- Code injected by live-server');
+      if (marker < 0) return null;
+      let svg = text.slice(0, marker);
+      const open = (svg.match(/<svg\b/g) || []).length;
+      const closed = (svg.match(/<\/svg\s*>/g) || []).length;
+      for (let i = closed; i < open; i++) svg += '</svg>';
+      const blobUrl = URL.createObjectURL(new Blob([svg], { type: 'image/svg+xml' }));
+      return probe(blobUrl).then(ok => ok ? blobUrl : null);
+    }).catch(() => null);
+  }
+  // A página servida pelo Live Server também recebe o comentário injetado: aí já corrige direto.
+  let liveServer = null;
+  function underLiveServer() {
+    if (liveServer === null) {
+      const walker = document.createTreeWalker(document.documentElement, NodeFilter.SHOW_COMMENT);
+      let node;
+      liveServer = false;
+      while ((node = walker.nextNode())) if (/Code injected by live-server/.test(node.nodeValue)) { liveServer = true; break; }
+    }
+    return liveServer;
+  }
+  // Resolve com a URL a usar no CSS, ou null se a imagem não puder ser exibida.
   function load(file) {
     if (!cache.has(file)) {
-      cache.set(file, new Promise(resolve => {
-        const image = new Image();
-        image.onload = () => resolve(true);
-        image.onerror = () => resolve(false);
-        image.src = imageUrl(file);
-      }));
+      const url = imageUrl(file);
+      cache.set(file, underLiveServer()
+        ? repairLiveServerSvg(url).then(src => src || probe(url).then(ok => ok ? url : null))
+        : probe(url).then(ok => ok ? url : repairLiveServerSvg(url)));
     }
     return cache.get(file);
   }
@@ -33,10 +106,10 @@
   function paint(element, file, className, original) {
     if (!file || painted.get(element) === file) return;
     painted.set(element, file);
-    load(file).then(ok => {
-      if (!ok || !element.isConnected || painted.get(element) !== file) return;
+    load(file).then(src => {
+      if (!src || !element.isConnected || painted.get(element) !== file) return;
       if (original !== undefined && element.textContent.trim() !== original) return;
-      element.style.setProperty('--hy-art-image', 'url("' + imageUrl(file) + '")');
+      element.style.setProperty('--hy-art-image', 'url("' + src + '")');
       element.classList.add(className || 'hy-art-icon');
       element.dataset.hyArtwork = file;
     });
@@ -51,6 +124,8 @@
   function refreshLeaf(element) {
     if (!(element instanceof HTMLElement) || element.children.length || protectedContent(element)) return;
     const text = element.textContent.trim();
+    const word = wordFile(element, text);
+    if (word) { paint(element, word, 'hy-art-icon', text); return; }
     const key = symbols.get(normalize(text));
     if (!key) {
       if (element.classList.contains('hy-art-icon') && !element.classList.contains('hy-art-hero')) {
@@ -95,8 +170,12 @@
     // Pirate and Sphinx scenes already have dedicated composition/characters.
     if (!root.matches('.pirate-cover,.sphinx-cover')) {
       root.classList.add('hy-art-scene');
-      root.style.setProperty('--hy-scene-left', 'url("' + imageUrl(objectFile(config.objects[0])) + '")');
-      root.style.setProperty('--hy-scene-right', 'url("' + imageUrl(objectFile(config.objects[config.objects.length - 1])) + '")');
+      [['--hy-scene-left', config.objects[0]], ['--hy-scene-right', config.objects[config.objects.length - 1]]].forEach(([prop, key]) => {
+        const file = objectFile(key);
+        if (!file || root.dataset[prop === '--hy-scene-left' ? 'hySceneLeft' : 'hySceneRight'] === file) return;
+        root.dataset[prop === '--hy-scene-left' ? 'hySceneLeft' : 'hySceneRight'] = file;
+        load(file).then(src => { if (src) root.style.setProperty(prop, 'url("' + src + '")'); });
+      });
     }
     let emblem = root.querySelector('.hy-hero,.cover-icon,.cover-emoji');
     if (!emblem && config.coverSymbol) {
@@ -136,6 +215,12 @@
     });
   }
 
+  /* Opt-in decorativo: qualquer elemento com data-hy-object="<chave do manifesto>" recebe a
+   * arte do objeto (mesmo carregamento seguro para o Live Server). Ex.: praia do Complete a Cobra. */
+  function decorateObjects() {
+    document.querySelectorAll('[data-hy-object]').forEach(e => paint(e, objectFile(e.dataset.hyObject), 'hy-art-model'));
+  }
+
   function flush() {
     scheduled = false;
     const nodes = Array.from(pending); pending.clear();
@@ -146,11 +231,12 @@
         const walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT);
         let text;
         while ((text = walker.nextNode())) {
-          if (symbols.has(normalize(text.nodeValue))) refreshLeaf(text.parentElement);
+          const symbol = normalize(text.nodeValue);
+          if (symbols.has(symbol) || wordEmoji.has(symbol)) refreshLeaf(text.parentElement);
         }
       }
     });
-    if (config) { decorateCover(); decorateTracks(); decorateModels(); }
+    if (config) { decorateCover(); decorateTracks(); decorateModels(); decorateObjects(); }
     else decorateCatalog();
   }
   function enqueue(node) {
@@ -169,6 +255,13 @@
     })).observe(document.body, {subtree:true,childList:true,characterData:true});
     enqueue(document.body);
     document.body.dataset.hyArtworkReady = 'true';
+    // Load the word-bank map next to this file, without changing any game page.
+    if (config && !window.HYWordArt) {
+      const script = document.createElement('script');
+      script.src = new URL('word-visuals.js', currentScript.src).href;
+      script.onload = () => { buildWordArt(); enqueue(document.body); };
+      document.head.appendChild(script);
+    } else buildWordArt();
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded',start,{once:true});
   else start();

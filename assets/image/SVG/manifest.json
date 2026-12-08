@@ -68,6 +68,149 @@
       ],
       "front": "+Z"
     },
+    "snake": {
+      "file": "objects/snake.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "cobra",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/cobra/GLB format/cobra.glb",
+      "assembly": null,
+      "camera": [
+        2,
+        3,
+        8
+      ],
+      "front": "+Z"
+    },
+    "beach-palm": {
+      "file": "objects/beach-palm.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "coqueiro",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/coqueiro/GLB format/coqueiro.glb",
+      "assembly": null,
+      "camera": [
+        0,
+        0.5,
+        8
+      ],
+      "front": "+Z"
+    },
+    "beach-coconut": {
+      "file": "objects/beach-coconut.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "coco",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/coco/GLB format/coco.glb",
+      "assembly": null,
+      "camera": [
+        0,
+        1.5,
+        8
+      ],
+      "front": "+Z"
+    },
+    "beach-shell": {
+      "file": "objects/beach-shell.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "concha",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/concha/GLB format/concha.glb",
+      "assembly": null,
+      "camera": [
+        0,
+        1.2,
+        8
+      ],
+      "front": "+Z"
+    },
+    "defense-cannon": {
+      "file": "objects/defense-cannon.svg",
+      "pack": "kenney_pirate-kit",
+      "model": "cannon",
+      "source": "tools/3DSVG/Repository/Kenney/kenney_pirate-kit/cannon/GLB format/cannon.glb",
+      "assembly": null,
+      "camera": [
+        -8,
+        1.5,
+        0.6
+      ],
+      "front": "+Z"
+    },
+    "wolf-grey": {
+      "file": "objects/wolf-grey.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-cinza",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/lobo-cinza/GLB format/lobo-cinza.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2.5,
+        6
+      ],
+      "front": "+Z"
+    },
+    "wolf-brown": {
+      "file": "objects/wolf-brown.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-marrom",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/lobo-marrom/GLB format/lobo-marrom.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2.5,
+        6
+      ],
+      "front": "+Z"
+    },
+    "wolf-white": {
+      "file": "objects/wolf-white.svg",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-branco",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/lobo-branco/GLB format/lobo-branco.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2.5,
+        6
+      ],
+      "front": "+Z"
+    },
+    "zombie-girl": {
+      "file": "objects/zombie-girl.svg",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-female-d-blockie",
+      "source": "tools/3DSVG/Repository/HelloYotta/zombie-female-d-blockie/GLB format/zombie-female-d-blockie.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z"
+    },
+    "zombie-redhead": {
+      "file": "objects/zombie-redhead.svg",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-male-a-blockie",
+      "source": "tools/3DSVG/Repository/HelloYotta/zombie-male-a-blockie/GLB format/zombie-male-a-blockie.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z"
+    },
+    "zombie-cap": {
+      "file": "objects/zombie-cap.svg",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-male-c-blockie",
+      "source": "tools/3DSVG/Repository/HelloYotta/zombie-male-c-blockie/GLB format/zombie-male-c-blockie.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z"
+    },
     "chick": {
       "file": "objects/chick.svg",
       "pack": "kenney_cube-pets_1.0",
@@ -2116,7 +2259,7 @@
       "title": "Complete a Cobra",
       "hero": "games/complete-a-cobra.svg",
       "objects": [
-        "caterpillar",
+        "snake",
         "tree"
       ],
       "accent": "#68af7c",

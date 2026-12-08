@@ -1,0 +1,440 @@
+# Hello Yotta Games — AGENTS.md
+
+## Graphify — arquitetura do projeto
+
+Consulte `graphify-out/` para orientar a leitura de fluxo e dependências. O relatório atual é de 22/06/2026 e pode estar desatualizado: confirme fatos nas páginas HTML e nos scripts efetivamente carregados, especialmente após mudanças de mecânica. Ver `docs/auditoria-documentacao-2026-10-08.md`.
+
+---
+
+## O que é este repositório
+
+Plataforma de jogos educacionais browser-based para crianças falantes de português (`games.helloyotta.com`). 40 jogos de Português, Matemática e Lógica (12 React+Babel e 28 Vanilla JS), cada um como SPA self-contained em HTML/CSS/JS. Hospedado como site estático no GitHub Pages — sem build step, sem bundler, sem npm.
+
+**Worktree:** use `isolation: "worktree"` no Agent tool para tarefas experimentais ou refatorações de maior risco.
+
+---
+
+## ⚠️ GRUPO DE RISCO — 12 JOGOS REACT+BABEL
+
+Esses jogos usam **React 18 + Babel standalone com `main.js` externo** e **quebram com facilidade**. Leia esta seção antes de tocar em qualquer um deles.
+
+| Jogo                    | Pasta                      |
+| ----------------------- | -------------------------- |
+| Enigmas da Esfinge      | `Canhões de ouro/`         |
+| Caçadores de Coletivos  | `Caçadores de Coletivos/`  |
+| Detetives da Ortografia | `Detetives da Ortografia/` |
+| Digitado                | `Digitado/`                |
+| Escola de Magia VSA     | `Escola de Magia VSA/`     |
+| Fábrica de Acentos      | `Fabrica de Acentos/`      |
+| Fábrica de Rimas        | `Fábrica de Rimas/`        |
+| Galáxia dos Opostos     | `Galaxia dos Opostos/`     |
+| Maiúsculo vs Minúsculo  | `Maisculo vs Minusculo/`   |
+| Matemática Pirata       | `Matematica Pirata/`       |
+| Organiza Tudo           | `Organiza Tudo/`           |
+| Sinônimos               | `Sinonimos/`               |
+
+Em alterações massivas em todos os jogos, divida em duas subtarefas: primeiro Vanilla JS (fora do grupo), depois React+Babel (grupo de risco).
+
+### Por que são frágeis
+
+O `index.html` carrega o Babel, que transpila `main.js` em tempo de execução. Três pontos de falha:
+
+1. **Ordem de scripts é rígida:**
+
+   ```html
+   <script src="../utils/audio.js"></script>
+   <script src="../utils/score.js"></script>
+   <script src="../utils/elapsed.js"></script>
+   <script src="../utils/progress.js"></script>
+   <script src="../utils/stars.js"></script>
+   <!-- qualquer util novo vem aqui, ANTES do babel -->
+   <script src="../vendor/babel@7.26.10.min.js"></script>
+   <script type="text/babel" src="main.js"></script>
+   ```
+
+2. **`<script type="text/babel" src="main.js">` nunca deve ser alterado.** Preserve esse ponto de entrada; mudanças na carga e na ordem de dependências exigem verificação no navegador.
+
+3. **Confira todos os scripts ativos.** `main.js` continua sendo o ponto de entrada dos jogos React, mas há componentes compartilhados em `utils/challenges/`. Enigmas da Esfinge define `SphinxApp` em `sphinx.js` e os enigmas em `riddles.js`; `main.js` preserva o legado e monta o novo componente. Leia os arquivos afetados antes de editar.
+
+### Regras de edição
+
+**Utilitário novo:** adicionar `<script src="../utils/X.js">` imediatamente antes do `babel`.
+
+**Editar `main.js`:**
+- Leia o arquivo inteiro primeiro.
+- Use substituição de string exata (Edit tool). Diferenças de indentação causam falha silenciosa.
+- Nunca adicione `window.onload` ou `DOMContentLoaded` — React já gerencia via `ReactDOM.createRoot`.
+
+**Integração com `HY.score`:**
+- `HY.score.reset()` em `startGame()`/`startPhase()`/`startLevel()`
+- `HY.score.startChallenge()` ao fim de `resetTurn()`/início de cada desafio
+- `HY.playWin(); HY.score.correct();` antes de `setIsSuccess(true)`
+- `HY.playLose(); HY.score.wrong();` no branch de erro
+- Verificar com grep: `HY\.score\.reset`, `HY\.playWin`, `HY\.playLose`, `HY\.score\.startChallenge`
+
+### Verificação mínima após edição
+
+1. Abrir `index.html` no browser (via Live Server).
+2. Console sem erros (`is not defined`, `cannot read properties of undefined`).
+3. Tela de capa renderiza e consegue interagir no gameplay.
+
+> Tela branca pode indicar falha de carregamento, transpilação ou execução. Verifique a ordem dos scripts, a rede e o console.
+
+> **⚠️ PowerShell:** nunca escreva conteúdo de arquivo com string interpolada (`"..."`) em PowerShell — o `` `n `` vira literal em vez de newline. Use single-quote heredoc (`@'...'@`) ou a ferramenta Write/Edit do Codex. Esse bug já corrompeu 25 arquivos de uma vez.
+
+---
+
+## ⚠️ REGRA ABSOLUTA — NUNCA APAGAR CÓDIGO
+
+**PROIBIDO remover, esvaziar ou substituir o conteúdo de qualquer arquivo.** Isso inclui `index.html`, `main.js`, CSS e qualquer arquivo com código existente.
+
+- Nunca esvazie um arquivo — nem parcialmente
+- Refatorações que movem código só podem ser feitas se o arquivo de origem for **atualizado imediatamente** para referenciar o novo arquivo
+- Em caso de dúvida, **edite** — nunca apague
+
+**Motivo:** já perdemos trabalho significativo por causa de código apagado sem commit.
+
+---
+
+## Git — PROIBIDO
+
+**Nunca execute comandos git** (`git add`, `git commit`, `git push`, `git restore`, nem qualquer outro). O controle de versão é feito manualmente pelo usuário.
+
+---
+
+## Calibragem pedagógica — trilhas por ano
+
+Definição da equipe pedagógica, válida para **todos os jogos** (12 trilhas, Ensino Fundamental — anos iniciais):
+
+| Trilhas | Ano |
+| ------- | --- |
+| 1–4     | 1º ano |
+| 5–8     | 2º ano |
+| 9–12    | 3º ano |
+
+Ao ajustar dificuldade, calibre cada trilha para o ano correspondente e mantenha a progressão crescente dentro de cada ano. Os parâmetros por jogo ficam no próprio jogo e são registrados em `docs/jogos-mecanicas.md` e `docs/jogos-pedagogia.md`.
+
+Situação da calibragem: **Complete a Cobra** — 1º ano calibrado (trilhas 1–4); 2º e 3º anos pendentes. Demais jogos — pendentes.
+
+---
+
+## Escopo de trabalho
+
+Trabalhe **apenas dentro deste repositório**. Novas funcionalidades se limitam a gameplay individual ou multiplayer local dentro dos próprios jogos. Não toque em autenticação, progresso de alunos, analytics ou qualquer serviço externo do ecossistema helloyotta.com.
+
+---
+
+## Fronteiras do ecossistema — NÃO ALTERAR
+
+### 1. URLs dos jogos
+
+Não renomeie pastas de jogos já existentes, não mova arquivos. Cada jogo é acessível por path direto:
+```
+/Digitado/index.html
+/Matematica Pirata/index.html
+/syllables/index.html
+```
+> **Exceção:** `vowel` usa `vowel.html` como entry point, não `index.html`.
+
+**Nomes de pasta sem acentos/cedilha:** ao criar um jogo novo, o nome da pasta não deve ter acentos nem cedilha (ex: `Sudoku Magico`, não `Sudoku Mágico`). Espaços continuam permitidos e comuns no projeto. O `<title>`/`<h1>` dentro do jogo pode (e deve) manter a acentuação normal em português — a restrição é só no nome da pasta/URL.
+
+Pastas de jogos já existentes com acento **não devem ser renomeadas** só por causa dessa regra — URLs já em produção são um contrato público (ver seção 2). Renomear uma pasta existente exige confirmação explícita do usuário, porque quebra links já publicados.
+
+### 2. Formato da API JSON
+
+`/api/games.json` e `/api/games-by-category.json` são contratos públicos. Não adicione, remova ou renomeie campos sem validar com o ecossistema:
+
+```json
+{
+  "slug": "matematica-pirata",
+  "title": "Matemática Pirata",
+  "description": "...",
+  "icon": "🏴‍☠️",
+  "href": "/Matematica%20Pirata/index.html",
+  "url": "https://games.helloyotta.com/...",
+  "categories": ["matematica"]
+}
+```
+
+### 3. Estrutura HTML dos game-cards
+
+O script `generate-games-api.ps1` parseia `index.html` via regex. **Não altere classes, atributos ou ordem:**
+
+```html
+<a href="..." class="game-card [outras-classes]" data-category="categoria1 categoria2">
+  <div class="emoji">🏴‍☠️</div>
+  <div class="title">Título do Jogo</div>
+  <div class="description">Descrição do jogo.</div>
+</a>
+```
+
+Atributos obrigatórios: `href`, `class` (com `game-card`), `data-category`. Divs nessa ordem: `emoji`, `title`, `description`.
+
+---
+
+## Como gerar a API após mudanças no index.html
+
+```powershell
+powershell -ExecutionPolicy Bypass -File ./scripts/generate-games-api.ps1
+```
+
+Inclua os JSONs gerados na entrega junto com as mudanças no `index.html`; o usuário faz o controle de versão manualmente.
+
+---
+
+## Utilitários compartilhados (utils/)
+
+Padrão IIFE em `window.HY`. Carregar na ordem (inclua apenas os necessários):
+
+```html
+<link rel="stylesheet" href="../styles/game-viewport.css" />
+<script src="../utils/audio.js"></script>
+<script src="../utils/score.js"></script>
+<script src="../utils/elapsed.js"></script>
+<script src="../utils/progress.js"></script>
+<script src="../utils/stars.js"></script>
+<script src="../utils/shuffle.js"></script>
+<script src="../utils/timer.js"></script>
+<script src="../utils/screen.js"></script>
+<script src="../utils/animations.js"></script>
+```
+
+> `progress.js` e `stars.js` devem vir **após `elapsed.js`** e **antes do Babel** (React) ou do `main.js` (Vanilla).
+
+### `utils/score.js` — `window.HY.score`
+
+Auto-injeta badge `⭐ N`. Fica oculto até `reset()`.
+
+| Método                      | Efeito                                                                  |
+| --------------------------- | ----------------------------------------------------------------------- |
+| `HY.score.reset()`          | Zera e exibe badge. Chamar no início de cada nível/jogo.                |
+| `HY.score.hide()`           | Esconde o badge.                                                        |
+| `HY.score.startChallenge()` | Registra timestamp de início. Chamar antes de cada questão.             |
+| `HY.score.correct()`        | +100 + bônus de velocidade (`Math.max(0, Math.round(50 - segs*5))`). Retorna total. |
+| `HY.score.wrong()`          | -50 (mínimo 0). Retorna total.                                          |
+| `HY.score.get()`            | Retorna total sem alterar.                                              |
+
+- **Vanilla JS:** `reset()` em `startLevel()`, `startChallenge()` ao fim de `loadQuestion()`, `correct()`/`wrong()` nos handlers.
+- **React:** `reset()` em `startGame()`/`startPhase()`, `startChallenge()` ao fim de `resetTurn()`.
+- **Exceções:** Piratas do Troco não usa `wrong()`; Poções não registra transferências inválidas como erro em `HY.score`; Galáxia Geométrica usa implementação própria de pontuação fixa, sem bônus de velocidade.
+
+### `utils/elapsed.js` — `window.HY.elapsed`
+
+Cronômetro. Deve ser carregado **após `score.js`** — wrapa `HY.score` automaticamente; nenhum código adicional por jogo é necessário.
+
+| Método                      | Efeito                                                       |
+| --------------------------- | ------------------------------------------------------------ |
+| `HY.elapsed.stopTrail()`    | Para o timer e exibe `⏱ Total: Xs`. Chamar na tela resultado. |
+| `HY.elapsed.hide()`         | Esconde o badge.                                             |
+| `HY.elapsed.getTotal()`     | Retorna ms da trilha atual ou última.                        |
+| `HY.elapsed.formatTime(ms)` | Formata em `Xs` ou `Xm Ys`.                                  |
+
+**Botão voltar padrão do gameplay — `.hy-back-btn`** (estilo injetado por `elapsed.js`, padrão em todos os jogos junto com o painel `#hy-hud`): cápsula branca com borda e seta vermelhas e grossas, fixa no canto superior esquerdo. Cada jogo apenas marca o seu botão de voltar da tela de jogo com `class="hy-back-btn"` (React: `className`) e `aria-label="Voltar"`; a ação (`onclick`/`onClick`) continua a do jogo, e o texto interno fica oculto. Como o botão sai do fluxo, se ele ocupava um lugar numa linha `justify-between`, coloque `<span class="hy-back-spacer" aria-hidden="true"></span>` nesse lugar (ou ajuste o alinhamento) para o restante do cabeçalho não deslizar para baixo do botão. Não usar em botões de capa ou de seleção de trilha. O botão e os dois selos do painel (⭐ pontuação e ⏱ tempo) têm 44 px de altura (40 px no celular) e ficam na mesma linha, logo abaixo da barra de etapas.
+
+**Faixa do topo do gameplay (padrão em todos os jogos, máximo 20% da altura):** barra de etapas (`progress.js`) no alto e, abaixo dela, botão voltar à esquerda e painel ⭐/⏱ ao centro. A altura da faixa é a variável CSS `--hy-band` (106 px; 94 px com largura ≤420 px; 80 px com altura ≤520 px), definida em `elapsed.js` junto com `--hy-bar-top`, `--hy-bar-h` e `--hy-row-top`. Enquanto um `.hy-back-btn` estiver visível, `elapsed.js` marca `html.hy-playing` e aplica `.hy-play-root` à raiz da tela de jogo (`#screen-game`, `#geo-game` ou o filho direto de `#root` no React), com `padding-top` suficiente para todo o conteúdo começar abaixo da faixa — nenhum código por jogo é necessário. Ancestrais do botão perdem `transform`/`filter`/`backdrop-filter` no gameplay para não prenderem o botão fixo. Não posicione elementos do jogo (absolute/fixed) dentro da faixa.
+
+**Transição entre desafios — `HY.transition` (em `elapsed.js`, padrão em todos os jogos):** `HY.transition.next(fn)` esmaece o desafio atual (fade-out, 260 ms), chama `fn()` uma vez para montar o próximo e o faz aparecer (fade-in, 340 ms). Esmaece o conteúdo da raiz do gameplay (`.hy-play-root`), menos o botão voltar e os blocos que o contêm; um jogo pode limitar o efeito marcando elementos com `data-hy-fade`. Chamadas repetidas durante a transição são ignoradas (clique duplo não pula desafio). Sem tela de jogo visível, chama `fn()` direto. Fallback: todo `HY.score.startChallenge()` a partir do 2º desafio da trilha faz fade-in. Integração: envolver **a chamada que monta o próximo desafio** — Vanilla: `HY.transition.next(loadChallenge)`; React: `HY.transition.next(() => { setCurrentPhaseIndex(prev => prev + 1); resetTurn(); })`. Destravamentos de resposta (`isLocked = false`, `answerLocked.current = false`) ficam **dentro** de `fn`, senão o desafio antigo volta a aceitar cliques durante o fade-out. Organiza Tudo não troca de tela entre itens e não usa a transição.
+
+### `utils/progress.js` — `window.HY.progress`
+
+Barra de **etapas** da trilha (5 desafios = 5 blocos com divisórias inclinadas, contorno roxo da marca; etapa concluída fica laranja), fixa no topo da faixa do gameplay e visível só durante o gameplay (`html.hy-playing`); some na capa, na seleção de trilha e nas telas sem `.hy-back-btn`. **Não requer código adicional por jogo** — wrapa `HY.score` automaticamente: `reset()` → todas as etapas apagadas, `correct()` → acende a próxima etapa.
+
+| Método                          | Efeito                                          |
+| ------------------------------- | ----------------------------------------------- |
+| `HY.progress.show(n, total?)`   | Força progresso manual (n/total).               |
+| `HY.progress.hide()`            | Esconde a barra.                                |
+| `HY.progress.reset()`           | Zera sem chamar `HY.score.reset()`.             |
+
+Carregar **após `elapsed.js`** e antes de `stars.js`.
+
+---
+
+### `utils/stars.js` — `window.HY.stars`
+
+Sistema de estrelas por trilha: 12 trilhas, persistência em `sessionStorage` (limpa ao fechar a aba). Wrapa `HY.score` automaticamente para contar erros e tempo.
+
+**Cálculo:** 3★ = 0 erros E ≤8s/desafio; 2★ = ≤1 erro OU ≤18s/desafio; 1★ = completou.
+
+| Método                               | Efeito                                                                 |
+| ------------------------------------ | ---------------------------------------------------------------------- |
+| `HY.stars.init(gameKey)`             | Inicializa com chave única do jogo (string). Chamar no início do jogo. |
+| `HY.stars.trackComplete(trackIdx)`   | Salva estrelas da trilha. Retorna quantidade (1–3).                    |
+| `HY.stars.getStars(trackIdx)`        | Retorna estrelas salvas (0–3).                                         |
+| `HY.stars.getUnlocked()`            | Retorna quantidade de trilhas desbloqueadas.                           |
+| `HY.stars.renderGrid(id, opts)`      | Renderiza grid 2→3→4 col no elemento `id`. Ver abaixo.                 |
+
+**`renderGrid(containerId, opts)`** — aplica grid CSS diretamente no container (não gera wrapper interno):
+```js
+HY.stars.renderGrid('hy-track-grid', {
+  onPlay: (i) => startTrack(i),      // obrigatório
+  emoji: (i) => '🎮',               // opcional, fallback: '🎮'
+  label: (i) => 'Trilha ' + (i+1),  // opcional
+  accentColor: '#f97316'             // opcional, cor das bordas
+});
+```
+
+**React — padrão `useEffect`** (evita conflito DOM/virtual DOM):
+```jsx
+useEffect(() => {
+  if (gameState === 'trackSelect' && window.HY && window.HY.stars) {
+    HY.stars.renderGrid('hy-track-grid', { onPlay: startTrack, accentColor: '#hex' });
+  }
+}, [gameState]);
+
+// JSX da tela de seleção:
+if (gameState === 'trackSelect') {
+  return (
+    <div className="min-h-screen bg-... flex flex-col items-center p-6 pt-12">
+      <button onClick={() => setGameState('cover')}>◀ Início</button>
+      <h2 className="font-game ...">Escolha a Trilha</h2>
+      <div id="hy-track-grid" style={{width:'100%', maxWidth:'720px'}}></div>
+    </div>
+  );
+}
+```
+
+> **Atenção:** `renderGrid()` aplica `display:grid` diretamente no container. Não envolva o `<div id="hy-track-grid">` em outro elemento com `display:grid` — causa double-grid nesting.
+
+---
+
+### `utils/rand.js` — `window.HY.rand`
+
+Seleção aleatória de desafios a partir de um pool fixo com critérios pedagógicos por trilha. Depende de `HY.shuffle` — carregar após `shuffle.js`.
+
+| Método | Efeito |
+| --- | --- |
+| `HY.rand.pick(pool, n, filterFn?)` | Sorteia `n` itens do array, opcionalmente filtrados. Retorna array embaralhado. |
+| `HY.rand.pickByTrack(pool, n, criterios, trackIdx)` | Aplica `criterios[trackIdx]` como filtro e sorteia `n` itens. |
+
+**Padrão de uso no `main.js` do jogo:**
+
+```js
+// Pool global de desafios com metadados
+const POOL = [
+  { palavra: 'sol',  letras: 3, dificuldade: 'facil' },
+  { palavra: 'casa', letras: 4, dificuldade: 'facil' },
+  { palavra: 'escola', letras: 6, dificuldade: 'medio' },
+  // ...
+];
+
+// Critério por trilha (0-based) — muda conforme demanda pedagógica
+const CRITERIOS = [
+  item => item.letras <= 4,   // Trilha 1
+  item => item.letras <= 4,   // Trilha 2
+  item => item.letras <= 4,   // Trilha 3
+  item => item.letras <= 6,   // Trilha 4
+  // ...
+];
+
+// No startTrack:
+const desafios = HY.rand.pickByTrack(POOL, 5, CRITERIOS, trackIdx);
+```
+
+> Critérios são funções `item => boolean` — simples de alterar sem tocar na lógica do jogo.
+
+---
+
+### `utils/audio.js` — `HY.playWin()` / `HY.playLose()`
+
+MP3 em `/assets/audio/win.mp3` e `/assets/audio/lose.mp3` — ainda não existem, funcionarão quando criados.
+
+---
+
+## Implementações substituídas e código legado
+
+- `Canhões de ouro/`: nome público Enigmas da Esfinge. `main.js` monta `SphinxApp` de `sphinx.js`; `riddles.js` fornece o banco.
+- `Galáxia da Matemática/`: nome público Galáxia Geométrica. A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`; o `main.js` antigo não é carregado.
+- `Laboratorio das Pocoes/`: jogo ativo de separação de cores em `color-sort.js`; `main.js` aritmético não é carregado.
+- `utils/challenges/`: quatro componentes já consumidos por Detetives, VSA, Coletivos, Rimas, Opostos e Sinônimos.
+
+Conteúdo confirmado por inspeção estática em 08/10/2026; não equivale a confirmação de deploy ou de gameplay. Não usar a existência de código legado para afirmar que sua mecânica está ativa.
+
+## Identidade Visual
+
+### Paleta de cores
+
+| Token CSS        | Hex       | Uso                           |
+| ---------------- | --------- | ----------------------------- |
+| `--hy-purple`    | `#48076a` | Cor primária da marca         |
+| `--hy-orange`    | `#ffa800` | Destaque / acento 1           |
+| `--hy-pink`      | `#d046d9` | Acento 2                      |
+| `--hy-teal`      | `#01bebc` | Acento 3 / feedback drag-over |
+| `--hy-green`     | `#6ce67d` | Correto / sucesso             |
+| `--hy-red`       | `#ff3041` | Errado / perigo               |
+| `--hy-blue-dark` | `#004b9a` | Borda/sombra de azul          |
+| `--hy-blue`      | `#0a40b5` | Acento 5                      |
+| `--hy-white`     | `#ffffff` | Fundo e texto claro           |
+
+Disponíveis via `var(--hy-*)` após importar `game-viewport.css`. Cada cor tem par `--hy-*-dark` para bordas e efeitos 3D.
+
+### Fontes
+
+| Fonte            | Uso                                  |
+| ---------------- | ------------------------------------ |
+| **Luckiest Guy** | Títulos, headings — use `.font-game` |
+| **Nunito**       | Corpo, instruções, UI                |
+
+### Classes de feedback e animação
+
+Estados: `.state-correct` (verde), `.state-wrong` (vermelho), `.state-neutral` (cinza).
+
+Animações: `.shake`/`.shake-anim`, `.pop-in`/`.pop-anim`, `.float`/`.float-anim`, `.pulse-hy`, `.line-anim`, `.zoom-in`.
+
+Botões: `.btn-back` (voltar, absolute top-left), `.btn-3d` (efeito 3D).
+
+Drag & Drop: `.draggable`, `.dropzone`, `.dragging` (no item), `.drag-over` (na zona).
+
+---
+
+## Padrões de código
+
+**Ferramenta 3DSVG:** por solicitação explícita do usuário, `tools/3DSVG/` abriga o estúdio local de modelos e exportação SVG (a antiga pasta `GPT` foi renomeada). É uma ferramenta independente dos jogos e da API pública. Consulte seu `README.md`; o iniciador é `Iniciar-3DSVG.cmd`. O botão **Abrir pasta raiz** importa subpastas por modelo com formatos e texturas para `Repository/Imports/`; permite atualizar um acervo existente, preservando versões alteradas em `.history/`. Os 4.198 modelos dos 44 pacotes Kenney estão adaptados em `Repository/Kenney/`, com originais preservados. O catálogo reúne formatos do mesmo modelo, distingue pastas diferentes e mantém compatibilidade com `assets/image/*/Models/`. Projetos `.blend` não são necessários. Preserve o processamento local e os arquivos originais.
+
+**Padrão visual aprovado:** usar os modelos preservados em `tools/3DSVG/Repository/Kenney/` e o exportador real do 3DSVG para gerar SVGs transparentes em `assets/image/SVG/`; nunca ampliar miniaturas nem embutir bitmaps em SVGs. O manifesto ativo é `assets/image/SVG/manifest.json`, publicado em `utils/visual-manifest.js`. Os pacotes Kenney do nível superior foram removidos pelo usuário; os modelos do repositório 3DSVG são a fonte atual. A biblioteca compartilhada, o mapeamento temático e as instruções de manutenção estão em `docs/biblioteca-visual.md`. Preservar cores, formas, quantidades e propriedades usadas como pistas nos exercícios.
+
+**Orientação dos assets:** exibir a face frontal de cada modelo. Respeitar `scripts/svg-front-views.json`, revisado visualmente em quatro direções para os 140 modelos usados. Não aplicar câmera universal: astronautas, alienígenas, casas, móveis e outros pacotes têm frentes em eixos diferentes. Novos modelos precisam de uma orientação frontal conferida antes de exportar.
+
+**Esfinge Blockie:** modelos originais em `tools/3DSVG/Repository/HelloYotta/`, gerados por `scripts/build-sphinx-blockie.py`. O jogo e o catálogo usam SVGs do modelo. Preservar as três expressões e o elemento `.sphinx-mouth-anchor`, usado para calcular o destino da animação de redemoinho. O componente `LegacySphinx` permanece como fallback.
+
+**Fluxo de telas:** seleção → gameplay → resultado.
+
+**Botão voltar:** `<button onclick="window.location.href='../index.html'">← Voltar</button>`
+
+**Identificar arquitetura:** `<script type="text/babel">` no HTML = React; senão = Vanilla JS.
+
+**Dependências React** sempre de `/vendor/`, nunca CDN externo:
+```html
+<script src="../vendor/react@18.3.1.production.min.js" crossorigin></script>
+<script src="../vendor/react-dom@18.3.1.production.min.js" crossorigin></script>
+<script src="../vendor/babel@7.26.10.min.js"></script>
+```
+
+**Deploy:** caminhos relativos sempre (`../styles/`, `../vendor/`, `../utils/`). Verificar que assets referenciados existem no repositório. Pastas de jogos existentes com acentos/espaços são válidas — não renomear sem pedir confirmação. Jogos novos: pasta sem acentos/cedilha (espaço pode); ver seção "URLs dos jogos".
+
+---
+
+## Como adicionar um novo jogo
+
+1. Crie a pasta com o nome do jogo, **sem acentos nem cedilha** (espaço pode: `Sudoku Magico`, não `Sudoku Mágico`)
+2. Crie `[nome]/index.html` com a estrutura padrão (seleção → gameplay → resultado)
+3. Importe `../styles/game-viewport.css` e os utils necessários
+4. Adicione o game-card no `index.html` raiz respeitando a estrutura do regex
+5. Rode `generate-games-api.ps1`
+
+---
+
+## Fluxo de trabalho
+
+**Testar localmente:** usar Live Server do VS Code (não abrir por `file://` — CORS). Botão direito no `index.html` → "Open with Live Server".
+
+> **Preview server interno do Codex não funciona para jogos React+Babel** — Babel faz XHR para buscar `main.js` e falha silenciosamente. Use sempre Live Server para verificar esses jogos.
+
+**QA:** após qualquer fix ou feature, pedir ao usuário para testar e confirmar. Nunca assumir que está funcionando sem confirmação do usuário.
+
+---
+
+## Referências
+
+- [AI_AGENT_API_GUIDE.md](AI_AGENT_API_GUIDE.md) — documentação da API (PT)
+- [AI_AGENT_API_GUIDE_EN.md](AI_AGENT_API_GUIDE_EN.md) — documentação da API (EN)
+- Produção: `https://games.helloyotta.com`

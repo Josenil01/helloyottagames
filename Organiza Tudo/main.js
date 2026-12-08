@@ -335,11 +335,13 @@ const { useState, useEffect } = React;
       // TELA 4: JOGABILIDADE
       // ------------------------------------------------------------------------
       return (
-        <div key="playing" className="min-h-screen bg-indigo-50 flex flex-col items-center p-4 pb-20 md:pb-4 font-sans relative">
+        <div key="playing" className="min-h-screen bg-indigo-50 flex flex-col items-center p-4 pt-20 pb-20 md:pb-4 font-sans relative">
 
           <button
+            aria-label="Voltar"
+            title="Voltar"
             onClick={() => setGameState('levelSelect')}
-            className="absolute top-4 left-4 text-indigo-500 hover:text-indigo-700 font-bold bg-white/50 hover:bg-white px-4 py-2 rounded-full transition-colors z-20"
+            className="hy-back-btn"
           >
             ← Voltar
           </button>

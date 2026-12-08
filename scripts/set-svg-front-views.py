@@ -22,6 +22,19 @@ for key,item in jobs.items():
     if key in {'cube','cylinder'}:camera=[3,3,8]
     if key=='horse':camera=[-8,2,3]
     if key.startswith('sphinx'):camera=[1.2,2,8]
+    # Cobra Blockie: mesma frente revisada no lote de palavras (scripts/svg-word-front-views.json).
+    if key=='snake':camera=[2,3,8]
+    # Decoracao de praia do Complete a Cobra: o coqueiro Blockie ja e modelado como vista de cima
+    # no plano frontal; coco (3 buracos) e concha de frente.
+    if key=='beach-palm':camera=[0,0.5,8]
+    if key=='beach-coconut':camera=[0,1.5,8]
+    if key=='beach-shell':camera=[0,1.2,8]
+    # Defesa do Castelo: canhao de lado com o cano para a direita (frente +Z do modelo vista por -X);
+    # lobos em 3/4 virados para a esquerda, na direcao do castelo.
+    if key=='defense-cannon':camera=[-8,1.5,0.6]
+    if key in {'wolf-grey','wolf-brown','wolf-white'}:camera=[5,2.5,6]
+    # Zumbis da Defesa do Castelo: 3/4 virados para a esquerda (na direcao do castelo).
+    if key in {'zombie-girl','zombie-redhead','zombie-cap'}:camera=[5,2,6]
     views[key]={'camera':camera,'front':front,'pack':item['pack'],'model':item['model']}
 report={'version':1,'description':'Front directions visually checked in four-axis contact sheets; camera faces the object front, never the rear. Symmetric objects use a consistent main face.','views':views}
 (ROOT/'scripts/svg-front-views.json').write_text(json.dumps(report,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')

@@ -199,7 +199,7 @@ function finishPuzzle() {
 
 function handleModalAction() {
     document.getElementById('result-modal').style.display = 'none';
-    if (challengeInTrack < 4) { challengeInTrack++; loadPuzzle(); }
+    if (challengeInTrack < 4) { challengeInTrack++; HY.transition.next(loadPuzzle); } // fade-out/fade-in entre desafios
     else changeScreen('levels');
 }
 

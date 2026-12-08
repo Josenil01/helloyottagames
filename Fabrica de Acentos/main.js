@@ -96,13 +96,16 @@ const { useState, useEffect } = React;
 
           setTimeout(() => {
             if (currentWordIndex + 1 < phaseWords.length) {
-              setCurrentWordIndex(prev => prev + 1);
-              setWrongAnswers([]);
-              setIsSuccess(false);
-              setSelectedLetterIndex(null);
-              setDragOverIndex(null);
-              HY.score.startChallenge();
-              setStartTime(Date.now());
+              // fade-out/fade-in entre desafios (utils/elapsed.js)
+              HY.transition.next(() => {
+                setCurrentWordIndex(prev => prev + 1);
+                setWrongAnswers([]);
+                setIsSuccess(false);
+                setSelectedLetterIndex(null);
+                setDragOverIndex(null);
+                HY.score.startChallenge();
+                setStartTime(Date.now());
+              });
             } else {
               // Concluiu a fase
               if (window.HY && window.HY.stars) HY.stars.trackComplete(currentPhase - 1);
@@ -272,8 +275,10 @@ const { useState, useEffect } = React;
         <div className="min-h-screen bg-violet-100 flex flex-col items-center justify-center p-4 font-sans">
           
           <button 
+            aria-label="Voltar"
+            title="Voltar"
             onClick={() => setGameState('phaseSelect')}
-            className="absolute top-4 left-4 text-violet-700 hover:text-violet-900 font-bold bg-white/50 hover:bg-white px-4 py-2 rounded-full transition-colors z-20"
+            className="hy-back-btn"
           >
             ← Voltar
           </button>

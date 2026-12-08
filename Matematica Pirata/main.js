@@ -176,13 +176,16 @@ const { useState, useEffect, useRef } = React;
 
           scheduleFeedback(() => {
             if (currentPhaseIndex + 1 < 5) {
-              answerLocked.current = false;
-              setCurrentPhaseIndex(prev => prev + 1);
-              setIsSuccess(false);
-              setWrongAnswers([]);
-              setDraggedOption(null);
-              setShakeWrong(false);
-              HY.score.startChallenge();
+              // fade-out/fade-in entre desafios (utils/elapsed.js); destrava so na troca
+              HY.transition.next(() => {
+                answerLocked.current = false;
+                setCurrentPhaseIndex(prev => prev + 1);
+                setIsSuccess(false);
+                setWrongAnswers([]);
+                setDraggedOption(null);
+                setShakeWrong(false);
+                HY.score.startChallenge();
+              });
             } else {
               if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
               HY.elapsed.stopTrail();
@@ -372,8 +375,8 @@ const { useState, useEffect, useRef } = React;
           <div className="absolute top-4 right-[20%] text-white opacity-80" style={{fontSize: '10rem'}}>☁️</div>
 
           {/* CABEÇALHO */}
-          <div className="pirate-header w-full flex justify-between items-center p-6 md:p-8 z-10">
-            <button onClick={() => setGameState('trackSelect')} className="bg-white text-slate-800 px-4 py-2 rounded-full font-bold">← Voltar</button>
+          <div className="pirate-header w-full flex justify-end items-center p-6 md:p-8 z-10">
+            <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
 
             {/* Contador de Moedas */}
             <div className="pirate-treasure-count flex items-center text-3xl md:text-4xl font-black text-yellow-400 drop-shadow-sm" role="status" aria-label={`${coins} tesouros conquistados`}>

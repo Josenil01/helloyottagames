@@ -17,6 +17,8 @@ html:has(.sphinx-body), body.sphinx-body { height: auto; min-height: 100%; max-h
 .sphinx-cover > p:not(.sphinx-kicker) { font-size: 1.3rem; margin-bottom: 24px; }
 #sphinx-map { margin-top: 28px !important; }
 .sphinx-playing header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 25px; font-weight: 800; }
+/* Botao voltar padrao (.hy-back-btn, fixo): o texto da trilha continua a direita */
+.sphinx-playing header { justify-content: flex-end; }
 .sphinx-scene { position: relative; height: clamp(180px, 29vh, 280px); margin-top: 12px; overflow: hidden; border-radius: 28px 28px 12px 12px; background: linear-gradient(#bfe2df, #f9e5b7 70%); border-bottom: 8px solid #dab77a; }
 .sphinx-sun { position: absolute; right: 20%; top: 8%; width: 64px; height: 64px; background: #ffe5a0; border-radius: 50%; box-shadow: 0 0 45px #ffe5a0; }
 .sphinx-pyramid { position: absolute; bottom: 0; width: 28%; height: 65%; background: linear-gradient(120deg, #dfbd81 50%, #c49b62 50%); clip-path: polygon(50% 0, 100% 100%, 0 100%); opacity: .65; }

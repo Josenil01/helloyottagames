@@ -230,7 +230,7 @@ const gameLevels = [
             activePhaseIdx++;
             const level = gameLevels[activeLevelIdx];
             if (activePhaseIdx < level.count) {
-                generateNewOperation();
+                HY.transition.next(generateNewOperation); // fade-out/fade-in entre desafios
             } else {
                 HY.stars.trackComplete(activeLevelIdx);
                 unlockedLevels = HY.stars.getUnlocked();

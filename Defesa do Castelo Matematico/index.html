@@ -74,21 +74,21 @@
 
         .cannon {
             position: absolute;
-            bottom: 50px;
-            right: 15px;
-            width: 60px;
-            height: 35px;
-            background: #1e293b;
-            border-radius: 5px 25px 25px 5px;
-            transform-origin: left center;
-            border: 3px solid #000;
+            bottom: 30px;
+            left: 150px;
+            width: 120px;
+            height: 90px;
+            transform-origin: 40% 75%;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        /* Canhao 3D (assets/image/SVG/objects/defense-cannon.svg): cano apontado para os zumbis */
+        .cannon-art { position: absolute; inset: 0; }
+
         .muzzle-flash {
             position: absolute;
-            right: -50px;
-            top: -15px;
+            right: -45px;
+            top: -10px;
             font-size: 3.5rem;
             opacity: 0;
             pointer-events: none;
@@ -120,6 +120,12 @@
             width: 70px;
             height: 70px;
             object-fit: contain;
+        }
+
+        /* Tres zumbis distintos (Blockie 3D; ids .wolf/#wolf-pack mantidos): cada conta certa derruba um */
+        .wolf {
+            width: 84px;
+            height: 112px;
         }
 
         /* Layout Principal */
@@ -355,14 +361,15 @@
             <path d="M65 30 L72.5 20 L80 30 Z" fill="#ef4444"/>
         </svg>
         <div class="cannon" id="cannon">
-            <div class="muzzle-flash" id="flash">??</div>
+            <div class="cannon-art" data-hy-object="defense-cannon" role="img" aria-label="Canhão"></div>
+            <div class="muzzle-flash" id="flash">💥</div>
         </div>
     </div>
 
     <div id="wolf-pack">
-        <img class="wolf-img" src="https://emojipedia-us.s3.dualstack.us-west-2.amazonaws.com/content/2023/11/17/grumpy-wolf-sticker.webp" alt="Lobo" onerror="this.src='https://openmoji.org/data/color/svg/1F43A.svg'">
-        <img class="wolf-img" src="https://emojipedia-us.s3.dualstack.us-west-2.amazonaws.com/content/2023/11/17/grumpy-wolf-sticker.webp" alt="Lobo" onerror="this.src='https://openmoji.org/data/color/svg/1F43A.svg'">
-        <img class="wolf-img" src="https://emojipedia-us.s3.dualstack.us-west-2.amazonaws.com/content/2023/11/17/grumpy-wolf-sticker.webp" alt="Lobo" onerror="this.src='https://openmoji.org/data/color/svg/1F43A.svg'">
+        <div class="wolf" data-hy-object="zombie-girl" role="img" aria-label="Zumbi de cabelo castanho"></div>
+        <div class="wolf" data-hy-object="zombie-redhead" role="img" aria-label="Zumbi ruivo"></div>
+        <div class="wolf" data-hy-object="zombie-cap" role="img" aria-label="Zumbi de boné"></div>
     </div>
 
     <div class="container">
@@ -389,7 +396,7 @@
         <!-- JOGO -->
         <div id="screen-game" class="screen">
             <div class="hud" style="width: 100%;">
-                <button aria-label="Voltar" title="Voltar" class="stat-badge" onclick="changeScreen('levels')" style="cursor:pointer; border:none">← Voltar</button>
+                <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('levels')">← Voltar</button>
             </div>
 
             <div class="timer-container">
@@ -408,7 +415,7 @@
         <div class="modal-content">
             <h2 id="result-title">Vitoria!</h2>
             <div id="result-stars" style="font-size: 2.5rem; margin: 15px 0;">⭐⭐⭐</div>
-            <p id="result-msg">Os lobos foram expulsos!</p>
+            <p id="result-msg">Os zumbis foram expulsos!</p>
             <button id="modal-next-btn" class="btn-large" onclick="handleModalAction()">PROXIMO</button>
         </div>
     </div>

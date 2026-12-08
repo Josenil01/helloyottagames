@@ -1,0 +1,1384 @@
+{
+  "about": "Mapeamento entre utils/words.js e modelos 3D. status: svg = SVG já exportado (ref = chave em assets/image/SVG/manifest.json); exportar = modelo Kenney exato no repositório 3DSVG, falta exportar (ref = pacote/modelo); aproximado = modelo existente representa a palavra de forma aproximada ou simbólica, requer aprovação pedagógica; criar = não há modelo adequado, criar malha original Blockie em tools/3DSVG/Repository/HelloYotta/. ref hy/<slug> = modelo original em tools/3DSVG/Repository/HelloYotta/palavras/<slug>/ (scripts/build-word-blockie.py); original = true. abstrato = palavra sem referente concreto (adjetivo, verbo, sentimento, advérbio). Validar com: node scripts/check-words-3d-map.cjs. Exportar (exportar + aproximado): python scripts/prepare-word-svg.py e node scripts/export-word-svg.cjs; ver docs/biblioteca-visual.md",
+  "words": [
+    {
+      "w": "GATO",
+      "s": "svg",
+      "ref": "cat"
+    },
+    {
+      "w": "PATO",
+      "s": "exportar",
+      "ref": "hy/pato",
+      "original": true
+    },
+    {
+      "w": "RATO",
+      "s": "exportar",
+      "ref": "hy/rato",
+      "original": true
+    },
+    {
+      "w": "SAPO",
+      "s": "exportar",
+      "ref": "hy/sapo",
+      "original": true
+    },
+    {
+      "w": "URSO",
+      "s": "svg",
+      "ref": "polar",
+      "nota": "Urso-polar; alternativa: bear (urso de pelúcia)"
+    },
+    {
+      "w": "VACA",
+      "s": "svg",
+      "ref": "cow"
+    },
+    {
+      "w": "FOCA",
+      "s": "exportar",
+      "ref": "hy/foca",
+      "original": true
+    },
+    {
+      "w": "LEÃO",
+      "s": "svg",
+      "ref": "lion"
+    },
+    {
+      "w": "ZEBRA",
+      "s": "exportar",
+      "ref": "hy/zebra",
+      "original": true
+    },
+    {
+      "w": "GIRAFA",
+      "s": "svg",
+      "ref": "giraffe"
+    },
+    {
+      "w": "CAVALO",
+      "s": "svg",
+      "ref": "horse"
+    },
+    {
+      "w": "MACACO",
+      "s": "svg",
+      "ref": "monkey"
+    },
+    {
+      "w": "ELEFANTE",
+      "s": "svg",
+      "ref": "elephant"
+    },
+    {
+      "w": "BORBOLETA",
+      "s": "exportar",
+      "ref": "hy/borboleta",
+      "original": true
+    },
+    {
+      "w": "TARTARUGA",
+      "s": "exportar",
+      "ref": "hy/tartaruga",
+      "original": true
+    },
+    {
+      "w": "LAGARTO",
+      "s": "exportar",
+      "ref": "hy/lagarto",
+      "original": true
+    },
+    {
+      "w": "PASSARINHO",
+      "s": "aproximado",
+      "ref": "svg:parrot",
+      "nota": "Papagaio como pássaro genérico"
+    },
+    {
+      "w": "BOLA",
+      "s": "exportar",
+      "ref": "hy/bola",
+      "original": true
+    },
+    {
+      "w": "CASA",
+      "s": "svg",
+      "ref": "house"
+    },
+    {
+      "w": "MESA",
+      "s": "exportar",
+      "ref": "furniture-kit/table"
+    },
+    {
+      "w": "DADO",
+      "s": "exportar",
+      "ref": "hy/dado",
+      "original": true
+    },
+    {
+      "w": "BOLO",
+      "s": "svg",
+      "ref": "food-cake",
+      "nota": "Alternativa mais próxima do emoji: food-kit/cake-birthday"
+    },
+    {
+      "w": "FACA",
+      "s": "exportar",
+      "ref": "food-kit/cooking-knife",
+      "nota": "utensil-knife é toda branca e sem cabo, ilegível"
+    },
+    {
+      "w": "MEIA",
+      "s": "exportar",
+      "ref": "holiday-kit/sock-red",
+      "nota": "Meia natalina; conferir se lê como meia comum"
+    },
+    {
+      "w": "TELA",
+      "s": "exportar",
+      "ref": "furniture-kit/televisionModern"
+    },
+    {
+      "w": "RODA",
+      "s": "exportar",
+      "ref": "fantasy-town-kit_2.0/wheel",
+      "nota": "Alternativa: car-kit/wheel-default"
+    },
+    {
+      "w": "BOTA",
+      "s": "exportar",
+      "ref": "hy/bota",
+      "original": true
+    },
+    {
+      "w": "LATA",
+      "s": "exportar",
+      "ref": "food-kit/can"
+    },
+    {
+      "w": "MALA",
+      "s": "exportar",
+      "ref": "hy/mala",
+      "original": true
+    },
+    {
+      "w": "COPO",
+      "s": "exportar",
+      "ref": "food-kit/glass"
+    },
+    {
+      "w": "LIVRO",
+      "s": "svg",
+      "ref": "books"
+    },
+    {
+      "w": "CARRO",
+      "s": "svg",
+      "ref": "car"
+    },
+    {
+      "w": "BANCO",
+      "s": "aproximado",
+      "ref": "furniture-kit/bench",
+      "nota": "Ambíguo: emoji 🏦 é agência bancária, categorias incluem objetos; o modelo é banco de sentar"
+    },
+    {
+      "w": "NAVIO",
+      "s": "exportar",
+      "ref": "watercraft-pack/ship-ocean-liner",
+      "nota": "Corresponde ao emoji 🚢; svg:ship é navio pirata"
+    },
+    {
+      "w": "SAPATO",
+      "s": "exportar",
+      "ref": "hy/sapato",
+      "original": true
+    },
+    {
+      "w": "JANELA",
+      "s": "aproximado",
+      "ref": "holiday-kit/cabin-window-a",
+      "nota": "Peça de parede modular"
+    },
+    {
+      "w": "PANELA",
+      "s": "svg",
+      "ref": "food-pot"
+    },
+    {
+      "w": "CANETA",
+      "s": "exportar",
+      "ref": "hy/caneta",
+      "original": true
+    },
+    {
+      "w": "CADERNO",
+      "s": "exportar",
+      "ref": "hy/caderno",
+      "original": true
+    },
+    {
+      "w": "TELEFONE",
+      "s": "exportar",
+      "ref": "hy/telefone",
+      "original": true
+    },
+    {
+      "w": "BICICLETA",
+      "s": "exportar",
+      "ref": "hy/bicicleta",
+      "original": true
+    },
+    {
+      "w": "GELADEIRA",
+      "s": "exportar",
+      "ref": "furniture-kit/kitchenFridge"
+    },
+    {
+      "w": "COMPUTADOR",
+      "s": "svg",
+      "ref": "laptop",
+      "nota": "Alternativa: furniture-kit/computerScreen"
+    },
+    {
+      "w": "LAGO",
+      "s": "aproximado",
+      "ref": "nature-kit/lily_large",
+      "nota": "Vitória-régia; lago completo exigiria composição"
+    },
+    {
+      "w": "FOGO",
+      "s": "exportar",
+      "ref": "nature-kit/campfire_logs"
+    },
+    {
+      "w": "UVA",
+      "s": "svg",
+      "ref": "food-grapes"
+    },
+    {
+      "w": "FRUTA",
+      "s": "svg",
+      "ref": "food-strawberry"
+    },
+    {
+      "w": "TOMATE",
+      "s": "svg",
+      "ref": "food-tomato"
+    },
+    {
+      "w": "PIPOCA",
+      "s": "exportar",
+      "ref": "hy/pipoca",
+      "original": true
+    },
+    {
+      "w": "BANANA",
+      "s": "svg",
+      "ref": "food-banana"
+    },
+    {
+      "w": "SALADA",
+      "s": "exportar",
+      "ref": "food-kit/salad"
+    },
+    {
+      "w": "BISCOITO",
+      "s": "svg",
+      "ref": "food-cookie"
+    },
+    {
+      "w": "MELANCIA",
+      "s": "svg",
+      "ref": "food-watermelon"
+    },
+    {
+      "w": "ABACAXI",
+      "s": "svg",
+      "ref": "food-pineapple"
+    },
+    {
+      "w": "ABACATE",
+      "s": "exportar",
+      "ref": "food-kit/advocado-half",
+      "nota": "Metade do abacate (o inteiro parece uma pedra)"
+    },
+    {
+      "w": "CHOCOLATE",
+      "s": "svg",
+      "ref": "food-chocolate"
+    },
+    {
+      "w": "LUA",
+      "s": "exportar",
+      "ref": "hy/lua",
+      "original": true,
+      "nota": "Lua crescente com estrelas, reutilizada em NOITE e ESCURO"
+    },
+    {
+      "w": "RUA",
+      "s": "svg",
+      "ref": "road"
+    },
+    {
+      "w": "HORTA",
+      "s": "exportar",
+      "ref": "nature-kit/crop_carrot"
+    },
+    {
+      "w": "NOITE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/lua",
+      "original": true,
+      "nota": "Reutiliza o modelo de LUA"
+    },
+    {
+      "w": "VENTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "city-kit-industrial_2.0/windmill",
+      "nota": "Turbina eólica; o moinho do fantasy-town tem só as pás"
+    },
+    {
+      "w": "TERRA",
+      "s": "exportar",
+      "ref": "hy/terra",
+      "original": true
+    },
+    {
+      "w": "ESCOLA",
+      "s": "exportar",
+      "ref": "hy/escola",
+      "original": true
+    },
+    {
+      "w": "PRIMAVERA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "nature-kit/flower_redA"
+    },
+    {
+      "w": "FELIZ",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-feliz",
+      "original": true
+    },
+    {
+      "w": "TRISTE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-triste",
+      "original": true
+    },
+    {
+      "w": "GRANDE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:elephant"
+    },
+    {
+      "w": "PEQUENO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:bee",
+      "nota": "Emoji é rato; trocar por RATO quando existir"
+    },
+    {
+      "w": "RÁPIDO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "car-kit/race"
+    },
+    {
+      "w": "LENTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:caterpillar",
+      "nota": "Emoji é tartaruga; trocar por TARTARUGA quando existir"
+    },
+    {
+      "w": "BONITO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "nature-kit/flower_purpleA"
+    },
+    {
+      "w": "FORTE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/haltere",
+      "original": true,
+      "nota": "Haltere"
+    },
+    {
+      "w": "QUENTE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "nature-kit/campfire_logs"
+    },
+    {
+      "w": "FRIO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "holiday-kit/snowman"
+    },
+    {
+      "w": "ALTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:giraffe"
+    },
+    {
+      "w": "ANTIGO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "nature-kit/statue_columnDamaged"
+    },
+    {
+      "w": "CHEIO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:basket",
+      "nota": "Composição com cesta cheia de frutas"
+    },
+    {
+      "w": "CORRER",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-characters/character-male-a",
+      "nota": "Usar as poses do 3DSVG (scripts/build-3dsvg-pose-examples.py)"
+    },
+    {
+      "w": "PULAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-characters/character-female-a",
+      "nota": "Pose de salto no 3DSVG"
+    },
+    {
+      "w": "FALAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/falar",
+      "original": true,
+      "nota": "Rosto com balão de fala"
+    },
+    {
+      "w": "DORMIR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:bed"
+    },
+    {
+      "w": "COMEÇAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "space-kit/rocket_baseA",
+      "nota": "Foguete montado com rocket_baseA, rocket_fuelA e rocket_topA, como o castelo"
+    },
+    {
+      "w": "AMOR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "platformer-kit/heart"
+    },
+    {
+      "w": "PAZ",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/pombo",
+      "original": true,
+      "nota": "Reutiliza o modelo de POMBO"
+    },
+    {
+      "w": "CORAGEM",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:lion"
+    },
+    {
+      "w": "ALEGRIA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "holiday-kit/present-a-cube"
+    },
+    {
+      "w": "VELA",
+      "s": "exportar",
+      "ref": "graveyard-kit_5.0/candle"
+    },
+    {
+      "w": "COLA",
+      "s": "exportar",
+      "ref": "hy/cola",
+      "original": true
+    },
+    {
+      "w": "DEDO",
+      "s": "exportar",
+      "ref": "hy/dedo",
+      "original": true
+    },
+    {
+      "w": "MEDO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-medo",
+      "original": true
+    },
+    {
+      "w": "GALINHA",
+      "s": "exportar",
+      "ref": "hy/galinha",
+      "original": true
+    },
+    {
+      "w": "CANÇÃO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "furniture-kit/radio"
+    },
+    {
+      "w": "CORAÇÃO",
+      "s": "exportar",
+      "ref": "platformer-kit/heart",
+      "nota": "Coração simbólico, não anatômico"
+    },
+    {
+      "w": "LUVA",
+      "s": "exportar",
+      "ref": "hy/luva",
+      "original": true
+    },
+    {
+      "w": "CHUVA",
+      "s": "exportar",
+      "ref": "hy/chuva",
+      "original": true
+    },
+    {
+      "w": "DENTE",
+      "s": "exportar",
+      "ref": "hy/dente",
+      "original": true
+    },
+    {
+      "w": "FESTA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "food-kit/cake-birthday"
+    },
+    {
+      "w": "BONECA",
+      "s": "exportar",
+      "ref": "hy/boneca",
+      "original": true
+    },
+    {
+      "w": "CABANA",
+      "s": "aproximado",
+      "ref": "nature-kit/tent_detailedClosed",
+      "nota": "Alternativa: montar as peças holiday-kit/cabin-*"
+    },
+    {
+      "w": "ESPERANÇA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/pombo",
+      "original": true,
+      "nota": "Reutiliza o modelo de POMBO"
+    },
+    {
+      "w": "SALTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "platformer-kit/spring",
+      "nota": "Ou pose de salto, como PULAR"
+    },
+    {
+      "w": "CHORO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-choro",
+      "original": true
+    },
+    {
+      "w": "CAMINHO",
+      "s": "exportar",
+      "ref": "city-kit-suburban_20/path-stones-messy"
+    },
+    {
+      "w": "OCEANO",
+      "s": "exportar",
+      "ref": "hy/oceano",
+      "original": true
+    },
+    {
+      "w": "OLHAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-characters/aid-glasses"
+    },
+    {
+      "w": "CANSADO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-cansado",
+      "original": true
+    },
+    {
+      "w": "TRABALHO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "survival-kit/tool-hammer"
+    },
+    {
+      "w": "PREGUIÇA",
+      "s": "exportar",
+      "ref": "hy/preguica",
+      "original": true,
+      "nota": "Bicho-preguiça pendurado no galho"
+    },
+    {
+      "w": "VITÓRIA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:trophy"
+    },
+    {
+      "w": "GORDO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:pig",
+      "nota": "Avaliar sensibilidade pedagógica da associação"
+    },
+    {
+      "w": "ESCURO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/lua",
+      "original": true,
+      "nota": "Reutiliza o modelo de LUA"
+    },
+    {
+      "w": "SILÊNCIO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-silencio",
+      "original": true
+    },
+    {
+      "w": "BRINCAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-arcade/arcade-machine"
+    },
+    {
+      "w": "ESPERTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:books"
+    },
+    {
+      "w": "VIAJAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/aviao",
+      "original": true,
+      "nota": "Reutiliza o modelo de AVIÃO"
+    },
+    {
+      "w": "CONVERSA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/conversa",
+      "original": true,
+      "nota": "Dois balões de fala"
+    },
+    {
+      "w": "MARAVILHOSO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "platformer-kit/star"
+    },
+    {
+      "w": "RICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:treasure"
+    },
+    {
+      "w": "CLARO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:lamp",
+      "nota": "Emoji é sol; trocar por SOL se for criado"
+    },
+    {
+      "w": "JOVEM",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-characters/character-male-b"
+    },
+    {
+      "w": "VELHO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-characters/aid-cane",
+      "nota": "Montar personagem com bengala"
+    },
+    {
+      "w": "LEMBRAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/lembrar",
+      "original": true,
+      "nota": "Rosto com balão de pensamento"
+    },
+    {
+      "w": "DENTRO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "furniture-kit/cardboardBoxOpen",
+      "nota": "Composição: objeto dentro da caixa"
+    },
+    {
+      "w": "FORA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "furniture-kit/cardboardBoxOpen",
+      "nota": "Composição: objeto fora da caixa"
+    },
+    {
+      "w": "PERTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/pino",
+      "original": true,
+      "nota": "Pino de localização"
+    },
+    {
+      "w": "LONGE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/telescopio",
+      "original": true,
+      "nota": "Telescópio"
+    },
+    {
+      "w": "SUBIR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "platformer-kit/ladder",
+      "nota": "Composição com personagem e seta"
+    },
+    {
+      "w": "DESCER",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "platformer-kit/ladder",
+      "nota": "Composição com personagem e seta"
+    },
+    {
+      "w": "GANHAR",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:trophy"
+    },
+    {
+      "w": "PERDER",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-triste",
+      "original": true,
+      "nota": "Reutiliza o modelo de TRISTE"
+    },
+    {
+      "w": "CERTO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/certo",
+      "original": true
+    },
+    {
+      "w": "LOBO",
+      "s": "exportar",
+      "ref": "hy/lobo",
+      "original": true
+    },
+    {
+      "w": "PEIXE",
+      "s": "svg",
+      "ref": "fish"
+    },
+    {
+      "w": "ABELHA",
+      "s": "svg",
+      "ref": "bee"
+    },
+    {
+      "w": "FLOR",
+      "s": "exportar",
+      "ref": "nature-kit/flower_redA"
+    },
+    {
+      "w": "CACHORRO",
+      "s": "svg",
+      "ref": "dog"
+    },
+    {
+      "w": "OVELHA",
+      "s": "exportar",
+      "ref": "hy/ovelha",
+      "original": true
+    },
+    {
+      "w": "PORCO",
+      "s": "svg",
+      "ref": "pig"
+    },
+    {
+      "w": "MAPA",
+      "s": "exportar",
+      "ref": "hy/mapa",
+      "original": true
+    },
+    {
+      "w": "FORMIGA",
+      "s": "exportar",
+      "ref": "hy/formiga",
+      "original": true
+    },
+    {
+      "w": "POMBO",
+      "s": "exportar",
+      "ref": "hy/pombo",
+      "original": true,
+      "nota": "Pomba branca com ramo, reutilizada em PAZ e ESPERANÇA"
+    },
+    {
+      "w": "BALEIA",
+      "s": "exportar",
+      "ref": "hy/baleia",
+      "original": true
+    },
+    {
+      "w": "COBRA",
+      "s": "exportar",
+      "ref": "hy/cobra",
+      "original": true
+    },
+    {
+      "w": "BOI",
+      "s": "aproximado",
+      "ref": "prototype-kit/animal-bison",
+      "nota": "Alternativa: svg:cow"
+    },
+    {
+      "w": "SOLDADO",
+      "s": "exportar",
+      "ref": "mini-arena/character-soldier"
+    },
+    {
+      "w": "ARTISTA",
+      "s": "exportar",
+      "ref": "hy/artista",
+      "original": true
+    },
+    {
+      "w": "ESTRELA",
+      "s": "exportar",
+      "ref": "platformer-kit/star"
+    },
+    {
+      "w": "PLANETA",
+      "s": "exportar",
+      "ref": "hy/planeta",
+      "original": true
+    },
+    {
+      "w": "OVO",
+      "s": "svg",
+      "ref": "food-egg"
+    },
+    {
+      "w": "TIGRE",
+      "s": "svg",
+      "ref": "tiger"
+    },
+    {
+      "w": "MOSQUITO",
+      "s": "exportar",
+      "ref": "hy/mosquito",
+      "original": true
+    },
+    {
+      "w": "CEDO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/sol-nascente",
+      "original": true,
+      "nota": "Sol nascendo"
+    },
+    {
+      "w": "TARDE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/por-do-sol",
+      "original": true,
+      "nota": "Pôr do sol na cidade"
+    },
+    {
+      "w": "SEGREDO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/rosto-silencio",
+      "original": true,
+      "nota": "Reutiliza o modelo de SILÊNCIO"
+    },
+    {
+      "w": "JOGO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/dado",
+      "original": true,
+      "nota": "Reutiliza o modelo de DADO"
+    },
+    {
+      "w": "LOGO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/relogio",
+      "original": true,
+      "nota": "Reutiliza o modelo de RELÓGIO"
+    },
+    {
+      "w": "PUA",
+      "s": "exportar",
+      "ref": "hy/pua",
+      "original": true
+    },
+    {
+      "w": "VIZINHA",
+      "s": "aproximado",
+      "ref": "mini-characters/character-female-b",
+      "nota": "Composição com casa"
+    },
+    {
+      "w": "COZINHA",
+      "s": "aproximado",
+      "ref": "furniture-kit/kitchenStove",
+      "nota": "Cômodo completo exigiria composição"
+    },
+    {
+      "w": "MÃO",
+      "s": "exportar",
+      "ref": "hy/mao",
+      "original": true
+    },
+    {
+      "w": "PÃO",
+      "s": "svg",
+      "ref": "food-bread"
+    },
+    {
+      "w": "AVIÃO",
+      "s": "exportar",
+      "ref": "hy/aviao",
+      "original": true
+    },
+    {
+      "w": "MATA",
+      "s": "aproximado",
+      "ref": "svg:tree",
+      "nota": "Composição com várias árvores"
+    },
+    {
+      "w": "PATA",
+      "s": "exportar",
+      "ref": "hy/pata",
+      "original": true
+    },
+    {
+      "w": "BURACO",
+      "s": "exportar",
+      "ref": "pirate-kit/hole"
+    },
+    {
+      "w": "BARRACO",
+      "s": "exportar",
+      "ref": "hy/barraco",
+      "original": true
+    },
+    {
+      "w": "PENTE",
+      "s": "exportar",
+      "ref": "hy/pente",
+      "original": true
+    },
+    {
+      "w": "FRENTE",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/seta",
+      "original": true,
+      "nota": "Seta para a frente"
+    },
+    {
+      "w": "GENTE",
+      "s": "aproximado",
+      "ref": "mini-characters/character-female-c",
+      "nota": "Composição com vários personagens"
+    },
+    {
+      "w": "MOLA",
+      "s": "exportar",
+      "ref": "platformer-kit/spring"
+    },
+    {
+      "w": "CANELA",
+      "s": "exportar",
+      "ref": "hy/canela",
+      "original": true
+    },
+    {
+      "w": "ÁGUA",
+      "s": "exportar",
+      "ref": "hy/agua",
+      "original": true
+    },
+    {
+      "w": "CAFÉ",
+      "s": "svg",
+      "ref": "food-cup-coffee"
+    },
+    {
+      "w": "LÁPIS",
+      "s": "exportar",
+      "ref": "hy/lapis",
+      "original": true
+    },
+    {
+      "w": "ÓCULOS",
+      "s": "exportar",
+      "ref": "mini-characters/aid-glasses"
+    },
+    {
+      "w": "BAÚ",
+      "s": "svg",
+      "ref": "treasure"
+    },
+    {
+      "w": "ÔNIBUS",
+      "s": "exportar",
+      "ref": "hy/onibus",
+      "original": true
+    },
+    {
+      "w": "BEBÊ",
+      "s": "exportar",
+      "ref": "hy/bebe",
+      "original": true
+    },
+    {
+      "w": "ROBÔ",
+      "s": "exportar",
+      "ref": "hy/robo",
+      "original": true
+    },
+    {
+      "w": "TÊNIS",
+      "s": "exportar",
+      "ref": "hy/tenis",
+      "original": true
+    },
+    {
+      "w": "LÂMPADA",
+      "s": "aproximado",
+      "ref": "svg:lamp",
+      "nota": "Abajur; emoji é lâmpada"
+    },
+    {
+      "w": "MAÇÃ",
+      "s": "svg",
+      "ref": "food-apple"
+    },
+    {
+      "w": "PÉ",
+      "s": "exportar",
+      "ref": "hy/pe",
+      "original": true
+    },
+    {
+      "w": "AVÔ",
+      "s": "aproximado",
+      "ref": "mini-characters/aid-cane",
+      "nota": "Montar personagem com bengala"
+    },
+    {
+      "w": "MÃE",
+      "s": "aproximado",
+      "ref": "mini-characters/character-female-a"
+    },
+    {
+      "w": "ÁRVORE",
+      "s": "svg",
+      "ref": "tree"
+    },
+    {
+      "w": "TRÊS",
+      "s": "exportar",
+      "ref": "prototype-kit/number-3"
+    },
+    {
+      "w": "PÁSSARO",
+      "s": "aproximado",
+      "ref": "svg:parrot"
+    },
+    {
+      "w": "PÊSSEGO",
+      "s": "exportar",
+      "ref": "hy/pessego",
+      "original": true
+    },
+    {
+      "w": "CAMINHÃO",
+      "s": "svg",
+      "ref": "truck"
+    },
+    {
+      "w": "RELÓGIO",
+      "s": "exportar",
+      "ref": "hy/relogio",
+      "original": true
+    },
+    {
+      "w": "ÍNDIO",
+      "s": "aproximado",
+      "ref": "hy/oca",
+      "original": true,
+      "nota": "Oca (moradia tradicional), para evitar figura estereotipada; revisar a palavra com a equipe pedagógica"
+    },
+    {
+      "w": "XÍCARA",
+      "s": "exportar",
+      "ref": "food-kit/cup-tea"
+    },
+    {
+      "w": "MÁGICA",
+      "s": "exportar",
+      "ref": "hy/magica",
+      "original": true
+    },
+    {
+      "w": "BÚSSOLA",
+      "s": "exportar",
+      "ref": "hy/bussola",
+      "original": true
+    },
+    {
+      "w": "VULCÃO",
+      "s": "exportar",
+      "ref": "hy/vulcao",
+      "original": true
+    },
+    {
+      "w": "PÊNALTI",
+      "s": "exportar",
+      "ref": "hy/penalti",
+      "original": true,
+      "nota": "Bola diante do gol"
+    },
+    {
+      "w": "MATEMÁTICA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "prototype-kit/number-3",
+      "nota": "Composição com números"
+    },
+    {
+      "w": "ECOLÓGICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:plant"
+    },
+    {
+      "w": "DINÂMICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/raio",
+      "original": true,
+      "nota": "Raio"
+    },
+    {
+      "w": "TUBARÃO",
+      "s": "exportar",
+      "ref": "hy/tubarao",
+      "original": true
+    },
+    {
+      "w": "FÁBRICA",
+      "s": "svg",
+      "ref": "factory"
+    },
+    {
+      "w": "MÉDICO",
+      "s": "exportar",
+      "ref": "hy/medico",
+      "original": true
+    },
+    {
+      "w": "PÚBLICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-characters/character-male-c",
+      "nota": "Composição com plateia"
+    },
+    {
+      "w": "MÚSICA",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "furniture-kit/speaker"
+    },
+    {
+      "w": "FÍSICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/microscopio",
+      "original": true,
+      "nota": "Microscópio"
+    },
+    {
+      "w": "ÂNCORA",
+      "s": "exportar",
+      "ref": "hy/ancora",
+      "original": true
+    },
+    {
+      "w": "TÔNICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:potion"
+    },
+    {
+      "w": "ÊXITO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:trophy"
+    },
+    {
+      "w": "ÂNGULO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "prototype-kit/shape-triangular-prism"
+    },
+    {
+      "w": "CÔNCAVO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "prototype-kit/shape-hollow-cylinder-half"
+    },
+    {
+      "w": "CIDADÃO",
+      "s": "aproximado",
+      "ref": "mini-characters/character-male-c"
+    },
+    {
+      "w": "ESTAÇÃO",
+      "s": "aproximado",
+      "ref": "svg:train",
+      "nota": "Locomotiva; coaster-kit/station não é reconhecível"
+    },
+    {
+      "w": "FUNÇÃO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/grafico",
+      "original": true,
+      "nota": "Gráfico de barras"
+    },
+    {
+      "w": "NAÇÃO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:flag"
+    },
+    {
+      "w": "PORÇÃO",
+      "s": "aproximado",
+      "ref": "food-kit/plate-dinner",
+      "nota": "Composição com alimentos no prato"
+    },
+    {
+      "w": "ESPÍRITO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "graveyard-kit_5.0/character-ghost"
+    },
+    {
+      "w": "CÂMERA",
+      "s": "aproximado",
+      "ref": "racing-kit/camera_exclusive",
+      "nota": "Conferir aparência antes de usar"
+    },
+    {
+      "w": "POLÍTICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "nature-kit/statue_column"
+    },
+    {
+      "w": "HISTÓRICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/pergaminho",
+      "original": true,
+      "nota": "Pergaminho"
+    },
+    {
+      "w": "TÉCNICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "survival-kit/tool-hammer"
+    },
+    {
+      "w": "CIENTÍFICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/telescopio",
+      "original": true,
+      "nota": "Telescópio (o mesmo de LONGE)"
+    },
+    {
+      "w": "ECONÔMICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "svg:coin"
+    },
+    {
+      "w": "FANTÁSTICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "platformer-kit/star"
+    },
+    {
+      "w": "ESPECÍFICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "mini-forest_1.0/target"
+    },
+    {
+      "w": "GEOGRÁFICO",
+      "s": "aproximado",
+      "abstrato": true,
+      "ref": "hy/mapa",
+      "original": true,
+      "nota": "Reutiliza o modelo de MAPA"
+    }
+  ]
+}

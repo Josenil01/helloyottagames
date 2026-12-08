@@ -16,15 +16,30 @@ const GRID_BY_BLOCK = [
     { cols: 11, rows: 10 },
 ];
 
+// Calibragem pedagogica por ano (trilha -> ano do Ensino Fundamental, anos
+// iniciais): trilhas 1-4 = 1º ano, 5-8 = 2º ano, 9-12 = 3º ano.
+// colors = cores do padrao (e da bandeja); toFill = pedacos que o aluno pinta.
+// A cobra mostra o padrao pintado duas vezes (colors * 2) antes dos pedacos
+// a completar. Trilhas sem entrada aqui seguem a progressao por blocos acima.
+const TRACK_CONFIG = [
+    { colors: 2, toFill: 2 }, // Trilha 1 — 1º ano
+    { colors: 3, toFill: 4 }, // Trilha 2 — 1º ano
+    { colors: 4, toFill: 6 }, // Trilha 3 — 1º ano
+    { colors: 5, toFill: 8 }, // Trilha 4 — 1º ano
+];
+
 function blockForTrack(idx) {
     return Math.min(PATTERN_LEN_BY_BLOCK.length - 1, Math.floor(idx / 3));
 }
 
 function patternLenForTrack(idx) {
+    if (TRACK_CONFIG[idx]) return TRACK_CONFIG[idx].colors;
     return PATTERN_LEN_BY_BLOCK[blockForTrack(idx)];
 }
 
 function snakeLenForTrack(idx) {
+    const cfg = TRACK_CONFIG[idx];
+    if (cfg) return cfg.colors * 2 + cfg.toFill;
     return SNAKE_LEN_BY_BLOCK[blockForTrack(idx)];
 }
 
@@ -57,6 +72,7 @@ function updateGlobalStats() {
 }
 
 function changeScreen(id) {
+    slitherToken++; // interrompe a comemoracao da cobra se o jogador sair da tela
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -183,6 +199,7 @@ function renderSnake() {
         if (cell.filled) {
             cls += ' filled';
             div.style.background = cell.color;
+            if (i === 0) addFace(div);
         } else if (i === activeIndex) {
             cls += ' active';
         } else {
@@ -191,6 +208,33 @@ function renderSnake() {
         div.className = cls;
         area.appendChild(div);
     });
+}
+
+/* ---------------------------------------------------------
+   Rosto da cobra (somente visual), na cabeca (indice 0):
+   olhos e lingua ficam no lado oposto ao corpo; as pupilas
+   olham na direcao da lingua. A lingua mexe e os olhos piscam
+   (animacoes no CSS).
+--------------------------------------------------------- */
+
+function addFace(div) {
+    const head = cellsState[0], neck = cellsState[1];
+    let front = 'down';
+    if (neck) {
+        if (neck.r < head.r) front = 'down';
+        else if (neck.r > head.r) front = 'up';
+        else if (neck.c < head.c) front = 'right';
+        else front = 'left';
+    }
+    const tongue = document.createElement('span');
+    tongue.className = 'snake-tongue to-' + front; // posicao/rotacao no CSS
+    tongue.appendChild(document.createElement('i'));
+    div.appendChild(tongue);
+
+    const eyes = document.createElement('span');
+    eyes.className = 'snake-eyes face-' + front; // desenho "olhando para cima", girado no CSS
+    eyes.appendChild(document.createElement('i'));
+    div.appendChild(eyes);
 }
 
 function renderTray() {
@@ -243,9 +287,9 @@ function onSwatchEnd(e) {
 
     if (drag.moved) {
         const cell = findActiveCellAtPoint(e.clientX, e.clientY);
-        if (cell) tryFillActive(drag.color);
+        if (cell) tryFillActive(drag.color, drag.sourceEl);
     } else {
-        tryFillActive(drag.color);
+        tryFillActive(drag.color, drag.sourceEl);
     }
 }
 
@@ -288,7 +332,7 @@ function findActiveCellAtPoint(x, y) {
 /* ---------------------------------------------------------
    Verificacao (por celula, na ordem)
 --------------------------------------------------------- */
-function tryFillActive(color) {
+function tryFillActive(color, swatchEl) {
     if (challengeComplete) return;
     const cell = cellsState[activeIndex];
 
@@ -301,13 +345,114 @@ function tryFillActive(color) {
             challengeComplete = true;
             HY.playWin();
             HY.score.correct();
-            setTimeout(advanceChallenge, 900);
+            // A cobra completa passeia pela area por 3 s antes do proximo desafio.
+            const token = slitherToken;
+            setTimeout(() => { if (token === slitherToken) slitherSnake(advanceChallenge); }, 350);
         }
     } else {
         HY.playLose();
         HY.score.wrong();
+        showWrongFeedback(color, swatchEl);
         shakeActiveCell();
     }
+}
+
+/* ---------------------------------------------------------
+   Feedback visual de erro: a casa ativa mostra a cor errada
+   com um X vermelho e treme, a cor escolhida treme em vermelho,
+   a area pisca em vermelho e o enunciado avisa por 1,5 s.
+--------------------------------------------------------- */
+const INSTRUCTION_TEXT = 'Continue pintando a cobra com o mesmo padrão!';
+const WRONG_TEXT = 'Ops! Essa cor não segue o padrão. Tente outra!';
+let wrongTimer = null;
+
+function showWrongFeedback(color, swatchEl) {
+    const cellEl = document.querySelector('.snake-cell.active');
+    const area = document.getElementById('snake-area');
+    const instruction = document.querySelector('#screen-game .instruction');
+    [cellEl, swatchEl, area].forEach(el => {
+        if (!el) return;
+        el.classList.remove('wrong-try', 'wrong-pick', 'wrong-flash');
+        void el.offsetWidth; // reinicia a animacao em erros seguidos
+    });
+    if (cellEl) {
+        cellEl.style.setProperty('--wrong-color', color);
+        cellEl.classList.add('wrong-try');
+    }
+    if (swatchEl) swatchEl.classList.add('wrong-pick');
+    if (area) area.classList.add('wrong-flash');
+    if (instruction) {
+        instruction.textContent = WRONG_TEXT;
+        instruction.classList.add('wrong-msg');
+    }
+    clearTimeout(wrongTimer);
+    wrongTimer = setTimeout(() => {
+        if (cellEl) cellEl.classList.remove('wrong-try');
+        if (swatchEl) swatchEl.classList.remove('wrong-pick');
+        if (area) area.classList.remove('wrong-flash');
+        if (instruction) {
+            instruction.textContent = INSTRUCTION_TEXT;
+            instruction.classList.remove('wrong-msg');
+        }
+    }, 1500);
+}
+
+/* ---------------------------------------------------------
+   Comemoracao: a cobra pronta anda pela area por 3 s, como no
+   classico jogo da cobrinha. A cabeca escolhe uma casa livre
+   vizinha (de preferencia seguindo reto) e o corpo segue; as
+   cores acompanham os pedacos. Se ficar sem saida, a cobra da
+   meia-volta (o rabo vira cabeca). Somente visual.
+--------------------------------------------------------- */
+const SLITHER_MS = 3000;
+const SLITHER_STEP_MS = 170;
+let slitherToken = 0;
+
+function slitherSnake(done) {
+    const token = slitherToken;
+    const area = document.getElementById('snake-area');
+    const ORTHO = [[0, 1], [0, -1], [1, 0], [-1, 0]];
+    const start = performance.now();
+    area.classList.add('slithering');
+
+    function nextHead() {
+        const head = cellsState[0], neck = cellsState[1];
+        const occupied = new Set(cellsState.slice(0, -1).map(c => c.r + '_' + c.c));
+        const free = ORTHO.map(([dr, dc]) => [head.r + dr, head.c + dc]).filter(([r, c]) =>
+            r >= 0 && r < gridRows && c >= 0 && c < gridCols && !occupied.has(r + '_' + c));
+        if (!free.length) return null;
+        if (neck) {
+            const fr = head.r + (head.r - neck.r), fc = head.c + (head.c - neck.c);
+            const straight = free.find(([r, c]) => r === fr && c === fc);
+            if (straight && Math.random() < 0.6) return straight;
+        }
+        return free[Math.floor(Math.random() * free.length)];
+    }
+
+    function step() {
+        if (token !== slitherToken) { area.classList.remove('slithering'); return; }
+        if (performance.now() - start >= SLITHER_MS) {
+            area.classList.remove('slithering');
+            done();
+            return;
+        }
+        let target = nextHead();
+        if (!target) {
+            cellsState.reverse(); // meia-volta: o rabo vira cabeca
+            target = nextHead();
+        }
+        if (target) {
+            for (let i = cellsState.length - 1; i > 0; i--) {
+                cellsState[i].r = cellsState[i - 1].r;
+                cellsState[i].c = cellsState[i - 1].c;
+            }
+            cellsState[0].r = target[0];
+            cellsState[0].c = target[1];
+            renderSnake();
+        }
+        setTimeout(step, SLITHER_STEP_MS);
+    }
+    step();
 }
 
 function shakeActiveCell() {
@@ -324,7 +469,8 @@ function advanceChallenge() {
         finishTrack();
     } else {
         challengeIdx++;
-        loadChallenge();
+        // fade-out/fade-in entre desafios (utils/elapsed.js)
+        HY.transition.next(loadChallenge);
     }
 }
 

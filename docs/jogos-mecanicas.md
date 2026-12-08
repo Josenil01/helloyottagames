@@ -100,13 +100,13 @@ O HTML carrega `riddles.js` e `sphinx.js` antes de `main.js`; o final de `main.j
 **Pasta:** `Defesa do Castelo Matematico/`
 **Stack:** Vanilla JS
 **Categoria de conteúdo:** Matemática — adição e subtração
-**Estrutura ativa:** 12 trilhas × 5 contas fixas
+**Estrutura ativa:** 12 trilhas × 5 desafios × 3 contas
 
 ### Mecânica e comportamento atuais
 
-Escolha do resultado entre alternativas, cronômetro e animação de disparo contra o grupo de lobos. Erros aumentam a escala do grupo. A soma predomina nas trilhas 1–4, subtração nas 5–8 e operações variam nas finais. Ainda não existem cinco lobos derrotados individualmente. Mantém dados próprios em `localStorage` (`math_castle_cannon_v3`) além de `HY.stars`.
+Escolha do resultado entre alternativas, cronômetro e animação de disparo. Cada desafio tem **3 contas** e **3 zumbis distintos** (`zombie-girl`, `zombie-redhead`, `zombie-cap`; substituíram os lobos para não sugerir maus-tratos a cães): cada conta certa faz o canhão (`defense-cannon`) acertar o próximo zumbi; o desafio é vencido quando os 3 caem. A cada zumbi derrotado, os restantes se aproximam do castelo **50% mais rápido** (acumulativo: 1×, 1,5×, 2,25×; `SPEEDUP_PER_ZOMBIE`). A primeira conta do desafio vem de `LEVELS`; as outras duas são geradas por `buildChallengeCalcs` na mesma faixa da trilha (operações e tamanho dos números dos 5 itens da trilha). O cronômetro vale para as 3 contas e pausa durante o disparo; a velocidade geral (`BASE_SPEED = 1.5`) é 50% maior que a do primeiro ajuste, então o desafio dura cerca de 60 s sem acertos (era ~90 s), antes das acelerações por zumbi. A barra de etapas conta desafios (5), não contas: `HY.progress.show` só avança ao derrubar o 3º zumbi. Os ids internos `#wolf-pack`/`.wolf` foram mantidos. Erros aumentam a escala do grupo. A soma predomina nas trilhas 1–4, subtração nas 5–8 e operações variam nas finais. Mantém dados próprios em `localStorage` (`math_castle_cannon_v3`) além de `HY.stars`.
 
-**Fontes locais:** `main.js` (`LEVELS`, `checkAnswer`, `animateCannonShot`).
+**Fontes locais:** `main.js` (`LEVELS`, `CALCS_PER_CHALLENGE`, `buildChallengeCalcs`, `checkAnswer`, `animateCannonShot`).
 
 ---
 
@@ -911,7 +911,7 @@ const CHALLENGE_TYPES = ['drag', 'drag', 'drag', 'type', 'type'];
 
 ### Descrição
 
-Um caminho em forma de cobra é traçado num grid, com um padrão de cores cíclico (3 a 6 cores conforme a trilha) que se repete ao longo das células. Uma parte da cobra já vem pintada; o jogador arrasta cores de uma bandeja para a célula ativa seguinte, na ordem, até completar o padrão.
+Um caminho em forma de cobra é traçado num grid, com um padrão de cores cíclico (2 a 6 cores conforme a trilha) que se repete ao longo das células. Uma parte da cobra já vem pintada; o jogador arrasta cores de uma bandeja para a célula ativa seguinte, na ordem, até completar o padrão.
 
 ### Mecânicas
 
@@ -948,7 +948,27 @@ function walk(r, c) {
 }
 ```
 
-#### Progressão de Padrão, Comprimento e Grid por Bloco de Trilhas
+#### Calibragem por ano (trilhas 1–4 = 1º ano)
+
+Trilhas 1–4 = 1º ano, 5–8 = 2º ano, 9–12 = 3º ano (definição da equipe pedagógica para todos os jogos). As trilhas com entrada em `TRACK_CONFIG` usam o número de cores (`colors`) e de pedaços a pintar (`toFill`) definidos pelo pedagógico. A cobra tem `colors * 2` células já pintadas (o padrão duas vezes) seguidas de `toFill` células a pintar. As demais trilhas seguem a progressão por blocos abaixo até serem calibradas.
+
+```js
+const TRACK_CONFIG = [
+    { colors: 2, toFill: 2 }, // Trilha 1 — 1º ano
+    { colors: 3, toFill: 4 }, // Trilha 2 — 1º ano
+    { colors: 4, toFill: 6 }, // Trilha 3 — 1º ano
+    { colors: 5, toFill: 8 }, // Trilha 4 — 1º ano
+];
+```
+
+#### Feedback de erro e comemoração
+
+- **Erro** (`showWrongFeedback`): a casa ativa mostra a cor escolhida com um ✖ vermelho e treme, a bolinha de cor escolhida treme com borda vermelha, a área da cobra pisca em vermelho e o enunciado troca para "Ops! Essa cor não segue o padrão. Tente outra!" por 1,5 s. Antes, o tremor da casa (`.shake-anim`) era anulado pela animação de pulso da areia (`.beach .snake-cell.active`, mais específica) e quase não aparecia.
+- **Acerto final** (`slitherSnake`): ao completar a cobra, ela passeia pela área por 3 s (`SLITHER_MS`), um passo a cada 170 ms (`SLITHER_STEP_MS`), como no clássico jogo da cobrinha — a cabeça vai para uma casa vizinha livre (60% de chance de seguir reto), o corpo segue e as cores acompanham os pedaços; sem saída, dá meia-volta. Depois disso vem o próximo desafio. É só visual: a pontuação é registrada antes, e sair da tela interrompe a animação (`slitherToken`).
+
+#### Progressão de Padrão, Comprimento e Grid por Bloco de Trilhas (trilhas ainda não calibradas)
+
+O grid continua vindo do bloco da trilha (trilhas 1–3: 8×7; trilhas 4–6: 9×8; trilhas 7–9: 10×9; trilhas 10–12: 11×10; invertido em telas estreitas).
 
 ```js
 const PATTERN_LEN_BY_BLOCK = [3, 4, 5, 6];

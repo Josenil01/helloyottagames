@@ -52,6 +52,16 @@
       "pack": "kenney_cube-pets_1.0",
       "model": "animal-caterpillar"
     },
+    "defense-cannon": {
+      "camera": [
+        -8,
+        1.5,
+        0.6
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "cannon"
+    },
     "chick": {
       "camera": [
         0,
@@ -1232,6 +1242,26 @@
       "pack": "kenney_prototype-kit",
       "model": "shape-cylinder"
     },
+    "pirate-tower-complete-small": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "tower-complete-small"
+    },
+    "pirate-rocks-sand-a": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "rocks-sand-a"
+    },
     "pirate-barrel": {
       "camera": [
         0,
@@ -1242,7 +1272,7 @@
       "pack": "kenney_pirate-kit",
       "model": "barrel"
     },
-    "pirate-ship-pirate-large": {
+    "pirate-crate": {
       "camera": [
         0,
         2,
@@ -1250,7 +1280,17 @@
       ],
       "front": "+Z",
       "pack": "kenney_pirate-kit",
-      "model": "ship-pirate-large"
+      "model": "crate"
+    },
+    "pirate-ship-pirate-small": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "ship-pirate-small"
     },
     "pirate-palm-bend": {
       "camera": [
@@ -1261,6 +1301,76 @@
       "front": "+Z",
       "pack": "kenney_pirate-kit",
       "model": "palm-bend"
+    },
+    "pirate-patch-grass": {
+      "camera": [
+        0,
+        5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "patch-grass"
+    },
+    "pirate-cannon": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "cannon"
+    },
+    "pirate-chest": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "chest"
+    },
+    "pirate-flag-pirate": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "flag-pirate"
+    },
+    "pirate-boat-row-small": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "boat-row-small"
+    },
+    "pirate-ship-pirate-medium": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "ship-pirate-medium"
+    },
+    "pirate-ship-pirate-large": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "ship-pirate-large"
     },
     "pirate-palm-straight": {
       "camera": [
@@ -1282,56 +1392,6 @@
       "pack": "kenney_pirate-kit",
       "model": "cannon-ball"
     },
-    "pirate-patch-sand": {
-      "camera": [
-        0,
-        5,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "patch-sand"
-    },
-    "pirate-crate": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "crate"
-    },
-    "pirate-tower-complete-small": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "tower-complete-small"
-    },
-    "pirate-cannon": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "cannon"
-    },
-    "pirate-flag-pirate": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "flag-pirate"
-    },
     "pirate-patch-sand-foliage": {
       "camera": [
         0,
@@ -1342,27 +1402,7 @@
       "pack": "kenney_pirate-kit",
       "model": "patch-sand-foliage"
     },
-    "pirate-ship-pirate-medium": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "ship-pirate-medium"
-    },
-    "pirate-chest": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "chest"
-    },
-    "pirate-patch-grass": {
+    "pirate-patch-sand": {
       "camera": [
         0,
         5,
@@ -1370,37 +1410,7 @@
       ],
       "front": "+Z",
       "pack": "kenney_pirate-kit",
-      "model": "patch-grass"
-    },
-    "pirate-rocks-sand-a": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "rocks-sand-a"
-    },
-    "pirate-boat-row-small": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "boat-row-small"
-    },
-    "pirate-ship-pirate-small": {
-      "camera": [
-        0,
-        2,
-        8
-      ],
-      "front": "+Z",
-      "pack": "kenney_pirate-kit",
-      "model": "ship-pirate-small"
+      "model": "patch-sand"
     },
     "sphinx": {
       "camera": [
@@ -1431,6 +1441,106 @@
       "front": "+Z",
       "pack": "Hello Yotta · Blockie",
       "model": "esfinge-blockie-redemoinho"
+    },
+    "snake": {
+      "camera": [
+        2,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "cobra"
+    },
+    "beach-palm": {
+      "camera": [
+        0,
+        0.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "coqueiro"
+    },
+    "beach-coconut": {
+      "camera": [
+        0,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "coco"
+    },
+    "beach-shell": {
+      "camera": [
+        0,
+        1.2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "concha"
+    },
+    "wolf-grey": {
+      "camera": [
+        5,
+        2.5,
+        6
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-cinza"
+    },
+    "wolf-brown": {
+      "camera": [
+        5,
+        2.5,
+        6
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-marrom"
+    },
+    "wolf-white": {
+      "camera": [
+        5,
+        2.5,
+        6
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-branco"
+    },
+    "zombie-girl": {
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-female-d-blockie"
+    },
+    "zombie-redhead": {
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-male-a-blockie"
+    },
+    "zombie-cap": {
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-male-c-blockie"
     }
   }
 }

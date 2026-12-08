@@ -66,7 +66,7 @@ window.SphinxApp = function SphinxApp() {
   }
   function next() {
     if (mood !== 'happy') return;
-    if (step < 4) prepare(track, step + 1);
+    if (step < 4) HY.transition.next(() => prepare(track, step + 1)); // fade-out/fade-in entre desafios
     else leave('complete');
   }
   function Sphinx({ happy = false, sucking = false }) {
@@ -109,7 +109,7 @@ window.SphinxApp = function SphinxApp() {
   if (screen === 'map') return <main className="sphinx-app"><button className="sphinx-back" onClick={() => leave('cover')}>← Início</button><h1>Trilhas do deserto</h1><p>Cada trilha guarda cinco enigmas.</p><div id="sphinx-map"/></main>;
   if (screen === 'complete') return <main className="sphinx-app sphinx-complete"><div className="sphinx-cover-art"><Sphinx happy/></div><h1>Sabedoria conquistada!</h1><p>Você decifrou os cinco enigmas da trilha {track + 1}.</p><p className="sphinx-stars">{'⭐'.repeat(HY.stars.getStars(track))}</p><div className="sphinx-actions"><button className="sphinx-back" onClick={() => leave('map')}>Ver trilhas</button>{track < 11 && <button className="sphinx-primary" onClick={() => startTrack(track + 1)}>PRÓXIMA TRILHA →</button>}</div></main>;
   return <main className="sphinx-app sphinx-playing">
-    <header><button className="sphinx-back" onClick={() => leave('map')}>← Trilhas</button><span>Trilha {track + 1} · Enigma {step + 1}/5</span></header>
+    <header><button aria-label="Voltar" title="Voltar" className="hy-back-btn" onClick={() => leave('map')}>← Trilhas</button><span>Trilha {track + 1} · Enigma {step + 1}/5</span></header>
     <div ref={scene} className={`sphinx-scene ${mood}`}>
       <div className="sphinx-sun"/><div className="sphinx-pyramid pyramid-one"/><div className="sphinx-pyramid pyramid-two"/>
       <div ref={person} className="sphinx-person" role="img" aria-label={`Aventureiro ${characterIndex + 1} à esquerda`}>

@@ -1,0 +1,22 @@
+{
+  "name": "telescopio",
+  "pack": "Hello Yotta · Palavras Blockie",
+  "status": "ready",
+  "style": "Blockie, cubic volumes, single-segment chamfers, flat faces, matte pastel palette",
+  "author": "Hello Yotta / authored locally with Blender (scripts/build-word-blockie.py)",
+  "statistics": {
+    "vertices": 240,
+    "triangles": 440,
+    "dimensions": [
+      1.585,
+      0.885,
+      2.038
+    ]
+  },
+  "front": "Blender -Y / 3DSVG +Z",
+  "formats": [
+    "fbx",
+    "glb",
+    "obj"
+  ]
+}

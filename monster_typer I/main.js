@@ -200,7 +200,7 @@ window.addEventListener('keydown', (e) => {
 function nextPhase() {
     activePhaseIdx++;
     if (activePhaseIdx < 5) {
-        initPhase();
+        HY.transition.next(initPhase); // fade-out/fade-in entre desafios
     } else {
         stopTimer();
         HY.stars.trackComplete(activeTrackIdx);

@@ -201,7 +201,7 @@ const TYPES = {
 
                 setTimeout(() => {
                     if(challengeInTrack < 4) {
-                        nextChallenge();
+                        HY.transition.next(nextChallenge); // fade-out/fade-in entre desafios
                     } else {
                         const modal = document.getElementById('result-modal');
                         HY.elapsed.stopTrail(); modal.style.display = 'flex';

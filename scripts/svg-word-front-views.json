@@ -1,0 +1,1426 @@
+{
+  "version": 1,
+  "description": "Frentes dos modelos do banco de palavras (utils/words.js), conferidas em pranchas de quatro direções (scripts/review-word-svg-fronts.cjs). A câmera mostra a face frontal; objetos planos recebem elevação. Separado de svg-front-views.json, que pertence ao lote dos 40 cards.",
+  "views": {
+    "table": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "table"
+    },
+    "sock-red": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_holiday-kit",
+      "model": "sock-red"
+    },
+    "television-modern": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "televisionModern"
+    },
+    "wheel": {
+      "camera": [
+        8,
+        2,
+        2
+      ],
+      "front": "+X",
+      "pack": "kenney_fantasy-town-kit_2.0",
+      "model": "wheel"
+    },
+    "can": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_food-kit",
+      "model": "can"
+    },
+    "glass": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_food-kit",
+      "model": "glass"
+    },
+    "bench": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "bench"
+    },
+    "ship-ocean-liner": {
+      "camera": [
+        8,
+        2,
+        3
+      ],
+      "front": "+X",
+      "pack": "kenney_watercraft-pack",
+      "model": "ship-ocean-liner"
+    },
+    "cabin-window-a": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_holiday-kit",
+      "model": "cabin-window-a"
+    },
+    "kitchen-fridge": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "kitchenFridge"
+    },
+    "lily-large": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "lily_large"
+    },
+    "campfire-logs": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "campfire_logs"
+    },
+    "salad": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_food-kit",
+      "model": "salad"
+    },
+    "advocado-half": {
+      "camera": [
+        8,
+        2,
+        2
+      ],
+      "front": "+X",
+      "pack": "kenney_food-kit",
+      "model": "advocado-half"
+    },
+    "crop-carrot": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "crop_carrot"
+    },
+    "windmill": {
+      "camera": [
+        -8,
+        2,
+        2
+      ],
+      "front": "-X",
+      "pack": "kenney_city-kit-industrial_2.0",
+      "model": "windmill"
+    },
+    "flower-red-a": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "flower_redA"
+    },
+    "race": {
+      "camera": [
+        8,
+        3,
+        4
+      ],
+      "front": "+X",
+      "pack": "kenney_car-kit",
+      "model": "race"
+    },
+    "flower-purple-a": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "flower_purpleA"
+    },
+    "snowman": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_holiday-kit",
+      "model": "snowman"
+    },
+    "statue-column-damaged": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "statue_columnDamaged"
+    },
+    "character-male-a": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "character-male-a"
+    },
+    "character-female-a": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "character-female-a"
+    },
+    "rocket": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_space-kit",
+      "model": "rocket_baseA"
+    },
+    "heart": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_platformer-kit",
+      "model": "heart"
+    },
+    "present-a-cube": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_holiday-kit",
+      "model": "present-a-cube"
+    },
+    "candle": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_graveyard-kit_5.0",
+      "model": "candle"
+    },
+    "radio": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "radio"
+    },
+    "cake-birthday": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_food-kit",
+      "model": "cake-birthday"
+    },
+    "tent-detailed-closed": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "tent_detailedClosed"
+    },
+    "spring": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_platformer-kit",
+      "model": "spring"
+    },
+    "aid-glasses": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "aid-glasses"
+    },
+    "tool-hammer": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_survival-kit",
+      "model": "tool-hammer"
+    },
+    "arcade-machine": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-arcade",
+      "model": "arcade-machine"
+    },
+    "star": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_platformer-kit",
+      "model": "star"
+    },
+    "character-male-b": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "character-male-b"
+    },
+    "aid-cane": {
+      "camera": [
+        8,
+        1,
+        1
+      ],
+      "front": "+X",
+      "pack": "kenney_mini-characters",
+      "model": "aid-cane"
+    },
+    "cardboard-box-open": {
+      "camera": [
+        8,
+        4,
+        3
+      ],
+      "front": "+X",
+      "pack": "kenney_furniture-kit",
+      "model": "cardboardBoxOpen"
+    },
+    "ladder": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_platformer-kit",
+      "model": "ladder"
+    },
+    "animal-bison": {
+      "camera": [
+        -8,
+        2,
+        3
+      ],
+      "front": "-X",
+      "pack": "kenney_prototype-kit",
+      "model": "animal-bison"
+    },
+    "character-soldier": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-arena",
+      "model": "character-soldier"
+    },
+    "character-female-b": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "character-female-b"
+    },
+    "kitchen-stove": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "kitchenStove"
+    },
+    "hole": {
+      "camera": [
+        0,
+        5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_pirate-kit",
+      "model": "hole"
+    },
+    "character-female-c": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "character-female-c"
+    },
+    "number-3": {
+      "camera": [
+        -8,
+        1,
+        1
+      ],
+      "front": "-X",
+      "pack": "kenney_prototype-kit",
+      "model": "number-3"
+    },
+    "cup-tea": {
+      "camera": [
+        8,
+        3,
+        3
+      ],
+      "front": "+X",
+      "pack": "kenney_food-kit",
+      "model": "cup-tea"
+    },
+    "character-male-c": {
+      "camera": [
+        0,
+        1.6,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-characters",
+      "model": "character-male-c"
+    },
+    "speaker": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_furniture-kit",
+      "model": "speaker"
+    },
+    "shape-triangular-prism": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_prototype-kit",
+      "model": "shape-triangular-prism"
+    },
+    "shape-hollow-cylinder-half": {
+      "camera": [
+        -8,
+        3,
+        3
+      ],
+      "front": "-X",
+      "pack": "kenney_prototype-kit",
+      "model": "shape-hollow-cylinder-half"
+    },
+    "plate-dinner": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_food-kit",
+      "model": "plate-dinner"
+    },
+    "character-ghost": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_graveyard-kit_5.0",
+      "model": "character-ghost"
+    },
+    "camera-exclusive": {
+      "camera": [
+        8,
+        2,
+        3
+      ],
+      "front": "+X",
+      "pack": "kenney_racing-kit",
+      "model": "camera_exclusive"
+    },
+    "statue-column": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_nature-kit",
+      "model": "statue_column"
+    },
+    "target": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "kenney_mini-forest_1.0",
+      "model": "target"
+    },
+    "cooking-knife": {
+      "camera": [
+        2,
+        6,
+        5
+      ],
+      "front": "+Z",
+      "pack": "kenney_food-kit",
+      "model": "cooking-knife"
+    },
+    "path-stones-messy": {
+      "camera": [
+        2,
+        6,
+        5
+      ],
+      "front": "+Z",
+      "pack": "kenney_city-kit-suburban_20",
+      "model": "path-stones-messy"
+    },
+    "pato": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pato"
+    },
+    "rato": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rato"
+    },
+    "sapo": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "sapo"
+    },
+    "foca": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "foca"
+    },
+    "zebra": {
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "zebra"
+    },
+    "borboleta": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "borboleta"
+    },
+    "tartaruga": {
+      "camera": [
+        4,
+        3,
+        7
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "tartaruga"
+    },
+    "lagarto": {
+      "camera": [
+        4,
+        5,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "lagarto"
+    },
+    "bola": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "bola"
+    },
+    "dado": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "dado"
+    },
+    "bota": {
+      "camera": [
+        8,
+        2,
+        3
+      ],
+      "front": "+X",
+      "pack": "hello-yotta-palavras",
+      "model": "bota"
+    },
+    "mala": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "mala"
+    },
+    "sapato": {
+      "camera": [
+        8,
+        3,
+        3
+      ],
+      "front": "+X",
+      "pack": "hello-yotta-palavras",
+      "model": "sapato"
+    },
+    "caneta": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "caneta"
+    },
+    "caderno": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "caderno"
+    },
+    "telefone": {
+      "camera": [
+        1,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "telefone"
+    },
+    "bicicleta": {
+      "camera": [
+        1,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "bicicleta"
+    },
+    "pipoca": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pipoca"
+    },
+    "lua": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "lua"
+    },
+    "terra": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "terra"
+    },
+    "escola": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "escola"
+    },
+    "rosto-feliz": {
+      "camera": [
+        1.5,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rosto-feliz"
+    },
+    "rosto-triste": {
+      "camera": [
+        1.5,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rosto-triste"
+    },
+    "rosto-medo": {
+      "camera": [
+        1.5,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rosto-medo"
+    },
+    "rosto-choro": {
+      "camera": [
+        1.5,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rosto-choro"
+    },
+    "rosto-cansado": {
+      "camera": [
+        1.5,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rosto-cansado"
+    },
+    "rosto-silencio": {
+      "camera": [
+        1.5,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "rosto-silencio"
+    },
+    "haltere": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "haltere"
+    },
+    "falar": {
+      "camera": [
+        1,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "falar"
+    },
+    "pombo": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pombo"
+    },
+    "cola": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "cola"
+    },
+    "dedo": {
+      "camera": [
+        1,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "dedo"
+    },
+    "galinha": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "galinha"
+    },
+    "luva": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "luva"
+    },
+    "chuva": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "chuva"
+    },
+    "dente": {
+      "camera": [
+        1,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "dente"
+    },
+    "boneca": {
+      "camera": [
+        0,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "boneca"
+    },
+    "oceano": {
+      "camera": [
+        2,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "oceano"
+    },
+    "preguica": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "preguica"
+    },
+    "aviao": {
+      "camera": [
+        5,
+        3,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "aviao"
+    },
+    "conversa": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "conversa"
+    },
+    "lembrar": {
+      "camera": [
+        1,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "lembrar"
+    },
+    "pino": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pino"
+    },
+    "telescopio": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "telescopio"
+    },
+    "certo": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "certo"
+    },
+    "lobo": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "lobo"
+    },
+    "ovelha": {
+      "camera": [
+        3,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "ovelha"
+    },
+    "mapa": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "mapa"
+    },
+    "formiga": {
+      "camera": [
+        5,
+        3,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "formiga"
+    },
+    "baleia": {
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "baleia"
+    },
+    "cobra": {
+      "camera": [
+        2,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "cobra"
+    },
+    "artista": {
+      "camera": [
+        1,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "artista"
+    },
+    "planeta": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "planeta"
+    },
+    "mosquito": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "mosquito"
+    },
+    "sol-nascente": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "sol-nascente"
+    },
+    "por-do-sol": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "por-do-sol"
+    },
+    "relogio": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "relogio"
+    },
+    "pua": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pua"
+    },
+    "mao": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "mao"
+    },
+    "pata": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pata"
+    },
+    "barraco": {
+      "camera": [
+        3,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "barraco"
+    },
+    "pente": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pente"
+    },
+    "seta": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "seta"
+    },
+    "canela": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "canela"
+    },
+    "agua": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "agua"
+    },
+    "lapis": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "lapis"
+    },
+    "onibus": {
+      "camera": [
+        5,
+        3,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "onibus"
+    },
+    "bebe": {
+      "camera": [
+        1,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "bebe"
+    },
+    "robo": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "robo"
+    },
+    "tenis": {
+      "camera": [
+        8,
+        3,
+        3
+      ],
+      "front": "+X",
+      "pack": "hello-yotta-palavras",
+      "model": "tenis"
+    },
+    "pe": {
+      "camera": [
+        2,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pe"
+    },
+    "pessego": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pessego"
+    },
+    "oca": {
+      "camera": [
+        0,
+        3,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "oca"
+    },
+    "magica": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "magica"
+    },
+    "bussola": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "bussola"
+    },
+    "vulcao": {
+      "camera": [
+        0,
+        2,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "vulcao"
+    },
+    "penalti": {
+      "camera": [
+        0,
+        4,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "penalti"
+    },
+    "raio": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "raio"
+    },
+    "tubarao": {
+      "camera": [
+        6,
+        2,
+        5
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "tubarao"
+    },
+    "medico": {
+      "camera": [
+        1,
+        1.5,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "medico"
+    },
+    "microscopio": {
+      "camera": [
+        5,
+        2,
+        6
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "microscopio"
+    },
+    "ancora": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "ancora"
+    },
+    "grafico": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "grafico"
+    },
+    "pergaminho": {
+      "camera": [
+        0,
+        1,
+        8
+      ],
+      "front": "+Z",
+      "pack": "hello-yotta-palavras",
+      "model": "pergaminho"
+    }
+  }
+}

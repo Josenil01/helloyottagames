@@ -76,7 +76,7 @@
         /* ---- Tela de jogo ---- */
         /* O grafo deve ocupar a maior parte da tela: layout em coluna onde
            o grafo cresce (flex:1) e a barra de controles fica fixa embaixo. */
-        #screen-game { justify-content: flex-start; padding-top: clamp(40px, 5vh, 56px); overflow-y: auto; }
+        #screen-game { justify-content: flex-start; padding-top: clamp(56px, 8vh, 68px); overflow-y: auto; } /* abaixo do painel #hy-hud e do botao voltar */
         .game-back-btn {
             position: absolute; top: 16px; left: 16px; z-index: 40;
             background: #fff; border: 2px solid #0a40b5; color: #0a40b5;
@@ -256,7 +256,7 @@
 
         <!-- TELA DE JOGO -->
         <div id="screen-game" class="screen">
-            <button aria-label="Voltar" title="Voltar" class="game-back-btn" onclick="changeScreen('tracks')">←</button>
+            <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
             <div class="game-content">
                 <div class="instruction" id="instruction"></div>

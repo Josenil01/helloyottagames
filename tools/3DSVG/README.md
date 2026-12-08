@@ -24,6 +24,10 @@ As malhas são convertidas com Blender em segundo plano, com scripts automático
 
 Personagens com esqueleto, como os humanoides de Mini Characters, são convertidos sem as malhas auxiliares de controle dos ossos. A esfera oculta criada pelo importador glTF não faz parte do personagem e é excluída do preview e do SVG. Uma esfera que pertença ao modelo continua sendo exibida. O cache também considera a versão do conversor: basta reabrir o personagem após uma correção.
 
+### Coleção do banco de palavras
+
+Os pacotes **Hello Yotta · Palavras exatas** e **Hello Yotta · Palavras aproximadas** reúnem as palavras de `utils/words.js` que já têm SVG 3D: um item por palavra, com o SVG exportado como miniatura. Ao abrir, a vista inicial é a frente revisada usada na exportação. Os itens apontam para os mesmos modelos de origem, sem cópias; o foguete de COMEÇAR usa a montagem em `.cache/word-svg/`. A busca aceita a palavra, o nome do asset (por exemplo `table`) e `abstrata`. A coleção é lida de `assets/image/SVG/words/manifest.json` por `word_collection.py`; depois de rodar `scripts/export-word-svg.cjs`, clique em atualizar. Ver `docs/biblioteca-visual.md`.
+
 ## Escolher ângulos e criar SVGs
 
 Arraste para girar, use a roda ou pinça para zoom, ou use as vistas Frente, Direita, Costas, Esquerda, Topo, Base e Três quartos. Use as setas e +/− com o canvas em foco. Clique em **Baixar SVG** para exportar uma vista fixa, transparente e recortada ao redor da geometria. O modo malha exporta linhas; o modo normal exporta faces coloridas.
@@ -39,6 +43,7 @@ O preview aceita modelos de até 150 mil triângulos; acima disso, pede simplifi
 | `index.html`, `studio.css`, `studio.js` | Interface da biblioteca e do estúdio |
 | `server.py` | Catálogo, importação local e cache |
 | `repository.py` | Identidade por pasta e agrupamento dos formatos |
+| `word_collection.py` | Coleção virtual do banco de palavras (SVGs de `assets/image/SVG/words/`) |
 | `organize_kenney.py` | Adaptação verificável dos pacotes Kenney, preservando originais |
 | `convert_model.py` | Conversão de geometria e cores usando Blender |
 | `import_ascii_fbx.py` | Leitura de malhas estáticas, materiais e UV de FBX ASCII 7.x legado |

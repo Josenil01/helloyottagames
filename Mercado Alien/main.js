@@ -248,7 +248,7 @@
         function nextPhase() {
             activePhaseIdx++;
             if (activePhaseIdx < levels[activeLevelIdx].count) {
-                generateProblem();
+                HY.transition.next(generateProblem); // fade-out/fade-in entre desafios
             } else {
                 // Inicia a animação de transição imediatamente após completar o nível
                 startTransition();

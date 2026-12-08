@@ -64,6 +64,138 @@
         8
       ]
     },
+    "snake": {
+      "file": "objects/snake.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "cobra",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/cobra/GLB format/cobra.glb",
+      "assembly": null,
+      "camera": [
+        2,
+        3,
+        8
+      ]
+    },
+    "beach-palm": {
+      "file": "objects/beach-palm.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "coqueiro",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/coqueiro/GLB format/coqueiro.glb",
+      "assembly": null,
+      "camera": [
+        0,
+        0.5,
+        8
+      ]
+    },
+    "beach-coconut": {
+      "file": "objects/beach-coconut.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "coco",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/coco/GLB format/coco.glb",
+      "assembly": null,
+      "camera": [
+        0,
+        1.5,
+        8
+      ]
+    },
+    "beach-shell": {
+      "file": "objects/beach-shell.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "concha",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/concha/GLB format/concha.glb",
+      "assembly": null,
+      "camera": [
+        0,
+        1.2,
+        8
+      ]
+    },
+    "defense-cannon": {
+      "file": "objects/defense-cannon.webp",
+      "pack": "kenney_pirate-kit",
+      "model": "cannon",
+      "source": "tools/3DSVG/Repository/Kenney/kenney_pirate-kit/cannon/GLB format/cannon.glb",
+      "assembly": null,
+      "camera": [
+        -8,
+        1.5,
+        0.6
+      ]
+    },
+    "wolf-grey": {
+      "file": "objects/wolf-grey.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-cinza",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/lobo-cinza/GLB format/lobo-cinza.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2.5,
+        6
+      ]
+    },
+    "wolf-brown": {
+      "file": "objects/wolf-brown.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-marrom",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/lobo-marrom/GLB format/lobo-marrom.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2.5,
+        6
+      ]
+    },
+    "wolf-white": {
+      "file": "objects/wolf-white.webp",
+      "pack": "Hello Yotta · Palavras Blockie",
+      "model": "lobo-branco",
+      "source": "tools/3DSVG/Repository/HelloYotta/palavras/lobo-branco/GLB format/lobo-branco.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2.5,
+        6
+      ]
+    },
+    "zombie-girl": {
+      "file": "objects/zombie-girl.webp",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-female-d-blockie",
+      "source": "tools/3DSVG/Repository/HelloYotta/zombie-female-d-blockie/GLB format/zombie-female-d-blockie.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2,
+        6
+      ]
+    },
+    "zombie-redhead": {
+      "file": "objects/zombie-redhead.webp",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-male-a-blockie",
+      "source": "tools/3DSVG/Repository/HelloYotta/zombie-male-a-blockie/GLB format/zombie-male-a-blockie.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2,
+        6
+      ]
+    },
+    "zombie-cap": {
+      "file": "objects/zombie-cap.webp",
+      "pack": "Hello Yotta · Blockie",
+      "model": "zombie-male-c-blockie",
+      "source": "tools/3DSVG/Repository/HelloYotta/zombie-male-c-blockie/GLB format/zombie-male-c-blockie.glb",
+      "assembly": null,
+      "camera": [
+        5,
+        2,
+        6
+      ]
+    },
     "chick": {
       "file": "objects/chick.webp",
       "pack": "kenney_cube-pets_1.0",
@@ -1993,7 +2125,7 @@
       "title": "Complete a Cobra",
       "hero": "games/complete-a-cobra.webp",
       "objects": [
-        "caterpillar",
+        "snake",
         "tree"
       ],
       "accent": "#68af7c",

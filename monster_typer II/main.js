@@ -105,7 +105,7 @@ function updateTimerUI() {
 function handleTimeOut() {
     clearInterval(timerInterval);
     monsterSvg.classList.add('shake-ui');
-    setTimeout(nextWord, 500);
+    setTimeout(() => HY.transition.next(nextWord), 500); // fade-out/fade-in entre desafios
 }
 
 window.addEventListener('keydown', (e) => {
@@ -138,7 +138,7 @@ function wordComplete() {
     clearInterval(timerInterval);
     wordInTrack++;
     if (wordInTrack < 5) {
-        setTimeout(nextWord, 300);
+        setTimeout(() => HY.transition.next(nextWord), 300); // fade-out/fade-in entre desafios
     } else {
         showTrackComplete();
     }
