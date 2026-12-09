@@ -20,6 +20,11 @@ window.HY = window.HY || {};
       '@media (max-width:420px){:root{--hy-bar-top:8px;--hy-bar-h:20px;--hy-row-top:44px;--hy-band:94px}}',
       '@media (max-height:520px){:root{--hy-bar-top:6px;--hy-bar-h:16px;--hy-row-top:32px;--hy-band:80px}}',
       '.hy-play-root{padding-top:var(--hy-root-pad,0px)!important;box-sizing:border-box!important}',
+      // Instrucoes do gameplay sempre em letras maiusculas (padrao em todos os jogos): marcar o elemento com .hy-instruction.
+      '.hy-instruction{text-transform:uppercase!important}',
+      // Painel de pontos/tempo: igual a barra de etapas, so aparece na tela do desafio (html.hy-playing,
+      // marcada enquanto o botao .hy-back-btn do gameplay esta visivel). Capa, trilhas e resultado: nunca.
+      'html:not(.hy-playing) #hy-hud,html:not(.hy-playing) #hy-score-badge,html:not(.hy-playing) #hy-elapsed-badge{display:none!important}',
       // Transicao entre desafios (HY.transition): o conteudo da tela de jogo some e reaparece suave.
       // Alvo: elementos [data-hy-fade] da raiz, se o jogo marcar; senao todo o conteudo da raiz,
       // exceto o botao voltar (fixo) e os blocos que o contem.
@@ -35,25 +40,51 @@ window.HY = window.HY || {};
       // desce com o padding da faixa): no gameplay, os ancestrais do botao nao criam esse contexto.
       'html.hy-playing *:has(> .hy-back-btn),html.hy-playing *:has(.hy-back-btn){transform:none!important;filter:none!important;',
       'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important}',
-      '.hy-back-btn{position:fixed!important;top:var(--hy-row-top,50px)!important;left:16px!important;right:auto!important;bottom:auto!important;z-index:10000!important;',
-      'display:inline-flex!important;align-items:center;justify-content:center;width:78px!important;height:44px!important;',
-      'min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0!important;',
+      '.hy-back-btn,.hy-back-link{position:fixed!important;top:calc(var(--hy-row-top,50px) + 3px)!important;left:16px!important;right:auto!important;bottom:auto!important;z-index:10000!important;',
+      'display:inline-flex!important;align-items:center;justify-content:center;gap:5px;width:auto!important;height:38px!important;',
+      'min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0 13px 0 10px!important;box-sizing:border-box!important;',
       'border-radius:999px!important;background:#fff!important;border:3px solid #ff3041!important;',
       'box-shadow:0 4px 0 rgba(0,0,0,.18)!important;font-size:0!important;line-height:0!important;color:transparent!important;',
       'text-decoration:none!important;cursor:pointer;opacity:1!important;transition:transform .12s,box-shadow .12s}',
-      '.hy-back-btn::before{content:"";display:block;width:40px;height:28px;background:#ff3041;-webkit-mask:' + mask + ';mask:' + mask + '}',
+      // Seta + texto "Voltar" (o texto original do botao fica oculto: todos os jogos mostram o mesmo rotulo).
+      '.hy-back-btn::before,.hy-back-link::before{content:"";display:block;flex:0 0 auto;width:22px;height:16px;background:#ff3041;-webkit-mask:' + mask + ';mask:' + mask + '}',
+      '.hy-back-btn::after,.hy-back-link::after{content:"Voltar";font:900 16px/1 Nunito,"Baloo 2",system-ui,sans-serif;color:#ff3041;letter-spacing:.01em;white-space:nowrap}',
       '.hy-back-btn > *{display:none!important}',
+      // .hy-back-link: mesmo visual do botao voltar do gameplay para a capa e a selecao de trilha.
+      // Fica fixo no mesmo lugar do botao do gameplay (canto superior esquerdo), mas nao marca o
+      // gameplay (so .hy-back-btn faz isso). Ancestral com transform/filter prenderia o botao fixo.
+      '.hy-back-link{display:inline-flex!important;align-items:center;justify-content:center;gap:5px;height:38px!important;width:auto!important;min-width:0!important;',
+      'padding:0 13px 0 10px!important;box-sizing:border-box!important;border-radius:999px!important;background:#fff!important;border:3px solid #ff3041!important;',
+      'box-shadow:0 4px 0 rgba(0,0,0,.18)!important;font-size:0!important;line-height:0!important;color:transparent!important;text-decoration:none!important;cursor:pointer;transition:transform .12s,box-shadow .12s}',
+      '.hy-back-link > *{display:none!important}',
+      '.hy-back-link:hover{transform:scale(1.06)}',
+      '.hy-back-link:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)!important}',
+      '.hy-back-link:focus-visible{outline:3px solid #004b9a;outline-offset:3px}',
       '.hy-back-btn:hover{transform:scale(1.06)}',
       '.hy-back-btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)!important}',
       '.hy-back-btn:focus-visible{outline:3px solid #004b9a;outline-offset:3px}',
       // .hy-back-spacer: ocupa no cabecalho do jogo o lugar que o botao (agora fixo) ocupava no fluxo.
-      '.hy-back-spacer{display:block;flex:0 0 86px;width:86px;height:1px;pointer-events:none}',
+      '.hy-back-spacer{display:block;flex:0 0 124px;width:124px;height:1px;pointer-events:none}',
+      // Fora do desktop o painel fica a direita, para nao encostar no botao voltar (com texto) da esquerda.
+      '#hy-hud{left:auto!important;right:12px!important;transform:none!important}',
       // Painel de pontuacao e tempo (#hy-hud) no mesmo tamanho e linha do botao voltar: 44px de altura,
       // icone e texto do tamanho da seta. O display continua controlado por score.js/elapsed.js.
       '#hy-score-badge,#hy-elapsed-badge{box-sizing:border-box!important;height:44px!important;line-height:38px!important;padding:0 18px!important;min-width:120px!important;text-align:center!important;font-size:26px!important;border-width:3px!important;box-shadow:0 4px 0 rgba(0,0,0,.18)!important}',
-      '@media (max-width:420px){.hy-back-btn{left:10px!important;width:64px!important;height:40px!important}.hy-back-btn::before{width:34px;height:24px}.hy-back-spacer{flex-basis:68px;width:68px}'
+      '@media (max-width:420px){.hy-back-btn,.hy-back-link{left:10px!important;height:34px!important;padding:0 11px 0 8px!important;gap:4px}'
+        + '.hy-back-btn::before,.hy-back-link::before{width:19px;height:14px}.hy-back-btn::after,.hy-back-link::after{font-size:14px}.hy-back-spacer{flex-basis:96px;width:96px}'
         + '#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;padding:0 12px!important;min-width:92px!important;font-size:21px!important}}',
-      '@media (max-height:520px){.hy-back-btn{height:40px!important}#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;font-size:21px!important}}'
+      '@media (max-height:520px){.hy-back-btn,.hy-back-link{height:34px!important}#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;font-size:21px!important}}',
+      // Desktop: pontuacao a esquerda e tempo a direita da barra de etapas, na mesma linha dela;
+      // o botao voltar fica na linha de baixo, no canto esquerdo.
+      // Botao voltar na mesma linha (centralizado na altura da barra); a barra encolhe em telas medias
+      // para o selo de pontos nao encostar no botao.
+      '@media (min-width:1000px) and (min-height:600px){',
+      ':root{--hy-bar-top:22px;--hy-row-top:12px;--hy-band:76px;--hy-steps-w:min(720px,calc(100vw - 680px))}',
+      '#hy-progress .hy-steps{max-width:var(--hy-steps-w)!important}',
+      '#hy-hud{top:calc(var(--hy-bar-top) + var(--hy-bar-h) / 2 - 22px)!important;left:16px!important;right:16px!important;transform:none!important;',
+      'display:grid!important;grid-template-columns:1fr var(--hy-steps-w) 1fr!important;column-gap:22px!important;gap:0 22px!important}',
+      '#hy-score-badge{grid-column:1!important;justify-self:end!important}',
+      '#hy-elapsed-badge{grid-column:3!important;justify-self:start!important}}'
     ].join('');
     var style = document.createElement('style');
     style.id = 'hy-back-style';

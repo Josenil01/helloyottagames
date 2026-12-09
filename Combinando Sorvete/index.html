@@ -286,7 +286,7 @@
       <div id="screen-cover" class="screen active">
         <button
           onclick="window.location.href = '../index.html'"
-          class="btn-back"
+          class="hy-back-link btn-back"
         >
           ← Voltar
         </button>
@@ -315,11 +315,12 @@
           <button
             aria-label="Voltar"
             title="Voltar"
-            class="stat-badge"
+            class="hy-back-link stat-badge"
             onclick="changeScreen('cover')"
           >
             ← Voltar
           </button>
+          <span class="hy-back-spacer" aria-hidden="true"></span>
           <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
         </div>
         <h2 class="font-game">Escolha sua trilha</h2>
@@ -337,7 +338,7 @@
           ←
         </button>
 
-        <div class="instruction" id="instruction">
+        <div class="instruction hy-instruction" id="instruction">
           Monte cada cone com 2 bolas de sorvete. Pode repetir os mesmos sabores
         </div>
 

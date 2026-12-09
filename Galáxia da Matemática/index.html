@@ -247,7 +247,7 @@
     </template>
     <main id="geometry-app">
         <section id="geo-home" class="geo-scene">
-            <a class="geo-back" href="../index.html">← Todos os jogos</a>
+            <a class="hy-back-link geo-back" href="../index.html">← Todos os jogos</a>
             <div class="geo-cover">
                 <p class="geo-eyebrow">UMA MISSÃO ENTRE FORMAS E ESTRELAS</p>
                 <h1>Galáxia<br><span>Geométrica</span></h1>
@@ -258,7 +258,7 @@
             </div>
         </section>
         <section id="geo-levels" class="geo-scene" hidden>
-            <header class="geo-header"><button class="geo-back" id="geo-home-btn">← Início</button><span id="geo-stars"></span></header>
+            <header class="geo-header"><button class="hy-back-link geo-back" id="geo-home-btn">← Início</button><span class="hy-back-spacer" aria-hidden="true"></span><span id="geo-stars"></span></header>
             <h1>Mapa estelar</h1><p>Escolha sua trilha. Novas figuras esperam por você!</p>
             <div id="geo-grid"></div>
         </section>
@@ -267,7 +267,7 @@
             <div class="geo-progress" role="progressbar" aria-label="Desafios concluídos" aria-valuemin="0" aria-valuemax="5" aria-valuenow="0"><div id="geo-progress-fill"></div></div>
             <section id="geo-recognition">
                 <p class="geo-eyebrow">RECONHECIMENTO DE FIGURAS</p>
-                <h2 id="geo-question"></h2><p>Escolha a figura e confirme sua resposta.</p>
+                <h2 id="geo-question" class="hy-instruction"></h2><p class="hy-instruction">Escolha a figura e confirme sua resposta.</p>
                 <div id="geo-options" class="geo-options" role="group" aria-label="Opções de figuras"></div>
                 <p id="geo-answer-feedback" class="geo-feedback" role="status"></p>
                 <button id="geo-confirm" class="geo-primary" disabled>CONFIRMAR</button>

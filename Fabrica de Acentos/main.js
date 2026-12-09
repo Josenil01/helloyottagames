@@ -171,7 +171,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="min-h-screen bg-violet-600 flex flex-col items-center justify-center p-4 font-sans relative overflow-hidden">
-            <a href="../index.html" className="absolute top-4 left-4 text-violet-200 hover:text-violet-400 font-bold bg-violet-700/80 hover:bg-violet-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-violet-400">◀ Voltar</a>
+            <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-violet-200 hover:text-violet-400 font-bold bg-violet-700/80 hover:bg-violet-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-violet-400">◀ Voltar</a>
             <div className="absolute top-10 left-10 text-6xl opacity-30 animate-bounce">´</div>
             <div className="absolute top-20 right-20 text-7xl opacity-30 text-yellow-300">^</div>
             <div className="absolute bottom-20 left-20 text-8xl opacity-30 text-pink-300 rotate-12">~</div>
@@ -200,7 +200,7 @@ const { useState, useEffect } = React;
       if (gameState === 'phaseSelect') {
         return (
           <div className="min-h-screen bg-violet-600 flex flex-col items-center p-6 pt-12">
-            <button onClick={() => setGameState('cover')} className="self-start mb-6 font-bold bg-violet-900/60 text-violet-200 px-4 py-2 rounded-full border-2 border-violet-400">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-violet-900/60 text-violet-200 px-4 py-2 rounded-full border-2 border-violet-400">← Voltar</button>
             <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Mapa do Jogo</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>
@@ -291,7 +291,7 @@ const { useState, useEffect } = React;
               {currentItem.emoji}
             </div>
             
-            <div className="text-violet-700 text-sm md:text-lg uppercase tracking-widest font-extrabold mb-10 bg-white/60 px-6 py-2 rounded-full text-center">
+            <div className="text-violet-700 text-sm md:text-lg uppercase tracking-widest font-extrabold mb-10 bg-white/60 px-6 py-2 rounded-full text-center hy-instruction">
               {instructionText}
             </div>
 

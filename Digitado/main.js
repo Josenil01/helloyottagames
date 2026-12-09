@@ -130,7 +130,7 @@ function App() {
   if (gameState === 'cover') {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-teal-500 to-teal-700">
-        <a href="../index.html" className="absolute top-4 left-4 bg-white/20 text-white px-4 py-2 rounded-full font-bold">◀ Voltar</a>
+        <a href="../index.html" className="hy-back-link absolute top-4 left-4 bg-white/20 text-white px-4 py-2 rounded-full font-bold">◀ Voltar</a>
         <div className="text-8xl mb-6 animate-bounce">⌨️</div>
         <h1 className="text-6xl font-black text-white mb-4 uppercase font-game">Digitado</h1>
         <p className="text-xl text-teal-100 mb-8">Escolha o modo e pratique a digitação!</p>
@@ -146,7 +146,7 @@ function App() {
   if (gameState === 'trackSelect') {
     return (
       <div key="trackSelect" className="min-h-screen flex flex-col items-center p-6 bg-gradient-to-b from-teal-500 to-teal-700">
-        <button onClick={() => setGameState('cover')} className="self-start bg-white/20 text-white px-4 py-2 rounded-full font-bold mb-6">← Voltar</button>
+        <button onClick={() => setGameState('cover')} className="hy-back-link self-start bg-white/20 text-white px-4 py-2 rounded-full font-bold mb-6">← Voltar</button>
         <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Fase</h2>
         <div id="hy-track-grid" style={{width:'100%', maxWidth:'720px'}}></div>
       </div>
@@ -200,7 +200,7 @@ function App() {
           {isSuccess && <div className="text-green-300 text-2xl font-black mt-4 animate-bounce">✓ Correto!</div>}
         </div>
 
-        <div className="text-center text-teal-100 text-sm">Use o teclado para digitar a palavra</div>
+        <div className="text-center text-teal-100 text-sm hy-instruction">Use o teclado para digitar a palavra</div>
       </div>
     </div>
   );

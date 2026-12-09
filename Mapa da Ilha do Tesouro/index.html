@@ -277,7 +277,7 @@
 
         <!-- TELA INICIAL -->
         <div id="screen-cover" class="screen active">
-            <button onclick="window.location.href='../index.html'" class="btn-back">← Voltar</button>
+            <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
             <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
                 <div style="font-size:4rem;">🗺️</div>
                 <h1 class="font-game">Mapa da Ilha do Tesouro</h1>
@@ -290,7 +290,7 @@
         <!-- TELA DE TRILHAS -->
         <div id="screen-tracks" class="screen">
             <div class="tracks-hud">
-                <button aria-label="Voltar" title="Voltar" class="stat-badge" onclick="changeScreen('cover')">← Voltar</button>
+                <button aria-label="Voltar" title="Voltar" class="hy-back-link stat-badge" onclick="changeScreen('cover')">← Voltar</button><span class="hy-back-spacer" aria-hidden="true"></span>
                 <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
             </div>
             <h2 class="font-game">Escolha sua trilha</h2>
@@ -311,7 +311,7 @@
                     </div>
 
                     <div class="coord-panel" id="coord-panel">
-                        <div class="coord-hint" id="coord-hint">Complete a coordenada:</div>
+                        <div class="coord-hint hy-instruction" id="coord-hint">Complete a coordenada:</div>
                         <div class="coord-boxes">
                             <div class="coord-box" id="coord-letter-box">A</div>
                             <div class="coord-box" id="coord-number-box">1</div>
@@ -321,7 +321,7 @@
             </div>
 
             <div class="route-challenge" id="route-challenge">
-                <div class="route-hint">Siga os passos do pirata e descubra o que ele encontra!</div>
+                <div class="route-hint hy-instruction">Siga os passos do pirata e descubra o que ele encontra!</div>
                 <div class="route-grid" id="route-grid"></div>
                 <div class="route-steps-bar" id="route-steps"></div>
                 <div class="route-answers" id="route-answers"></div>

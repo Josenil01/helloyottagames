@@ -176,8 +176,48 @@ function loadChallenge() {
 
     renderSnake();
     renderTray();
+    scheduleFitSnakeCells();
     HY.score.startChallenge();
 }
+
+/* ---------------------------------------------------------
+   Tamanho das casas no desktop: a cobra ocupa o espaco livre
+   da areia (altura abaixo da instrucao; largura descontando a
+   bandeja de cores dos dois lados, para o quadrado ficar no
+   centro). No celular vale o --cell-size do CSS.
+--------------------------------------------------------- */
+const CELL_MIN = 28, CELL_MAX = 88, CELL_GAP = 3;
+function fitSnakeCells() {
+    const area = document.getElementById('snake-area');
+    const beach = document.querySelector('#screen-game .beach');
+    if (!area || !beach || !gridRows || !gridCols) return;
+    if (window.innerWidth < 700) { area.style.removeProperty('--cell-size'); return; }
+    if (!beach.clientWidth) return; // tela de jogo oculta
+
+    // mede com casas pequenas, para a areia nao estar esticada pelo tamanho anterior
+    area.style.setProperty('--cell-size', CELL_MIN + 'px');
+    const bs = getComputedStyle(beach);
+    const instr = beach.querySelector('.instruction');
+    const instrH = instr ? instr.offsetHeight + parseFloat(getComputedStyle(instr).marginBottom || 0) : 0;
+    const areaPad = 2 * 10 + 8; // padding do #snake-area + folga
+    const availH = beach.clientHeight - parseFloat(bs.paddingTop) - parseFloat(bs.paddingBottom) - instrH - areaPad;
+    const tray = document.getElementById('color-tray');
+    const layout = beach.querySelector('.game-layout');
+    const colGap = layout ? parseFloat(getComputedStyle(layout).columnGap) || 22 : 22;
+    const side = (tray ? tray.offsetWidth : 78) + colGap;
+    const availW = beach.clientWidth - parseFloat(bs.paddingLeft) - parseFloat(bs.paddingRight) - 2 * side - areaPad;
+
+    const byH = (availH - CELL_GAP * (gridRows - 1)) / gridRows;
+    const byW = (availW - CELL_GAP * (gridCols - 1)) / gridCols;
+    const cell = Math.max(CELL_MIN, Math.min(CELL_MAX, Math.floor(Math.min(byH, byW))));
+    area.style.setProperty('--cell-size', cell + 'px');
+}
+// a faixa do topo (elapsed.js) ajusta o padding da tela no quadro seguinte: mede de novo depois
+function scheduleFitSnakeCells() {
+    fitSnakeCells();
+    requestAnimationFrame(() => requestAnimationFrame(fitSnakeCells));
+}
+window.addEventListener('resize', scheduleFitSnakeCells);
 
 /* ---------------------------------------------------------
    Renderizacao

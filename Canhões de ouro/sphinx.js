@@ -100,13 +100,13 @@ window.SphinxApp = function SphinxApp() {
   }
   const intro = <><p className="sphinx-kicker">PORTUGUÊS · RACIOCÍNIO LÓGICO</p><h1>Enigmas<br/><em>da Esfinge</em></h1></>;
   if (screen === 'cover') return <main className="sphinx-app sphinx-cover">
-    <a className="sphinx-back" href="../index.html">← Todos os jogos</a>
+    <a className="hy-back-link sphinx-back" href="../index.html">← Todos os jogos</a>
     {intro}<div className="sphinx-cover-art"><Sphinx happy/></div>
     <p>Entre no Antigo Egito e descubra as respostas<br/>escondidas nas pistas da guardiã.</p>
     <button className="sphinx-primary" onClick={() => leave('map')}>EXPLORAR OS ENIGMAS →</button>
     <small>12 trilhas · 5 enigmas em cada jornada</small>
   </main>;
-  if (screen === 'map') return <main className="sphinx-app"><button className="sphinx-back" onClick={() => leave('cover')}>← Início</button><h1>Trilhas do deserto</h1><p>Cada trilha guarda cinco enigmas.</p><div id="sphinx-map"/></main>;
+  if (screen === 'map') return <main className="sphinx-app"><button className="hy-back-link sphinx-back" onClick={() => leave('cover')}>← Início</button><h1>Trilhas do deserto</h1><p>Cada trilha guarda cinco enigmas.</p><div id="sphinx-map"/></main>;
   if (screen === 'complete') return <main className="sphinx-app sphinx-complete"><div className="sphinx-cover-art"><Sphinx happy/></div><h1>Sabedoria conquistada!</h1><p>Você decifrou os cinco enigmas da trilha {track + 1}.</p><p className="sphinx-stars">{'⭐'.repeat(HY.stars.getStars(track))}</p><div className="sphinx-actions"><button className="sphinx-back" onClick={() => leave('map')}>Ver trilhas</button>{track < 11 && <button className="sphinx-primary" onClick={() => startTrack(track + 1)}>PRÓXIMA TRILHA →</button>}</div></main>;
   return <main className="sphinx-app sphinx-playing">
     <header><button aria-label="Voltar" title="Voltar" className="hy-back-btn" onClick={() => leave('map')}>← Trilhas</button><span>Trilha {track + 1} · Enigma {step + 1}/5</span></header>
@@ -124,7 +124,7 @@ window.SphinxApp = function SphinxApp() {
       <p className="sphinx-kicker">{SPHINX_TRACKS[track].name}</p>
       <h2 id="sphinx-riddle">{riddle[0]}</h2>
       <div className="sphinx-options">{options.map((value, i) => <button key={value} disabled={wrong.includes(value) || mood !== 'idle'} className={(wrong.includes(value) ? 'wrong' : '') + (mood === 'happy' && value === riddle[1] ? ' correct' : '')} onClick={() => answer(value)}><span>{String.fromCharCode(65+i)}</span>{value}</button>)}</div>
-      <p className="sphinx-message" role="status" aria-live="polite">{message || 'Leia as pistas e escolha uma das três respostas.'}</p>
+      <p className="sphinx-message hy-instruction" role="status" aria-live="polite">{message || 'Leia as pistas e escolha uma das três respostas.'}</p>
       {mood === 'happy' && <button className="sphinx-primary" onClick={next}>{step === 4 ? 'CONCLUIR TRILHA' : 'PRÓXIMO ENIGMA →'}</button>}
     </section>
   </main>;

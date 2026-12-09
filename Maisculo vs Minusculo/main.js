@@ -117,7 +117,7 @@ function App() {
   if (gameState === 'cover') {
     return (
       <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{background: 'linear-gradient(135deg, #48076a 0%, #d046d9 100%)'}}>
-        <a href="../index.html" className="absolute top-4 left-4 bg-white/20 text-white px-4 py-2 rounded-full font-bold">◀ Voltar</a>
+        <a href="../index.html" className="hy-back-link absolute top-4 left-4 bg-white/20 text-white px-4 py-2 rounded-full font-bold">◀ Voltar</a>
         <div className="text-8xl mb-6">🔤</div>
         <h1 className="text-5xl font-black text-white mb-4 uppercase font-game">Maiúsculo<br/>vs Minúsculo</h1>
         <p className="text-xl text-purple-200 mb-8">Associe as letras grandes com as pequenas!</p>
@@ -133,7 +133,7 @@ function App() {
   if (gameState === 'trackSelect') {
     return (
       <div key="trackSelect" className="min-h-screen flex flex-col items-center p-6" style={{background: 'linear-gradient(135deg, #48076a 0%, #d046d9 100%)'}}>
-        <button onClick={() => setGameState('cover')} className="self-start bg-white/20 text-white px-4 py-2 rounded-full font-bold mb-6">← Voltar</button>
+        <button onClick={() => setGameState('cover')} className="hy-back-link self-start bg-white/20 text-white px-4 py-2 rounded-full font-bold mb-6">← Voltar</button>
         <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Trilha</h2>
         <div id="hy-track-grid" style={{width:'100%', maxWidth:'720px'}}></div>
       </div>
@@ -167,7 +167,7 @@ function App() {
         </div>
 
         <div className="text-center mb-8">
-          <p className="text-purple-200 text-lg font-bold mb-4">{mode === 'upperToLower' ? 'Qual é a minúscula?' : 'Qual é a maiúscula?'}</p>
+          <p className="text-purple-200 text-lg font-bold mb-4 hy-instruction">{mode === 'upperToLower' ? 'Qual é a minúscula?' : 'Qual é a maiúscula?'}</p>
           <div
             className={`text-[8rem] font-black font-game text-white mb-6 transition-all ${isSuccess ? 'text-green-300 scale-110' : ''}`}
             onDragOver={handleDragOver}

@@ -127,7 +127,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="min-h-screen detective-bg flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <a href="../index.html" className="btn-back" style={{color: "#334155"}}>← Voltar</a>
+            <a href="../index.html" className="hy-back-link btn-back" style={{color: "#334155"}}>← Voltar</a>
             {/* Decoração Detetive */}
             <div className="absolute top-10 left-10 text-6xl opacity-30 float-anim">🔦</div>
             <div className="absolute top-32 right-10 text-7xl opacity-30 float-anim" style={{animationDelay: '1s'}}>👣</div>
@@ -160,7 +160,7 @@ const { useState, useEffect } = React;
       if (gameState === 'trackSelect') {
         return (
           <div className="min-h-screen detective-bg flex flex-col items-center p-6 pt-12">
-            <button onClick={() => setGameState('cover')} className="self-start mb-6 font-bold bg-yellow-400/80 text-gray-900 px-4 py-2 rounded-full border-2 border-yellow-600">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-yellow-400/80 text-gray-900 px-4 py-2 rounded-full border-2 border-yellow-600">← Voltar</button>
             <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha o Caso</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>

@@ -140,7 +140,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="hy-stage hy-full hy-theme-safari flex flex-col items-center justify-center gap-4 p-4 text-center">
-            <a href="../index.html" className="btn-back" style={{color: "#334155"}}>← Voltar</a>
+            <a href="../index.html" className="hy-back-link btn-back" style={{color: "#334155"}}>← Voltar</a>
             {/* Decoração Aventureira */}
             <div className="hy-deco" aria-hidden="true">
               <span style={{top:'8%', left:'6%'}}>🗺️</span>
@@ -171,7 +171,7 @@ const { useState, useEffect } = React;
       if (gameState === 'trackSelect') {
         return (
           <div className="hy-stage hy-full hy-scroll hy-theme-safari flex flex-col items-center gap-5 p-6">
-            <button onClick={() => setGameState('cover')} className="hy-pill-btn self-start">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link hy-pill-btn self-start">← Voltar</button>
             <h2 className="hy-heading">Escolha a Expedição</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>

@@ -128,7 +128,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="min-h-screen magic-bg flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <a href="../index.html" className="absolute top-4 left-4 text-fuchsia-200 hover:text-fuchsia-400 font-bold bg-fuchsia-900/60 hover:bg-fuchsia-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-fuchsia-400">◀ Voltar</a>
+            <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-fuchsia-200 hover:text-fuchsia-400 font-bold bg-fuchsia-900/60 hover:bg-fuchsia-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-fuchsia-400">◀ Voltar</a>
             {/* Decoração Mágica */}
             <div className="absolute top-10 left-10 text-6xl opacity-40 float-anim">🪄</div>
             <div className="absolute top-32 right-10 text-7xl opacity-40 float-anim" style={{animationDelay: '1s'}}>📜</div>
@@ -161,7 +161,7 @@ const { useState, useEffect } = React;
       if (gameState === 'trackSelect') {
         return (
           <div className="min-h-screen magic-bg flex flex-col items-center p-6 pt-12">
-            <button onClick={() => setGameState('cover')} className="self-start mb-6 font-bold bg-fuchsia-900/60 text-fuchsia-200 px-4 py-2 rounded-full border-2 border-fuchsia-400">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-fuchsia-900/60 text-fuchsia-200 px-4 py-2 rounded-full border-2 border-fuchsia-400">← Voltar</button>
             <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Aula</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>

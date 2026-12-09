@@ -214,7 +214,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="min-h-screen galaxy-bg flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <a href="../index.html" className="absolute top-4 left-4 text-violet-200 hover:text-violet-400 font-bold bg-violet-900/80 hover:bg-violet-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-violet-400">◀ Voltar</a>
+            <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-violet-200 hover:text-violet-400 font-bold bg-violet-900/80 hover:bg-violet-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-violet-400">◀ Voltar</a>
             {/* Decoração Estelar */}
             <div className="absolute top-10 left-10 text-6xl opacity-40 star-anim">⭐</div>
             <div className="absolute top-32 right-10 text-7xl opacity-40 star-anim" style={{animationDelay: '1s'}}>🪐</div>
@@ -247,7 +247,7 @@ const { useState, useEffect } = React;
       if (gameState === 'trackSelect') {
         return (
           <div className="min-h-screen galaxy-bg flex flex-col items-center p-6 pt-12">
-            <button onClick={() => setGameState('cover')} className="self-start mb-6 font-bold bg-purple-900/60 text-white px-4 py-2 rounded-full border-2 border-purple-400">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-purple-900/60 text-white px-4 py-2 rounded-full border-2 border-purple-400">← Voltar</button>
             <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Galáxia</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>

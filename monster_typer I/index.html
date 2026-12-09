@@ -103,7 +103,7 @@
 
     <!-- TELA INICIAL -->
     <div id="screen-start" class="screen active-screen justify-center bg-gradient-to-b from-teal-400 to-blue-500 text-white text-center">
-            <a href="../index.html" class="absolute top-4 left-4 text-teal-100 hover:text-teal-300 font-bold bg-teal-700/80 hover:bg-teal-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-teal-300">◀ Voltar</a>
+            <a href="../index.html" class="hy-back-link absolute top-4 left-4 text-teal-100 hover:text-teal-300 font-bold bg-teal-700/80 hover:bg-teal-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-teal-300">◀ Voltar</a>
         <h1 class="text-6xl md:text-8xl font-game mb-8 drop-shadow-xl leading-tight">QUAL É A<br>LETRA?</h1>
         <div class="w-64 h-64 bg-white rounded-full flex items-center justify-center border-8 border-yellow-300 shadow-2xl mb-12 overflow-hidden rotate-3">
             <span class="text-teal-500 font-game text-8xl">A a</span>
@@ -129,14 +129,14 @@
                 <p class="text-purple-400 font-bold">Maiúsculas e Minúsculas<br>(A a - abelha)</p>
             </button>
         </div>
-        <button onclick="showScreen('screen-start')" class="mt-12 text-teal-600 font-bold underline">Voltar ao início</button>
+        <button onclick="showScreen('screen-start')" class="hy-back-link mt-12 text-teal-600 font-bold underline">Voltar ao início</button>
     </div>
 
     <!-- TELA DE SELEÇÃO DE NÍVEIS -->
     <div id="screen-levels" class="screen bg-teal-50">
         <div class="max-w-4xl w-full">
             <div class="flex justify-between items-center mb-8">
-                <button aria-label="Voltar" title="Voltar" onclick="showScreen('screen-start')" class="bg-white text-teal-600 font-bold px-4 py-2 rounded-xl shadow-sm border-2 border-teal-100">← Voltar</button>
+                <button aria-label="Voltar" title="Voltar" onclick="showScreen('screen-start')" class="hy-back-link bg-white text-teal-600 font-bold px-4 py-2 rounded-xl shadow-sm border-2 border-teal-100">← Voltar</button>
                 <h2 class="text-4xl font-game text-teal-600">ESCOLHA O NÍVEL</h2>
                 <div class="w-20"></div>
             </div>
@@ -170,7 +170,7 @@
             <div class="text-center mt-10">
                 <div class="inline-flex items-center gap-3 bg-teal-100 text-teal-800 px-8 py-4 rounded-full shadow-sm">
                     <span class="text-3xl">⌨️</span>
-                    <p class="text-xl font-bold" id="instruction-text">Carregue na tecla correta!</p>
+                    <p class="text-xl font-bold hy-instruction" id="instruction-text">Carregue na tecla correta!</p>
                 </div>
             </div>
         </div>

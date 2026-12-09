@@ -92,7 +92,7 @@
 
     <!-- TELA INICIAL -->
     <div id="screen-start" class="screen active-screen justify-center bg-gradient-to-b from-purple-400 to-purple-600 text-white">
-            <a href="../index.html" class="absolute top-4 left-4 text-purple-100 hover:text-purple-300 font-bold bg-purple-700/80 hover:bg-purple-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-purple-300">◀ Voltar</a>
+            <a href="../index.html" class="hy-back-link absolute top-4 left-4 text-purple-100 hover:text-purple-300 font-bold bg-purple-700/80 hover:bg-purple-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-purple-300">◀ Voltar</a>
         <h1 class="text-6xl md:text-8xl font-game mb-8 drop-shadow-xl text-center leading-tight">SEPARANDO<br>SÍLABAS</h1>
         <div class="w-64 h-64 bg-white rounded-3xl flex items-center justify-center border-8 border-yellow-300 shadow-2xl mb-12 rotate-3">
             <span class="text-9xl">📚</span>
@@ -106,7 +106,7 @@
     <div id="screen-levels" class="screen bg-purple-50">
         <div class="max-w-4xl w-full">
             <div class="flex justify-between items-center mb-8">
-                <button aria-label="Voltar" title="Voltar" onclick="showScreen('screen-start')" class="text-purple-600 font-bold bg-white px-4 py-2 rounded-xl shadow-sm border-2 border-purple-100">← Voltar</button>
+                <button aria-label="Voltar" title="Voltar" onclick="showScreen('screen-start')" class="hy-back-link text-purple-600 font-bold bg-white px-4 py-2 rounded-xl shadow-sm border-2 border-purple-100">← Voltar</button>
                 <h2 class="text-4xl font-game text-purple-600">FASES</h2>
                 <div class="w-10"></div>
             </div>
@@ -138,7 +138,7 @@
 
                 <!-- Slots de Sílabas -->
                 <div class="w-full md:w-3/5 text-center">
-                    <div class="mb-6 text-purple-400 font-bold uppercase tracking-wider">Arraste as sílabas na ordem correta:</div>
+                    <div class="mb-6 text-purple-400 font-bold uppercase tracking-wider hy-instruction">Arraste as sílabas na ordem correta:</div>
                     <div class="flex flex-wrap justify-center gap-4" id="slots-container"></div>
                 </div>
             </div>

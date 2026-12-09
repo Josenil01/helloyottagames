@@ -260,7 +260,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="min-h-screen bg-sky-400 flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <a href="../index.html" className="absolute top-4 left-4 text-sky-900 hover:text-sky-700 font-bold bg-sky-200/80 hover:bg-sky-300 px-4 py-2 rounded-full transition-colors z-20 border-2 border-sky-400">◀ Voltar</a>
+            <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-sky-900 hover:text-sky-700 font-bold bg-sky-200/80 hover:bg-sky-300 px-4 py-2 rounded-full transition-colors z-20 border-2 border-sky-400">◀ Voltar</a>
             <div className="absolute top-10 left-10 text-6xl opacity-30 float-anim">🍎</div>
             <div className="absolute top-32 right-16 text-6xl opacity-30 float-anim" style={{animationDelay: '1s'}}>⚽</div>
             <div className="absolute bottom-20 left-20 text-7xl opacity-30 float-anim" style={{animationDelay: '2s'}}>🚗</div>
@@ -290,7 +290,7 @@ const { useState, useEffect } = React;
       if (gameState === 'levelSelect') {
         return (
           <div key="levelSelect" className="min-h-screen bg-emerald-600 flex flex-col items-center p-6 pt-12">
-            <button onClick={() => setGameState('cover')} className="self-start mb-6 font-bold bg-emerald-900/60 text-white px-4 py-2 rounded-full border-2 border-emerald-300">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-emerald-900/60 text-white px-4 py-2 rounded-full border-2 border-emerald-300">← Voltar</button>
             <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolhe a Fase</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>
@@ -348,10 +348,10 @@ const { useState, useEffect } = React;
 
           <div className="mt-16 mb-6 text-center">
             <h2 className="text-3xl font-extrabold text-indigo-700 mb-2">{currentLevel.title}</h2>
-            <div className="inline-block bg-white/80 px-6 py-2 rounded-full text-indigo-600 font-bold shadow-sm">
+            <div className="inline-block bg-white/80 px-6 py-2 rounded-full text-indigo-600 font-bold shadow-sm hy-instruction">
               {currentLevel.instruction}
             </div>
-            <p className="text-xs text-indigo-400 mt-2 font-semibold uppercase tracking-wider">Arraste a peça ou toque na peça e depois na caixa!</p>
+            <p className="text-xs text-indigo-400 mt-2 font-semibold uppercase tracking-wider hy-instruction">Arraste a peça ou toque na peça e depois na caixa!</p>
           </div>
 
           {/* ÁREA DAS CAIXAS (DROPZONES) */}

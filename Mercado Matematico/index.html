@@ -239,7 +239,7 @@
 
         <!-- TELA INICIAL -->
         <div id="screen-cover" class="screen active">
-            <button onclick="window.location.href='../index.html'" class="btn-back">← Voltar</button>
+            <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
             <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
                 <div style="font-size:4rem;">🛒</div>
                 <h1 class="font-game">Mercado Matemágico</h1>
@@ -252,7 +252,7 @@
         <!-- TELA DE TRILHAS -->
         <div id="screen-tracks" class="screen">
             <div class="tracks-hud">
-                <button aria-label="Voltar" title="Voltar" class="stat-badge" onclick="changeScreen('cover')">← Voltar</button>
+                <button aria-label="Voltar" title="Voltar" class="hy-back-link stat-badge" onclick="changeScreen('cover')">← Voltar</button><span class="hy-back-spacer" aria-hidden="true"></span>
                 <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
             </div>
             <h2 class="font-game">Escolha sua trilha</h2>
@@ -263,7 +263,7 @@
         <div id="screen-game" class="screen">
             <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
-            <div class="instruction" id="instruction"></div>
+            <div class="instruction hy-instruction" id="instruction"></div>
 
             <div class="market-challenge" id="market-challenge">
                 <div class="game-layout">

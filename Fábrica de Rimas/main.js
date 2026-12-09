@@ -219,7 +219,7 @@ const { useState, useEffect } = React;
       if (gameState === 'cover') {
         return (
           <div className="min-h-screen factory-bg flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <a href="../index.html" className="absolute top-4 left-4 text-orange-200 hover:text-orange-400 font-bold bg-slate-800/80 hover:bg-slate-700 px-4 py-2 rounded-full transition-colors z-20 border-2 border-orange-400">◀ Voltar</a>
+            <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-orange-200 hover:text-orange-400 font-bold bg-slate-800/80 hover:bg-slate-700 px-4 py-2 rounded-full transition-colors z-20 border-2 border-orange-400">◀ Voltar</a>
             {/* Decoração Industrial */}
             <div className="absolute top-10 left-10 text-6xl opacity-30 gear-anim">⚙️</div>
             <div className="absolute top-32 right-10 text-7xl opacity-30 gear-anim-reverse" style={{animationDelay: '1s'}}>⚙️</div>
@@ -252,7 +252,7 @@ const { useState, useEffect } = React;
       if (gameState === 'trackSelect') {
         return (
           <div className="min-h-screen factory-bg flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <button onClick={() => setGameState('cover')} className="absolute top-4 left-4 text-orange-200 hover:text-orange-400 font-bold bg-slate-800/80 hover:bg-slate-700 px-4 py-2 rounded-full transition-colors z-20 border-2 border-orange-400">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link absolute top-4 left-4 text-orange-200 hover:text-orange-400 font-bold bg-slate-800/80 hover:bg-slate-700 px-4 py-2 rounded-full transition-colors z-20 border-2 border-orange-400">← Voltar</button>
             <h2 className="text-4xl font-black text-white mb-8 uppercase">Escolha a Trilha</h2>
             <div className="grid grid-cols-3 md:grid-cols-4 gap-4 w-full max-w-2xl">
               {Array.from({length: 12}, (_, i) => {

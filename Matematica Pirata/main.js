@@ -303,7 +303,7 @@ const { useState, useEffect, useRef } = React;
       if (gameState === 'cover') {
         return (
           <div className="pirate-cover min-h-screen bg-sky-300 flex flex-col items-center justify-center p-4 relative overflow-hidden">
-            <a href="../index.html" className="absolute top-4 left-4 text-blue-100 hover:text-blue-300 font-bold bg-blue-900/80 hover:bg-blue-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-blue-400">◀ Voltar</a>
+            <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-blue-100 hover:text-blue-300 font-bold bg-blue-900/80 hover:bg-blue-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-blue-400">◀ Voltar</a>
             {/* Decoração Fundo */}
             <div className="absolute top-10 left-10 text-8xl opacity-50">☁️</div>
             <div className="absolute top-20 right-20 text-8xl opacity-50">☁️</div>
@@ -341,7 +341,7 @@ const { useState, useEffect, useRef } = React;
             <window.PirateScenery />
             <h2 className="pirate-map-heading text-4xl font-black text-yellow-400 mb-8 uppercase"><window.PirateArt name="ship-pirate-small" />Escolha a Ilha</h2>
             <div id="hy-track-grid" style={{width:'100%', maxWidth:'720px'}}></div>
-            <button onClick={() => setGameState('cover')} className="mt-8 bg-blue-800 text-white px-8 py-3 rounded-full font-black">← Voltar</button>
+            <button onClick={() => setGameState('cover')} className="hy-back-link mt-8 bg-blue-800 text-white px-8 py-3 rounded-full font-black">← Voltar</button>
           </div>
         );
       }
