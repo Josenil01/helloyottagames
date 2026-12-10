@@ -19,7 +19,11 @@
             margin: 0;
             padding: 0;
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(135deg, var(--hy-orange) 0%, var(--hy-purple) 100%);
+            /* grama do quintal: verde claro com folhinhas */
+            background-color: #b6e38a;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke-linecap='round' stroke-width='2'%3E%3Cpath d='M6 52 q2-8 0-14' stroke='%236fb544' stroke-opacity='.55'/%3E%3Cpath d='M10 54 q3-7 6-11' stroke='%235ea53a' stroke-opacity='.5'/%3E%3Cpath d='M34 22 q2-7 0-12' stroke='%236fb544' stroke-opacity='.5'/%3E%3Cpath d='M38 24 q3-6 6-9' stroke='%235ea53a' stroke-opacity='.45'/%3E%3Cpath d='M46 50 q-2-7 1-12' stroke='%2379c24c' stroke-opacity='.55'/%3E%3Cpath d='M20 30 q1-5-1-9' stroke='%2379c24c' stroke-opacity='.45'/%3E%3C/g%3E%3C/svg%3E"),
+                radial-gradient(circle at 30% 20%, rgba(255,255,255,0.25), transparent 60%);
+            background-size: 60px 60px, 100% 100%;
             color: #3a1050;
             overflow: hidden;
         }
@@ -37,8 +41,8 @@
         .screen { display: none; flex-direction: column; align-items: center; height: 100%; }
         .screen.active { display: flex; }
 
-        h1.font-game { font-size: clamp(1.5rem, 6vw, 2.3rem); color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.2); margin: 10px 0 0; text-align: center; }
-        h2.font-game { font-size: clamp(1.1rem, 4vw, 1.6rem); color: #fff; margin: 10px 0; text-align: center; }
+        h1.font-game { font-size: clamp(1.5rem, 6vw, 2.3rem); color: var(--hy-purple); text-shadow: 2px 2px 0 rgba(255,255,255,0.6); margin: 10px 0 0; text-align: center; }
+        h2.font-game { font-size: clamp(1.1rem, 4vw, 1.6rem); color: var(--hy-purple); margin: 10px 0; text-align: center; }
 
         .btn-large {
             background: var(--hy-teal);
@@ -55,7 +59,7 @@
         }
         .btn-large:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--hy-teal-dark); }
 
-        #total-stars { font-size: 1.1rem; font-weight: 800; color: #fff; }
+        #total-stars { font-size: 1.1rem; font-weight: 800; color: var(--hy-purple); }
 
         /* ---- Tela de trilhas ---- */
         #screen-tracks { justify-content: flex-start; padding-top: 30px; overflow-y: auto; }
@@ -75,12 +79,12 @@
         }
 
         .instruction {
-            color: #fff;
+            color: var(--hy-purple);
             font-weight: 800;
             font-size: clamp(0.95rem, 3.5vw, 1.2rem);
             text-align: center;
             margin-bottom: 16px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+            text-shadow: 1px 1px 0 rgba(255,255,255,0.6);
         }
 
         .game-layout {
@@ -139,6 +143,91 @@
         .option-card:active { transform: scale(0.96); }
         .option-card.state-correct { border-color: var(--hy-green); background: #eafff0; }
         .option-card.wrong-disabled { opacity: 0.3; pointer-events: none; }
+
+        /* ---- Desktop/laptop: area inteira da tela; sequencia em serpentina com setas.
+           Tamanhos e posicoes calculados em main.js (layoutSequence). ---- */
+        @media (min-width: 900px) {
+            .container:has(#screen-game.active) { max-width: 1600px; padding: 10px 24px; }
+            #screen-game .game-layout { max-width: none; padding-bottom: 0; }
+            /* enunciado em cima; area das figuras a esquerda; alternativas empilhadas a direita */
+            #screen-game .game-layout {
+                display: grid;
+                grid-template-columns: minmax(0, 1fr) var(--opt-col, 150px);
+                column-gap: var(--col-gap, 24px);
+                align-items: center;
+            }
+            #screen-game .sequence-row { margin-bottom: 0; }
+            #screen-game .sequence-row.serpent {
+                box-sizing: border-box;
+                align-content: center;
+                border: 4px solid #fff;
+                border-radius: 26px;
+                box-shadow: 0 8px 0 rgba(0,0,0,0.12);
+            }
+            #screen-game .options-row {
+                flex-direction: column;
+                flex-wrap: nowrap;
+                align-items: center;
+                justify-content: center;
+            }
+        }
+        .sequence-card, .option-card { box-sizing: border-box; }
+        .sequence-row.serpent {
+            display: grid;
+            gap: 0;
+            justify-content: center;
+            align-items: center;
+            justify-items: center;
+        }
+        .seq-arrow {
+            width: var(--arrow, 30px);
+            height: var(--arrow, 30px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            pointer-events: none;
+        }
+        .seq-arrow svg { width: 100%; height: auto; filter: drop-shadow(0 2px 0 rgba(0,0,0,0.18)); }
+        .seq-arrow.to-left svg { transform: scaleX(-1); }
+        .seq-arrow.to-down svg { transform: rotate(90deg); }
+
+        /* ---- Toalha de piquenique (xadrez vermelho) na area das pecas ---- */
+        #screen-game .sequence-row {
+            background-color: #fff6f0;
+            background-image:
+                linear-gradient(90deg, rgba(214, 38, 50, 0.55) 50%, transparent 50%),
+                linear-gradient(rgba(214, 38, 50, 0.55) 50%, transparent 50%);
+            background-size: 56px 56px;
+            border-radius: 20px;
+            padding: 14px;
+        }
+        .seq-arrow svg { filter: drop-shadow(0 0 2px rgba(72,7,106,0.6)) drop-shadow(0 2px 0 rgba(0,0,0,0.25)); }
+
+        /* ---- Arrastar e soltar a alternativa no "?" ---- */
+        .option-card { touch-action: none; user-select: none; -webkit-user-select: none; cursor: grab; }
+        .option-card.dragging { opacity: 0.35; }
+        .option-card.drag-ghost {
+            position: fixed;
+            left: 0; top: 0;
+            margin: 0;
+            transform: translate(-50%, -50%) scale(1.06) rotate(-3deg);
+            pointer-events: none;
+            z-index: 9999;
+            cursor: grabbing;
+            box-shadow: 0 14px 28px rgba(0,0,0,0.35);
+        }
+        .sequence-card.placeholder.drag-over {
+            border-color: var(--hy-teal);
+            border-style: solid;
+            background: #e6fffe;
+            box-shadow: 0 0 0 6px rgba(1,190,188,0.35);
+        }
+        .sequence-card.placeholder.filled-answer {
+            border-style: solid;
+            border-color: var(--hy-green);
+            background: #eafff0;
+            animation: pop 0.35s ease;
+        }
 
         /* ---- Grid de forma (reaproveitado do Espelho Magico) ---- */
         .shape-grid { display: grid; gap: 2px; }

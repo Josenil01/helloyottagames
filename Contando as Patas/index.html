@@ -1,233 +1,510 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <link rel="stylesheet" href="../styles/game-viewport.css" />
     <title>Contando as Patas</title>
     <style>
-        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; -webkit-user-select: none; }
+      * {
+        box-sizing: border-box;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+      }
 
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Nunito', sans-serif;
-            background: linear-gradient(160deg, #6ce67d 0%, #ffa800 100%);
-            color: #fff;
-            overflow: hidden;
-        }
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "Nunito", sans-serif;
+        /* Savana africana: céu de fim de tarde, sol, acácias e capim dourado (SVG inline, sem arquivo externo) */
+        background:
+          url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1600 420'><path d='M0 250 Q200 205 420 240 T860 232 T1300 226 T1600 238 V420 H0Z' fill='%23d9a04a' opacity='.55'/><g fill='%234a3a22'><path d='M250 300 l6-70 -26-30 6-4 26 28 8-36 7 2 -8 40 30-24 5 6 -38 32 -4 56z'/><path d='M1180 300 l5-58 -22-24 5-4 22 22 6-30 6 2 -6 34 26-20 4 5 -32 27 -3 46z'/></g><g fill='%23556b2f'><ellipse cx='238' cy='196' rx='92' ry='17'/><ellipse cx='292' cy='184' rx='70' ry='14'/><ellipse cx='196' cy='186' rx='52' ry='11'/><ellipse cx='1172' cy='214' rx='76' ry='14'/><ellipse cx='1216' cy='204' rx='56' ry='11'/></g><g fill='%2367803a'><ellipse cx='262' cy='178' rx='60' ry='10'/><ellipse cx='1194' cy='200' rx='46' ry='9'/></g><path d='M0 300 Q160 282 330 296 T700 290 T1080 298 T1600 288 V420 H0Z' fill='%23e3b45a'/><path d='M0 340 Q240 324 520 336 T1040 332 T1600 334 V420 H0Z' fill='%23d29f45'/><g stroke='%23b8842f' stroke-width='4' stroke-linecap='round' fill='none'><path d='M90 330 l-8-26 M96 330 l2-30 M102 330 l10-24'/><path d='M560 318 l-8-24 M566 318 l2-28 M572 318 l10-22'/><path d='M880 326 l-8-26 M886 326 l2-30 M892 326 l10-24'/><path d='M1420 322 l-8-24 M1426 322 l2-28 M1432 322 l10-22'/><path d='M1500 380 l-8-26 M1506 380 l2-30 M1512 380 l10-24'/><path d='M330 384 l-8-24 M336 384 l2-28 M342 384 l10-22'/></g></svg>")
+            center bottom / max(100vw, 1100px) auto repeat-x,
+          radial-gradient(
+            circle at 82% 20%,
+            #fff6c4 0 5.5vh,
+            rgba(255, 236, 160, 0.55) 6vh,
+            rgba(255, 220, 140, 0) 16vh
+          ),
+          linear-gradient(
+            180deg,
+            #ffe3a0 0%,
+            #ffc978 40%,
+            #f4a95c 70%,
+            #e9a050 100%
+          );
+        background-color: #f4a95c;
+        color: #fff;
+        overflow: hidden;
+      }
 
-        .container {
-            max-width: 900px;
-            margin: 0 auto;
-            height: 100dvh;
-            display: flex;
-            flex-direction: column;
-            padding: 20px;
-            position: relative;
-        }
+      .container {
+        max-width: 1280px;
+        margin: 0 auto;
+        height: 100dvh;
+        display: flex;
+        flex-direction: column;
+        padding: 20px;
+        position: relative;
+      }
 
-        .screen { display: none; flex-direction: column; align-items: center; height: 100%; }
-        .screen.active { display: flex; }
+      .screen {
+        display: none;
+        flex-direction: column;
+        align-items: center;
+        height: 100%;
+      }
+      .screen.active {
+        display: flex;
+      }
 
-        h1.font-game { font-size: clamp(1.4rem, 6vw, 2.2rem); color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.25); margin: 10px 0 0; text-align: center; }
-        h2.font-game { font-size: clamp(1.05rem, 4vw, 1.5rem); color: #fff; margin: 10px 0; text-align: center; }
+      h1.font-game {
+        font-size: clamp(1.4rem, 6vw, 2.2rem);
+        color: #fff;
+        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+        margin: 10px 0 0;
+        text-align: center;
+      }
+      h2.font-game {
+        font-size: clamp(1.05rem, 4vw, 1.5rem);
+        color: #fff;
+        margin: 10px 0;
+        text-align: center;
+      }
 
-        .btn-large {
-            background: var(--hy-purple);
-            color: #fff;
-            border: none;
-            padding: 14px 38px;
-            border-radius: 50px;
-            font-size: 1.3rem;
-            font-family: 'Luckiest Guy', cursive;
-            letter-spacing: 0.03em;
-            cursor: pointer;
-            box-shadow: 0 6px 0 var(--hy-purple-dark);
-            margin: 10px 0;
-        }
-        .btn-large:active { transform: translateY(4px); box-shadow: 0 2px 0 var(--hy-purple-dark); }
+      .btn-large {
+        background: var(--hy-purple);
+        color: #fff;
+        border: none;
+        padding: 14px 38px;
+        border-radius: 50px;
+        font-size: 1.3rem;
+        font-family: "Luckiest Guy", cursive;
+        letter-spacing: 0.03em;
+        cursor: pointer;
+        box-shadow: 0 6px 0 var(--hy-purple-dark);
+        margin: 10px 0;
+      }
+      .btn-large:active {
+        transform: translateY(4px);
+        box-shadow: 0 2px 0 var(--hy-purple-dark);
+      }
 
-        #total-stars { font-size: 1.1rem; font-weight: 800; color: #fff; }
+      #total-stars {
+        font-size: 1.1rem;
+        font-weight: 800;
+        color: #fff;
+      }
 
-        /* ---- Tela de trilhas ---- */
-        #screen-tracks { justify-content: flex-start; padding-top: 30px; overflow-y: auto; }
-        .tracks-hud { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px; }
-        .stat-badge {
-            background: #fff; color: #2e7d32; border: 2px solid #2e7d32;
-            padding: 6px 16px; border-radius: 999px; font-weight: 800; cursor: pointer;
-        }
-        #track-grid { width: 100%; margin-top: 10px; padding-bottom: 20px; }
+      /* ---- Tela de trilhas ---- */
+      #screen-tracks {
+        justify-content: flex-start;
+        padding-top: 30px;
+        overflow-y: auto;
+      }
+      .tracks-hud {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        width: 100%;
+        margin-bottom: 10px;
+      }
+      .stat-badge {
+        background: #fff;
+        color: #2e7d32;
+        border: 2px solid #2e7d32;
+        padding: 6px 16px;
+        border-radius: 999px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+      #track-grid {
+        width: 100%;
+        margin-top: 10px;
+        padding-bottom: 20px;
+      }
 
-        /* ---- Tela de jogo ---- */
-        #screen-game { justify-content: flex-start; padding-top: clamp(56px, 8vh, 68px); overflow-y: auto; } /* abaixo do painel #hy-hud e do botao voltar */
-        .game-back-btn {
-            position: absolute; top: 16px; left: 16px; z-index: 40;
-            background: #fff; border: 2px solid #2e7d32; color: #2e7d32;
-            width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
-        }
+      /* ---- Tela de jogo ---- */
+      #screen-game {
+        justify-content: flex-start;
+        padding-top: clamp(56px, 8vh, 68px);
+        overflow-y: auto;
+      } /* abaixo do painel #hy-hud e do botao voltar */
+      .game-back-btn {
+        position: absolute;
+        top: 16px;
+        left: 16px;
+        z-index: 40;
+        background: #fff;
+        border: 2px solid #2e7d32;
+        color: #2e7d32;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        font-size: 1.1rem;
+        cursor: pointer;
+      }
 
-        .game-content { display: flex; flex-direction: column; align-items: center; width: 100%; height: 100%; min-height: 0; }
+      .game-content {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+      }
 
-        .instruction {
-            flex: 0 0 auto;
-            font-weight: 800;
-            font-size: clamp(0.85rem, 3.2vw, 1.1rem);
-            text-align: center;
-            margin-bottom: 14px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
-        }
+      /* Estrutura: quadro (enunciado no topo) com 3 cartões — figura, pergunta, resposta */
+      .panels-wrap {
+        flex: 1 1 auto;
+        min-height: 0;
+        width: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: safe center; /* conteúdo maior que a tela rola, em vez de cortar o topo */
+      }
 
-        .panels-wrap {
-            flex: 1 1 auto;
-            width: 100%;
-            max-width: 760px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+      .board {
+        width: 100%;
+        max-width: 1200px;
+        background: rgba(255, 246, 222, 0.72);
+        border: 3px solid rgba(120, 78, 30, 0.35);
+        border-radius: 28px;
+        padding: clamp(10px, 2vh, 20px) clamp(10px, 1.6vw, 24px)
+          clamp(12px, 2.4vh, 24px);
+        box-shadow: 0 10px 24px rgba(90, 50, 10, 0.18);
+      }
 
+      .instruction {
+        font-weight: 900;
+        font-size: clamp(1rem, 2.6vh, 1.45rem);
+        text-align: center;
+        margin: 0 0 clamp(8px, 1.8vh, 18px);
+        color: var(--hy-purple);
+      }
+
+      .panels-row {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: clamp(10px, 1.6vw, 24px);
+        width: 100%;
+      }
+
+      .panel {
+        background: #fff;
+        border-radius: 22px;
+        padding: clamp(10px, 2vh, 20px) clamp(10px, 1.2vw, 18px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: clamp(8px, 1.6vh, 16px);
+        box-shadow: 0 4px 0 rgba(72, 7, 106, 0.12);
+      }
+
+      .panel-figure {
+        width: 100%;
+        height: clamp(120px, 30vh, 270px);
+        border: 3px solid var(--hy-purple);
+        border-radius: 18px;
+        background: #fffaf0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 8px;
+        overflow: hidden;
+      }
+
+      .panel-animal {
+        width: 82%;
+        height: 92%;
+      }
+
+      .panel-group {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        align-content: center;
+        justify-content: center;
+        gap: 2px;
+        width: 100%;
+        height: 100%;
+      }
+      /* --pg: tamanho de cada animal do grupo, calculado em main.js conforme a quantidade */
+      .panel-group .animal {
+        width: var(--pg, 64px);
+        height: var(--pg, 64px);
+        flex: 0 0 auto;
+      }
+
+      .panel-question {
+        font-weight: 900;
+        font-size: clamp(0.85rem, 2vh, 1.1rem);
+        text-align: center;
+        color: var(--hy-purple);
+      }
+
+      .panel-input {
+        width: clamp(90px, 9vw, 130px);
+        height: clamp(50px, 7.5vh, 66px);
+        text-align: center;
+        font-family: "Luckiest Guy", cursive;
+        font-size: clamp(1.4rem, 4vh, 2rem);
+        border-radius: 16px;
+        border: 3px solid var(--hy-purple);
+        background: #fff;
+        color: var(--hy-purple);
+        user-select: text;
+        -webkit-user-select: text;
+      }
+      .panel-input:focus {
+        outline: none;
+        box-shadow: 0 0 0 4px rgba(255, 168, 0, 0.55);
+      }
+
+      /* Celular: cartões empilhados, figura à esquerda e pergunta/resposta à direita */
+      @media (max-width: 700px) {
         .panels-row {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 20px;
-            justify-content: center;
-            width: 100%;
+          grid-template-columns: 1fr;
+          gap: 10px;
         }
-
         .panel {
-            flex: 1 1 280px;
-            max-width: 340px;
-            background: rgba(255,255,255,0.15);
-            border-radius: 22px;
-            padding: 18px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 12px;
+          display: grid;
+          grid-template-columns: 46% 1fr;
+          grid-template-rows: auto auto;
+          gap: 6px 10px;
+          align-items: center;
+          justify-items: center;
         }
-
-        .panel-animal {
-            font-size: clamp(3rem, 12vw, 4.5rem);
+        .panel-figure {
+          grid-row: 1 / span 2;
+          height: clamp(96px, 17vh, 150px);
         }
-
-        .panel-group {
-            display: flex;
-            flex-direction: row;
-            flex-wrap: wrap;
-            gap: 6px;
-            justify-content: center;
-            max-width: 280px;
-        }
-        .panel-group span { font-size: clamp(1.6rem, 6vw, 2.2rem); }
-
-        .panel-question {
-            font-weight: 800;
-            font-size: 0.9rem;
-            text-align: center;
-        }
-
         .panel-input {
-            width: 90px;
-            height: 54px;
-            text-align: center;
-            font-family: 'Luckiest Guy', cursive;
-            font-size: 1.4rem;
-            border-radius: 14px;
-            border: 3px solid #fff;
-            background: #fff;
-            color: #2e7d32;
+          width: 96px;
+          height: 48px;
         }
-        .panel-input.state-correct { border-color: var(--hy-green); }
-        .panel-input.state-wrong { border-color: var(--hy-red); }
-
+      }
+      @media (max-width: 700px) and (max-height: 700px) {
+        .board {
+          padding: 8px;
+        }
+        .instruction {
+          font-size: 0.95rem;
+          margin-bottom: 6px;
+        }
+        .panel {
+          padding: 8px;
+        }
+        .panel-figure {
+          height: clamp(76px, 15vh, 110px);
+        }
+        .panel-question {
+          font-size: 0.8rem;
+        }
+        .panel-input {
+          height: 42px;
+          font-size: 1.3rem;
+        }
         .controls-bar {
-            flex: 0 0 auto;
-            display: flex;
-            justify-content: center;
-            padding: 14px 0;
+          padding: 8px 0;
         }
+      }
+      .panel-input.state-correct {
+        border-color: var(--hy-green);
+      }
+      .panel-input.state-wrong {
+        border-color: var(--hy-red);
+      }
 
-        /* ---- Modal ---- */
-        .modal {
-            position: fixed; inset: 0; background: rgba(0,0,0,0.65);
-            display: none; align-items: center; justify-content: center; z-index: 2000;
-        }
-        .modal-content {
-            background: #fff; padding: 30px; border-radius: 30px; text-align: center;
-            max-width: 340px; width: 90%; color: #1a1a1a;
-        }
-        .modal-content h2 { font-family: 'Luckiest Guy', cursive; color: #2e7d32; font-size: 1.3rem; }
+      .controls-bar {
+        flex: 0 0 auto;
+        display: flex;
+        justify-content: center;
+        padding: 14px 0;
+      }
+
+      /* ---- Modal ---- */
+      .modal {
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.65);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 2000;
+      }
+      .modal-content {
+        background: #fff;
+        padding: 30px;
+        border-radius: 30px;
+        text-align: center;
+        max-width: 340px;
+        width: 90%;
+        color: #1a1a1a;
+      }
+      .modal-content h2 {
+        font-family: "Luckiest Guy", cursive;
+        color: #2e7d32;
+        font-size: 1.3rem;
+      }
     </style>
 
-  <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->
-  <link rel="stylesheet" href="../styles/visual-assets.css">
-  <script defer src="../utils/visual-manifest.js"></script>
-  <script defer src="../utils/visual-assets.js"></script>
-</head>
-<body>
-
+    <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->
+    <link rel="stylesheet" href="../styles/visual-assets.css" />
+    <script defer src="../utils/visual-manifest.js"></script>
+    <script defer src="../utils/visual-assets.js"></script>
+  </head>
+  <body>
     <div class="container">
-
-        <!-- TELA INICIAL -->
-        <div id="screen-cover" class="screen active">
-            <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
-            <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                <div style="font-size:4rem;">🐾</div>
-                <h1 class="font-game">Contando as Patas</h1>
-                <h2 class="font-game">Conte as patas do animal e do grupo todo!</h2>
-                <button class="btn-large" onclick="changeScreen('tracks')">COMEÇAR</button>
-                <p id="total-stars">⭐ 0/36</p>
-            </div>
+      <!-- TELA INICIAL -->
+      <div id="screen-cover" class="screen active">
+        <button
+          onclick="window.location.href = '../index.html'"
+          class="hy-back-link btn-back"
+        >
+          ← Voltar
+        </button>
+        <div
+          style="
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+          "
+        >
+          <div style="font-size: 4rem">🐾</div>
+          <h1 class="font-game">Contando as Patas</h1>
+          <h2 class="font-game">Conte as patas do animal e do grupo todo!</h2>
+          <button class="btn-large" onclick="changeScreen('tracks')">
+            COMEÇAR
+          </button>
+          <p id="total-stars">⭐ 0/36</p>
         </div>
+      </div>
 
-        <!-- TELA DE TRILHAS -->
-        <div id="screen-tracks" class="screen">
-            <div class="tracks-hud">
-                <button aria-label="Voltar" title="Voltar" class="hy-back-link stat-badge" onclick="changeScreen('cover')">← Voltar</button><span class="hy-back-spacer" aria-hidden="true"></span>
-                <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
-            </div>
-            <h2 class="font-game">Escolha sua trilha</h2>
-            <div id="track-grid"></div>
+      <!-- TELA DE TRILHAS -->
+      <div id="screen-tracks" class="screen">
+        <div class="tracks-hud">
+          <button
+            aria-label="Voltar"
+            title="Voltar"
+            class="hy-back-link stat-badge"
+            onclick="changeScreen('cover')"
+          >
+            ← Voltar</button
+          ><span class="hy-back-spacer" aria-hidden="true"></span>
+          <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
         </div>
+        <h2 class="font-game">Escolha sua trilha</h2>
+        <div id="track-grid"></div>
+      </div>
 
-        <!-- TELA DE JOGO -->
-        <div id="screen-game" class="screen">
-            <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
+      <!-- TELA DE JOGO -->
+      <div id="screen-game" class="screen">
+        <button
+          aria-label="Voltar"
+          title="Voltar"
+          class="hy-back-btn"
+          onclick="changeScreen('tracks')"
+        >
+          ←
+        </button>
 
-            <div class="game-content">
-                <div class="instruction hy-instruction" id="instruction">Conte as patas e digite as respostas!</div>
-
-                <div class="panels-wrap">
-                    <div class="panels-row">
-                        <div class="panel">
-                            <div class="panel-animal" id="single-animal"></div>
-                            <div class="panel-question hy-instruction">Quantas patas tem esse animal?</div>
-                            <input type="text" inputmode="numeric" class="panel-input" id="single-input" placeholder="?">
-                        </div>
-                        <div class="panel">
-                            <div class="panel-group" id="group-animals"></div>
-                            <div class="panel-question hy-instruction">Quantas patas tem o grupo todo?</div>
-                            <input type="text" inputmode="numeric" class="panel-input" id="group-input" placeholder="?">
-                        </div>
-                    </div>
+        <div class="game-content">
+          <div class="panels-wrap">
+            <div class="board">
+              <div class="instruction hy-instruction" id="instruction">
+                Conte as patas e os animais. Digite as respostas!
+              </div>
+              <div class="panels-row">
+                <div class="panel">
+                  <div class="panel-figure">
+                    <div
+                      class="panel-animal"
+                      id="single-animal"
+                      role="img"
+                    ></div>
+                  </div>
+                  <div class="panel-question hy-instruction">
+                    Quantas patas tem esse animal?
+                  </div>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    class="panel-input"
+                    id="single-input"
+                    placeholder="?"
+                    aria-label="Patas do animal"
+                  />
                 </div>
-
-                <div class="controls-bar">
-                    <button class="btn-large" onclick="verifyChallenge()">VERIFICAR</button>
+                <div class="panel">
+                  <div class="panel-figure">
+                    <div
+                      class="panel-group"
+                      id="count-animals"
+                      role="img"
+                    ></div>
+                  </div>
+                  <div class="panel-question hy-instruction">
+                    Quantos animais tem no grupo?
+                  </div>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    class="panel-input"
+                    id="count-input"
+                    placeholder="?"
+                    aria-label="Animais no grupo"
+                  />
                 </div>
+                <div class="panel">
+                  <div class="panel-figure">
+                    <div
+                      class="panel-group"
+                      id="group-animals"
+                      role="img"
+                    ></div>
+                  </div>
+                  <div class="panel-question hy-instruction">
+                    Quantas patas tem o grupo todo?
+                  </div>
+                  <input
+                    type="text"
+                    inputmode="numeric"
+                    class="panel-input"
+                    id="group-input"
+                    placeholder="?"
+                    aria-label="Patas do grupo todo"
+                  />
+                </div>
+              </div>
             </div>
+          </div>
+
+          <div class="controls-bar">
+            <button class="btn-large" onclick="verifyChallenge()">
+              VERIFICAR
+            </button>
+          </div>
         </div>
+      </div>
     </div>
 
     <!-- MODAL DE RESULTADO -->
     <div class="modal" id="result-modal">
-        <div class="modal-content">
-            <h2>Parabéns, você contou tudo certinho!</h2>
-            <div id="result-stars" style="font-size: 2.5rem; margin: 15px 0;">⭐⭐⭐</div>
-            <button class="btn-large" onclick="handleModalContinue()">CONTINUAR</button>
+      <div class="modal-content">
+        <h2>Parabéns, você contou tudo certinho!</h2>
+        <div id="result-stars" style="font-size: 2.5rem; margin: 15px 0">
+          ⭐⭐⭐
         </div>
+        <button class="btn-large" onclick="handleModalContinue()">
+          CONTINUAR
+        </button>
+      </div>
     </div>
 
     <script src="../utils/audio.js"></script>
@@ -238,5 +515,5 @@
     <script src="../utils/shuffle.js"></script>
     <script src="../utils/rand.js"></script>
     <script src="main.js"></script>
-</body>
+  </body>
 </html>

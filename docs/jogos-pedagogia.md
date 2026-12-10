@@ -795,7 +795,7 @@ As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica
 
 **Benefícios e avaliação:** relacionar quantidade por animal, número de animais e total. Pode apoiar a passagem da contagem unitária para adição de parcelas iguais e multiplicação.
 
-**Progressão efetiva:** grupos de 2–4, 2–6, 2–8 e 2–10 animais. Entram animais de 2/4 patas, depois 6 e 8. No bloco final o animal individual pode diferir daquele do grupo. As duas respostas são verificadas juntas.
+**Progressão efetiva:** grupos de 2–4, 2–6, 2–8 e 2–10 animais. Entram animais de 2/4 patas, depois 6 (não há modelo 3D de 8 patas no acervo). No bloco final o animal individual pode diferir daquele do grupo. Três respostas são verificadas juntas: patas de um animal, quantidade de animais no grupo e total de patas do grupo.
 
 **Indicadores individuais:**
 

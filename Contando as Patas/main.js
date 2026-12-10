@@ -3,18 +3,31 @@ HY.stars.init('contando-as-patas');
 const TRACK_COUNT = 12;
 const CHALLENGES_PER_TRACK = 5;
 
+// Modelos 3D (SVG em assets/image/SVG/) em que todas as patas aparecem na figura.
+// Os Cube Pets (gato, cão, leão...) mostram só as patas da frente e confundiriam a contagem.
+// Não há modelo 3D com 8 patas no acervo; por isso o máximo é 6.
 const LEG_ANIMALS = {
-    2: ['🐔', '🐧', '🦆', '🦩'],
-    4: ['🐶', '🐱', '🐴', '🐄', '🐷', '🦁'],
-    6: ['🐜', '🐝', '🐞'],
-    8: ['🕷️', '🐙']
+    2: [
+        { name: 'galinha', file: 'words/galinha.svg' },
+        { name: 'pato', file: 'words/pato.svg' },
+        { name: 'pinguim', file: 'objects/penguin.svg' }
+    ],
+    4: [
+        { name: 'cavalo', file: 'objects/horse.svg' },
+        { name: 'zebra', file: 'words/zebra.svg' },
+        { name: 'ovelha', file: 'words/ovelha.svg' }
+    ],
+    6: [
+        { name: 'formiga', file: 'words/formiga.svg' },
+        { name: 'mosquito', file: 'words/mosquito.svg' }
+    ]
 };
 
 const LEG_OPTIONS_BY_BLOCK = [
     [2, 4],
     [2, 4, 6],
-    [2, 4, 6, 8],
-    [2, 4, 6, 8]
+    [2, 4, 6],
+    [2, 4, 6]
 ];
 const GROUP_RANGE_BY_BLOCK = [
     { min: 2, max: 4 },
@@ -105,11 +118,24 @@ function generateChallenge() {
         groupAnimal = pickAnimal(groupLegCount);
     }
 
-    const groupSize = groupRange.min + Math.floor(Math.random() * (groupRange.max - groupRange.min + 1));
+    const randomSize = () => groupRange.min + Math.floor(Math.random() * (groupRange.max - groupRange.min + 1));
+    const groupSize = randomSize();
+
+    // Cartão 2 ("quantos animais?") é um desafio independente: outro animal e outra quantidade,
+    // para não repetir a figura nem a resposta do cartão 3.
+    const allAnimals = legOptions.reduce((list, legs) => list.concat(LEG_ANIMALS[legs]), []);
+    const others = allAnimals.filter(a => a !== singleAnimal && a !== groupAnimal);
+    const countPool = others.length ? others : allAnimals.filter(a => a !== groupAnimal);
+    const countAnimal = countPool[Math.floor(Math.random() * countPool.length)];
+    let countSize = randomSize();
+    for (let tries = 0; countSize === groupSize && tries < 20; tries++) countSize = randomSize();
+    if (countSize === groupSize) countSize = groupSize === groupRange.max ? groupSize - 1 : groupSize + 1;
 
     return {
         singleAnimal,
         singleLegCount,
+        countAnimal,
+        countSize,
         groupAnimal,
         groupLegCount,
         groupSize,
@@ -117,38 +143,93 @@ function generateChallenge() {
     };
 }
 
+// Figura de um animal: a arte é pintada por utils/visual-assets.js (data-hy-file).
+function animalFigure(el, animal) {
+    el.dataset.hyFile = animal.file;
+    el.setAttribute('aria-label', animal.name);
+}
+
+function renderGroup(el, animal, size) {
+    el.setAttribute('aria-label', size + ' × ' + animal.name);
+    el.innerHTML = Array(size).fill(`<div class="animal" data-hy-file="${animal.file}" aria-hidden="true"></div>`).join('');
+    fitGroup(el, size);
+}
+
+// Maior tamanho de animal que faz o grupo inteiro caber na figura.
+function fitGroup(el, size) {
+    const w = el.clientWidth, h = el.clientHeight;
+    if (!w || !h) return;
+    let best = 24;
+    for (let cols = 1; cols <= size; cols++) {
+        const rows = Math.ceil(size / cols);
+        const s = Math.min((w - (cols - 1) * 2) / cols, (h - (rows - 1) * 2) / rows);
+        if (s > best) best = s;
+    }
+    // -2px de folga: com a soma exata, o arredondamento de subpixel quebra a linha.
+    el.style.setProperty('--pg', Math.floor(Math.min(best, 150) - 2) + 'px');
+}
+
+function refitGroups() {
+    if (!currentChallenge) return;
+    fitGroup(document.getElementById('count-animals'), currentChallenge.countSize);
+    fitGroup(document.getElementById('group-animals'), currentChallenge.groupSize);
+}
+window.addEventListener('resize', refitGroups);
+// Recalcula quando a figura muda de tamanho (troca de tela, layout de celular, fontes carregando).
+if (window.ResizeObserver) {
+    const groupObserver = new ResizeObserver(refitGroups);
+    ['count-animals', 'group-animals'].forEach(id => groupObserver.observe(document.getElementById(id)));
+}
+
+const ANSWER_INPUTS = ['single-input', 'count-input', 'group-input'];
+
 function loadChallenge() {
     currentChallenge = generateChallenge();
 
-    document.getElementById('single-animal').textContent = currentChallenge.singleAnimal;
-    document.getElementById('group-animals').innerHTML =
-        Array(currentChallenge.groupSize).fill(`<span>${currentChallenge.groupAnimal}</span>`).join('');
+    animalFigure(document.getElementById('single-animal'), currentChallenge.singleAnimal);
+    renderGroup(document.getElementById('count-animals'), currentChallenge.countAnimal, currentChallenge.countSize);
+    renderGroup(document.getElementById('group-animals'), currentChallenge.groupAnimal, currentChallenge.groupSize);
+    requestAnimationFrame(refitGroups);
 
-    const singleInput = document.getElementById('single-input');
-    const groupInput = document.getElementById('group-input');
-    singleInput.value = '';
-    groupInput.value = '';
-    singleInput.classList.remove('state-correct', 'state-wrong');
-    groupInput.classList.remove('state-correct', 'state-wrong');
+    ANSWER_INPUTS.forEach(id => {
+        const input = document.getElementById(id);
+        input.value = '';
+        input.classList.remove('state-correct', 'state-wrong');
+    });
 
     HY.score.startChallenge();
 }
 
+// Enter em uma resposta passa para a próxima; na última, verifica.
+ANSWER_INPUTS.forEach((id, i) => {
+    document.getElementById(id).addEventListener('keydown', e => {
+        if (e.key !== 'Enter') return;
+        e.preventDefault();
+        if (i < ANSWER_INPUTS.length - 1) document.getElementById(ANSWER_INPUTS[i + 1]).focus();
+        else verifyChallenge();
+    });
+});
+
 function verifyChallenge() {
     const singleInput = document.getElementById('single-input');
+    const countInput = document.getElementById('count-input');
     const groupInput = document.getElementById('group-input');
     const singleGuess = parseInt(singleInput.value, 10);
+    const countGuess = parseInt(countInput.value, 10);
     const groupGuess = parseInt(groupInput.value, 10);
 
     const singleCorrect = !isNaN(singleGuess) && singleGuess === currentChallenge.singleLegCount;
+    const countCorrect = !isNaN(countGuess) && countGuess === currentChallenge.countSize;
     const groupCorrect = !isNaN(groupGuess) && groupGuess === currentChallenge.groupTotal;
 
     singleInput.classList.toggle('state-correct', singleCorrect);
     singleInput.classList.toggle('state-wrong', !singleCorrect);
+    countInput.classList.toggle('state-correct', countCorrect);
+    countInput.classList.toggle('state-wrong', !countCorrect);
     groupInput.classList.toggle('state-correct', groupCorrect);
     groupInput.classList.toggle('state-wrong', !groupCorrect);
 
-    if (singleCorrect && groupCorrect) {
+    if (singleCorrect && countCorrect && groupCorrect) {
         HY.playWin();
         HY.score.correct();
         setTimeout(() => {

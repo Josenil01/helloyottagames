@@ -216,21 +216,226 @@ function loadChallenge() {
         const grid = document.createElement('div');
         grid.className = 'shape-grid mini';
         card.appendChild(grid);
-        card.onclick = () => handleChoice(opt.isCorrect, card);
+        card.onclick = () => {
+            if (card._dragged) { card._dragged = false; return; } // soltou depois de arrastar: ja tratado
+            handleChoice(opt.isCorrect, card, opt.instance);
+        };
+        enableOptionDrag(card, opt);
         optionsRow.appendChild(card);
         renderShapeGrid(grid, opt.instance);
     });
 
+    scheduleLayoutSequence();
     HY.score.startChallenge();
 }
 
-function handleChoice(isCorrect, cardEl) {
+/* ---------------------------------------------------------
+   Layout no desktop/laptop: usa toda a area livre da tela.
+   Calcula o maior tamanho de peca que cabe; se a sequencia nao
+   couber numa linha, ela vira uma serpentina com setas
+   (-> na 1a linha, desce, <- na 2a, desce, -> na 3a...).
+   No celular fica o layout original (fileira com quebra).
+--------------------------------------------------------- */
+const DESKTOP_MIN_W = 900;
+const SEQ_GAP = 8;          // espaco entre peca e seta
+const ARROW_RATIO = 0.34;   // tamanho da seta em relacao a peca
+const OPTION_RATIO = 0.9;   // opcoes um pouco menores que as pecas da sequencia
+const CARD_MAX = 260;
+
+function arrowSvg() {
+    return '<svg viewBox="0 0 40 24" aria-hidden="true"><path d="M2 8h22V2l14 10-14 10v-6H2z" fill="rgba(255,255,255,0.92)" stroke="rgba(72,7,106,0.55)" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+
+function shapeMaxDim() {
+    if (!currentChallenge) return 3;
+    let m = 1;
+    currentChallenge.sequence.forEach(i => { m = Math.max(m, i.rows, i.cols); });
+    currentChallenge.options.forEach(o => { m = Math.max(m, o.instance.rows, o.instance.cols); });
+    return m;
+}
+
+// tamanho da casinha para a forma caber num cartao quadrado de lado S (borda 3px, folga ~12%)
+function cellFor(S, m) {
+    const inner = S - 6 - Math.round(S * 0.24);
+    return Math.max(6, Math.floor((inner - (m - 1) * 2) / m));
+}
+
+function resetSequenceLayout(seqRow, optionsRow) {
+    seqRow.classList.remove('serpent');
+    seqRow.style.cssText = '';
+    optionsRow.style.cssText = '';
+    if (seqRow.parentElement) { seqRow.parentElement.style.removeProperty('--opt-col'); seqRow.parentElement.style.removeProperty('--col-gap'); }
+    seqRow.querySelectorAll('.seq-arrow').forEach(a => a.remove());
+    seqRow.querySelectorAll('.sequence-card').forEach(c => { c.style.cssText = ''; });
+    optionsRow.querySelectorAll('.option-card').forEach(c => { c.style.cssText = ''; });
+}
+
+function layoutSequence() {
+    const seqRow = document.getElementById('sequence-row');
+    const optionsRow = document.getElementById('options-row');
+    if (!seqRow || !optionsRow || !currentChallenge) return;
+    resetSequenceLayout(seqRow, optionsRow);
+    if (window.innerWidth < DESKTOP_MIN_W || !seqRow.getClientRects().length) return;
+
+    // Disposicao: enunciado em cima; a esquerda a area das figuras (sequencia);
+    // a direita as 3 alternativas empilhadas.
+    const cards = Array.from(seqRow.querySelectorAll('.sequence-card'));
+    const n = cards.length;
+    const layout = seqRow.parentElement;
+    const TW = layout.clientWidth;
+    const top = layout.getBoundingClientRect().top;
+    const H = window.innerHeight - top - 20;  // area livre ate o rodape
+    const PAD = 22;                            // respiro interno da area das figuras
+    const COL_GAP = 24;                        // espaco entre a area e as alternativas
+    const OPT_GAP = 18;                        // espaco entre as alternativas
+    const optMaxByH = Math.floor((H - 2 * OPT_GAP - 2 * PAD) / 3);
+
+    // escolhe o numero de colunas que da a maior peca (a coluna das alternativas tem ~0,9 peca)
+    let best = null;
+    for (let N = n; N >= 1; N--) {
+        const R = Math.ceil(n / N);
+        const sW = (TW - COL_GAP - 2 * PAD - (N - 1) * 2 * SEQ_GAP) / (N + ARROW_RATIO * (N - 1) + OPTION_RATIO);
+        const sH = (H - 2 * PAD - (R - 1) * 2 * SEQ_GAP) / (R + ARROW_RATIO * (R - 1));
+        const S = Math.floor(Math.min(sW, sH, CARD_MAX));
+        if (!best || S > best.S) best = { N, R, S };
+    }
+    const { N, R, S } = best;
+    const A = Math.round(S * ARROW_RATIO);
+    const O = Math.max(56, Math.min(Math.round(S * OPTION_RATIO), optMaxByH));
+    const m = shapeMaxDim();
+
+    layout.style.setProperty('--opt-col', O + 'px');
+    layout.style.setProperty('--col-gap', COL_GAP + 'px');
+    seqRow.style.padding = PAD + 'px';
+    seqRow.style.height = H + 'px';
+
+    seqRow.classList.add('serpent');
+    seqRow.style.gridTemplateColumns = Array.from({ length: 2 * N - 1 }, (_, i) => i % 2 ? `${A + 2 * SEQ_GAP}px` : `${S}px`).join(' ');
+    seqRow.style.gridTemplateRows = Array.from({ length: 2 * R - 1 }, (_, i) => i % 2 ? `${A + 2 * SEQ_GAP}px` : `${S}px`).join(' ');
+    seqRow.style.setProperty('--cell-size', cellFor(S, m) + 'px');
+
+    const posOf = i => {
+        const r = Math.floor(i / N), k = i % N;
+        return { r, c: r % 2 === 0 ? k : N - 1 - k };
+    };
+    cards.forEach((card, i) => {
+        const p = posOf(i);
+        card.style.width = card.style.height = S + 'px';
+        card.style.gridRow = String(2 * p.r + 1);
+        card.style.gridColumn = String(2 * p.c + 1);
+        if (card.classList.contains('placeholder')) card.style.fontSize = Math.round(S * 0.42) + 'px';
+        if (i === n - 1) return;
+        const q = posOf(i + 1);
+        const arrow = document.createElement('div');
+        arrow.className = 'seq-arrow';
+        arrow.innerHTML = arrowSvg();
+        arrow.style.setProperty('--arrow', A + 'px');
+        if (q.r === p.r) {           // mesma linha: seta para o lado
+            arrow.classList.add(q.c > p.c ? 'to-right' : 'to-left');
+            arrow.style.gridRow = String(2 * p.r + 1);
+            arrow.style.gridColumn = String(2 * Math.min(p.c, q.c) + 2);
+        } else {                     // fim da linha: seta para baixo
+            arrow.classList.add('to-down');
+            arrow.style.gridRow = String(2 * p.r + 2);
+            arrow.style.gridColumn = String(2 * p.c + 1);
+        }
+        seqRow.appendChild(arrow);
+    });
+
+    optionsRow.style.setProperty('--cell-size-mini', cellFor(O, m) + 'px');
+    optionsRow.style.gap = OPT_GAP + 'px';
+    optionsRow.querySelectorAll('.option-card').forEach(card => {
+        card.style.width = card.style.height = O + 'px';
+    });
+}
+
+// a faixa do topo (elapsed.js) ajusta o padding da tela no quadro seguinte: mede de novo depois
+function scheduleLayoutSequence() {
+    layoutSequence();
+    requestAnimationFrame(() => requestAnimationFrame(layoutSequence));
+}
+window.addEventListener('resize', scheduleLayoutSequence);
+
+/* ---------------------------------------------------------
+   Arrastar e soltar: a alternativa pode ser arrastada ate o "?"
+   (mouse e toque, via pointer events). Clicar continua valendo.
+--------------------------------------------------------- */
+const DRAG_THRESHOLD = 8;
+
+function enableOptionDrag(card, opt) {
+    card.addEventListener('pointerdown', ev => {
+        if (currentChallenge.locked || card.classList.contains('wrong-disabled')) return;
+        if (ev.button !== undefined && ev.button !== 0) return;
+        const startX = ev.clientX, startY = ev.clientY;
+        let ghost = null;
+        const target = () => document.querySelector('#sequence-row .sequence-card.placeholder');
+        const overTarget = (x, y) => {
+            const t = target(); if (!t) return false;
+            const r = t.getBoundingClientRect();
+            const pad = 24; // area de soltura um pouco maior que o "?"
+            return x >= r.left - pad && x <= r.right + pad && y >= r.top - pad && y <= r.bottom + pad;
+        };
+        const move = e => {
+            if (!ghost) {
+                if (Math.hypot(e.clientX - startX, e.clientY - startY) < DRAG_THRESHOLD) return;
+                const r = card.getBoundingClientRect();
+                ghost = card.cloneNode(true);
+                ghost.classList.add('drag-ghost');
+                ghost.style.width = r.width + 'px';
+                ghost.style.height = r.height + 'px';
+                // o fantasma fica no body: leva junto o tamanho das casinhas da fileira de opcoes
+                const mini = getComputedStyle(card).getPropertyValue('--cell-size-mini');
+                if (mini) ghost.style.setProperty('--cell-size-mini', mini.trim());
+                document.body.appendChild(ghost);
+                card.classList.add('dragging');
+            }
+            ghost.style.left = e.clientX + 'px';
+            ghost.style.top = e.clientY + 'px';
+            const t = target();
+            if (t) t.classList.toggle('drag-over', overTarget(e.clientX, e.clientY));
+            e.preventDefault();
+        };
+        const up = e => {
+            window.removeEventListener('pointermove', move);
+            window.removeEventListener('pointerup', up);
+            window.removeEventListener('pointercancel', up);
+            const t = target();
+            if (t) t.classList.remove('drag-over');
+            if (!ghost) return; // foi um clique: o onclick trata
+            ghost.remove();
+            card.classList.remove('dragging');
+            card._dragged = true;
+            setTimeout(() => { card._dragged = false; }, 0);
+            if (e.type === 'pointerup' && overTarget(e.clientX, e.clientY)) {
+                handleChoice(opt.isCorrect, card, opt.instance);
+            }
+        };
+        window.addEventListener('pointermove', move, { passive: false });
+        window.addEventListener('pointerup', up);
+        window.addEventListener('pointercancel', up);
+    });
+}
+
+// ao acertar, a peca escolhida aparece no lugar do "?"
+function fillPlaceholder(instance) {
+    const ph = document.querySelector('#sequence-row .sequence-card.placeholder');
+    if (!ph || !instance) return;
+    ph.textContent = '';
+    ph.classList.add('filled-answer');
+    const grid = document.createElement('div');
+    grid.className = 'shape-grid';
+    ph.appendChild(grid);
+    renderShapeGrid(grid, instance);
+}
+
+function handleChoice(isCorrect, cardEl, instance) {
     if (currentChallenge.locked) return;
 
     if (isCorrect) {
         currentChallenge.locked = true;
         HY.playWin();
         HY.score.correct();
+        fillPlaceholder(instance);
         cardEl.classList.add('state-correct', 'pop-in');
         setTimeout(advanceChallenge, 900);
     } else {

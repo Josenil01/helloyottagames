@@ -26,6 +26,66 @@ const TRACKS = [
   [1, 6, 11, 16, 21],    // Trilha 12: B,G,L,Q,V (revisão)
 ];
 
+// Cartazes da parede da sala de aula (figura + letra inicial). Imagens da biblioteca visual.
+const WALL_CARDS = [
+  { l: 'A', w: 'Abelha', img: 'bee' },
+  { l: 'B', w: 'Banana', img: 'food-banana' },
+  { l: 'C', w: 'Cachorro', img: 'dog' },
+  { l: 'E', w: 'Elefante', img: 'elephant' },
+  { l: 'G', w: 'Girafa', img: 'giraffe' },
+  { l: 'L', w: 'Leão', img: 'lion' },
+  { l: 'M', w: 'Maçã', img: 'food-apple' },
+  { l: 'P', w: 'Pera', img: 'food-pear' },
+  { l: 'U', w: 'Uva', img: 'food-grapes' },
+  { l: 'V', w: 'Vaca', img: 'cow' },
+  { l: 'T', w: 'Tigre', img: 'tiger' },
+  { l: 'M', w: 'Macaco', img: 'monkey' },
+  { l: 'P', w: 'Porco', img: 'pig' },
+  { l: 'L', w: 'Laranja', img: 'food-orange' },
+  { l: 'C', w: 'Coelho', img: 'bunny' },
+  { l: 'R', w: 'Raposa', img: 'fox' },
+  { l: 'A', w: 'Abacaxi', img: 'food-pineapple' },
+  { l: 'M', w: 'Morango', img: 'food-strawberry' },
+  { l: 'G', w: 'Gato', img: 'cat' },
+  { l: 'P', w: 'Pinguim', img: 'penguin' },
+];
+const WALL_TILTS = [-4, 3, -2, 4, -3, 2];
+
+// 6 cartazes para a trilha, sem nenhuma letra da trilha (o cartaz nao pode entregar a resposta)
+function wallCardsForTrack(trackIdx) {
+  const trackLetters = TRACKS[trackIdx].map(i => (ALPHABET_DATA[i] || {}).u);
+  const pool = WALL_CARDS.filter(c => !trackLetters.includes(c.l));
+  const out = [];
+  for (let k = 0; k < pool.length && out.length < 6; k++) out.push(pool[(trackIdx * 3 + k) % pool.length]);
+  return out;
+}
+
+function WallPoster({ card, tilt }) {
+  return (
+    <figure className="mvm-poster" style={{ '--tilt': tilt + 'deg' }}>
+      <span className="mvm-poster-letter">{card.l}<small>{card.l.toLowerCase()}</small></span>
+      <img src={`../assets/image/SVG/objects/${card.img}.svg`} alt="" draggable="false" />
+      <figcaption>{card.w}</figcaption>
+    </figure>
+  );
+}
+
+// capa e selecao de trilhas: parede da sala com cartazes nas laterais (sem o quadro)
+function WallSides() {
+  const left = [WALL_CARDS[0], WALL_CARDS[4], WALL_CARDS[8]];
+  const right = [WALL_CARDS[6], WALL_CARDS[9], WALL_CARDS[14]];
+  return (
+    <>
+      <div className="mvm-wall-side left" aria-hidden="true">
+        {left.map((c, i) => <WallPoster key={c.w} card={c} tilt={WALL_TILTS[i]} />)}
+      </div>
+      <div className="mvm-wall-side right" aria-hidden="true">
+        {right.map((c, i) => <WallPoster key={c.w} card={c} tilt={WALL_TILTS[i + 3]} />)}
+      </div>
+    </>
+  );
+}
+
 function App() {
   const [gameState, setGameState] = useState('cover');
       React.useLayoutEffect(() => {
@@ -116,26 +176,30 @@ function App() {
 
   if (gameState === 'cover') {
     return (
-      <div className="min-h-screen flex flex-col items-center justify-center p-6 text-center" style={{background: 'linear-gradient(135deg, #48076a 0%, #d046d9 100%)'}}>
+      <div className="mvm-wall-bg min-h-screen flex flex-col items-center justify-center p-6 text-center">
+        <WallSides />
         <a href="../index.html" className="hy-back-link absolute top-4 left-4 bg-white/20 text-white px-4 py-2 rounded-full font-bold">◀ Voltar</a>
+        <div className="mvm-wall-content flex flex-col items-center">
         <div className="text-8xl mb-6">🔤</div>
-        <h1 className="text-5xl font-black text-white mb-4 uppercase font-game">Maiúsculo<br/>vs Minúsculo</h1>
-        <p className="text-xl text-purple-200 mb-8">Associe as letras grandes com as pequenas!</p>
+        <h1 className="text-5xl font-black text-purple-800 mb-4 uppercase font-game">Maiúsculo<br/>vs Minúsculo</h1>
+        <p className="text-xl text-purple-700 font-bold mb-8">Associe as letras grandes com as pequenas!</p>
         <div className="flex gap-4 mb-8">
-          <button onClick={() => setMode('upperToLower')} className={`px-6 py-3 rounded-3xl font-black text-lg border-4 transition-all ${mode === 'upperToLower' ? 'bg-white text-purple-700 border-white' : 'bg-transparent text-white border-white/50'}`}>A → a</button>
-          <button onClick={() => setMode('lowerToUpper')} className={`px-6 py-3 rounded-3xl font-black text-lg border-4 transition-all ${mode === 'lowerToUpper' ? 'bg-white text-purple-700 border-white' : 'bg-transparent text-white border-white/50'}`}>a → A</button>
+          <button onClick={() => setMode('upperToLower')} className={`px-6 py-3 rounded-3xl font-black text-lg border-4 transition-all ${mode === 'upperToLower' ? 'bg-purple-700 text-white border-purple-700' : 'bg-white/70 text-purple-700 border-purple-300'}`}>A → a</button>
+          <button onClick={() => setMode('lowerToUpper')} className={`px-6 py-3 rounded-3xl font-black text-lg border-4 transition-all ${mode === 'lowerToUpper' ? 'bg-purple-700 text-white border-purple-700' : 'bg-white/70 text-purple-700 border-purple-300'}`}>a → A</button>
         </div>
-        <button onClick={() => setGameState('trackSelect')} className="bg-white text-purple-700 px-12 py-5 rounded-full text-3xl font-black shadow-xl hover:-translate-y-1 transition-all">Jogar!</button>
+        <button onClick={() => setGameState('trackSelect')} className="bg-purple-700 text-white px-12 py-5 rounded-full text-3xl font-black shadow-xl hover:-translate-y-1 transition-all">Jogar!</button>
+        </div>
       </div>
     );
   }
 
   if (gameState === 'trackSelect') {
     return (
-      <div key="trackSelect" className="min-h-screen flex flex-col items-center p-6" style={{background: 'linear-gradient(135deg, #48076a 0%, #d046d9 100%)'}}>
+      <div key="trackSelect" className="mvm-wall-bg min-h-screen flex flex-col items-center p-6">
+        <WallSides />
         <button onClick={() => setGameState('cover')} className="hy-back-link self-start bg-white/20 text-white px-4 py-2 rounded-full font-bold mb-6">← Voltar</button>
-        <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Trilha</h2>
-        <div id="hy-track-grid" style={{width:'100%', maxWidth:'720px'}}></div>
+        <h2 className="mvm-wall-content text-4xl font-black text-purple-800 mb-8 uppercase font-game">Escolha a Trilha</h2>
+        <div id="hy-track-grid" className="mvm-wall-content" style={{width:'100%', maxWidth:'720px'}}></div>
       </div>
     );
   }
@@ -158,18 +222,23 @@ function App() {
   const question = mode === 'upperToLower' ? currentLetterData.u : currentLetterData.l;
   const correctAnswer = mode === 'upperToLower' ? currentLetterData.l : currentLetterData.u;
 
+  const wallCards = wallCardsForTrack(currentTrack);
+
+  // Sala de aula: parede com cartazes do alfabeto (figura + letra inicial) e o desafio no quadro negro
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6" style={{background: 'linear-gradient(135deg, #48076a 0%, #d046d9 100%)'}}>
-      <div className="w-full max-w-lg">
-        <div className="flex justify-between items-center mb-6">
-          <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
-          <span className="text-white font-black">Trilha {currentTrack + 1} — {letterInTrack + 1}/5</span>
+    <div className="mvm-classroom mvm-wall-bg min-h-screen w-full">
+      <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
+      <div className="mvm-stage">
+        <div className="mvm-wall-col" aria-hidden="true">
+          {wallCards.slice(0, 3).map((c, i) => <WallPoster key={c.w} card={c} tilt={WALL_TILTS[i]} />)}
         </div>
+      <div className="mvm-board">
+      <div className="w-full max-w-3xl mvm-board-inner" data-hy-fade>
 
         <div className="text-center mb-8">
-          <p className="text-purple-200 text-lg font-bold mb-4 hy-instruction">{mode === 'upperToLower' ? 'Qual é a minúscula?' : 'Qual é a maiúscula?'}</p>
+          <p className="font-bold mb-2 hy-instruction mvm-chalk-text mvm-instruction">{mode === 'upperToLower' ? 'Qual é a minúscula?' : 'Qual é a maiúscula?'}</p>
           <div
-            className={`text-[8rem] font-black font-game text-white mb-6 transition-all ${isSuccess ? 'text-green-300 scale-110' : ''}`}
+            className={`mvm-question font-black font-game mvm-chalk-letter mb-6 transition-all ${isSuccess ? 'text-green-300 scale-110' : 'text-white'}`}
             onDragOver={handleDragOver}
             onDrop={handleDrop}
           >
@@ -177,7 +246,7 @@ function App() {
           </div>
         </div>
 
-        <div className="flex justify-center gap-6">
+        <div className="flex justify-center mvm-options">
           {options.map((opt, i) => {
             const isWrong = wrongAnswers.includes(opt);
             return (
@@ -187,12 +256,17 @@ function App() {
                 onDragStart={(e) => e.dataTransfer.setData('text/plain', opt)}
                 onClick={() => handleAnswer(opt)}
                 disabled={isWrong || isSuccess}
-                className={`w-24 h-24 rounded-3xl text-4xl font-black font-game border-4 transition-all ${isSuccess && opt === correctAnswer ? 'bg-green-400 border-green-300 text-white scale-110' : isWrong ? 'bg-red-500/50 border-red-700 text-red-200 opacity-50' : 'bg-white border-purple-200 text-purple-700 hover:-translate-y-2 shadow-xl'}`}
+                className={`mvm-option rounded-3xl font-black font-game border-4 transition-all ${isSuccess && opt === correctAnswer ? 'bg-green-400 border-green-300 text-white scale-110' : isWrong ? 'bg-red-500/50 border-red-700 text-red-200 opacity-50' : 'bg-white border-purple-200 text-purple-700 hover:-translate-y-2 shadow-xl'}`}
               >
                 {opt}
               </button>
             );
           })}
+        </div>
+      </div>
+      </div>
+        <div className="mvm-wall-col" aria-hidden="true">
+          {wallCards.slice(3, 6).map((c, i) => <WallPoster key={c.w} card={c} tilt={WALL_TILTS[i + 3]} />)}
         </div>
       </div>
     </div>

@@ -218,7 +218,8 @@
   /* Opt-in decorativo: qualquer elemento com data-hy-object="<chave do manifesto>" recebe a
    * arte do objeto (mesmo carregamento seguro para o Live Server). Ex.: praia do Complete a Cobra. */
   function decorateObjects() {
-    document.querySelectorAll('[data-hy-object]').forEach(e => paint(e, objectFile(e.dataset.hyObject), 'hy-art-model'));
+    // data-hy-file="<caminho relativo a assets/image/SVG/>" aceita SVGs fora do manifesto de objetos (ex.: words/zebra.svg).
+    document.querySelectorAll('[data-hy-object],[data-hy-file]').forEach(e => paint(e, e.dataset.hyFile || objectFile(e.dataset.hyObject), 'hy-art-model'));
   }
 
   function flush() {

@@ -1432,20 +1432,13 @@ function hasAdjacentPositions(sortedPositions) {
 
 ### Descrição
 
-O jogador vê um animal (2, 4, 6 ou 8 patas) e deve dizer quantas patas ele tem; no mesmo desafio, um grupo do mesmo tipo de animal (ou, nas trilhas mais avançadas, de um animal diferente) é exibido, e o jogador calcula o total de patas do grupo. Só conta como acerto quando as duas respostas estão corretas ao mesmo tempo.
+Cada desafio mostra um quadro com o enunciado no topo e três cartões (figura, pergunta, resposta): (1) um animal de 2, 4 ou 6 patas — quantas patas ele tem; (2) um grupo de outro animal — quantos animais há no grupo (desafio independente: animal e quantidade sempre diferentes dos do cartão 3); (3) um grupo — quantas patas tem o grupo todo (nos blocos 1–3, o mesmo animal do cartão 1, que serve de pista). Nas trilhas mais avançadas o animal do grupo pode diferir do animal individual. Só conta como acerto quando as três respostas estão corretas ao mesmo tempo. Enter passa para a próxima resposta e, na última, verifica. Fundo de savana africana. No celular, os cartões ficam empilhados (figura à esquerda, pergunta e resposta à direita).
 
 ### Mecânicas
 
 #### Banco de Animais por Número de Patas
 
-```js
-const LEG_ANIMALS = {
-    2: ['🐔', '🐧', '🦆', '🦩'],
-    4: ['🐶', '🐱', '🐴', '🐄', '🐷', '🦁'],
-    6: ['🐜', '🐝', '🐞'],
-    8: ['🕷️', '🐙']
-};
-```
+Modelos 3D do acervo (SVG, pintados por `utils/visual-assets.js` via `data-hy-file`), só os que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — formiga, mosquito. Os Cube Pets mostram só as patas da frente e não são usados. Não há modelo de 8 patas, então os blocos 3 e 4 usam 2, 4 e 6 patas (`LEG_OPTIONS_BY_BLOCK`). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
 
 #### Animal do Grupo Podendo Diferir do Animal Individual (Trilhas Avançadas)
 
@@ -1494,7 +1487,7 @@ function verifyChallenge() {
 
 ### Descrição
 
-Evolução de "Organiza Tudo" para múltiplas características simultâneas: um diagrama de Venn de 2 ou 3 círculos (conforme a trilha) é desenhado com cores primárias que se misturam opticamente nas interseções via `mix-blend-mode:multiply`. O jogador arrasta itens de uma bandeja para a região correta do diagrama, entre 7 temas possíveis (animais, frutas/vegetais, transportes, esportes, clima, material escolar, espaço), cada um com objetos-isca que não pertencem a nenhum círculo.
+Evolução de "Organiza Tudo" para múltiplas características simultâneas: um diagrama de Venn de 2 ou 3 círculos (conforme a trilha) é desenhado como bambolês sobre um tapete claro: só o contorno, em traço grosso nas cores primárias vibrantes (vermelho, amarelo, azul). O trecho do traço que passa por dentro de outro bambolê ganha a cor da mistura (vermelho + amarelo = laranja, vermelho + azul = roxo, amarelo + azul = verde; dentro dos outros dois = marrom), feito com `clipPath` em `renderVennSvg()`. Fundo: piso de sala de aula em lajotas, com carteiras e material escolar vistos de cima nas laterais (`.classroom-desks`, só em telas ≥1180 px; duas carteiras inteiras por lado, terminando na altura do botão VERIFICAR). No desktop/laptop (≥900×560), a atividade fica num quadro (`.activity-board`): enunciado e legenda no topo, diagrama à esquerda e opções em 2 colunas à direita; em telas menores o fluxo continua em coluna (diagrama, bandeja de opções, botão). Os cards só podem ser soltos em vagas fixas (tracejadas): `buildSymmetricSlots()` monta um arranjo simétrico fixo (`SLOT_LAYOUT`): região de um bambolê só — 4 vagas em arco no meio da faixa; com 2 bambolês, o cruzamento tem 4 vagas em losango e há 8 vagas fora (arco espelhado de cada lado); com 3 bambolês, 2 vagas lado a lado em cada cruzamento de dois, 3 em triângulo no centro e 6 fora (2 em cada reentrância). Se o arranjo não couber (ex.: layout dos bambolês alterado), `buildSlots()` calcula as vagas automaticamente. Ao soltar, o card encaixa na vaga livre mais próxima (`nearestFreeSlot`, que fica destacada em laranja durante o arraste); longe de qualquer vaga, volta para as opções. O sorteio dos itens respeita a capacidade de cada região. Com 3 bambolês, o layout usa raio 150 e distância 135 entre centros, para caberem 2 vagas em cada cruzamento de dois. O jogador arrasta itens de uma bandeja para a região correta do diagrama, entre 7 temas possíveis (animais, frutas/vegetais, transportes, esportes, clima, material escolar, espaço), cada um com objetos-isca que não pertencem a nenhum círculo.
 
 ### Mecânicas
 

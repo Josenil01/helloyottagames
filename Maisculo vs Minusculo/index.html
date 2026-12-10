@@ -34,6 +34,171 @@
         min-height: 100dvh;
         width: 100%;
       }
+
+      /* ---- Sala de aula: parede, rodape de madeira, cartazes e quadro negro ---- */
+      .mvm-wall-bg {
+        background:
+          linear-gradient(180deg, transparent calc(100% - 64px), #b9824e calc(100% - 64px), #a06d3e calc(100% - 58px), #c99561 calc(100% - 58px), #b57d48 100%),
+          repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 2px, transparent 2px 90px),
+          linear-gradient(180deg, #fbecc5 0%, #f4dca6 100%);
+      }
+      .mvm-classroom {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 0 16px 20px;
+        box-sizing: border-box;
+      }
+      .mvm-stage {
+        flex: 1;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1000px) minmax(0, 1fr);
+        gap: clamp(12px, 2vw, 32px);
+        align-items: center;
+        width: 100%;
+        /* altura fixa = espaco livre abaixo da faixa do topo: o quadro nunca passa da tela */
+        height: calc(100dvh - var(--hy-root-pad, 106px) - 34px);
+        min-height: 300px;
+      }
+      .mvm-board {
+        position: relative;
+        align-self: stretch;
+        max-height: 720px;
+        min-height: 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: clamp(20px, 4vh, 44px) clamp(16px, 3vw, 40px) clamp(34px, 5vh, 56px);
+        border-radius: 14px;
+        border: 16px solid #8a5a2b;
+        box-shadow: inset 0 0 0 3px #6d4320, inset 0 0 60px rgba(0,0,0,0.45), 0 10px 0 rgba(0,0,0,0.15), 0 18px 30px rgba(0,0,0,0.18);
+        background:
+          radial-gradient(ellipse at 25% 30%, rgba(255,255,255,0.07), transparent 55%),
+          radial-gradient(ellipse at 75% 70%, rgba(255,255,255,0.05), transparent 50%),
+          linear-gradient(160deg, #2f5a43 0%, #244936 60%, #1f3f2f 100%);
+      }
+      /* bandeja de giz */
+      .mvm-board::after {
+        content: "";
+        position: absolute;
+        left: 8%;
+        right: 8%;
+        bottom: -14px;
+        height: 12px;
+        border-radius: 4px;
+        background: linear-gradient(180deg, #a3703f, #7c4f25);
+        box-shadow: 0 4px 0 rgba(0,0,0,0.2);
+      }
+      .mvm-board::before {
+        content: "";
+        position: absolute;
+        left: 18%;
+        bottom: -9px;
+        width: 46px;
+        height: 7px;
+        border-radius: 3px;
+        background: #f4f1e8;
+        box-shadow: 70px 0 0 #ffd6e0, 120px 0 0 #fff3b0;
+        z-index: 1;
+      }
+      .mvm-chalk-text { color: rgba(255,255,255,0.85); letter-spacing: 0.04em; }
+      .mvm-chalk-letter { text-shadow: 0 0 1px rgba(255,255,255,0.8), 2px 2px 0 rgba(0,0,0,0.25); opacity: 0.95; }
+
+      .mvm-wall-col {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-evenly;
+        gap: 18px;
+        align-self: stretch;
+        padding: 10px 0;
+        min-height: 0;
+        overflow: hidden;
+      }
+      .mvm-poster {
+        position: relative;
+        margin: 0;
+        width: min(clamp(110px, 11vw, 170px), calc((100dvh - var(--hy-root-pad, 106px) - 140px) / 3 * 0.64));
+        flex-shrink: 0;
+        background: #fff;
+        border-radius: 14px;
+        padding: 10px 10px 8px;
+        box-shadow: 0 6px 0 rgba(0,0,0,0.1), 0 10px 18px rgba(80,50,10,0.18);
+        transform: rotate(var(--tilt, 0deg));
+        text-align: center;
+        border: 3px solid #ffd27a;
+      }
+      /* fita adesiva prendendo o cartaz na parede */
+      .mvm-poster::before {
+        content: "";
+        position: absolute;
+        top: -10px;
+        left: 50%;
+        width: 52px;
+        height: 18px;
+        transform: translateX(-50%) rotate(-3deg);
+        background: rgba(255,255,255,0.65);
+        border: 1px solid rgba(0,0,0,0.06);
+        box-shadow: 0 1px 2px rgba(0,0,0,0.12);
+      }
+      .mvm-poster-letter {
+        display: block;
+        font-family: "Luckiest Guy", "Quicksand", sans-serif;
+        font-size: clamp(1.6rem, 2.4vw, 2.4rem);
+        line-height: 1;
+        color: #d046d9;
+      }
+      .mvm-poster-letter small { font-size: 0.75em; color: #0a40b5; margin-left: 0.12em; }
+      .mvm-poster img { display: block; width: 80%; aspect-ratio: 1; object-fit: contain; margin: 4px auto 2px; }
+      .mvm-poster figcaption { font-weight: 800; font-size: clamp(0.75rem, 1vw, 0.95rem); color: #48076a; }
+      .mvm-poster:nth-child(3n+2) { border-color: #9ee6ad; }
+      .mvm-poster:nth-child(3n+3) { border-color: #9fd8ff; }
+
+      /* letra e opcoes maiores no quadro (crescem com a tela) */
+      .mvm-instruction { font-size: clamp(1.1rem, 2.6vh, 1.6rem); }
+      .mvm-question { font-size: clamp(7rem, 24vh, 15rem); line-height: 1.3; margin-bottom: 24px !important; }
+      .mvm-options { gap: clamp(18px, 2.4vw, 40px); }
+      .mvm-option {
+        width: clamp(92px, 10vw, 170px);
+        height: clamp(92px, 15vh, 140px);
+        font-size: clamp(2.4rem, 7vh, 4rem);
+        line-height: 1;
+      }
+
+      /* enfeites da capa (livros e teclado, da camada visual): mais para dentro, apoiados no rodape */
+      .mvm-wall-bg.hy-art-scene::before {
+        background-position: 22% calc(100% - 8px), 78% calc(100% - 4px);
+        opacity: 0.85;
+      }
+
+      /* capa e selecao de trilhas: mesma parede, cartazes nas laterais (sem o quadro) */
+      .mvm-wall-side {
+        position: fixed;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        flex-direction: column;
+        gap: 22px;
+        pointer-events: none;
+        z-index: 0;
+      }
+      .mvm-wall-side.left { left: clamp(16px, 4vw, 70px); }
+      .mvm-wall-side.right { right: clamp(16px, 4vw, 70px); }
+      .mvm-wall-side .mvm-poster { width: min(150px, calc((100dvh - 160px) / 3 * 0.64)); }
+      .mvm-wall-content { position: relative; z-index: 1; }
+      @media (max-width: 1099px) { .mvm-wall-side { display: none; } }
+
+      /* telas menores: so o quadro, sem cartazes */
+      @media (max-width: 899px) {
+        .mvm-stage { grid-template-columns: minmax(0, 1fr); }
+        .mvm-wall-col { display: none; }
+        .mvm-board { border-width: 10px; }
+      }
+      @media (max-height: 640px) {
+        .mvm-poster:nth-child(3) { display: none; }
+      }
     </style>
   
   <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->
