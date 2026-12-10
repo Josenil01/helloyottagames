@@ -29,8 +29,8 @@
 19. [Piratas do Troco](#19-piratas-do-troco)
 20. [Sinônimos](#20-sinônimos)
 21. [Trem da Soma e Subtração](#21-trem-da-soma-e-subtração)
-22. [Monster Typer I](#22-monster-typer-i)
-23. [Monster Typer II](#23-monster-typer-ii)
+22. [Aprendendo a Digitar](#22-aprendendo-a-digitar)
+23. [Teclado Monstro](#23-teclado-monstro)
 24. [Syllables (Sílabas)](#24-syllables-sílabas)
 25. [Vowel (Vogais)](#25-vowel-vogais)
 26. [Mapa da Ilha do Tesouro](#26-mapa-da-ilha-do-tesouro)
@@ -380,7 +380,9 @@ Sorteia `HY.rand.NUMEROS` por `CRITERIOS`, com resultado desconhecido nas primei
 
 ---
 
-## 22. Monster Typer I
+## 22. Aprendendo a Digitar
+
+> Antigo **Monster Typer I** (o jogo não tem monstros). A pasta `monster_typer I/`, o slug da API `monster-typer-i` e a chave de estrelas `monster-typer-1` foram mantidos.
 
 **Pasta:** `monster_typer I/`
 **Stack:** Vanilla JS
@@ -395,7 +397,9 @@ Cada trilha pratica uma letra inicial: A, B, C, D, E, F, G, H, I, J, L ou M. O j
 
 ---
 
-## 23. Monster Typer II
+## 23. Teclado Monstro
+
+> Antigo **Monster Typer II**. A pasta `monster_typer II/`, o slug da API `monster-typer-ii` e a chave de estrelas `monster-typer-2` foram mantidos.
 
 **Pasta:** `monster_typer II/`
 **Stack:** Vanilla JS
@@ -1569,7 +1573,7 @@ const ITEM_COUNT_BY_BLOCK = [6, 8, 9, 11];
 
 ### `utils/shuffle.js`
 
-Exposto como `HY.shuffle(array)`. Usado em Monster Typer I, Maiúsculo vs Minúsculo, Syllables e em todos os 15 jogos das seções 26-40.
+Exposto como `HY.shuffle(array)`. Usado em Aprendendo a Digitar, Maiúsculo vs Minúsculo, Syllables e em todos os 15 jogos das seções 26-40.
 
 ### `utils/stars.js`, `utils/progress.js`, `utils/elapsed.js`
 

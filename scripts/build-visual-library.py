@@ -92,7 +92,7 @@ RECIPES = [
  ('Matematica Pirata', ['ship', 'treasure'], '+', '#359eae', '', []),
  ('Mercado Alien', ['alien', 'spaceship', 'cart'], '><', '#53bca2', '🛸', []),
  ('Mercado Maior ou Menor', ['cart', 'food-apple'], '><', '#e29f58', '', ['#items-area']),
- ('monster_typer I', ['orc', 'keyboard'], 'A', '#41ab9d', '', []),
+ ('monster_typer I', ['books', 'laptop'], 'A', '#41ab9d', '', []),  # Aprendendo a Digitar: sem monstro; hero = objects/keyboard.svg
  ('monster_typer II', ['alien', 'keyboard'], 'ABC', '#4baea6', '', []),
  ('Organiza Tudo', ['crate', 'food-apple', 'car'], '', '#5ebac6', '📦', ['#root']),
  ('Piratas do Troco', ['treasure', 'coin'], '−', '#c59644', '', []),

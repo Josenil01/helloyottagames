@@ -22,7 +22,7 @@
 - **Vogais:** há 39 entradas para uma grade de 60; sete trilhas completas e quatro itens da oitava. Completar/reorganizar o banco e tratar ausência de item antes de liberar o percurso inteiro.
 - **Sílabas:** os primeiros 60 itens ordenados têm oito monossílabos e 52 dissílabos. Implementar seleção por faixa para obter a progressão prevista de três/quatro sílabas.
 - **Organiza Tudo:** seis conjuntos de nove objetos para grade de 12 trilhas. Definir seis trilhas ou ampliar o banco; a sétima não encontra `levelData`.
-- **Monster Typer II:** revisar grafias sem acento no banco, incluindo `MACA`, `BALAO` e `AGUA`, e o contrato de entrada esperado.
+- **Teclado Monstro (antigo Monster Typer II):** revisar grafias sem acento no banco, incluindo `MACA`, `BALAO` e `AGUA`, e o contrato de entrada esperado.
 - **Estrelas e avaliação:** Poções não penaliza transferência inválida em `HY.score`; Galáxia Geométrica soma múltiplas coletas por desafio. Rever métricas se houver decisão de avaliar eficiência; a revisão documental não altera a regra compartilhada.
 
 ## Todos os jogos

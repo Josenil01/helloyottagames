@@ -62,8 +62,8 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 19. [Piratas do Troco](#19-piratas-do-troco)
 20. [Sinônimos](#20-sinônimos)
 21. [Trem da Soma e Subtração](#21-trem-da-soma-e-subtração)
-22. [Monster Typer I](#22-monster-typer-i)
-23. [Monster Typer II](#23-monster-typer-ii)
+22. [Aprendendo a Digitar](#22-aprendendo-a-digitar)
+23. [Teclado Monstro](#23-teclado-monstro)
 24. [Sílabas](#24-sílabas)
 25. [Vogais](#25-vogais)
 26. [Mapa da Ilha do Tesouro](#26-mapa-da-ilha-do-tesouro)
@@ -467,7 +467,9 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Base local:** `Trem da Soma e Subtracao/main.js`, `utils/rand.js`.
 
-## 22. Monster Typer I
+## 22. Aprendendo a Digitar
+
+> Antigo **Monster Typer I** (o jogo não tem monstros). A pasta `monster_typer I/`, o slug da API `monster-typer-i` e a chave de estrelas `monster-typer-1` foram mantidos.
 
 **Entrada sugerida:** 1º ano e recomposição de reconhecimento de letras.
 
@@ -485,7 +487,9 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Base local:** `monster_typer I/main.js` (`TRACKS`, evento de teclado).
 
-## 23. Monster Typer II
+## 23. Teclado Monstro
+
+> Antigo **Monster Typer II**. A pasta `monster_typer II/`, o slug da API `monster-typer-ii` e a chave de estrelas `monster-typer-2` foram mantidos.
 
 **Entrada sugerida:** 1º–3º ano, com domínio operacional do teclado.
 
@@ -829,7 +833,7 @@ As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica
 
 | Objetivo de intervenção | Jogos que oferecem evidências relacionadas | Complemento necessário |
 |---|---|---|
-| Reconhecimento de letras e transcrição | Maiúsculo vs Minúsculo, Monster Typer I/II, Digitado | Leitura oral, escrita sem modelo e observação do acesso ao teclado. |
+| Reconhecimento de letras e transcrição | Maiúsculo vs Minúsculo, Aprendendo a Digitar, Teclado Monstro, Digitado | Leitura oral, escrita sem modelo e observação do acesso ao teclado. |
 | Estrutura sonora e gráfica de palavras | Vogais, Sílabas, Rimas | Atividades orais sem texto e revisão dos bancos. |
 | Vocabulário e análise linguística | Coletivos, Sinônimos, Opostos, Escola de Magia, Detetives, Acentos | Justificativas, frases novas e produção textual. |
 | Número, operações e igualdade | Castelo, Digite o Resultado, Matemática Pirata, Trem, Balança | Estratégias explicadas, problemas contextualizados e resolução sem alternativas. |
@@ -863,7 +867,7 @@ Nos jogos gerados aleatoriamente, guardar o item efetivo ou dados suficientes pa
 
 ## Prioridades pedagógicas confirmadas na revisão de 08/10/2026
 
-- **Corrigir antes de avaliar:** falta de itens em Vogais; metadados e trilha incompleta de Acentos; grafias sem acento em Monster Typer II; intrusos definidos por ausência de dados em vez de relações linguísticas.
+- **Corrigir antes de avaliar:** falta de itens em Vogais; metadados e trilha incompleta de Acentos; grafias sem acento em Teclado Monstro; intrusos definidos por ausência de dados em vez de relações linguísticas.
 - **Rever a progressão declarada:** Sílabas não alcança três/quatro sílabas no percurso de 60 itens; Balança mantém a faixa ativa; Organiza Tudo tem seis conjuntos para uma grade de 12; jogos linguísticos gerados não ordenam dificuldade lexical.
 - **Rever a validade do conteúdo:** gráficos de linha para categorias nominais, rimas e relações semânticas, exemplos zoológicos e categorias temáticas ambíguas.
 - **Separar as dimensões dos resultados:** precisão conceitual, uso de ajuda, revisão e tempo. Pontos e estrelas permanecem recursos de feedback lúdico, não medidas intercambiáveis de domínio.

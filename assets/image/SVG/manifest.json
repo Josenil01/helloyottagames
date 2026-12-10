@@ -2091,11 +2091,11 @@
     },
     "monster_typer I": {
       "key": "monster-typer-i",
-      "title": "Monster Typer I",
-      "hero": "games/monster-typer-i.svg",
+      "title": "Aprendendo a Digitar",
+      "hero": "objects/keyboard.svg",
       "objects": [
-        "orc",
-        "keyboard"
+        "books",
+        "laptop"
       ],
       "accent": "#41ab9d",
       "coverSymbol": "",
@@ -2103,7 +2103,7 @@
     },
     "monster_typer II": {
       "key": "monster-typer-ii",
-      "title": "Monster Typer II",
+      "title": "Teclado Monstro",
       "hero": "games/monster-typer-ii.svg",
       "objects": [
         "alien",

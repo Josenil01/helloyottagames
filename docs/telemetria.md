@@ -618,7 +618,7 @@ Essas regras expressam o comportamento solicitado. Sua presença neste documento
 
 ---
 
-### 22. Monster Typer I
+### 22. Aprendendo a Digitar (antigo Monster Typer I)
 
 **Dados do desafio**
 
@@ -639,7 +639,7 @@ Essas regras expressam o comportamento solicitado. Sua presença neste documento
 
 ---
 
-### 23. Monster Typer II
+### 23. Teclado Monstro (antigo Monster Typer II)
 
 **Dados do desafio**
 
