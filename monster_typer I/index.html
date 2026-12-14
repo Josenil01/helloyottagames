@@ -108,12 +108,13 @@
         <div class="w-64 h-64 bg-white rounded-full flex items-center justify-center border-8 border-yellow-300 shadow-2xl mb-12 overflow-hidden rotate-3">
             <span class="text-teal-500 font-game text-8xl">A a</span>
         </div>
-        <button onclick="showScreen('screen-mode')" class="bg-yellow-400 hover:bg-yellow-500 text-teal-900 font-game text-4xl px-12 py-4 rounded-full shadow-lg transform transition hover:scale-110 active:scale-95 border-b-8 border-yellow-600">
+        <button onclick="goToTracks()" class="bg-yellow-400 hover:bg-yellow-500 text-teal-900 font-game text-4xl px-12 py-4 rounded-full shadow-lg transform transition hover:scale-110 active:scale-95 border-b-8 border-yellow-600">
             COMEÇAR!
         </button>
     </div>
 
-    <!-- TELA DE SELEÇÃO DE MODO -->
+    <!-- TELA DE SELEÇÃO DE MODO ("QUEM VAI JOGAR?") — DESATIVADA: a capa vai direto para as trilhas
+         (modo fixo Fundamental I). Mantida no código, sem nenhum botão que leve a ela. -->
     <div id="screen-mode" class="screen bg-teal-50 justify-center">
         <h2 class="text-4xl font-game text-teal-600 mb-12 text-center">QUEM VAI JOGAR?</h2>
         <div class="flex flex-col md:flex-row gap-8 w-full max-w-4xl px-4">

@@ -1,0 +1,169 @@
+# Pedidos de assets visuais — Hello Yotta Games
+
+Atualizado em 14/12/2026.
+
+Esta lista é para a LLM responsável por criar os assets da Hello Yotta. Ela traz as ilustrações que os jogos de `games.helloyotta.com` precisam e que ainda não existem na biblioteca, ou que existem com um desenho que não serve à cena. Exemplo: na Matemática Pirata o navio é um cruzeiro moderno, e o jogo pede um galeão pirata dos séculos XV–XVII.
+
+Cada pedido diz onde a imagem aparece, o que está errado hoje e o que desenhar. Quando um asset ficar pronto, salve o PNG em `assets/image/Assets/` com o nome indicado e marque o item como entregue (`- [x]`). A troca nos jogos é feita depois, no repositório dos jogos.
+
+## Regras de entrega (valem para todos os pedidos)
+
+- **Estilo:** o mesmo dos `HY-*.png` já existentes em `assets/image/Assets/`, que é o cartoon "kawaii sticker" da Hello Yotta. Use formas gordinhas e arredondadas e contorno marrom-chocolate `#5A2A10` (nunca preto), grosso por fora e fino por dentro. As cores são chapadas, quentes e levemente pastel, com sombra cel em 2 tons e brilho branco no alto à esquerda. A luz vem de cima-esquerda. Não use sombra no chão, gradiente forte nem textura realista.
+- **Rostos:** olhos grandes e brilhantes, bochechas rosadas e sorriso pequeno, em personagens, animais e objetos "vivos". Não ponha rosto em objeto quando ele atrapalhar a pista do exercício (ex.: número, balança, forma geométrica).
+- **Arquivo:** PNG RGBA com fundo transparente. O objeto fica centralizado, com cerca de 5% de margem e sem chão, moldura ou texto solto. Tamanhos: objetos e animais 300×300; personagens de corpo inteiro 150×250; peças grandes ou detalhadas 512×512.
+- **Nome:** `HY-` + nome em PascalCase em português, sem acento (ex.: `HY-NavioPirata.png`). Variações levam sufixo com hífen (ex.: `HY-Esfinge-Feliz.png`).
+- **Leitura em tamanho pequeno:** muitas peças aparecem com 40–80 px na tela. A silhueta precisa ser reconhecível nesse tamanho, com poucos detalhes finos.
+- **Pistas pedagógicas:** quando o pedido diz "precisa mostrar X" (quantidade de patas, número, forma), isso é obrigatório. A criança responde olhando para o desenho.
+
+### Base de estilo para o prompt do gerador de imagem
+
+Inclua no início de cada prompt e anexe 2–3 PNGs de referência da mesma categoria, indicados em cada pedido.
+
+```
+Cute kawaii children's game sticker illustration, chibi proportions, rounded chubby shapes.
+Thick uniform dark chocolate-brown outline (#5A2A10, never black), thinner brown inner lines.
+Flat saturated warm pastel colors with simple two-tone cel shading and a soft white highlight on the upper left; light from the top left.
+No cast shadow, no gradient background, no realistic texture, no 3D render, no text unless specified.
+Single isolated subject, centered, small empty margin, transparent background (or plain pure white if transparency is not available). Square image.
+Match exactly the style of the attached reference images.
+```
+
+---
+
+## Prioridade 1 — desenho errado para a cena (substituir)
+
+### - [ ] `HY-NavioPirata.png` — galeão pirata (512×512)
+- **Onde:** Matemática Pirata (navio do cenário, feedback do canhão, capa e emblema da trilha 11).
+- **Hoje:** usa `HY-Navio.png`, que é um navio de cruzeiro moderno com chaminés.
+- **Desenhar:** galeão pirata de madeira dos séculos XV–XVII, de lado (três-quartos), casco marrom com faixa e janelinhas de canhão, 2–3 mastros com velas creme remendadas e bandeira pirata preta com caveira simpática no mastro mais alto. O mar não aparece, só o navio. Pode ter rosto discreto na proa, ou nenhum.
+- **Referências:** `HY-Navio.png` (proporção), `HY-BandeiraPirata.png`, `HY-BauTesouro.png`.
+- **Prompt:** `Subject: a cute wooden pirate galleon (15th–17th century), three-quarter side view, brown hull with a stripe and small cannon windows, two or three masts with patched cream sails, black pirate flag with a friendly skull on the top mast. No sea, no water. Main colors: warm brown wood, cream sails, black flag, gold details.`
+
+### - [ ] `HY-BoteRemo.png` — bote a remo de madeira (300×300)
+- **Onde:** Matemática Pirata (emblema da trilha 7).
+- **Hoje:** usa `HY-Barco.png`, um barquinho de brinquedo moderno, azul e branco, com boias.
+- **Desenhar:** bote pequeno de madeira, com dois remos cruzados, visto em três-quartos, no tom das peças piratas.
+- **Referências:** `HY-Barril.png`, `HY-Caixote.png`, `HY-BauTesouro.png`.
+
+### - [ ] `HY-TorreCastelo.png` — torre de pedra de castelo (300×300)
+- **Onde:** Defesa do Castelo Matemático (torre do castelo) e Matemática Pirata (torre de vigia, emblema da trilha 10).
+- **Hoje:** usa `HY-Torre.png`, uma casinha-torre de reboco branco com telhado azul, que parece um farol de vila.
+- **Desenhar:** torre medieval de pedra cinza-bege com ameias no topo, janela em arco, porta de madeira e bandeirola vermelha. Deve combinar com `HY-Castelo.png`.
+- **Referências:** `HY-Castelo.png`, `HY-Coluna.png`.
+
+### - [ ] `HY-Balanca.png` — balança de dois pratos (300×300)
+- **Onde:** capa da Balança da Descoberta.
+- **Hoje:** usa `HY-Cesta.png`, porque não há balança na biblioteca.
+- **Desenhar:** balança de dois pratos em equilíbrio, com coluna central e travessão dourados e pratos rasos vazios. Sem rosto, porque o objeto é pista do jogo de comparação.
+- **Referências:** `HY-Trofeu.png` (dourado), `HY-Prato.png`, `HY-Ampulheta.png`.
+
+### - [ ] `HY-BolaDeCristal.png` — bola de cristal (300×300)
+- **Onde:** capa do Qual é o Próximo (jogo de padrões e sequências; o emoji original é 🔮).
+- **Hoje:** usa `HY-Prisma.png`, um prisma geométrico roxo que confunde com as peças de forma do jogo.
+- **Desenhar:** bola de cristal lilás-azulada, translúcida, com brilhos e estrelinhas dentro, sobre base de madeira dourada.
+- **Referências:** `HY-Cristal.png`, `HY-Pocao.png`, `HY-VarinhaMagica.png`.
+
+### - [ ] `HY-Boi.png` — boi (300×300)
+- **Onde:** banco de palavras (palavra BOI), usado em jogos de Português.
+- **Hoje:** usa `HY-Bisao.png`, um bisão peludo que não representa o boi da fazenda.
+- **Desenhar:** boi de fazenda brasileiro, corpo inteiro em três-quartos, pelagem branca ou bege com chifres curtos e corcova leve (tipo nelore), sorridente.
+- **Referências:** `HY-Vaca.png`, `HY-Cavalo.png`, `HY-Ovelha.png`.
+
+### - [ ] `HY-Dente.png` — dente (300×300)
+- **Onde:** banco de palavras (palavra DENTE).
+- **Hoje:** usa `HY-EscovaDentes.png`; a criança vê uma escova e não um dente.
+- **Desenhar:** um dente molar branco e brilhante com rostinho feliz.
+- **Referências:** `HY-Coco.png` (forma), `HY-happy.png`, `HY-EscovaDentes.png`.
+
+### - [ ] `HY-Horta.png` — canteiro de horta (300×300)
+- **Onde:** banco de palavras (palavra HORTA).
+- **Hoje:** usa `HY-Canteiro.png`, que em tamanho pequeno vira um retângulo marrom sem leitura.
+- **Desenhar:** canteiro de terra com bordas de madeira, de três-quartos, com folhas de cenoura, pés de alface e uma plaquinha sem texto.
+- **Referências:** `HY-Cenoura.png`, `HY-Milho.png`, `HY-Canteiro.png`.
+
+### - [ ] `HY-DiscoVoador.png` — disco voador (300×300)
+- **Onde:** Mercado Alien (nave da capa e da transição; o emoji original é 🛸).
+- **Hoje:** usa `HY-Foguete.png`. A `HY-espaco_nave.png` existente fica ilegível em tamanho pequeno.
+- **Desenhar:** disco voador clássico com cúpula de vidro, luzes coloridas na borda e um pequeno feixe de luz opcional, nas cores do `HY-Alienigena.png`.
+- **Referências:** `HY-Alienigena.png`, `HY-Satelite.png`, `HY-Foguete.png`.
+
+---
+
+## Prioridade 2 — assets que faltam (hoje o jogo mostra emoji ou nada)
+
+### - [ ] `HY-Uva.png` — cacho de uvas (300×300)
+- **Onde:** banco de palavras (palavra UVA) e cartaz da letra U em Maiúsculo vs Minúsculo, que hoje usa "Urso" por falta da uva.
+- **Desenhar:** cacho de uvas roxas com folha verde e cabinho, sem rosto.
+- **Referências:** `HY-Cereja.png`, `HY-Morango.png`, `HY-Pera.png`.
+
+### - [ ] `HY-Ilha.png`, `HY-IlhaAreia.png`, `HY-IlhaGrama.png` — ilhas (512×512)
+- **Onde:** Matemática Pirata (as duas ilhas do cenário) e Mapa da Ilha do Tesouro.
+- **Hoje:** as palmeiras flutuam sem chão, e a ilha usa `HY-MapaTesouro.png`.
+- **Desenhar:** `HY-IlhaAreia` é uma faixa de areia arredondada vista de três-quartos, sem nada em cima, para servir de chão. `HY-IlhaGrama` é igual, com grama no topo e borda de areia. `HY-Ilha` é a ilhota completa, com areia, uma palmeira e uma pedrinha. Sem água ao redor.
+- **Referências:** `HY-Palmeira.png`, `HY-PedraRio.png`, `HY-Coco.png`.
+- Já existe uma versão em SVG feita em código em `assets/image/others/` (`HY-Ilha.svg`, `HY-IlhaAreia.svg`, `HY-IlhaGrama.svg`). Pode servir de rascunho de forma, mas o pedido é o PNG no estilo da biblioteca.
+
+### - [ ] `HY-Numero-0.png` … `HY-Numero-9.png` — algarismos (300×300)
+- **Onde:** banco de palavras (TRÊS), jogos de Matemática.
+- **Hoje:** só existe `HY-Numero.png`, que desenha um 8. Por isso a palavra TRÊS mostra emoji.
+- **Desenhar:** os 10 algarismos no mesmo estilo do `HY-Numero.png` existente (número gordinho de chocolate com brilho e estrelinhas), um arquivo por número. Sem rosto, porque o número é a resposta.
+- **Referências:** `HY-Numero.png`.
+
+### - [ ] `HY-Matematica.png` — símbolo de matemática (300×300)
+- **Onde:** banco de palavras (MATEMÁTICA).
+- **Desenhar:** quatro bloquinhos arredondados com os sinais + − × ÷, agrupados em 2×2, em cores primárias suaves.
+- **Referências:** `HY-Calculadora.png`, `HY-Dado.png`.
+
+### - [ ] `HY-Rapido.png` — ideia de "rápido" (300×300)
+- **Onde:** banco de palavras (RÁPIDO); a Galáxia dos Opostos também trabalha RÁPIDO × LENTO.
+- **Desenhar:** coelho correndo em perfil com linhas de velocidade amarelas e nuvenzinha de poeira. Se for fácil, faça também o oposto `HY-Lento.png`: uma tartaruga andando com caracol de "zzz" ou trilha pontilhada.
+- **Referências:** `HY-Coelho.png`, `HY-Tartaruga.png`, `HY-PeBatendo.png` (linhas de movimento).
+
+### - [ ] `HY-Concavo.png` — forma côncava (300×300)
+- **Onde:** banco de palavras (CÔNCAVO), palavras com acento circunflexo.
+- **Desenhar:** meio-cilindro oco (calha) ou tigela cortada ao meio, mostrando claramente a curva para dentro. Use uma cor sólida, sem rosto, com o lado de dentro mais escuro para destacar a concavidade.
+- **Referências:** `HY-Cilindro.png`, `HY-Tigela.png`, `HY-Cubo.png`.
+
+---
+
+## Prioridade 3 — variações e expressões
+
+### - [ ] `HY-Esfinge-Feliz.png` e `HY-Esfinge-Sugando.png` — expressões da esfinge (512×512)
+- **Onde:** Enigmas da Esfinge. A esfinge reage às respostas: fica feliz no acerto e, no erro, abre a boca e puxa o aventureiro com um redemoinho.
+- **Hoje:** usa só `HY-Esfinge.png` (expressão neutra-sorridente) nos três estados.
+- **Desenhar:** a mesma esfinge, com a mesma pose, tamanho e enquadramento do `HY-Esfinge.png`, para as imagens se sobreporem sem pular. Só o rosto muda. `-Feliz` tem olhos fechados em arco e sorriso aberto. `-Sugando` tem boca aberta em "O" grande e bochechas infladas, como quem aspira. A boca fica no mesmo lugar da original (cerca de 43% da largura e 42% da altura da imagem), porque a animação do redemoinho mira nesse ponto.
+- **Referências:** `HY-Esfinge.png` (obrigatória), `HY-Emote-Medo.png`.
+
+### - [ ] `HY-Formiga-Perfil.png` e `HY-Joaninha-Perfil.png` — insetos com 6 patas visíveis (300×300)
+- **Onde:** Contando as Patas, onde a criança conta as patas na figura.
+- **Hoje:** `HY-Formiga.png`, `HY-Inseto-Joaninha.png`, `HY-Abelha.png` e `HY-Inseto-Libelula.png` mostram só 4 ou 5 patas. Por isso, para 6 patas o jogo usa apenas o mosquito.
+- **Desenhar:** formiga e joaninha de perfil, um pouco de cima, com **exatamente 6 patas, todas separadas e visíveis** (3 de cada lado, sem uma esconder a outra).
+- **Referências:** `HY-Mosquito.png` (patas bem separadas), `HY-Formiga.png`, `HY-Inseto-Joaninha.png`.
+- O `HY-Aranha.png` existente mostra as 8 patas e já pode ser usado para o nível de 8 patas, sem pedido novo.
+
+### - [ ] `HY-Zumbi2.png` e `HY-Zumbi3.png` — variações de zumbi (300×300)
+- **Onde:** Defesa do Castelo Matemático, onde três zumbis avançam em fila.
+- **Hoje:** os três são o mesmo `HY-Zumbi.png`.
+- **Desenhar:** mesmo estilo e tamanho do `HY-Zumbi.png`, ainda simpáticos. `HY-Zumbi2` é uma menina zumbi de cabelo ruivo em marias-chiquinhas e vestido rasgado. `HY-Zumbi3` é um menino zumbi de boné virado e camiseta listrada.
+- **Referências:** `HY-Zumbi.png`, `HY-Menina1.png`, `HY-Menino.png`.
+
+---
+
+## Prioridade 4 — refinamentos do banco de palavras (opcional)
+
+Hoje estas palavras usam uma imagem aproximada. Elas funcionam, mas ganham clareza com arte própria (300×300 cada):
+
+- [ ] `HY-Lago.png`: lago pequeno com margem de grama e uma vitória-régia. Hoje usa `HY-VitoriaRegia.png`.
+- [ ] `HY-Lata.png`: lata de conserva inteira, sem amassar. Hoje usa a lata amassada do lixo.
+- [ ] `HY-Pua.png`: pua (verruma de mão, com cabo em T). Hoje usa `HY-Furadeira.png`.
+- [ ] `HY-Jovem.png`: adolescente de corpo inteiro (150×250), diferente das crianças `HY-Menino`/`HY-Menina*`.
+- [ ] `HY-Vento.png`: nuvem soprando com linhas de vento e folhinhas voando. Hoje usa `HY-Moinho.png`.
+
+---
+
+## Para conferir antes de entregar
+
+1. Coloque o PNG novo ao lado de 3 assets existentes da mesma categoria. Ninguém deve perceber qual é o novo.
+2. Reduza para 48 px e confira se ainda dá para saber o que é.
+3. Em pedidos com pista (patas, número, forma), confira a pista em tamanho pequeno.
+4. Confira que o fundo é transparente e que não há sombra no chão.

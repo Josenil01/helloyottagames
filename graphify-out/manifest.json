@@ -1,362 +1,1297 @@
 {
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\.claude\\launch.json": {
+  ".claude/launch.json": {
     "mtime": 1781720009.5754898,
     "ast_hash": "10c91ccc5ae2d7fe47e5bdb61577b6e5",
     "semantic_hash": "10c91ccc5ae2d7fe47e5bdb61577b6e5"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\.vscode\\settings.json": {
-    "mtime": 1781534992.449273,
-    "ast_hash": "b92507ae1063c7a812b79721c86baff6",
-    "semantic_hash": "b92507ae1063c7a812b79721c86baff6"
+  ".vscode/settings.json": {
+    "mtime": 1790174293.1614046,
+    "ast_hash": "fcc6ed42dd459896689381dd56c7f1b9",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Canh\u00f5es de ouro\\main.js": {
-    "mtime": 1782132236.6078444,
-    "ast_hash": "dc903894140f784cb3bbb55b2f052ea5",
-    "semantic_hash": "dc903894140f784cb3bbb55b2f052ea5"
+  "Canh\u00f5es de ouro/main.js": {
+    "mtime": 1796845461.8911512,
+    "ast_hash": "7904de6bc5786f1f4b6a583f7b6e7523",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Ca\u00e7adores de Coletivos\\main.js": {
-    "mtime": 1782132218.0881288,
-    "ast_hash": "9311c6f780cc194feae6f6977bd0e99c",
-    "semantic_hash": "9311c6f780cc194feae6f6977bd0e99c"
+  "Ca\u00e7adores de Coletivos/main.js": {
+    "mtime": 1796845433.5919735,
+    "ast_hash": "510728040c40184a444f3d12b84198aa",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Defesa do Castelo Matematico\\main.js": {
-    "mtime": 1781897197.6735203,
-    "ast_hash": "caea6e60b669c28f55b6da32f109f707",
-    "semantic_hash": "caea6e60b669c28f55b6da32f109f707"
+  "Defesa do Castelo Matematico/main.js": {
+    "mtime": 1796758813.6142275,
+    "ast_hash": "1ee72bf295f39c8cb2372b75b2045fda",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Detetives da Ortografia\\main.js": {
-    "mtime": 1782132218.08612,
-    "ast_hash": "188701d6961970e19d30bc6a849b082d",
-    "semantic_hash": "188701d6961970e19d30bc6a849b082d"
+  "Detetives da Ortografia/main.js": {
+    "mtime": 1796845433.6060276,
+    "ast_hash": "1afbac9a06ba25c8d51954741d224bcf",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Digitado\\main.js": {
-    "mtime": 1782132251.8910284,
-    "ast_hash": "6bebbcb72ec287976604a83381fd9852",
-    "semantic_hash": "6bebbcb72ec287976604a83381fd9852"
+  "Digitado/main.js": {
+    "mtime": 1796845433.6159763,
+    "ast_hash": "ea705299b4f7b79f8c57e42f29f121ee",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Digite o resultado\\main.js": {
-    "mtime": 1781814031.7537096,
-    "ast_hash": "10a4fff6c58e00a5512af6e3c3598737",
-    "semantic_hash": "10a4fff6c58e00a5512af6e3c3598737"
+  "Digite o resultado/main.js": {
+    "mtime": 1796758813.5974128,
+    "ast_hash": "af01254978fa9cff11292511d4c27461",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Duelo dos Monstros\\main.js": {
-    "mtime": 1782132255.1569598,
-    "ast_hash": "4a4b19d657675302bb60f42e0f08bae5",
-    "semantic_hash": "4a4b19d657675302bb60f42e0f08bae5"
+  "Duelo dos Monstros/main.js": {
+    "mtime": 1796758813.5974128,
+    "ast_hash": "831f2d5cbb3704c4ae16f59eac10c647",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Escola de Magia VSA\\main.js": {
-    "mtime": 1782132218.0818136,
-    "ast_hash": "cb9273884d0b683039aa0fa74fe6213e",
-    "semantic_hash": "cb9273884d0b683039aa0fa74fe6213e"
+  "Escola de Magia VSA/main.js": {
+    "mtime": 1796845433.6272593,
+    "ast_hash": "1d3bb8d5d74a8ef810cd4f861133e76e",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Fabrica de Acentos\\main.js": {
-    "mtime": 1782132241.335489,
-    "ast_hash": "a46d52120f5b59c0e9fd552451992018",
-    "semantic_hash": "a46d52120f5b59c0e9fd552451992018"
+  "Fabrica de Acentos/main.js": {
+    "mtime": 1796845433.6333263,
+    "ast_hash": "a8639f23cee2016f72bdab3e985e7012",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\F\u00e1brica de Rimas\\main.js": {
-    "mtime": 1782132218.0333574,
-    "ast_hash": "11e9ed96af62d3a33a3b7e66deb309c8",
-    "semantic_hash": "11e9ed96af62d3a33a3b7e66deb309c8"
+  "F\u00e1brica de Rimas/main.js": {
+    "mtime": 1796845433.6393354,
+    "ast_hash": "d263bf6ba08429bb9c663fa413800413",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Galaxia dos Opostos\\main.js": {
-    "mtime": 1782132218.078091,
-    "ast_hash": "4387ad6e786ef5b2d1a2940a7eb4af91",
-    "semantic_hash": "4387ad6e786ef5b2d1a2940a7eb4af91"
+  "Galaxia dos Opostos/main.js": {
+    "mtime": 1796845433.6542447,
+    "ast_hash": "56ce69b4e2772aff445ecd9138657eba",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Gal\u00e1xia da Matem\u00e1tica\\main.js": {
-    "mtime": 1781814031.7650504,
-    "ast_hash": "9b92f95c1a034a4812593b748579009b",
-    "semantic_hash": "9b92f95c1a034a4812593b748579009b"
+  "Gal\u00e1xia da Matem\u00e1tica/main.js": {
+    "mtime": 1790174293.1663706,
+    "ast_hash": "04e1972506026468c3fc02620eebebe2",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Laboratorio das Pocoes\\main.js": {
-    "mtime": 1781897196.7516818,
-    "ast_hash": "08586acda28da28938d1544300a0fe95",
-    "semantic_hash": "08586acda28da28938d1544300a0fe95"
+  "Laboratorio das Pocoes/main.js": {
+    "mtime": 1790174293.182016,
+    "ast_hash": "06a1d0ce4ab54d6af41e524b7ca57a43",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Maisculo vs Minusculo\\main.js": {
-    "mtime": 1782132245.1889477,
-    "ast_hash": "bdadb7bbabe2dd79894fac8ca32c3152",
-    "semantic_hash": "bdadb7bbabe2dd79894fac8ca32c3152"
+  "Maisculo vs Minusculo/main.js": {
+    "mtime": 1797251705.6041622,
+    "ast_hash": "c2302203175498b65c14bed4ef6d1c95",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Matematica Pirata\\main.js": {
-    "mtime": 1782132226.8498363,
-    "ast_hash": "36ce2d8183db7dcee8628011ec5498ad",
-    "semantic_hash": "36ce2d8183db7dcee8628011ec5498ad"
+  "Matematica Pirata/main.js": {
+    "mtime": 1797251721.4382665,
+    "ast_hash": "291af2e5108dd3fda84b03a3a0fb3250",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Mercado Alien\\main.js": {
-    "mtime": 1781814031.7675476,
-    "ast_hash": "53ad10858f1c900676f01d2f8b01869e",
-    "semantic_hash": "53ad10858f1c900676f01d2f8b01869e"
+  "Mercado Alien/main.js": {
+    "mtime": 1796758813.5974128,
+    "ast_hash": "26cea595348a8737aadd760513524f3a",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Mercado Maior ou Menor\\main.js": {
-    "mtime": 1781814042.2132916,
-    "ast_hash": "61cd13a11d1ee0067132f342a4d381e3",
-    "semantic_hash": "61cd13a11d1ee0067132f342a4d381e3"
+  "Mercado Maior ou Menor/main.js": {
+    "mtime": 1796758813.5974128,
+    "ast_hash": "74b865bebdb165009d3c7af8bf99d371",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Organiza Tudo\\main.js": {
-    "mtime": 1782132247.9874766,
-    "ast_hash": "8ecbc66a0554e627d8b8cf034bd94f6a",
-    "semantic_hash": "8ecbc66a0554e627d8b8cf034bd94f6a"
+  "Organiza Tudo/main.js": {
+    "mtime": 1796845433.6982417,
+    "ast_hash": "593eeb8cd50e293b2ceb611b93a0a8af",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Piratas do Troco\\main.js": {
-    "mtime": 1781814042.2132916,
-    "ast_hash": "4f5839cc83c9da125b8bd5fc16e79337",
-    "semantic_hash": "4f5839cc83c9da125b8bd5fc16e79337"
+  "Piratas do Troco/main.js": {
+    "mtime": 1796758813.5974128,
+    "ast_hash": "487b2ab6afd5e867613d46423302148e",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Sinonimos\\main.js": {
-    "mtime": 1782132218.0838225,
-    "ast_hash": "d9125121065dd7658293b96b2706a981",
-    "semantic_hash": "d9125121065dd7658293b96b2706a981"
+  "Sinonimos/main.js": {
+    "mtime": 1796845433.7164593,
+    "ast_hash": "885691c4d15beb7a43e1c07016f4647a",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Trem da Soma e Subtracao\\main.js": {
-    "mtime": 1781897196.0825438,
-    "ast_hash": "228c3c9e4612a04b9274f6746b003f5f",
-    "semantic_hash": "228c3c9e4612a04b9274f6746b003f5f"
+  "Trem da Soma e Subtracao/main.js": {
+    "mtime": 1796758813.61257,
+    "ast_hash": "2d5ae76a8c181f2263863e68fa071907",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\api\\games-by-category.json": {
+  "api/games-by-category.json": {
     "mtime": 1781534992.465141,
     "ast_hash": "682f55ae767c5283ce1919c5f411f5f0",
     "semantic_hash": "682f55ae767c5283ce1919c5f411f5f0"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\api\\games.json": {
+  "api/games.json": {
     "mtime": 1781534992.465141,
     "ast_hash": "f944fefee04dc9f3f8b2cd03ca53aef3",
     "semantic_hash": "f944fefee04dc9f3f8b2cd03ca53aef3"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\monster_typer II\\main.js": {
-    "mtime": 1782132258.754531,
-    "ast_hash": "15ab0d2535040321cd0fb8f7ba526fad",
-    "semantic_hash": "15ab0d2535040321cd0fb8f7ba526fad"
+  "monster_typer II/main.js": {
+    "mtime": 1796758838.6140132,
+    "ast_hash": "8885b24e82bb52b782f2b0c995ce9bd6",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\monster_typer I\\main.js": {
-    "mtime": 1781814031.7737865,
-    "ast_hash": "a88bc5be82522760ede83ffe3a9d3cd8",
-    "semantic_hash": "a88bc5be82522760ede83ffe3a9d3cd8"
+  "monster_typer I/main.js": {
+    "mtime": 1797258514.7066796,
+    "ast_hash": "b695ee55587af19b9a7ba46825e33be9",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\scripts\\generate-games-api.ps1": {
-    "mtime": 1781534992.465141,
-    "ast_hash": "04ccc6fdb452eab0d05fb82c49ba05b6",
-    "semantic_hash": "04ccc6fdb452eab0d05fb82c49ba05b6"
+  "scripts/generate-games-api.ps1": {
+    "mtime": 1790174293.1977882,
+    "ast_hash": "11dd1ea6d66179971dbded17b64bbbfe",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\syllables\\main.js": {
-    "mtime": 1781814031.7675476,
-    "ast_hash": "6b244662e312ed40078711c65ea4f920",
-    "semantic_hash": "6b244662e312ed40078711c65ea4f920"
+  "syllables/main.js": {
+    "mtime": 1796758838.6140132,
+    "ast_hash": "86ca619639d0eb835b3fe2db9a53c07b",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\animations.js": {
-    "mtime": 1781550447.876031,
+  "utils/animations.js": {
+    "mtime": 1790174274.754735,
     "ast_hash": "5acbba0846731e9d12e052ea1a241db4",
     "semantic_hash": "5acbba0846731e9d12e052ea1a241db4"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\audio.js": {
-    "mtime": 1781808591.5200524,
+  "utils/audio.js": {
+    "mtime": 1790174274.754735,
     "ast_hash": "6a871b38e7dd3574d28d21a47dbee199",
     "semantic_hash": "6a871b38e7dd3574d28d21a47dbee199"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\elapsed.js": {
-    "mtime": 1782134622.7806394,
-    "ast_hash": "c1d284a3d00658ddee48a3775d4f1a4e",
-    "semantic_hash": "c1d284a3d00658ddee48a3775d4f1a4e"
+  "utils/elapsed.js": {
+    "mtime": 1796926369.0709035,
+    "ast_hash": "aa9ecf04a7f4d06ff9cc269335e02fa3",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\score.js": {
-    "mtime": 1781897921.305948,
+  "utils/score.js": {
+    "mtime": 1790174274.754735,
     "ast_hash": "1393f7d81aa4c8c9295d0ef915eebb0b",
     "semantic_hash": "1393f7d81aa4c8c9295d0ef915eebb0b"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\screen.js": {
-    "mtime": 1781550457.4129078,
+  "utils/screen.js": {
+    "mtime": 1790174274.770602,
     "ast_hash": "08702d53f681dc0319622209646e8997",
     "semantic_hash": "08702d53f681dc0319622209646e8997"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\shuffle.js": {
-    "mtime": 1781550428.1146338,
+  "utils/shuffle.js": {
+    "mtime": 1790174274.770602,
     "ast_hash": "d40014e42e5895e9b5c42f2064b3706a",
     "semantic_hash": "d40014e42e5895e9b5c42f2064b3706a"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\utils\\timer.js": {
-    "mtime": 1781550453.6593895,
+  "utils/timer.js": {
+    "mtime": 1790174274.770602,
     "ast_hash": "899e7f178fa2e48c56c0050c476bb055",
     "semantic_hash": "899e7f178fa2e48c56c0050c476bb055"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\vendor\\babel@7.26.10.min.js": {
+  "vendor/babel@7.26.10.min.js": {
     "mtime": 1781789268.503224,
     "ast_hash": "dd328e1273915db7c808e7193fdb77f9",
     "semantic_hash": "dd328e1273915db7c808e7193fdb77f9"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\vendor\\react-dom@18.3.1.production.min.js": {
+  "vendor/react-dom@18.3.1.production.min.js": {
     "mtime": 1781789268.1046023,
     "ast_hash": "7d4842a904e5d5d1b19240075998b111",
     "semantic_hash": "7d4842a904e5d5d1b19240075998b111"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\vendor\\react@18.3.1.production.min.js": {
+  "vendor/react@18.3.1.production.min.js": {
     "mtime": 1781789267.954952,
     "ast_hash": "e91b2616629791b375867c298dc846cc",
     "semantic_hash": "e91b2616629791b375867c298dc846cc"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\vowel\\main.js": {
-    "mtime": 1781897213.664697,
-    "ast_hash": "d5336ce12e544d51ab0e2d649a744022",
-    "semantic_hash": "d5336ce12e544d51ab0e2d649a744022"
+  "vowel/main.js": {
+    "mtime": 1796758838.6140132,
+    "ast_hash": "a2e8bfcdaed12bc7ebd8d806813c520a",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\AI_AGENT_API_GUIDE.md": {
-    "mtime": 1781534992.449273,
-    "ast_hash": "5b69b76dcc5eb253abda0a93411fb33f",
-    "semantic_hash": "5b69b76dcc5eb253abda0a93411fb33f"
+  "AI_AGENT_API_GUIDE.md": {
+    "mtime": 1791457135.7138953,
+    "ast_hash": "89caeef6746ebc1fd68aab532127a3bf",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\AI_AGENT_API_GUIDE_EN.md": {
-    "mtime": 1781534992.449273,
-    "ast_hash": "b36c85bea794f2d2bffe7bb1c3f496f6",
-    "semantic_hash": "b36c85bea794f2d2bffe7bb1c3f496f6"
+  "AI_AGENT_API_GUIDE_EN.md": {
+    "mtime": 1791457135.7168233,
+    "ast_hash": "3ab5a9fda78e5c7e4ac890e859eeb817",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\CLAUDE.md": {
-    "mtime": 1782135530.6534455,
-    "ast_hash": "121131d31605c63c82148622ecbb605e",
-    "semantic_hash": "121131d31605c63c82148622ecbb605e"
+  "CLAUDE.md": {
+    "mtime": 1797258752.7591634,
+    "ast_hash": "d4349d151dae64ebce7f64b2d4d6fc25",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Canh\u00f5es de ouro\\index.html": {
-    "mtime": 1782132208.1904027,
-    "ast_hash": "9460b086cdb2831a6ece9381ff8c292e",
-    "semantic_hash": "9460b086cdb2831a6ece9381ff8c292e"
+  "Canh\u00f5es de ouro/index.html": {
+    "mtime": 1797251732.3201437,
+    "ast_hash": "d5dd259e2b0e459e904172756080e925",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Ca\u00e7adores de Coletivos\\index.html": {
-    "mtime": 1782132208.2428734,
-    "ast_hash": "a1e5f1df5ca98930c2ffa1a007419dfd",
-    "semantic_hash": "a1e5f1df5ca98930c2ffa1a007419dfd"
+  "Ca\u00e7adores de Coletivos/index.html": {
+    "mtime": 1793129538.3586776,
+    "ast_hash": "cf27cdccde561140a6e82fb2fa5101b9",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Defesa do Castelo Matematico\\index.html": {
-    "mtime": 1782131991.0004928,
-    "ast_hash": "936c618526ac1f78b3efa235919ba03d",
-    "semantic_hash": "936c618526ac1f78b3efa235919ba03d"
+  "Defesa do Castelo Matematico/index.html": {
+    "mtime": 1797251721.4331527,
+    "ast_hash": "5c5936117a13c7ebc0942c2e2360d938",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Detetives da Ortografia\\index.html": {
-    "mtime": 1782132208.2428734,
-    "ast_hash": "4b183beceea84d8ceb6a4c00b9c84627",
-    "semantic_hash": "4b183beceea84d8ceb6a4c00b9c84627"
+  "Detetives da Ortografia/index.html": {
+    "mtime": 1793129538.375428,
+    "ast_hash": "e25fbdb24c57d8d15be62bbf5d3a09e0",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Digitado\\index.html": {
-    "mtime": 1782132208.2428734,
-    "ast_hash": "7f0d5e42da111e9d9ff2796009082581",
-    "semantic_hash": "7f0d5e42da111e9d9ff2796009082581"
+  "Digitado/index.html": {
+    "mtime": 1793129538.3788493,
+    "ast_hash": "8453b09d3ece314ed11d21fdefec4969",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Digite o resultado\\index.html": {
-    "mtime": 1782131991.0652583,
-    "ast_hash": "1feeff54027717b9239f4fb1465ac5b7",
-    "semantic_hash": "1feeff54027717b9239f4fb1465ac5b7"
+  "Digite o resultado/index.html": {
+    "mtime": 1796845433.610969,
+    "ast_hash": "9073a457b177e506f170f64d7e3ab102",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Duelo dos Monstros\\index.html": {
-    "mtime": 1782131991.0387397,
-    "ast_hash": "0c7f8962d820bfdcc5b89aa9a20fb538",
-    "semantic_hash": "0c7f8962d820bfdcc5b89aa9a20fb538"
+  "Duelo dos Monstros/index.html": {
+    "mtime": 1796845470.364816,
+    "ast_hash": "64275bcfa41583aa83c86a0b36d72ec0",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Escola de Magia VSA\\index.html": {
-    "mtime": 1782132208.2534785,
-    "ast_hash": "46c122982097abdf2b926f662d387094",
-    "semantic_hash": "46c122982097abdf2b926f662d387094"
+  "Escola de Magia VSA/index.html": {
+    "mtime": 1793129538.3788493,
+    "ast_hash": "79a7d048840f18b872113c04cfdd7866",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Fabrica de Acentos\\index.html": {
-    "mtime": 1782132208.2534785,
-    "ast_hash": "5940e0036858631eb86774a6a24c2bcd",
-    "semantic_hash": "5940e0036858631eb86774a6a24c2bcd"
+  "Fabrica de Acentos/index.html": {
+    "mtime": 1793129538.3788493,
+    "ast_hash": "01ffb6e67947052a3db8b2a6ede4f765",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\F\u00e1brica de Rimas\\index.html": {
-    "mtime": 1782132208.2534785,
-    "ast_hash": "d2f01b54bac6f9d47a46f8f2f2a76101",
-    "semantic_hash": "d2f01b54bac6f9d47a46f8f2f2a76101"
+  "F\u00e1brica de Rimas/index.html": {
+    "mtime": 1793129538.3788493,
+    "ast_hash": "6a6d837f5023bb78b67ed0bb0fc49016",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Galaxia dos Opostos\\index.html": {
-    "mtime": 1782132208.2534785,
-    "ast_hash": "ef753391a9f97a0ab3b2b8540f9f8124",
-    "semantic_hash": "ef753391a9f97a0ab3b2b8540f9f8124"
+  "Galaxia dos Opostos/index.html": {
+    "mtime": 1793129538.3788493,
+    "ast_hash": "4b5be99e612934c25b9b6c59209eff35",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Gal\u00e1xia da Matem\u00e1tica\\index.html": {
-    "mtime": 1782131991.0506597,
-    "ast_hash": "b1f4191475764dae5e6833943541c391",
-    "semantic_hash": "b1f4191475764dae5e6833943541c391"
+  "Gal\u00e1xia da Matem\u00e1tica/index.html": {
+    "mtime": 1796845470.3849573,
+    "ast_hash": "af4597771c77f6c4df5354ae6e1d3380",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Laboratorio das Pocoes\\index.html": {
-    "mtime": 1782131991.0172367,
-    "ast_hash": "fbb845f7c88ad8ac35925c200578b571",
-    "semantic_hash": "fbb845f7c88ad8ac35925c200578b571"
+  "Laboratorio das Pocoes/index.html": {
+    "mtime": 1796845470.3960898,
+    "ast_hash": "9daf6299e77c3e520f0fecebbba6b61b",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Maisculo vs Minusculo\\index.html": {
-    "mtime": 1782132208.264377,
-    "ast_hash": "00d98a6fd47a00d1d1377d6120512e00",
-    "semantic_hash": "00d98a6fd47a00d1d1377d6120512e00"
+  "Maisculo vs Minusculo/index.html": {
+    "mtime": 1796906540.6670432,
+    "ast_hash": "d50a5387b657fe779438a383b810a09a",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Matematica Pirata\\index.html": {
-    "mtime": 1782132208.2663908,
-    "ast_hash": "c290293892721b2119c289e070b08196",
-    "semantic_hash": "c290293892721b2119c289e070b08196"
+  "Matematica Pirata/index.html": {
+    "mtime": 1793129538.3788493,
+    "ast_hash": "2b349b9423dd74c498623797e4b5150e",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Mercado Alien\\index.html": {
-    "mtime": 1782131991.0506597,
-    "ast_hash": "695633015b84f323fd9f3d83215531b7",
-    "semantic_hash": "695633015b84f323fd9f3d83215531b7"
+  "Mercado Alien/index.html": {
+    "mtime": 1796845433.6802454,
+    "ast_hash": "875f5f5ec3bf4f2cf56420a58d3f2827",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Mercado Maior ou Menor\\index.html": {
-    "mtime": 1782131991.0387397,
-    "ast_hash": "1595eb3bbf9ea2556a70adbc7e5711ca",
-    "semantic_hash": "1595eb3bbf9ea2556a70adbc7e5711ca"
+  "Mercado Maior ou Menor/index.html": {
+    "mtime": 1796845470.4113607,
+    "ast_hash": "ac178d28d764ca5b39cbb942083acf12",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Organiza Tudo\\index.html": {
-    "mtime": 1782132208.2835505,
-    "ast_hash": "f1664a34b0920713225bae6cc27bf3dd",
-    "semantic_hash": "f1664a34b0920713225bae6cc27bf3dd"
+  "Organiza Tudo/index.html": {
+    "mtime": 1793129538.3921154,
+    "ast_hash": "3b4176171ff0cd9d5312b84cfee79a19",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Piratas do Troco\\index.html": {
-    "mtime": 1782131991.046855,
-    "ast_hash": "eb1287e5cfc617f3d20c6d0344020eca",
-    "semantic_hash": "eb1287e5cfc617f3d20c6d0344020eca"
+  "Piratas do Troco/index.html": {
+    "mtime": 1796845433.704238,
+    "ast_hash": "c642408ad9c3cbdd70cceafd26789cd8",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\SKILL.md": {
-    "mtime": 1782135276.6371758,
+  "SKILL.md": {
+    "mtime": 1790174274.7231154,
     "ast_hash": "707be4eb520993d3e813fd11f383140b",
     "semantic_hash": "707be4eb520993d3e813fd11f383140b"
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Sinonimos\\index.html": {
-    "mtime": 1782132208.2853067,
-    "ast_hash": "eb0afe16d351bd7b6fb42ab039491af3",
-    "semantic_hash": "eb0afe16d351bd7b6fb42ab039491af3"
+  "Sinonimos/index.html": {
+    "mtime": 1793129538.3921154,
+    "ast_hash": "a43769347d74cb42c9d6839ab9674a0e",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\Trem da Soma e Subtracao\\index.html": {
-    "mtime": 1782131991.0172367,
-    "ast_hash": "6cd9e49218461072fe44bc947df38273",
-    "semantic_hash": "6cd9e49218461072fe44bc947df38273"
+  "Trem da Soma e Subtracao/index.html": {
+    "mtime": 1796845470.4609547,
+    "ast_hash": "21bef5fd47bdf529d08f81ddc7935c96",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\docs\\jogos-mecanicas.md": {
-    "mtime": 1781628306.5843272,
-    "ast_hash": "f583dbe8ee9730252209e24d711777b2",
-    "semantic_hash": "f583dbe8ee9730252209e24d711777b2"
+  "docs/jogos-mecanicas.md": {
+    "mtime": 1797258560.068053,
+    "ast_hash": "99d8538dc17b76a0a5b135b29f799f00",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\docs\\proximos_passos.md": {
-    "mtime": 1782132271.3033109,
-    "ast_hash": "f8136507e8dd289eb2fbdff39871e4f2",
-    "semantic_hash": "f8136507e8dd289eb2fbdff39871e4f2"
+  "docs/proximos_passos.md": {
+    "mtime": 1796922242.8424914,
+    "ast_hash": "9435f055efe06c70df831fcffcef7bcd",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\index.html": {
-    "mtime": 1781620022.6205964,
-    "ast_hash": "fd03ab879a4e92293b037376d76054f0",
-    "semantic_hash": "fd03ab879a4e92293b037376d76054f0"
+  "index.html": {
+    "mtime": 1796922242.7766185,
+    "ast_hash": "dfaa3d625a3add4743155b621f06eb71",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\monster_typer II\\index.html": {
-    "mtime": 1782131991.0342083,
-    "ast_hash": "dfcba0275893e4e9205e1ee98c34af88",
-    "semantic_hash": "dfcba0275893e4e9205e1ee98c34af88"
+  "monster_typer II/index.html": {
+    "mtime": 1796922242.7776442,
+    "ast_hash": "a0f83bda9f009fab6ecd296686b9ea9a",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\monster_typer I\\index.html": {
-    "mtime": 1782131991.0387397,
-    "ast_hash": "942e49b1d1cad9febd0cad5fb9a69b6f",
-    "semantic_hash": "942e49b1d1cad9febd0cad5fb9a69b6f"
+  "monster_typer I/index.html": {
+    "mtime": 1797258514.7080042,
+    "ast_hash": "2e652e7794f2bc99bcec91ad7ac94fee",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\syllables\\index.html": {
-    "mtime": 1782131991.0506597,
-    "ast_hash": "d8c7d112e5a38cd4818d1a1636157d85",
-    "semantic_hash": "d8c7d112e5a38cd4818d1a1636157d85"
+  "syllables/index.html": {
+    "mtime": 1796845433.7092369,
+    "ast_hash": "28b8e56e3cd316f9921e49654e4519da",
+    "semantic_hash": ""
   },
-  "C:\\Users\\TI\\Desktop\\HY\\helloyottagames\\vowel\\vowel.html": {
-    "mtime": 1782131991.0705326,
-    "ast_hash": "49efd0bc5e2163647bb6fbc77182e373",
-    "semantic_hash": "49efd0bc5e2163647bb6fbc77182e373"
+  "vowel/vowel.html": {
+    "mtime": 1796845433.5959852,
+    "ast_hash": "76a6cb204fc026a1907f80841de779f1",
+    "semantic_hash": ""
+  },
+  "Balanca da Descoberta/main.js": {
+    "mtime": 1796758787.4437044,
+    "ast_hash": "b5d39def1a928716923c286afb66f8b5",
+    "semantic_hash": ""
+  },
+  "Canh\u00f5es de ouro/riddles.js": {
+    "mtime": 1790366297.0577455,
+    "ast_hash": "dd6169f182316b02e80542c125054c53",
+    "semantic_hash": ""
+  },
+  "Canh\u00f5es de ouro/sphinx.js": {
+    "mtime": 1797251705.60314,
+    "ast_hash": "1380193f232a3f6bf1d3d9c2e67c1b7e",
+    "semantic_hash": ""
+  },
+  "Combinando Sorvete/main.js": {
+    "mtime": 1796758787.4437044,
+    "ast_hash": "a4f0c5086b1af2074fbdbc21c4a53a20",
+    "semantic_hash": ""
+  },
+  "Complete a Cobra/main.js": {
+    "mtime": 1796840388.4420586,
+    "ast_hash": "7bedcb16aee0c1c9170a955b89e9451a",
+    "semantic_hash": ""
+  },
+  "Complete a Sequencia/main.js": {
+    "mtime": 1797256469.715256,
+    "ast_hash": "fe64d404721b6596580a628f8980d418",
+    "semantic_hash": ""
+  },
+  "Contando as Patas/main.js": {
+    "mtime": 1797251705.6001399,
+    "ast_hash": "76ae4970718f82884580160e529284d0",
+    "semantic_hash": ""
+  },
+  "Espelho Magico/main.js": {
+    "mtime": 1796758787.4474726,
+    "ast_hash": "6233c85228298aeb5a9289e0a112431a",
+    "semantic_hash": ""
+  },
+  "Fabrica das Formas/main.js": {
+    "mtime": 1796758787.4474726,
+    "ast_hash": "6e1eadac7373be6ff1f495cc55e3e76c",
+    "semantic_hash": ""
+  },
+  "Gal\u00e1xia da Matem\u00e1tica/geometry-core.js": {
+    "mtime": 1790347654.1856153,
+    "ast_hash": "e83ff9800b984d109f6c429a54c4997e",
+    "semantic_hash": ""
+  },
+  "Gal\u00e1xia da Matem\u00e1tica/geometry-score.js": {
+    "mtime": 1790347652.3800964,
+    "ast_hash": "9932076a0667053aa6327c9bc5820d7f",
+    "semantic_hash": ""
+  },
+  "Gal\u00e1xia da Matem\u00e1tica/geometry.js": {
+    "mtime": 1796758838.6196074,
+    "ast_hash": "c075557b0ff2f3337cbde2466625b0bd",
+    "semantic_hash": ""
+  },
+  "Grafico em Acao/main.js": {
+    "mtime": 1796758787.4474726,
+    "ast_hash": "c82e838575b4b43a2ea80af76dc47e93",
+    "semantic_hash": ""
+  },
+  "Laboratorio das Pocoes/color-sort.js": {
+    "mtime": 1796758838.6196074,
+    "ast_hash": "34d0e8c2aaab249546561bf1c3a73491",
+    "semantic_hash": ""
+  },
+  "Mapa da Ilha do Tesouro/main.js": {
+    "mtime": 1796758787.4474726,
+    "ast_hash": "25c7014ac8957f767b4b9d5926d60755",
+    "semantic_hash": ""
+  },
+  "Matematica Pirata/cannon-feedback.js": {
+    "mtime": 1793125337.4297595,
+    "ast_hash": "db4f85ccaaafd08f65d050965ab11add",
+    "semantic_hash": ""
+  },
+  "Matematica Pirata/pirate-assets.js": {
+    "mtime": 1797251721.4351544,
+    "ast_hash": "5846bd01801fe7c9d2c0268d90f069f7",
+    "semantic_hash": ""
+  },
+  "Mercado Matematico/main.js": {
+    "mtime": 1796758787.4474726,
+    "ast_hash": "bbaa6a66c06390db014b46b4b1d4263f",
+    "semantic_hash": ""
+  },
+  "O Caminho Mais Rapido/main.js": {
+    "mtime": 1796758787.4509587,
+    "ast_hash": "229d4148075ba0e3e12895bbaa949e4a",
+    "semantic_hash": ""
+  },
+  "Qual e o Grupo/main.js": {
+    "mtime": 1796914775.4173462,
+    "ast_hash": "326525c556b74623ceaa30b8bda9b512",
+    "semantic_hash": ""
+  },
+  "Qual e o proximo/main.js": {
+    "mtime": 1796902135.6065097,
+    "ast_hash": "db585807691946bb1ff647ff7ad7b0e4",
+    "semantic_hash": ""
+  },
+  "Que horas sao/main.js": {
+    "mtime": 1796758787.4523616,
+    "ast_hash": "b7a8df4991f22b0642c8213917013db7",
+    "semantic_hash": ""
+  },
+  "Sudoku Magico/main.js": {
+    "mtime": 1796758787.4523616,
+    "ast_hash": "989d9723e0c83a2fa582aa7758b3f815",
+    "semantic_hash": ""
+  },
+  "scripts/blockie-to-png-map.json": {
+    "mtime": 1797251742.971831,
+    "ast_hash": "0d9481bd71c50ff045480066217917da",
+    "semantic_hash": ""
+  },
+  "scripts/build-3dsvg-pose-examples.py": {
+    "mtime": 1793371365.1096194,
+    "ast_hash": "9a3b70aa162076b20b993aad978e5b6a",
+    "semantic_hash": ""
+  },
+  "scripts/build-avatar-body-study.py": {
+    "mtime": 1793730705.3272114,
+    "ast_hash": "29acf13cd57675086488829858f2b603",
+    "semantic_hash": ""
+  },
+  "scripts/build-avatar-head-study.py": {
+    "mtime": 1793730520.2877407,
+    "ast_hash": "ab81d530ab866c7e046db0bdceda8735",
+    "semantic_hash": ""
+  },
+  "scripts/build-avatar-lock-hair.py": {
+    "mtime": 1793731436.7576382,
+    "ast_hash": "91e3ed475508bd8654a1d0d6bf426805",
+    "semantic_hash": ""
+  },
+  "scripts/build-avatar-volume-hair.py": {
+    "mtime": 1793730884.1992173,
+    "ast_hash": "7e003ab8cd41c4e50d64bd228ad2c2cb",
+    "semantic_hash": ""
+  },
+  "scripts/build-blockie-viewer-data.py": {
+    "mtime": 1793363100.475567,
+    "ast_hash": "b3ba1f2869c10ff9b89e30f8c33e629e",
+    "semantic_hash": ""
+  },
+  "scripts/build-gpt-blockie-items.py": {
+    "mtime": 1793363100.4591658,
+    "ast_hash": "668f4e74da32e68bf43ba0547392183a",
+    "semantic_hash": ""
+  },
+  "scripts/build-gpt-blockie-test.py": {
+    "mtime": 1793363100.4591658,
+    "ast_hash": "0882058395f353048637750a453814e1",
+    "semantic_hash": ""
+  },
+  "scripts/build-sphinx-blockie.py": {
+    "mtime": 1793363068.2358792,
+    "ast_hash": "f72a661620659bdbad5a3a6fb034a9e4",
+    "semantic_hash": ""
+  },
+  "scripts/build-sphinx-visitors.py": {
+    "mtime": 1793364879.173466,
+    "ast_hash": "9ef6faee7bddb3312a4521c0d07c176b",
+    "semantic_hash": ""
+  },
+  "scripts/build-square-avatar-study.py": {
+    "mtime": 1793798334.7458582,
+    "ast_hash": "14957747442fdef54929ef20d3bbb800",
+    "semantic_hash": ""
+  },
+  "scripts/build-visual-library.py": {
+    "mtime": 1796921836.1318538,
+    "ast_hash": "6b82462a5f14a339405f3057e15a6729",
+    "semantic_hash": ""
+  },
+  "scripts/build-word-blockie.py": {
+    "mtime": 1796757375.632275,
+    "ast_hash": "0e13c89ee366c8dccd301cb3603e5eb8",
+    "semantic_hash": ""
+  },
+  "scripts/build-zombie-female-d.py": {
+    "mtime": 1796757933.1622016,
+    "ast_hash": "e5f06183e143c5fc1b309474656591f3",
+    "semantic_hash": ""
+  },
+  "scripts/inspect-minicharacter.py": {
+    "mtime": 1793367480.6576316,
+    "ast_hash": "ad54406896c9a1ae6337409f81955478",
+    "semantic_hash": ""
+  },
+  "scripts/inspect-zombie-base.py": {
+    "mtime": 1793369053.4902616,
+    "ast_hash": "6eb90743eac2f4d2f8891aab081bc0d6",
+    "semantic_hash": ""
+  },
+  "scripts/install-3dsvg-poses-ui.py": {
+    "mtime": 1793371061.3774471,
+    "ast_hash": "699bbefc9751a0c040d4022ec0af963e",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-game-svg-blender.py": {
+    "mtime": 1793363100.4072878,
+    "ast_hash": "b7e73b8e900ef36ca19799860880f44f",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-game-svg-details.py": {
+    "mtime": 1793363100.4072878,
+    "ast_hash": "439588d4db1dceb792fbd24ab2469316",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-game-svg.py": {
+    "mtime": 1796757994.5934582,
+    "ast_hash": "96be51dbb419dfe61c29ce9ce51d26f9",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-word-svg-blender.py": {
+    "mtime": 1796731696.7256756,
+    "ast_hash": "4e4dff2295c0e7c77a9ad04abc4544da",
+    "semantic_hash": ""
+  },
+  "scripts/prepare-word-svg.py": {
+    "mtime": 1796731696.4164834,
+    "ast_hash": "7cfbbfe2e5a7a48e4a042f282b23b744",
+    "semantic_hash": ""
+  },
+  "scripts/render-pirate-assets.py": {
+    "mtime": 1793126764.560134,
+    "ast_hash": "cd99f8feaaa373478bff9260b03be0f7",
+    "semantic_hash": ""
+  },
+  "scripts/set-svg-front-views.py": {
+    "mtime": 1796757994.5994954,
+    "ast_hash": "a7c0c53ef4f85088a158fc6529758bfb",
+    "semantic_hash": ""
+  },
+  "scripts/svg-front-views.json": {
+    "mtime": 1796758019.9220476,
+    "ast_hash": "02d8c6c7c17005076053c60025cc4fd8",
+    "semantic_hash": ""
+  },
+  "scripts/svg-word-front-views.json": {
+    "mtime": 1796731872.3913224,
+    "ast_hash": "2f59ccb12dcabc314cdce4c1057574de",
+    "semantic_hash": ""
+  },
+  "scripts/update-3dsvg-location.py": {
+    "mtime": 1793363097.9811356,
+    "ast_hash": "95c6eb56fc21436ca0e412f769064722",
+    "semantic_hash": ""
+  },
+  "scripts/verify-3dsvg-normalized.py": {
+    "mtime": 1793363100.5402522,
+    "ast_hash": "af3550ebd8bd529dc313aa4b08641446",
+    "semantic_hash": ""
+  },
+  "scripts/verify-3dsvg-poses-http.py": {
+    "mtime": 1793371447.9307716,
+    "ast_hash": "56955fb23899156b2b850e7653fc3d9f",
+    "semantic_hash": ""
+  },
+  "scripts/verify-3dsvg-repository-http.py": {
+    "mtime": 1793363100.5572956,
+    "ast_hash": "4b1634d422ddeb10065b00783ec58cad",
+    "semantic_hash": ""
+  },
+  "scripts/verify-3dsvg-repository.py": {
+    "mtime": 1793363100.5561807,
+    "ast_hash": "752c2d82d8830ee655489a9313b8dde0",
+    "semantic_hash": ""
+  },
+  "scripts/verify-3dsvg.py": {
+    "mtime": 1793363100.5228655,
+    "ast_hash": "0e0033bcf529616ab03d7ebcfdf6017b",
+    "semantic_hash": ""
+  },
+  "scripts/verify-female-d-rig.py": {
+    "mtime": 1793370580.41093,
+    "ast_hash": "3018d7b9daff64ece1abe1245a17fcc8",
+    "semantic_hash": ""
+  },
+  "scripts/verify-game-svg.py": {
+    "mtime": 1796752650.8425043,
+    "ast_hash": "262f9bc0e24da74f4f67331bdd7eb221",
+    "semantic_hash": ""
+  },
+  "scripts/verify-gpt-blockie-items.py": {
+    "mtime": 1793363100.5071173,
+    "ast_hash": "7d0a8e5307d0e352b346b379900e5edc",
+    "semantic_hash": ""
+  },
+  "scripts/verify-gpt-blockie-test.py": {
+    "mtime": 1793363100.4913485,
+    "ast_hash": "044e2754000e58f534aa9fd29df274ca",
+    "semantic_hash": ""
+  },
+  "scripts/verify-minicharacter-preview.py": {
+    "mtime": 1793367721.1993906,
+    "ast_hash": "f1341f39b43a064baaf193d5c6029cab",
+    "semantic_hash": ""
+  },
+  "scripts/verify-sphinx-blockie.py": {
+    "mtime": 1793363253.9908028,
+    "ast_hash": "60419ce889e70febebe4d22399547d3a",
+    "semantic_hash": ""
+  },
+  "scripts/verify-visual-library.py": {
+    "mtime": 1793130980.7067585,
+    "ast_hash": "6d123f3fa385929989c295d9076c6572",
+    "semantic_hash": ""
+  },
+  "scripts/verify-zombie-female-d.py": {
+    "mtime": 1793369238.3293667,
+    "ast_hash": "2cd8d7299a0d3abcf8251324c6a2822c",
+    "semantic_hash": ""
+  },
+  "scripts/words-3d-map.json": {
+    "mtime": 1796731677.083397,
+    "ast_hash": "b891f07edb489352ba0a69c7d94bde1c",
+    "semantic_hash": ""
+  },
+  "utils/acentos.js": {
+    "mtime": 1790174274.754735,
+    "ast_hash": "3382a8785c5faef096190af515fa6ab8",
+    "semantic_hash": ""
+  },
+  "utils/challenges.js": {
+    "mtime": 1796725859.914829,
+    "ast_hash": "cf35843608ec746fb0e4ce7ee36f14ee",
+    "semantic_hash": ""
+  },
+  "utils/challenges/ChallengeConnect.js": {
+    "mtime": 1796747645.3741467,
+    "ast_hash": "5ecfda793122afb05bfc4976ee335852",
+    "semantic_hash": ""
+  },
+  "utils/challenges/ChallengeIntruder.js": {
+    "mtime": 1790174274.754735,
+    "ast_hash": "274aa7e3333b321566ac570916c7bf7a",
+    "semantic_hash": ""
+  },
+  "utils/challenges/ChallengeMatch.js": {
+    "mtime": 1796740809.2699006,
+    "ast_hash": "5459cb19dbb93c3171e2fb5a84e69b8e",
+    "semantic_hash": ""
+  },
+  "utils/challenges/ChallengeSentence.js": {
+    "mtime": 1796739406.050836,
+    "ast_hash": "b71956cf2406330dc2d7e5487d21bcb3",
+    "semantic_hash": ""
+  },
+  "utils/gramatica.js": {
+    "mtime": 1790174293.2053146,
+    "ast_hash": "016c9df1a97377a198e3c529f15b8f52",
+    "semantic_hash": ""
+  },
+  "utils/letters.js": {
+    "mtime": 1790174274.754735,
+    "ast_hash": "8f91b88c3e232c4ae834eeda0f693352",
+    "semantic_hash": ""
+  },
+  "utils/ortografia.js": {
+    "mtime": 1790174274.754735,
+    "ast_hash": "2d251fafb6ce2f0cd6af39f0e788d004",
+    "semantic_hash": ""
+  },
+  "utils/progress.js": {
+    "mtime": 1796757484.3273516,
+    "ast_hash": "86388ea4127ac001c5f77cfe2b3d8f7e",
+    "semantic_hash": ""
+  },
+  "utils/rand.js": {
+    "mtime": 1790174274.754735,
+    "ast_hash": "45d002c3da63b7f0e46375533f6d5bee",
+    "semantic_hash": ""
+  },
+  "utils/stars.js": {
+    "mtime": 1790174293.2053146,
+    "ast_hash": "e63bbcbb815e6feed54f47c91f242974",
+    "semantic_hash": ""
+  },
+  "utils/visual-assets.js": {
+    "mtime": 1797251661.6410959,
+    "ast_hash": "3e93f1f576458b1a19fde2c7992d3cd3",
+    "semantic_hash": ""
+  },
+  "utils/visual-manifest.js": {
+    "mtime": 1797251743.4456446,
+    "ast_hash": "fa2fdafffda150bdd0136df1fcdbf563",
+    "semantic_hash": ""
+  },
+  "utils/word-visuals.js": {
+    "mtime": 1797251743.471184,
+    "ast_hash": "62f5790fc37204603c9d15c08b5b0780",
+    "semantic_hash": ""
+  },
+  "utils/words.js": {
+    "mtime": 1790174274.770602,
+    "ast_hash": "c49d4e1d853c7ce1fda58d12e992496a",
+    "semantic_hash": ""
+  },
+  "AGENTS.md": {
+    "mtime": 1797258752.7672062,
+    "ast_hash": "bb6174128a5e02de3f543244319fe0e3",
+    "semantic_hash": ""
+  },
+  "Balanca da Descoberta/index.html": {
+    "mtime": 1796845470.3337193,
+    "ast_hash": "374070cc846dcb34754003bca23e4980",
+    "semantic_hash": ""
+  },
+  "Combinando Sorvete/index.html": {
+    "mtime": 1796845479.0997875,
+    "ast_hash": "6a0a6c3c38ba9a38d016fbca6fbba09a",
+    "semantic_hash": ""
+  },
+  "Complete a Cobra/index.html": {
+    "mtime": 1796844995.273822,
+    "ast_hash": "313d3e5f0c22e9b6043e3f63b44941f5",
+    "semantic_hash": ""
+  },
+  "Complete a Sequencia/index.html": {
+    "mtime": 1797256453.6908095,
+    "ast_hash": "ebc80321b0d917e485c1f9d58832e4d3",
+    "semantic_hash": ""
+  },
+  "Contando as Patas/index.html": {
+    "mtime": 1796908950.134498,
+    "ast_hash": "a9eea2043f97f487d90d007de8192d64",
+    "semantic_hash": ""
+  },
+  "Espelho Magico/index.html": {
+    "mtime": 1796845470.3719559,
+    "ast_hash": "026391f996a68b3ace06e61d45f20969",
+    "semantic_hash": ""
+  },
+  "Fabrica das Formas/index.html": {
+    "mtime": 1796845470.3760688,
+    "ast_hash": "e9809dee4aece2a310e53bac9e8ce4fc",
+    "semantic_hash": ""
+  },
+  "Grafico em Acao/index.html": {
+    "mtime": 1796845470.3900807,
+    "ast_hash": "0804ff122ab66c0bf96e0e8dd9512e05",
+    "semantic_hash": ""
+  },
+  "Mapa da Ilha do Tesouro/index.html": {
+    "mtime": 1796845470.4026122,
+    "ast_hash": "b65250c199bfdd244b2751af340229fd",
+    "semantic_hash": ""
+  },
+  "Mercado Matematico/index.html": {
+    "mtime": 1796845470.4189322,
+    "ast_hash": "32a83ecb5c5565b09fa5457a4eae1c99",
+    "semantic_hash": ""
+  },
+  "O Caminho Mais Rapido/index.html": {
+    "mtime": 1796845470.4330406,
+    "ast_hash": "977a8bf287185a55f5fa0186fe6efa21",
+    "semantic_hash": ""
+  },
+  "Qual e o Grupo/index.html": {
+    "mtime": 1796910766.021702,
+    "ast_hash": "4ee1eb8a79d8657bb70b0cbb588d30bf",
+    "semantic_hash": ""
+  },
+  "Qual e o proximo/index.html": {
+    "mtime": 1796902087.271206,
+    "ast_hash": "9649dfef5ec8e74344df0a079ded55c9",
+    "semantic_hash": ""
+  },
+  "Que horas sao/index.html": {
+    "mtime": 1796845470.450973,
+    "ast_hash": "cef8ffd54ccc102bfa1d3378a7fa9db3",
+    "semantic_hash": ""
+  },
+  "Sudoku Magico/index.html": {
+    "mtime": 1796845470.4539266,
+    "ast_hash": "201069686360b2a8e4e5d12f208c58d9",
+    "semantic_hash": ""
+  },
+  "TODO.MD": {
+    "mtime": 1794846274.8766127,
+    "ast_hash": "b619d2a8a16ba6cf76445f47e15ea4c3",
+    "semantic_hash": ""
+  },
+  "assets/pedidos-de-assets.md": {
+    "mtime": 1797255466.0888655,
+    "ast_hash": "086ffa1bbe8bf1a32cc8852f2fafe03a",
+    "semantic_hash": ""
+  },
+  "docs/agentes.md": {
+    "mtime": 1797258752.7542212,
+    "ast_hash": "e8f32f4dc8375837317a0158f210614d",
+    "semantic_hash": ""
+  },
+  "docs/auditoria-documentacao-2026-10-08.md": {
+    "mtime": 1791457228.5513804,
+    "ast_hash": "167e8a2099d905a0efb9cbabb4713c15",
+    "semantic_hash": ""
+  },
+  "docs/biblioteca-visual.md": {
+    "mtime": 1797252425.8149204,
+    "ast_hash": "96de7252aa5006febad0390af5e91e61",
+    "semantic_hash": ""
+  },
+  "docs/jogos-pedagogia.md": {
+    "mtime": 1797256537.817206,
+    "ast_hash": "e39673f16c9f9ca5e4120179b1a876c8",
+    "semantic_hash": ""
+  },
+  "docs/jogos/01-cacadores-de-coletivos.md": {
+    "mtime": 1797258576.49534,
+    "ast_hash": "d6cdb8c4b4e491db97444398214d2ace",
+    "semantic_hash": ""
+  },
+  "docs/jogos/02-enigmas-da-esfinge.md": {
+    "mtime": 1797258576.4973383,
+    "ast_hash": "3c5b1ec5646684a138bf210578eb0674",
+    "semantic_hash": ""
+  },
+  "docs/jogos/03-defesa-do-castelo-matematico.md": {
+    "mtime": 1797258576.4983394,
+    "ast_hash": "9d6951ce25a7f106dd818c893d2fc0d5",
+    "semantic_hash": ""
+  },
+  "docs/jogos/04-detetives-da-ortografia.md": {
+    "mtime": 1797258576.5003395,
+    "ast_hash": "aed87f2fbe3e55203ed290726ef60037",
+    "semantic_hash": ""
+  },
+  "docs/jogos/05-digitado.md": {
+    "mtime": 1797258576.502348,
+    "ast_hash": "6dc74c5ec5363e231ea44489d7c536d3",
+    "semantic_hash": ""
+  },
+  "docs/jogos/06-digite-o-resultado.md": {
+    "mtime": 1797258576.5043392,
+    "ast_hash": "ee1103c52880a3e1a6d32f03050f90e1",
+    "semantic_hash": ""
+  },
+  "docs/jogos/07-duelo-dos-monstros.md": {
+    "mtime": 1797258576.5063424,
+    "ast_hash": "0c0cb178c2a550247c67ff001b053991",
+    "semantic_hash": ""
+  },
+  "docs/jogos/08-escola-de-magia-vsa.md": {
+    "mtime": 1797258576.5083444,
+    "ast_hash": "c185a0dab7db77847182a67e4621c1e8",
+    "semantic_hash": ""
+  },
+  "docs/jogos/09-fabrica-de-rimas.md": {
+    "mtime": 1797258576.5103445,
+    "ast_hash": "a0a291d2dec8fa6d106110b7e7a02a4b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/10-fabrica-de-acentos.md": {
+    "mtime": 1797258576.511343,
+    "ast_hash": "e1a6a6868ac9063f63da96e665e8534d",
+    "semantic_hash": ""
+  },
+  "docs/jogos/11-galaxia-geometrica.md": {
+    "mtime": 1797258576.513344,
+    "ast_hash": "5317f0ffa96c9675fdd6bd5103d98e54",
+    "semantic_hash": ""
+  },
+  "docs/jogos/12-galaxia-dos-opostos.md": {
+    "mtime": 1797258576.515341,
+    "ast_hash": "3029d2e3add5eaeb6871452548fbc108",
+    "semantic_hash": ""
+  },
+  "docs/jogos/13-laboratorio-das-pocoes.md": {
+    "mtime": 1797258576.5173411,
+    "ast_hash": "ee3cde8729d34467a09a10a850d9ce59",
+    "semantic_hash": ""
+  },
+  "docs/jogos/14-maiusculo-vs-minusculo.md": {
+    "mtime": 1797258576.5183406,
+    "ast_hash": "1b1df5107ce2d114e99710d64f6953bb",
+    "semantic_hash": ""
+  },
+  "docs/jogos/15-matematica-pirata.md": {
+    "mtime": 1797258576.5193393,
+    "ast_hash": "dc95613ef600773296ef4965e725a6b0",
+    "semantic_hash": ""
+  },
+  "docs/jogos/16-mercado-alien.md": {
+    "mtime": 1797258576.5253391,
+    "ast_hash": "819e427f9cdffa5151852c1f39b78364",
+    "semantic_hash": ""
+  },
+  "docs/jogos/17-mercado-maior-ou-menor.md": {
+    "mtime": 1797258576.529339,
+    "ast_hash": "542e986f03ccbe8833469b2600b189a4",
+    "semantic_hash": ""
+  },
+  "docs/jogos/18-organiza-tudo.md": {
+    "mtime": 1797258576.5303464,
+    "ast_hash": "560f4e9b33b3ae10a5910976da9e9f6e",
+    "semantic_hash": ""
+  },
+  "docs/jogos/19-piratas-do-troco.md": {
+    "mtime": 1797258576.5323412,
+    "ast_hash": "67711e3df55d4680909003203b10df0b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/20-sinonimos.md": {
+    "mtime": 1797258576.5343406,
+    "ast_hash": "d8d8ec1f744485052a413fa08ae6962b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/21-trem-da-soma-e-subtracao.md": {
+    "mtime": 1797258576.5363402,
+    "ast_hash": "d0d1a9428f6e8f8e8c637a4b1658addd",
+    "semantic_hash": ""
+  },
+  "docs/jogos/22-aprendendo-a-digitar.md": {
+    "mtime": 1797258576.5363402,
+    "ast_hash": "d714cc868aabb3629d9b27ce8e7d3dd4",
+    "semantic_hash": ""
+  },
+  "docs/jogos/23-teclado-monstro.md": {
+    "mtime": 1797258576.5383391,
+    "ast_hash": "5fc3facbbd4d65da98e6b0ca39cbfedd",
+    "semantic_hash": ""
+  },
+  "docs/jogos/24-syllables-silabas.md": {
+    "mtime": 1797258576.540342,
+    "ast_hash": "35c3c981946024372bb3012ec1763f7d",
+    "semantic_hash": ""
+  },
+  "docs/jogos/25-vowel-vogais.md": {
+    "mtime": 1797258576.5423388,
+    "ast_hash": "0be02b0422cbdfb76b587461fb08e63c",
+    "semantic_hash": ""
+  },
+  "docs/jogos/26-mapa-da-ilha-do-tesouro.md": {
+    "mtime": 1797258576.5443428,
+    "ast_hash": "740087fbe9c608fd51746aae4e17d155",
+    "semantic_hash": ""
+  },
+  "docs/jogos/27-espelho-magico.md": {
+    "mtime": 1797258576.5453415,
+    "ast_hash": "995eefec9813b92349e3d97a30f9155c",
+    "semantic_hash": ""
+  },
+  "docs/jogos/28-grafico-em-acao.md": {
+    "mtime": 1797258576.54634,
+    "ast_hash": "d815e15ce4e18966eec76a303f744485",
+    "semantic_hash": ""
+  },
+  "docs/jogos/29-qual-e-o-proximo.md": {
+    "mtime": 1797258576.5473394,
+    "ast_hash": "5b4b9d7aa5434dc1b56220624a5dab3e",
+    "semantic_hash": ""
+  },
+  "docs/jogos/30-fabrica-das-formas.md": {
+    "mtime": 1797258576.5493603,
+    "ast_hash": "c2b655d738ce7e230bbf091580dea131",
+    "semantic_hash": ""
+  },
+  "docs/jogos/31-que-horas-sao.md": {
+    "mtime": 1797258576.5513396,
+    "ast_hash": "421442f7cb525a661b8d056233b77196",
+    "semantic_hash": ""
+  },
+  "docs/jogos/32-complete-a-cobra.md": {
+    "mtime": 1797258576.554343,
+    "ast_hash": "e99ba2e0cef46da2a1172ee836085ea7",
+    "semantic_hash": ""
+  },
+  "docs/jogos/33-sudoku-magico.md": {
+    "mtime": 1797258576.5583413,
+    "ast_hash": "7ca351669ed063eba5115af656206b6c",
+    "semantic_hash": ""
+  },
+  "docs/jogos/34-combinando-sorvete.md": {
+    "mtime": 1797258576.5593443,
+    "ast_hash": "37a96a1d5a185fcc33980a7b0c6c924a",
+    "semantic_hash": ""
+  },
+  "docs/jogos/35-mercado-matemagico.md": {
+    "mtime": 1797258576.56135,
+    "ast_hash": "fb0e088c41319f7412c2e77a23125392",
+    "semantic_hash": ""
+  },
+  "docs/jogos/36-o-caminho-mais-rapido.md": {
+    "mtime": 1797258576.5623498,
+    "ast_hash": "0680ca3812533c21e2e1368986d6877f",
+    "semantic_hash": ""
+  },
+  "docs/jogos/37-balanca-da-descoberta.md": {
+    "mtime": 1797258576.5633495,
+    "ast_hash": "d557e17c05ba048b0f7c11e654e1f638",
+    "semantic_hash": ""
+  },
+  "docs/jogos/38-complete-a-sequencia.md": {
+    "mtime": 1797258576.5643501,
+    "ast_hash": "cea1f55230aef70aef8201c1088bb955",
+    "semantic_hash": ""
+  },
+  "docs/jogos/39-contando-as-patas.md": {
+    "mtime": 1797258576.566351,
+    "ast_hash": "d6516fe288f15c842a69bf86fbcacf66",
+    "semantic_hash": ""
+  },
+  "docs/jogos/40-qual-e-o-grupo.md": {
+    "mtime": 1797258576.5683544,
+    "ast_hash": "13dc96cb407018e98ef325e830e8ccc9",
+    "semantic_hash": ""
+  },
+  "docs/jogos/README.md": {
+    "mtime": 1797258576.5693505,
+    "ast_hash": "308be332c61b4ed2d67e05a80528b1de",
+    "semantic_hash": ""
+  },
+  "docs/telemetria.md": {
+    "mtime": 1796922242.8344607,
+    "ast_hash": "35157c1baf09015c46a5636b43636e00",
+    "semantic_hash": ""
+  },
+  "docs/Material Innovamat/novoJogo26.jpeg": {
+    "mtime": 1785771340.0,
+    "ast_hash": "9c1cb5b26d252609b0e4238a2dc65c0d",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/01-cacadores-de-coletivos.md": {
+    "mtime": 1797258813.9044988,
+    "ast_hash": "d695ee3cf31de095cce735abab392e7f",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/02-enigmas-da-esfinge.md": {
+    "mtime": 1797258891.4356844,
+    "ast_hash": "d50b20fba43663c4a4a1255b41e03107",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/03-defesa-do-castelo-matematico.md": {
+    "mtime": 1797258970.1883264,
+    "ast_hash": "a451efce5979ed1d1d01906ef1119e60",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/04-detetives-da-ortografia.md": {
+    "mtime": 1797259030.2919295,
+    "ast_hash": "22f3ea7d939b9da2b206620085d85ad9",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/05-digitado.md": {
+    "mtime": 1797259094.89713,
+    "ast_hash": "91d1d782d33be8b95b1e66d3f185a5f3",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/06-digite-o-resultado.md": {
+    "mtime": 1797258945.0334764,
+    "ast_hash": "4a77ea7f0b77a0e511bc184d1f06d9cb",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/07-duelo-dos-monstros.md": {
+    "mtime": 1797258951.1317513,
+    "ast_hash": "23b4bb4b09ae8b4c4754b1206be60a71",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/08-escola-de-magia-vsa.md": {
+    "mtime": 1797259018.1468933,
+    "ast_hash": "af40dff800fc8883b7f7b890f86a8542",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/09-fabrica-de-rimas.md": {
+    "mtime": 1797259077.9998887,
+    "ast_hash": "27abddb8fe9d7ddb262b93af2c1b5704",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/10-fabrica-de-acentos.md": {
+    "mtime": 1797259145.1943212,
+    "ast_hash": "7926dec6111114c29d69352d1ca4a0c4",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/11-galaxia-geometrica.md": {
+    "mtime": 1797259123.9639132,
+    "ast_hash": "9f3dcc658f356899ba017598006bea8e",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/12-galaxia-dos-opostos.md": {
+    "mtime": 1797258963.981799,
+    "ast_hash": "d2cf8c903b437ce06a5639e9aa38e389",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/13-laboratorio-das-pocoes.md": {
+    "mtime": 1797258963.915471,
+    "ast_hash": "d7c404273bd975d51abfba0fc6179a8e",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/14-maiusculo-vs-minusculo.md": {
+    "mtime": 1797259032.428691,
+    "ast_hash": "94abdf99608f82d60bd35954c2779e16",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/15-matematica-pirata.md": {
+    "mtime": 1797259127.9113934,
+    "ast_hash": "4e8aea849baac916db80a7e9d7019ac3",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/16-mercado-alien.md": {
+    "mtime": 1797258844.3317485,
+    "ast_hash": "02b7b9e0a18ca081b5310d3c3dd5cc50",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/17-mercado-maior-ou-menor.md": {
+    "mtime": 1797258878.8933203,
+    "ast_hash": "001ae495bd2f11425a463d175e25e386",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/18-organiza-tudo.md": {
+    "mtime": 1797258959.01273,
+    "ast_hash": "79051aa1f95bc55fd5ddb431f50dbc1c",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/19-piratas-do-troco.md": {
+    "mtime": 1797258968.7252755,
+    "ast_hash": "c0f609c1e179b0831fe0ceb1464a513b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/20-sinonimos.md": {
+    "mtime": 1797259010.0314052,
+    "ast_hash": "65bb28ff4b0f61ff72fe65a367368f1b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/21-trem-da-soma-e-subtracao.md": {
+    "mtime": 1797258900.1481743,
+    "ast_hash": "df1e59c3900b7a5dc750e8a4bbd4e06a",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/22-aprendendo-a-digitar.md": {
+    "mtime": 1797258906.6915495,
+    "ast_hash": "801c4a5de600730d61e77da85081211a",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/23-teclado-monstro.md": {
+    "mtime": 1797258951.6443822,
+    "ast_hash": "a6c3ad5014ba936dfd1822535ea44a54",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/24-syllables-silabas.md": {
+    "mtime": 1797259017.4577017,
+    "ast_hash": "ecf3cb9bfc9610fbe76a97690592768b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/25-vowel-vogais.md": {
+    "mtime": 1797259017.530248,
+    "ast_hash": "0f9d1bb63b51dee13af4fc3d330ba60e",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/26-mapa-da-ilha-do-tesouro.md": {
+    "mtime": 1797258804.548621,
+    "ast_hash": "f43157b32310f942b29e67713ac306fa",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/27-espelho-magico.md": {
+    "mtime": 1797258987.55238,
+    "ast_hash": "be575c8563dd2a0550182106a9e17712",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/28-grafico-em-acao.md": {
+    "mtime": 1797258897.6602309,
+    "ast_hash": "3f514dc1d3809fc9c3341745c6c5a7f7",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/29-qual-e-o-proximo.md": {
+    "mtime": 1797258941.4723005,
+    "ast_hash": "6b21322b47c6372a4d18e8b812d2a4c0",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/30-fabrica-das-formas.md": {
+    "mtime": 1797258980.5754397,
+    "ast_hash": "3fe86f9e592db474dd6442a6a2a99972",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/31-que-horas-sao.md": {
+    "mtime": 1797258803.9604461,
+    "ast_hash": "be888b2cec2ccdabfc9744326c3a1954",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/32-complete-a-cobra.md": {
+    "mtime": 1797258855.5261898,
+    "ast_hash": "39c37ce3d41e0c5ab6d73c03e57a73f4",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/33-sudoku-magico.md": {
+    "mtime": 1797258906.0555587,
+    "ast_hash": "1231b4721a6b9bb1418c523979fd5b34",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/34-combinando-sorvete.md": {
+    "mtime": 1797258948.2101989,
+    "ast_hash": "a7d28738f181cc59f76f4fd5000e4f60",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/35-mercado-matemagico.md": {
+    "mtime": 1797259009.637148,
+    "ast_hash": "f8cfd15bdc006d477b56da9269bb85ff",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/36-o-caminho-mais-rapido.md": {
+    "mtime": 1797258793.446655,
+    "ast_hash": "8f5686918f0f21a9d5bbafe04b3c9610",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/37-balanca-da-descoberta.md": {
+    "mtime": 1797258830.8050294,
+    "ast_hash": "25efb808a767cf85472534d580470d7b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/38-complete-a-sequencia.md": {
+    "mtime": 1797258871.2067354,
+    "ast_hash": "bdfcc29be987fdc325b1c272d697939b",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/39-contando-as-patas.md": {
+    "mtime": 1797258928.2718587,
+    "ast_hash": "76ad315e1107ce12ba4611c2c6b38574",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/40-qual-e-o-grupo.md": {
+    "mtime": 1797258995.1767645,
+    "ast_hash": "097a066d480b9a895323278ead4e46e1",
+    "semantic_hash": ""
+  },
+  "docs/jogos/documentacao/_MODELO.md": {
+    "mtime": 1797258702.9981434,
+    "ast_hash": "220d7214e6afad13cbaf7aade37a44ae",
+    "semantic_hash": ""
   }
 }

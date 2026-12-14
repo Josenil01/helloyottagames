@@ -1,0 +1,50 @@
+# Trabalho com múltiplos agentes
+
+Atualizado em 14/12/2026.
+
+A sessão principal do Claude Code funciona como coordenadora: recebe os pedidos do usuário, classifica cada um, chama o agente certo com a ficha do jogo e revisa o resultado antes de devolver.
+
+## Fonte de verdade por jogo
+
+`docs/jogos/NN-slug.md` traz uma ficha por jogo (40 fichas). Cada ficha junta a mecânica (`jogos-mecanicas.md`), a pedagogia (`jogos-pedagogia.md`), a telemetria (`telemetria.md`) e as pendências (`proximos_passos.md`) do jogo, além de pasta, stack, scripts carregados e arte usada.
+
+As fichas são geradas: depois de mudar a documentação ou os arquivos de um jogo, rode `node scripts/build-game-briefs.cjs`. Não edite as fichas à mão.
+
+## Agentes e modelos
+
+| Agente (`.claude/agents/`) | Modelo · esforço | Quando usar |
+| --- | --- | --- |
+| `hy-ajuste` | Haiku · low | Trocar imagem, texto, cor, tamanho ou parâmetro já existente num jogo **Vanilla**, sem mudar regras. |
+| `hy-jogabilidade` | Sonnet · medium | Regras, progressão, calibragem por ano, layout e tematização. Também **qualquer** mudança nos 12 jogos React+Babel (grupo de risco), mesmo simples. |
+| `hy-arte` | Sonnet · low | Escrever pedidos e prompts de assets para a LLM externa, normalizar e conferir PNGs recebidos. **Não gera imagens.** |
+| documentação (general-purpose) | Sonnet · medium | Documentar jogos a partir do código, em lotes paralelos, seguindo `docs/jogos/documentacao/_MODELO.md`. |
+| refatoração ampla / componentização | Opus · high | Mudanças que atravessam vários jogos, desenho de componentes compartilhados e da stack. |
+
+A sessão coordenadora responde pelo que é compartilhado entre jogos: `utils/`, `styles/`, `assets/` (manifestos), `index.html` da raiz, `api/`, `CLAUDE.md`, as fichas e o git (só quando o usuário pede).
+
+A regra de modelo por tipo de tarefa vale também para a coordenadora. A execução em arquivo compartilhado é delegada a um subagente com o modelo do tipo de tarefa (Agent tool com `model`): Haiku para troca simples de imagem ou parâmetro, Sonnet para mudança de comportamento ou regra, Opus para trabalho pesado. A coordenadora mantém consigo apenas o que exige a visão do projeto todo: classificar e dividir pedidos, revisar diffs, testar, git e a conversa com o usuário. O modelo da própria sessão coordenadora é escolhido pelo usuário (`/model`).
+
+## Regras da chefia (14/12/2026)
+
+1. **Nenhum agente gera imagem**, nem o Opus. As imagens são criadas fora, pela LLM responsável pelos assets, a partir de `assets/pedidos-de-assets.md`.
+2. **Graphify antes de buscar:** consultar `graphify-out/GRAPH_REPORT.md` e `graphify explain/path` antes de qualquer Grep/Glob.
+3. **Atualizar o graphify após mudança substancial:** `graphify update .` na raiz (código, sem LLM). Mudança grande em docs: `/graphify . --update`.
+4. **Documentação por jogo:** `docs/jogos/documentacao/NN-slug.md`, escrita a partir do código; as fichas `docs/jogos/NN-slug.md` são geradas.
+5. **Paralelizar** tudo o que for independente (jogos diferentes, lotes de documentação).
+6. **Modelo e esforço por tarefa**, conforme a tabela acima.
+7. **Componentizar** o que se repete entre jogos (ver a proposta de stack).
+8. **Criar skills** quando um procedimento se repetir e valer a pena reaproveitar.
+
+## Fluxo de um pedido
+
+1. **Classificar:** decidir o jogo, o tipo (ajuste, jogabilidade ou arte) e se toca em arquivo compartilhado.
+2. **Despachar:** chamar o agente com o pedido do usuário (texto e imagem descritos), o caminho da ficha e os critérios de aceite. Pedidos de jogos diferentes podem rodar em paralelo. Dois pedidos para o mesmo jogo vão para o mesmo agente, em sequência (via SendMessage, que mantém o contexto).
+3. **Revisar:** ler o diff, rodar a verificação (sintaxe, amostragem de regras sorteadas, captura no Chrome headless) e corrigir o que estiver fora do pedido.
+4. **Documentar:** regenerar as fichas (`node scripts/build-game-briefs.cjs`).
+5. **Devolver ao usuário:** resumo e pedido de QA no Live Server. Commit e push só quando o usuário pedir.
+
+## Cuidados
+
+- **Sem conflito de arquivos:** só um agente por jogo por vez. Arquivos compartilhados ficam com a coordenadora.
+- **Arte em duas etapas:** o `hy-arte` cria o PNG; a troca no jogo é um pedido separado para `hy-ajuste` ou `hy-jogabilidade`.
+- **Agentes não fazem QA final:** a confirmação de que funcionou é sempre do usuário, no Live Server.

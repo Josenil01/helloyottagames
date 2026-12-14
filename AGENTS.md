@@ -12,6 +12,10 @@ Plataforma de jogos educacionais browser-based para crianças falantes de portug
 
 **Worktree:** use `isolation: "worktree"` no Agent tool para tarefas experimentais ou refatorações de maior risco.
 
+**Múltiplos agentes:** pedidos por jogo são distribuídos a agentes de `.claude/agents/` conforme o tipo: `hy-ajuste` (Haiku, troca simples em jogo Vanilla), `hy-jogabilidade` (Sonnet, regras/progressão/layout e qualquer mudança no grupo de risco React+Babel) e `hy-arte` (Opus, criação de assets). Cada agente recebe a ficha do jogo em `docs/jogos/` (gerada por `node scripts/build-game-briefs.cjs`). Arquivos compartilhados e git ficam com a sessão principal. Fluxo completo em `docs/agentes.md`.
+
+**Regras de trabalho (chefia, 14/12/2026):** nenhum agente gera imagem (nem o Opus); consultar o graphify (`graphify-out/GRAPH_REPORT.md`, `graphify explain`) antes de qualquer busca e rodar `graphify update .` após mudança substancial; paralelizar tarefas independentes; ajustar modelo e esforço por tarefa; componentizar o que se repete; criar skills quando valer a pena. Detalhes em `docs/agentes.md`.
+
 ---
 
 ## ⚠️ GRUPO DE RISCO — 12 JOGOS REACT+BABEL
@@ -96,9 +100,14 @@ O `index.html` carrega o Babel, que transpila `main.js` em tempo de execução. 
 
 ---
 
-## Git — PROIBIDO
+## Git — sincronização com o GitHub (atualizado em 14/12/2026)
 
-**Nunca execute comandos git** (`git add`, `git commit`, `git push`, `git restore`, nem qualquer outro). O controle de versão é feito manualmente pelo usuário.
+O git é feito **somente pelo agente `hy-git`** (`.claude/agents/hy-git.md`), chamado pela sessão coordenadora:
+
+- **Quando:** só depois do QA do usuário no Live Server. Ao terminar uma tarefa A e antes de começar a tarefa B pedida em seguida, a coordenadora **pergunta** se pode atualizar o repositório. Nunca sincronizar sem essa confirmação.
+- **Onde:** direto na `main` (GitHub Pages em produção).
+- **Como:** um commit por tarefa, com `git add` arquivo a arquivo, nunca `-A`, `.` ou `--force`. Arquivos que nunca sobem: `.claude/skills/`, `.claude/worktrees/`, `.agents/`, `__pycache__`, `assets/image/Assets/_*`, `graphify-out/cache/`, segredos.
+- **Rollback:** por `git revert` (commit novo; o histórico nunca é apagado). A coordenadora volta automaticamente quando uma tarefa quebrou algo, em vez de recriar à mão o que já existia, e também quando o usuário pede.
 
 ---
 
@@ -114,7 +123,7 @@ Definição da equipe pedagógica, válida para **todos os jogos** (12 trilhas, 
 
 Ao ajustar dificuldade, calibre cada trilha para o ano correspondente e mantenha a progressão crescente dentro de cada ano. Os parâmetros por jogo ficam no próprio jogo e são registrados em `docs/jogos-mecanicas.md` e `docs/jogos-pedagogia.md`.
 
-Situação da calibragem: **Complete a Cobra** — 1º ano calibrado (trilhas 1–4); 2º e 3º anos pendentes. Demais jogos — pendentes.
+Situação da calibragem: **Complete a Cobra** e **Complete a Sequência** — 1º ano calibrado (trilhas 1–4); 2º e 3º anos pendentes. Demais jogos — pendentes.
 
 ---
 

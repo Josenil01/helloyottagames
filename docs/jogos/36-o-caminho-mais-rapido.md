@@ -1,0 +1,137 @@
+# Ficha do jogo — O Caminho Mais Rápido
+
+> Gerada por `node scripts/build-game-briefs.cjs` a partir da documentação em `docs/`. Não edite à mão: corrija a documentação de origem e gere de novo.
+> Fonte de verdade para o agente que trabalha neste jogo. Confirme sempre no código: a documentação pode estar atrasada em relação aos arquivos.
+
+## Identificação
+
+- **Pasta:** `O Caminho Mais Rapido/` (entrada: `index.html`; URL pública, nunca renomear)
+- **Stack:** Vanilla JS
+- **Arquivos do jogo:** `index.html`, `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Arte (utils/visual-manifest.js):** capa `HY-PinoDeMapa.png`; objetos da capa/trilhas: house → HY-Casa1.png; road → HY-Estrada.png; car → HY-Carro.png
+- **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/36-o-caminho-mais-rapido.md` — leia antes de mudar o jogo
+- **Fontes desta ficha:** jogos-mecanicas.md:1214, jogos-pedagogia.md:741, telemetria.md:943
+
+## Mecânica e implementação
+
+**Pasta:** `O Caminho Mais Rapido/`
+**Stack:** Vanilla JS
+**Categoria:** Matemática — Grafos e Menor Caminho
+**Fases:** 12 trilhas × 5 desafios
+**Persistência:** `sessionStorage` (via `HY.stars`, chave `caminho-mais-rapido`)
+
+#### Descrição
+
+Um grafo gerado proceduralmente (6 a 12 nós, letras como identificadores) é exibido em SVG. Nos desafios 1-3, o jogador clica em nós vizinhos para traçar o caminho mais curto de uma pessoa até uma casa. Nos desafios 4-5, 2 a 4 personagens (abas coloridas) precisam cada um traçar seu próprio menor caminho, todos passando obrigatoriamente pelo mesmo nó — o jogador então digita a letra desse nó de cruzamento. É o jogo mais complexo geometricamente da sessão: usa geração de layout com distância mínima entre nós, ângulo mínimo entre arestas do mesmo nó e um algoritmo de "hub primeiro" para garantir múltiplos caminhos disjuntos.
+
+#### Mecânicas
+
+##### Ângulo Mínimo Entre Arestas do Mesmo Nó
+
+Duas arestas quase paralelas saindo do mesmo nó confundiriam visualmente o jogador sobre para onde uma linha realmente vai. Toda nova aresta é validada contra esse ângulo mínimo antes de ser aceita.
+
+```js
+const MIN_EDGE_ANGLE_DEG = 30;
+
+function violatesAngle(nodes, adjacency, nodeIdx, candidateIdx, minAngleDeg) {
+    const node = nodes[nodeIdx];
+    const candidateAngle = angleDeg(node, nodes[candidateIdx]);
+    for (const neighborIdx of adjacency[nodeIdx]) {
+        const existingAngle = angleDeg(node, nodes[neighborIdx]);
+        let diff = Math.abs(candidateAngle - existingAngle);
+        if (diff > 180) diff = 360 - diff;
+        if (diff < minAngleDeg) return true;
+    }
+    return false;
+}
+```
+
+##### Construção "Hub Primeiro" para Caminhos Disjuntos
+
+Garantir que um nó suporte K caminhos disjuntos que passam por ele (2 arestas por personagem) é fácil quando esse nó ainda não tem nenhuma aresta — mas quase impossível se tentado depois que o grafo já está denso e o espaço angular ao redor do nó já foi ocupado. Por isso as arestas do hub são criadas primeiro, num grafo vazio, e o resto do grafo é construído em volta delas.
+
+```js
+function connectHubFirst(nodes, adjacency, hub, minDegree, minAngleDeg) {
+    const others = HY.shuffle(Array.from({ length: nodes.length }, (_, i) => i).filter(i => i !== hub));
+    for (const candidate of others) {
+        if (adjacency[hub].size >= minDegree) break;
+        if (edgeIsValid(nodes, adjacency, hub, candidate, minAngleDeg)) {
+            adjacency[hub].add(candidate);
+            adjacency[candidate].add(hub);
+        }
+    }
+}
+```
+
+##### Caminhos Disjuntos e Sem Ambiguidade de Rota
+
+Um caminho mínimo só é aceito para um personagem se for **único** (sem empate que permitiria ao jogador escolher outra rota válida) e se não compartilhar nenhuma aresta com os caminhos já escolhidos para os outros personagens.
+
+```js
+function countShortestPathsAndReconstruct(adjacency, start, target) {
+    // BFS que conta quantos caminhos minimos distintos existem ate cada no
+    // (nao so a distancia) e reconstroi um deles
+    ...
+}
+
+function pickPairThroughHub(adjacency, n, hub, distFromHub, usedNodes, usedEdges) {
+    ...
+    for (const house of HY.shuffle(candidateHouses)) {
+        const result = countShortestPathsAndReconstruct(adjacency, start, house);
+        if (!result || result.pathCount !== 1) continue;
+        const edges = pathToEdgeSet(result.path);
+        if (sharesAnyEdge(edges, usedEdges)) continue;
+        return { start, house, shortest: result.distance, path: result.path, edges };
+    }
+}
+```
+
+#### Fluxo de telas
+
+`screen-cover` → `screen-tracks` → `screen-game`, alternando `#single-path-challenge` (grafo + 1 pessoa/1 casa) e `#multi-path-challenge` (grafo + abas de personagens + campo de letra de cruzamento) → modal de resultado → `screen-tracks`.
+
+---
+
+## Pedagogia
+
+**Entrada sugerida:** 3º–5º ano, após exploração de mapas e percursos.
+
+**Benefícios e avaliação:** comparar rotas, antecipar consequências de escolhas e coordenar caminhos com um ponto comum. Trabalha resolução de problemas espaciais e argumentação sobre eficiência.
+
+**Progressão efetiva:** rede de aproximadamente 6 a 12 pontos. Nos três primeiros desafios há uma rota; nos dois últimos, rotas de 2, 2, 3 e 4 personagens por blocos de três trilhas. A geração pode reduzir personagens quando não encontra uma configuração válida.
+
+**Indicadores individuais:**
+
+- **[E] Excesso de percurso:** número de arestas da rota válida escolhida menos o mínimo necessário.
+- **[E] A1 da identificação do ponto comum**, separado da validade das rotas de cada personagem.
+- **[E] Revisões de percurso e escolhas de pontos não adjacentes**, distinguindo entendimento da rede e controle de interface.
+- **[M] Justificativa de por que uma rota é mínima**.
+
+**Limite:** o critério é quantidade de conexões, não distância física nem tempo real de viagem. Registrar a rede e o número efetivo de personagens.
+
+**Base local:** `O Caminho Mais Rapido/main.js`.
+
+## Telemetria (indicadores específicos)
+
+**Dados do desafio**
+
+- Qual rede efetiva: identificadores/posições dos nós e conexões permitidas?
+- Qual modalidade: rota individual ou rotas de vários personagens com ponto comum?
+- Quais pontos iniciais, casas de destino e número real de personagens?
+- Qual número mínimo de conexões por rota e quais restrições do ponto comum e das rotas?
+- Qual nó comum correto e quais rotas de referência ou condições de validade?
+
+**Dados da tentativa**
+
+- Qual personagem foi selecionado e qual sequência de nós compõe sua rota?
+- Houve seleção de nó não adjacente, retorno, reinício ou troca de personagem?
+- Quais rotas e letra do ponto comum foram submetidas à verificação?
+- Cada rota chega ao destino e atende ao mínimo? Qual excesso de conexões?
+- O ponto comum está correto e as condições conjuntas foram atendidas?
+
+**Unidade e limite:** clique em nó é ação de construção; verificar rota/conjunto é submissão. O mínimo usa quantidade de conexões, não distância visual. Registrar eventual redução do número de personagens pelo gerador.
+
+**Base local:** `O Caminho Mais Rapido/main.js`.
+
+---

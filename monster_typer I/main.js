@@ -1,61 +1,79 @@
 HY.stars.init('monster-typer-1');
 
-const TRACKS = [
-  // Trilha 1 — Letra A
-  { name: 'Trilha 1', letter: 'A', phases: [
-    { word: 'ABELHA', emoji: '🐝' }, { word: 'ANEL', emoji: '💍' }, { word: 'AVIÃO', emoji: '✈️' }, { word: 'ABACAXI', emoji: '🍍' }, { word: 'ARANHA', emoji: '🕷️' }
-  ]},
-  // Trilha 2 — Letra B
-  { name: 'Trilha 2', letter: 'B', phases: [
-    { word: 'BOLA', emoji: '⚽' }, { word: 'BALA', emoji: '🍬' }, { word: 'BONECA', emoji: '🪆' }, { word: 'BALEIA', emoji: '🐋' }, { word: 'BOTA', emoji: '👢' }
-  ]},
-  // Trilha 3 — Letra C
-  { name: 'Trilha 3', letter: 'C', phases: [
-    { word: 'CASA', emoji: '🏠' }, { word: 'CARRO', emoji: '🚗' }, { word: 'COELHO', emoji: '🐰' }, { word: 'COBRA', emoji: '🐍' }, { word: 'CAMA', emoji: '🛏️' }
-  ]},
-  // Trilha 4 — Letra D
-  { name: 'Trilha 4', letter: 'D', phases: [
-    { word: 'DADO', emoji: '🎲' }, { word: 'DENTE', emoji: '🦷' }, { word: 'DOCE', emoji: '🍰' }, { word: 'DINOSSAURO', emoji: '🦕' }, { word: 'DEDO', emoji: '🤚' }
-  ]},
-  // Trilha 5 — Letra E
-  { name: 'Trilha 5', letter: 'E', phases: [
-    { word: 'ELEFANTE', emoji: '🐘' }, { word: 'ESTRELA', emoji: '⭐' }, { word: 'ESCOVA', emoji: '🪥' }, { word: 'ESPELHO', emoji: '🪞' }, { word: 'ESQUILO', emoji: '🐿️' }
-  ]},
-  // Trilha 6 — Letra F
-  { name: 'Trilha 6', letter: 'F', phases: [
-    { word: 'FOCA', emoji: '🦭' }, { word: 'FOGO', emoji: '🔥' }, { word: 'FACA', emoji: '🔪' }, { word: 'FLOR', emoji: '🌸' }, { word: 'FORMIGA', emoji: '🐜' }
-  ]},
-  // Trilha 7 — Letra G
-  { name: 'Trilha 7', letter: 'G', phases: [
-    { word: 'GATO', emoji: '🐱' }, { word: 'GALINHA', emoji: '🐔' }, { word: 'GELO', emoji: '🧊' }, { word: 'GIRAFA', emoji: '🦒' }, { word: 'GAIOLA', emoji: '🐦' }
-  ]},
-  // Trilha 8 — Letra H
-  { name: 'Trilha 8', letter: 'H', phases: [
-    { word: 'HIPOPÓTAMO', emoji: '🦛' }, { word: 'HARPA', emoji: '🎵' }, { word: 'HÉLICE', emoji: '🌀' }, { word: 'HELICÓPTERO', emoji: '🚁' }, { word: 'HOMEM', emoji: '👨' }
-  ]},
-  // Trilha 9 — Letra I
-  { name: 'Trilha 9', letter: 'I', phases: [
-    { word: 'IGREJA', emoji: '⛪' }, { word: 'ILHA', emoji: '🏝️' }, { word: 'IOIÔ', emoji: '🪀' }, { word: 'ÍMÃ', emoji: '🧲' }, { word: 'INVERNO', emoji: '❄️' }
-  ]},
-  // Trilha 10 — Letra J
-  { name: 'Trilha 10', letter: 'J', phases: [
-    { word: 'JACARÉ', emoji: '🐊' }, { word: 'JANELA', emoji: '🪟' }, { word: 'JOGO', emoji: '🎮' }, { word: 'JARRO', emoji: '🏺' }, { word: 'JACA', emoji: '🍈' }
-  ]},
-  // Trilha 11 — Letra L
-  { name: 'Trilha 11', letter: 'L', phases: [
-    { word: 'LEÃO', emoji: '🦁' }, { word: 'LIVRO', emoji: '📚' }, { word: 'LUA', emoji: '🌙' }, { word: 'LÁPIS', emoji: '✏️' }, { word: 'LARANJA', emoji: '🍊' }
-  ]},
-  // Trilha 12 — Letra M
-  { name: 'Trilha 12', letter: 'M', phases: [
-    { word: 'MACACO', emoji: '🐒' }, { word: 'MALA', emoji: '💼' }, { word: 'MÃO', emoji: '🤚' }, { word: 'MILHO', emoji: '🌽' }, { word: 'MORANGO', emoji: '🍓' }
-  ]},
+// Banco de palavras por letra inicial. Cada desafio da trilha usa UMA letra diferente;
+// a palavra/emoji de cada letra e sorteada deste banco ao iniciar a trilha.
+const LETTER_WORDS = {
+  A: [{ word: 'ABELHA', emoji: '🐝' }, { word: 'ANEL', emoji: '💍' }, { word: 'AVIÃO', emoji: '✈️' }, { word: 'ABACAXI', emoji: '🍍' }, { word: 'ARANHA', emoji: '🕷️' }],
+  B: [{ word: 'BOLA', emoji: '⚽' }, { word: 'BALA', emoji: '🍬' }, { word: 'BONECA', emoji: '🪆' }, { word: 'BALEIA', emoji: '🐋' }, { word: 'BOTA', emoji: '👢' }],
+  C: [{ word: 'CASA', emoji: '🏠' }, { word: 'CARRO', emoji: '🚗' }, { word: 'COELHO', emoji: '🐰' }, { word: 'COBRA', emoji: '🐍' }, { word: 'CAMA', emoji: '🛏️' }],
+  D: [{ word: 'DADO', emoji: '🎲' }, { word: 'DENTE', emoji: '🦷' }, { word: 'DOCE', emoji: '🍰' }, { word: 'DINOSSAURO', emoji: '🦕' }, { word: 'DEDO', emoji: '🤚' }],
+  E: [{ word: 'ELEFANTE', emoji: '🐘' }, { word: 'ESTRELA', emoji: '⭐' }, { word: 'ESCOVA', emoji: '🪥' }, { word: 'ESPELHO', emoji: '🪞' }, { word: 'ESQUILO', emoji: '🐿️' }],
+  F: [{ word: 'FOCA', emoji: '🦭' }, { word: 'FOGO', emoji: '🔥' }, { word: 'FACA', emoji: '🔪' }, { word: 'FLOR', emoji: '🌸' }, { word: 'FORMIGA', emoji: '🐜' }],
+  G: [{ word: 'GATO', emoji: '🐱' }, { word: 'GALINHA', emoji: '🐔' }, { word: 'GELO', emoji: '🧊' }, { word: 'GIRAFA', emoji: '🦒' }, { word: 'GAIOLA', emoji: '🐦' }],
+  H: [{ word: 'HIPOPÓTAMO', emoji: '🦛' }, { word: 'HARPA', emoji: '🎵' }, { word: 'HÉLICE', emoji: '🌀' }, { word: 'HELICÓPTERO', emoji: '🚁' }, { word: 'HOMEM', emoji: '👨' }],
+  I: [{ word: 'IGREJA', emoji: '⛪' }, { word: 'ILHA', emoji: '🏝️' }, { word: 'IOIÔ', emoji: '🪀' }, { word: 'ÍMÃ', emoji: '🧲' }, { word: 'INVERNO', emoji: '❄️' }],
+  J: [{ word: 'JACARÉ', emoji: '🐊' }, { word: 'JANELA', emoji: '🪟' }, { word: 'JOGO', emoji: '🎮' }, { word: 'JARRO', emoji: '🏺' }, { word: 'JACA', emoji: '🍈' }],
+  L: [{ word: 'LEÃO', emoji: '🦁' }, { word: 'LIVRO', emoji: '📚' }, { word: 'LUA', emoji: '🌙' }, { word: 'LÁPIS', emoji: '✏️' }, { word: 'LARANJA', emoji: '🍊' }],
+  M: [{ word: 'MACACO', emoji: '🐒' }, { word: 'MALA', emoji: '💼' }, { word: 'MÃO', emoji: '🤚' }, { word: 'MILHO', emoji: '🌽' }, { word: 'MORANGO', emoji: '🍓' }],
+  N: [{ word: 'NUVEM', emoji: '☁️' }, { word: 'NAVIO', emoji: '🚢' }, { word: 'NARIZ', emoji: '👃' }],
+  O: [{ word: 'OVO', emoji: '🥚' }, { word: 'ÓCULOS', emoji: '👓' }, { word: 'ONÇA', emoji: '🐆' }, { word: 'OLHO', emoji: '👁️' }, { word: 'ONDA', emoji: '🌊' }],
+  P: [{ word: 'PATO', emoji: '🦆' }, { word: 'PIPA', emoji: '🪁' }, { word: 'PORCO', emoji: '🐷' }, { word: 'PÃO', emoji: '🍞' }, { word: 'PEIXE', emoji: '🐟' }],
+  Q: [{ word: 'QUEIJO', emoji: '🧀' }, { word: 'QUADRO', emoji: '🖼️' }],
+  R: [{ word: 'RATO', emoji: '🐭' }, { word: 'ROSA', emoji: '🌹' }, { word: 'RÁDIO', emoji: '📻' }, { word: 'RELÓGIO', emoji: '⏰' }],
+  S: [{ word: 'SOL', emoji: '☀️' }, { word: 'SAPO', emoji: '🐸' }, { word: 'SAPATO', emoji: '👟' }, { word: 'SORVETE', emoji: '🍦' }, { word: 'SINO', emoji: '🔔' }],
+  T: [{ word: 'TOMATE', emoji: '🍅' }, { word: 'TARTARUGA', emoji: '🐢' }, { word: 'TELEFONE', emoji: '📞' }, { word: 'TREM', emoji: '🚆' }, { word: 'TUCANO', emoji: '🦜' }],
+  U: [{ word: 'UVA', emoji: '🍇' }, { word: 'URSO', emoji: '🐻' }, { word: 'UNHA', emoji: '💅' }, { word: 'UNICÓRNIO', emoji: '🦄' }],
+  V: [{ word: 'VACA', emoji: '🐄' }, { word: 'VASSOURA', emoji: '🧹' }, { word: 'VIOLÃO', emoji: '🎸' }, { word: 'VELA', emoji: '🕯️' }, { word: 'VENTO', emoji: '💨' }],
+  X: [{ word: 'XÍCARA', emoji: '☕' }, { word: 'XADREZ', emoji: '♟️' }],
+  Z: [{ word: 'ZEBRA', emoji: '🦓' }, { word: 'ZERO', emoji: '0️⃣' }],
+};
+
+// Cada trilha tem 5 letras DIFERENTES (uma por desafio); nenhuma letra se repete dentro da trilha.
+// 1o ano (1-4): vogais, depois letras de som mais regular. 2o ano (5-8): alfabeto em blocos.
+// 3o ano (9-12): letras menos frequentes, de som variavel (C, G, R, S, X) e pares confundiveis (B/D/P/Q).
+const TRACK_LETTERS = [
+  ['A', 'E', 'I', 'O', 'U'],  // Trilha 1 — vogais
+  ['B', 'C', 'D', 'F', 'G'],  // Trilha 2
+  ['L', 'M', 'N', 'P', 'R'],  // Trilha 3
+  ['S', 'T', 'V', 'X', 'Z'],  // Trilha 4
+  ['A', 'B', 'C', 'D', 'E'],  // Trilha 5
+  ['F', 'G', 'H', 'I', 'J'],  // Trilha 6
+  ['L', 'M', 'N', 'O', 'P'],  // Trilha 7
+  ['Q', 'R', 'S', 'T', 'U'],  // Trilha 8
+  ['H', 'J', 'Q', 'X', 'Z'],  // Trilha 9
+  ['C', 'G', 'R', 'S', 'V'],  // Trilha 10
+  ['B', 'D', 'P', 'F', 'T'],  // Trilha 11
+  ['E', 'L', 'M', 'N', 'U'],  // Trilha 12
 ];
+
+const TRACKS = TRACK_LETTERS.map((letters, i) => ({
+  name: 'Trilha ' + (i + 1),
+  letters,
+  // emoji do cartao da trilha: palavra-modelo da primeira letra
+  emoji: LETTER_WORDS[letters[0]][0].emoji,
+}));
+
+// Gera os 5 desafios da trilha: uma palavra por letra (sorteada), ordem embaralhada.
+function buildTrackPhases(index) {
+  const phases = TRACKS[index].letters.map(letter => {
+    const opts = LETTER_WORDS[letter];
+    const pick = opts[Math.floor(Math.random() * opts.length)];
+    return { letter, word: pick.word, emoji: pick.emoji };
+  });
+  for (let i = phases.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [phases[i], phases[j]] = [phases[j], phases[i]];
+  }
+  return phases;
+}
 
 let unlockedTracks = parseInt(localStorage.getItem('mt1_unlockedTracks') || '1');
 let activeTrackIdx = 0;
 let activePhaseIdx = 0;
 let canType = false;
-let gameMode = 'infantil';
+// Modo fixo 'fundamental' (maiusculas e minusculas, "A a"): as 12 trilhas sao do Ensino Fundamental.
+// O modo 'infantil' e a tela #screen-mode foram desativados (mantidos no codigo, sem acesso).
+let gameMode = 'fundamental';
 let currentPhases = [];
 
 let timeLeft = 100;
@@ -72,15 +90,21 @@ function showScreen(screenId) {
     if (screenId === 'screen-levels') renderTracksGrid();
 }
 
+// Desativado no fluxo: a tela "QUEM VAI JOGAR?" nao e mais exibida (a capa vai direto as trilhas).
 function setMode(mode) {
     gameMode = mode;
+    showScreen('screen-levels');
+}
+
+function goToTracks() {
+    gameMode = 'fundamental';
     showScreen('screen-levels');
 }
 
 function renderTracksGrid() {
     HY.stars.renderGrid('levels-grid', {
         onPlay: startTrack,
-        emoji: (i) => TRACKS[i].phases[0].emoji,
+        emoji: (i) => TRACKS[i].emoji,
         label: (i) => TRACKS[i].name,
         accentColor: '#14b8a6'
     });
@@ -90,7 +114,7 @@ function startTrack(index) {
     activeTrackIdx = index;
     activePhaseIdx = 0;
     HY.score.reset();
-    currentPhases = [...TRACKS[index].phases];
+    currentPhases = buildTrackPhases(index);
     showScreen('screen-game');
     initPhase();
 }
@@ -103,7 +127,7 @@ function initPhase() {
     canType = true;
     document.getElementById('display-emoji').innerText = data.emoji;
 
-    const letter = TRACKS[activeTrackIdx].letter;
+    const letter = data.letter;
     if (gameMode === 'infantil') {
         bigLetter.innerText = letter.toUpperCase();
         bigLetter.classList.add('font-game');
@@ -177,7 +201,7 @@ function quitGame() {
 window.addEventListener('keydown', (e) => {
     if (!document.getElementById('screen-game').classList.contains('active-screen') || !canType) return;
     const typedKey = e.key.toUpperCase();
-    const targetKey = TRACKS[activeTrackIdx].letter.toUpperCase();
+    const targetKey = currentPhases[activePhaseIdx].letter.toUpperCase();
     const bigLetter = document.getElementById('big-letter-display');
     if (typedKey === targetKey) {
         canType = false;

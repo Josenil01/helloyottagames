@@ -1,0 +1,84 @@
+# Ficha do jogo — Galáxia Geométrica
+
+> Gerada por `node scripts/build-game-briefs.cjs` a partir da documentação em `docs/`. Não edite à mão: corrija a documentação de origem e gere de novo.
+> Fonte de verdade para o agente que trabalha neste jogo. Confirme sempre no código: a documentação pode estar atrasada em relação aos arquivos.
+
+## Identificação
+
+- **Pasta:** `Galáxia da Matemática/` (entrada: `index.html`; URL pública, nunca renomear)
+- **Stack:** Vanilla JS
+- **Arquivos do jogo:** `geometry-core.js`, `geometry-score.js`, `geometry.css`, `geometry.js`, `index.html`, `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `geometry-score.js` → `../utils/elapsed.js` → `../utils/stars.js` → `geometry-core.js` → `geometry.js`
+- **Arte (utils/visual-manifest.js):** capa `HY-Foguete.png`; objetos da capa/trilhas: spaceship → HY-Foguete.png; crystal → HY-Cristal.png
+- **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/11-galaxia-geometrica.md` — leia antes de mudar o jogo
+- **Fontes desta ficha:** jogos-mecanicas.md:218, jogos-pedagogia.md:268, telemetria.md:349
+
+## Mecânica e implementação
+
+**Pasta:** `Galáxia da Matemática/`
+**Stack:** Vanilla JS
+**Categoria de conteúdo:** Matemática e lógica — reconhecimento de figuras
+**Estrutura ativa:** 12 trilhas × 5 desafios (3 escolhas + 2 voos)
+
+#### Mecânica e comportamento atuais
+
+A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`, sem o `main.js` aritmético antigo. Os três primeiros desafios pedem selecionar uma figura entre três opções e confirmar; cada voo exige coletar dez figuras-alvo. O repertório cresce de três até doze figuras. A partir da trilha 6, o alvo muda após 3 e 6 coletas; a partir da 9, opções do reconhecimento podem aparecer rotacionadas. Nave guiada por mouse, toque ou setas. Há pausa manual e por perda de foco/visibilidade; isso pausa a simulação, sem descontar genericamente o tempo usado pelas estrelas. Pontuação fixa: +100 por resposta/coleta correta e −50 por incorreta, piso zero; erros não removem coletas. Barra de progresso própria e `HY.stars` com chave `galaxia-geometrica`.
+
+**Fontes locais:** `geometry.js`, `geometry-core.js`, `geometry-score.js`, `geometry.css`.
+
+---
+
+## Pedagogia
+
+**Entrada sugerida:** anos iniciais, com seleção das trilhas conforme o repertório de figuras e acesso aos controles.
+
+**Benefícios e avaliação:** reconhecer figuras planas e manter um critério de seleção durante a pilotagem. Separar reconhecimento conceitual de coordenação motora e atenção na coleta.
+
+**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha.
+
+**Indicadores individuais propostos:**
+
+- **[E] A1 no reconhecimento por figura**, unidade: alternativa confirmada; registrar orientação e distratores.
+- **[E] Coletas corretas e incorretas por alvo**, separando as transições de alvo das escolhas estáticas.
+- **[M] Nomeação e descrição das propriedades da figura**, fora da pilotagem.
+
+**Limites:** +100/−50 são pontos fixos, sem bônus de velocidade. A simulação pausa por foco/visibilidade, mas o cálculo compartilhado de estrelas continua usando tempo de relógio dividido por cinco; 20 coletas não equivalem a duas escolhas simples. As etiquetas acessíveis incluem os nomes das figuras, portanto o apoio recebido também depende do modo de acesso. O conjunto inclui estrela e oval; discutir suas características sem reduzir toda figura a um polígono regular.
+
+**Base local:** `Galáxia da Matemática/index.html`, `geometry-core.js`, `geometry.js`, `geometry-score.js`. `main.js` aritmético está preservado e não é carregado.
+
+---
+
+## Telemetria (indicadores específicos)
+
+**Dados do desafio — reconhecimento (desafios 1–3)**
+
+- Qual figura deve ser reconhecida? Registrar identificador e nome.
+- Quais figuras foram oferecidas, em que ordem, com quais cores e orientações?
+- Qual alternativa é correta e quantas alternativas foram apresentadas?
+- Qual é o repertório de figuras liberado na trilha?
+
+**Dados da tentativa — reconhecimento**
+
+- Qual figura o jogador selecionou e qual confirmou? A seleção anterior à confirmação é exploratória.
+- A resposta confirmada está correta? Se não, qual figura foi confundida com o alvo?
+- Qual foi o tempo até cada confirmação e quantas confirmações ocorreram até o acerto?
+
+**Dados do desafio — pilotagem (desafios 4–5)**
+
+- Quais figuras-alvo foram sorteadas, em qual ordem e em quais contagens o alvo muda?
+- Qual a meta de coletas, velocidade e frequência de surgimento dos objetos?
+- Quais objetos efetivamente surgiram, seus identificadores e o alvo vigente em cada surgimento?
+
+**Dados da tentativa — pilotagem**
+
+- Qual figura foi tocada pela nave, em qual alvo vigente e contagem de coletas?
+- A coleta foi correta? Qual a contagem e a pontuação antes/depois do contato?
+- Quais figuras passaram sem contato? Registrar como não coletadas, separadas de colisões incorretas.
+- Houve pausa manual, perda de foco, troca automática de alvo, retomada ou abandono? Quais durações?
+- Quantas coletas corretas e incorretas ocorreram antes da conclusão do voo?
+
+**Unidade e limite:** cada confirmação ou coleta é uma subunidade. Um voo concluído é um desafio, não dez desafios. A pontuação é fixa (+100/−50); a pausa da simulação não garante desconto no tempo compartilhado de estrelas.
+
+**Base local:** `Galáxia da Matemática/geometry-core.js`, `geometry.js` e `geometry-score.js`; o `main.js` aritmético antigo não é carregado.
+
+---

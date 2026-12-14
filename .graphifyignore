@@ -1,0 +1,8 @@
+# Fora do grafo: cópias, dependências e saídas geradas
+.claude/
+.agents/
+vendor/
+graphify-out/
+assets/image/
+scripts/__pycache__/
+api/

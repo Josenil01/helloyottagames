@@ -387,11 +387,13 @@ Sorteia `HY.rand.NUMEROS` por `CRITERIOS`, com resultado desconhecido nas primei
 **Pasta:** `monster_typer I/`
 **Stack:** Vanilla JS
 **Categoria de conteúdo:** Português — letra inicial e teclado
-**Estrutura ativa:** 12 trilhas × 5 palavras fixas
+**Estrutura ativa:** 12 trilhas × 5 desafios, cada desafio com uma letra inicial diferente
 
 ### Mecânica e comportamento atuais
 
-Cada trilha pratica uma letra inicial: A, B, C, D, E, F, G, H, I, J, L ou M. O jogador digita a letra-alvo para cada palavra/emoji; não existem três níveis de 40 fases no fluxo atual. Possui cronômetro e modos de apresentação. A grade usa `HY.stars`; também há contador próprio `mt1_unlockedTracks` em `localStorage`.
+Fluxo: capa (COMEÇAR!) → seleção de trilhas → gameplay. A tela "QUEM VAI JOGAR?" (`#screen-mode`, Infantil/Fundamental I) está desativada: nenhum botão leva a ela; o modo é fixo em `fundamental` ("A a" e palavra com inicial maiúscula), por serem as 12 trilhas do Ensino Fundamental. O código do modo infantil foi mantido. Voltar: trilhas → capa; gameplay → trilhas.
+
+Cada trilha tem 5 letras diferentes (`TRACK_LETTERS`), uma por desafio; nenhuma letra se repete dentro da trilha. Trilhas 1-4 (1º ano): vogais A E I O U; B C D F G; L M N P R; S T V X Z. Trilhas 5-8 (2º ano): A-E; F-J; L M N O P; Q R S T U. Trilhas 9-12 (3º ano): H J Q X Z; C G R S V; B D P F T; E L M N U. Ao iniciar a trilha, `buildTrackPhases` sorteia a palavra/emoji de cada letra em `LETTER_WORDS` (2 a 5 opções por letra) e embaralha a ordem. O jogador digita a letra-alvo do desafio atual (`currentPhases[i].letter`); não existem três níveis de 40 fases no fluxo atual. Possui cronômetro de 10 s por desafio. A grade usa `HY.stars`; também há contador próprio `mt1_unlockedTracks` em `localStorage`.
 
 **Fontes locais:** `main.js` (`TRACKS`, handler de teclado).
 
@@ -1363,7 +1365,11 @@ function setScaleAngle(prefix, angleDeg) {
 
 ### Descrição
 
-Uma sequência de 10 termos é exibida com 2 a 4 lacunas (conforme a trilha) para o jogador preencher. Usa progressão aritmética simples ou com passos em ciclo (alternando entre 2 ou 3 valores de incremento diferentes), podendo ser ascendente ou descendente nas trilhas mais avançadas.
+Visual: tema de sala de aula (piso em lajotas, carteiras com material escolar nas laterais em telas largas e quadro claro da atividade), o mesmo do Qual é o Grupo.
+
+**1º ano — trilhas 1–4 (calibrado em 14/12/2026, `FIRST_YEAR_TRACKS`):** sequências curtas de 1 em 1, números de 1 a 20, cartões grandes (`.seq-short`) e enunciado próprio por trilha. Trilha 1: 3 números, 1 lacuna sempre no fim, crescente. Trilha 2: 3 números, 1 lacuna em qualquer posição, crescente. Trilha 3: 4 números, 1 ou 2 lacunas em qualquer posição (nunca vizinhas), crescente. Trilha 4: igual à 3, mas cada desafio sobe ou desce (50%). O mesmo desafio nunca se repete em seguida.
+
+**Trilhas 5–12 (ainda sem calibragem por ano):** uma sequência de 10 termos é exibida com 2 a 4 lacunas (conforme a trilha) para o jogador preencher. Usa progressão aritmética simples ou com passos em ciclo (alternando entre 2 ou 3 valores de incremento diferentes), podendo ser ascendente ou descendente nas trilhas mais avançadas.
 
 ### Mecânicas
 

@@ -17,6 +17,48 @@ const STEP_MAGNITUDE_RANGE_BY_BLOCK = [
 const ALLOW_DESCENDING_BY_BLOCK = [false, false, true, true];
 const BLANK_COUNT_BY_BLOCK = [2, 3, 3, 4];
 
+// 1º ano (trilhas 1–4): sequências curtas, sempre de 1 em 1 (definição pedagógica de 14/12/2026).
+//   Trilha 1: 3 números, 1 lacuna sempre no fim, crescente.
+//   Trilha 2: 3 números, 1 lacuna em qualquer posição, crescente.
+//   Trilha 3: 4 números, 1 ou 2 lacunas em qualquer posição, crescente.
+//   Trilha 4: 4 números, 1 ou 2 lacunas em qualquer posição, crescente ou decrescente.
+// Números de 1 a 20. As trilhas 5–12 continuam com a progressão por blocos acima.
+const FIRST_YEAR_TRACKS = [
+    { length: 3, minBlanks: 1, maxBlanks: 1, blankAtEnd: true,  descending: false },
+    { length: 3, minBlanks: 1, maxBlanks: 1, blankAtEnd: false, descending: false },
+    { length: 4, minBlanks: 1, maxBlanks: 2, blankAtEnd: false, descending: false },
+    { length: 4, minBlanks: 1, maxBlanks: 2, blankAtEnd: false, descending: true }
+];
+const FIRST_YEAR_MAX = 20;
+const FIRST_YEAR_INSTRUCTIONS = [
+    'Conte de 1 em 1 e escreva o número que vem depois!',
+    'Conte de 1 em 1 e escreva o número que falta!',
+    'Conte de 1 em 1 e escreva os números que faltam!',
+    'A sequência sobe ou desce de 1 em 1. Escreva os números que faltam!'
+];
+const DEFAULT_INSTRUCTION = 'Descubra o padrão e complete os números que faltam!';
+let lastChallengeKey = '';
+
+function firstYearConfig() {
+    return currentTrack < FIRST_YEAR_TRACKS.length ? FIRST_YEAR_TRACKS[currentTrack] : null;
+}
+
+// Sequência de 1 em 1 do 1º ano; na trilha 4 metade dos desafios desce.
+function generateFirstYearSequence(cfg) {
+    const descending = cfg.descending && Math.random() < 0.5;
+    const span = cfg.length - 1;
+    const first = descending
+        ? 1 + span + Math.floor(Math.random() * (FIRST_YEAR_MAX - span))   // último termo >= 1
+        : 1 + Math.floor(Math.random() * (FIRST_YEAR_MAX - span));        // último termo <= 20
+    return Array.from({ length: cfg.length }, (_, i) => descending ? first - i : first + i);
+}
+
+function pickFirstYearBlanks(cfg) {
+    if (cfg.blankAtEnd) return [cfg.length - 1];
+    const count = cfg.minBlanks + Math.floor(Math.random() * (cfg.maxBlanks - cfg.minBlanks + 1));
+    return pickBlankPositions(count, cfg.length);
+}
+
 let currentTrack = 0;
 let challengeIdx = 0;
 let sequenceTerms = [];
@@ -115,12 +157,12 @@ function hasAdjacentPositions(sortedPositions) {
 
 // Nunca deixa duas lacunas vizinhas, pra sempre sobrar um numero visivel do
 // lado de qualquer lacuna como ponto de apoio pro calculo.
-function pickBlankPositions(count) {
+function pickBlankPositions(count, length = SEQUENCE_LENGTH) {
     let positions;
     let guard = 0;
     do {
         guard++;
-        positions = HY.shuffle(Array.from({ length: SEQUENCE_LENGTH }, (_, i) => i))
+        positions = HY.shuffle(Array.from({ length }, (_, i) => i))
             .slice(0, count)
             .sort((a, b) => a - b);
     } while (hasAdjacentPositions(positions) && guard < 300);
@@ -131,16 +173,29 @@ function pickBlankPositions(count) {
    Desafio
 --------------------------------------------------------- */
 function loadChallenge() {
-    const block = blockForTrack(currentTrack);
-    sequenceTerms = generateSequence();
-    blankPositions = pickBlankPositions(BLANK_COUNT_BY_BLOCK[block]);
+    const cfg = firstYearConfig();
+    let key, guard = 0;
+    do {
+        if (cfg) {
+            sequenceTerms = generateFirstYearSequence(cfg);
+            blankPositions = pickFirstYearBlanks(cfg);
+        } else {
+            const block = blockForTrack(currentTrack);
+            sequenceTerms = generateSequence();
+            blankPositions = pickBlankPositions(BLANK_COUNT_BY_BLOCK[block]);
+        }
+        key = sequenceTerms.join(',') + '|' + blankPositions.join(',');
+    } while (key === lastChallengeKey && ++guard < 20); // nunca repete o desafio anterior
+    lastChallengeKey = key;
 
+    document.getElementById('instruction').textContent = cfg ? FIRST_YEAR_INSTRUCTIONS[currentTrack] : DEFAULT_INSTRUCTION;
     renderSequence();
     HY.score.startChallenge();
 }
 
 function renderSequence() {
     const row = document.getElementById('sequence-row');
+    row.classList.toggle('seq-short', sequenceTerms.length <= 4);
     row.innerHTML = sequenceTerms.map((term, i) => {
         if (blankPositions.includes(i)) {
             return `<input type="text" inputmode="numeric" class="seq-input" data-index="${i}" placeholder="?">`;

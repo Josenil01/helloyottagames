@@ -781,7 +781,7 @@ As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica
 
 **Benefícios e avaliação:** descobrir regularidades numéricas, antecipar termos e coordenar adição/subtração com posição. Favorece pensamento algébrico inicial sem exigir notação formal.
 
-**Progressão efetiva:** sequências de dez termos. Nos quatro blocos de três trilhas há até 1, 1, 2 e 3 passos distintos no ciclo; magnitudes de 1–2, 1–5, 1–6 e 1–9. As lacunas passam de duas a quatro e os blocos finais permitem descida. Lacunas não são adjacentes.
+**Progressão efetiva:** 1º ano (trilhas 1–4, calibrado em 14/12/2026): contagem de 1 em 1 até 20, com 3 números e 1 lacuna no fim (T1) ou em qualquer posição (T2), depois 4 números com 1–2 lacunas crescentes (T3) e crescentes ou decrescentes (T4). Trilhas 5–12: sequências de dez termos. Nos quatro blocos de três trilhas há até 1, 1, 2 e 3 passos distintos no ciclo; magnitudes de 1–2, 1–5, 1–6 e 1–9. As lacunas passam de duas a quatro e os blocos finais permitem descida. Lacunas não são adjacentes.
 
 **Indicadores individuais:**
 
