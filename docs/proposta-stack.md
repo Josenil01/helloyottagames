@@ -2,6 +2,8 @@
 
 Data: 14/12/2026. Base: a documentação dos 40 jogos escrita a partir do código (`docs/jogos/documentacao/`), o grafo do graphify e o `CLAUDE.md`. Esta é uma proposta para decisão, não uma mudança feita.
 
+> **Decisão (14/12/2026):** aprovada a **opção A** (Vanilla JS + kit `HY.*`, sem Babel em tempo de execução, sem Tailwind por CDN, sem build). Etapa 1 (correção dos bugs apontados pela documentação) em andamento; a migração dos jogos React segue o plano da seção de etapas, um jogo por vez, com QA do usuário em cada um.
+
 ## 1. Situação atual
 
 | Aspecto | Hoje |

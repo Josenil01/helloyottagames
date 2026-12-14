@@ -24,7 +24,27 @@ const { useState, useEffect } = React;
       const [selectedLeft, setSelectedLeft] = useState(null);
       const [solvedPairs, setSolvedPairs] = useState([]);
 
-      const level = LEVELS[currentPhaseIndex];
+      // Contador que muda a cada desafio/replay para re-embaralhar as opções
+      const [shuffleSeed, setShuffleSeed] = useState(0);
+
+      // Embaralha as opções (Match/Sentence) e as palavras (Intruder) do desafio atual.
+      // A checagem continua pelo valor (level.answer), então a posição não importa.
+      // O 'connect' já tem rightWords fora de ordem no banco e não é alterado.
+      const level = React.useMemo(() => {
+        const base = LEVELS[currentPhaseIndex];
+        if (!base) return base;
+        const shuf = (arr) => {
+          const a = arr.slice();
+          for (let i = a.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [a[i], a[j]] = [a[j], a[i]];
+          }
+          return a;
+        };
+        if (base.options) return { ...base, options: shuf(base.options) };
+        if (base.type === 'intruder' && base.words) return { ...base, words: shuf(base.words) };
+        return base;
+      }, [currentPhaseIndex, shuffleSeed]);
 
       const startTrack = (trackIdx) => {
         setCurrentTrack(trackIdx);
@@ -42,6 +62,7 @@ const { useState, useEffect } = React;
         setSelectedLeft(null);
         setSolvedPairs([]);
         setShakeWrong(null);
+        setShuffleSeed(n => n + 1);
         HY.score.startChallenge();
       };
 

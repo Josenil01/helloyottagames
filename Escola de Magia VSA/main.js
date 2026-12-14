@@ -25,9 +25,38 @@ const { useState, useEffect } = React;
       const [selectedLeft, setSelectedLeft] = useState(null);
       const [solvedPairs, setSolvedPairs] = useState([]);
 
-      const level = LEVELS[currentPhaseIndex];
+      // Rodada: muda a cada desafio montado, para reembaralhar as opções (inclusive ao repetir a trilha).
+      const [turnKey, setTurnKey] = useState(0);
+      // Timeouts pendentes (vitória, shake): cancelados ao sair do jogo / desmontar.
+      const timersRef = React.useRef([]);
+      const addTimer = (fn, ms) => { const id = setTimeout(fn, ms); timersRef.current.push(id); return id; };
+      const clearTimers = () => { timersRef.current.forEach(clearTimeout); timersRef.current = []; };
+      useEffect(() => () => clearTimers(), []);
+
+      const shuffleArr = (arr) => {
+        const a = [...arr];
+        for (let i = a.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [a[i], a[j]] = [a[j], a[i]];
+        }
+        return a;
+      };
+      // Nível com opções embaralhadas por desafio. A conferência é pelo VALOR (answer/matches), não pela posição.
+      const level = React.useMemo(() => {
+        const base = LEVELS[currentPhaseIndex];
+        if (!base) return base;
+        const l = { ...base };
+        if (l.options) l.options = shuffleArr(l.options);
+        if (l.words) l.words = shuffleArr(l.words);
+        if (l.leftWords) l.leftWords = shuffleArr(l.leftWords);
+        if (l.rightWords) l.rightWords = shuffleArr(l.rightWords);
+        return l;
+      }, [currentPhaseIndex, turnKey]);
+
+      const exitToTracks = () => { clearTimers(); setGameState('trackSelect'); };
 
       const startTrack = (trackIdx) => {
+        clearTimers();
         setCurrentTrack(trackIdx);
         setCurrentPhaseIndex(trackIdx * 5);
         setStars(0);
@@ -37,6 +66,7 @@ const { useState, useEffect } = React;
       };
 
       const resetTurn = () => {
+        setTurnKey(k => k + 1);
         setIsSuccess(false);
         setWrongAnswers([]);
         setDraggedOption(null);
@@ -51,7 +81,7 @@ const { useState, useEffect } = React;
         HY.score.correct();
         setIsSuccess(true);
         setStars(prev => prev + 1);
-        setTimeout(() => {
+        addTimer(() => {
           const phaseInTrack = (currentPhaseIndex - currentTrack * 5);
           if (phaseInTrack + 1 < 5) {
             // fade-out/fade-in entre desafios (utils/elapsed.js)
@@ -78,7 +108,7 @@ const { useState, useEffect } = React;
           HY.score.wrong();
           setWrongAnswers(prev => [...prev, value]);
           setShakeWrong(value);
-          setTimeout(() => setShakeWrong(null), 400);
+          addTimer(() => setShakeWrong(null), 400);
         }
       };
 
@@ -100,7 +130,7 @@ const { useState, useEffect } = React;
           HY.playLose();
           HY.score.wrong();
           setShakeWrong(rightWord);
-          setTimeout(() => setShakeWrong(null), 400);
+          addTimer(() => setShakeWrong(null), 400);
           setSelectedLeft(null);
         }
       };
@@ -202,7 +232,7 @@ const { useState, useEffect } = React;
 
           {/* CABEÇALHO */}
           <div className="w-full flex justify-between items-center p-6 z-10 bg-fuchsia-950/80 backdrop-blur-md shadow-xl rounded-b-3xl border-b-2 border-fuchsia-700">
-            <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
+            <button aria-label="Voltar" title="Voltar" onClick={exitToTracks} className="hy-back-btn">← Voltar</button>
             <div className="flex flex-col">
             </div>
 

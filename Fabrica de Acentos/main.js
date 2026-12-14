@@ -41,7 +41,29 @@ const { useState, useEffect } = React;
       const [startTime, setStartTime] = useState(0);
       const [metrics, setMetrics] = useState([]);
 
+      // Timeouts pendentes: guardados para cancelar ao voltar/desmontar.
+      // runToken invalida callbacks de HY.transition.next que ainda estejam no fade-out.
+      const timersRef = React.useRef([]);
+      const runToken = React.useRef(0);
+      const answerLocked = React.useRef(false);
+      const later = (fn, ms) => {
+        const id = setTimeout(() => {
+          timersRef.current = timersRef.current.filter(t => t !== id);
+          fn();
+        }, ms);
+        timersRef.current.push(id);
+        return id;
+      };
+      const clearTimers = () => {
+        timersRef.current.forEach(clearTimeout);
+        timersRef.current = [];
+        runToken.current++;
+        answerLocked.current = false;
+      };
+      useEffect(() => () => clearTimers(), []);
+
       const startPhase = (phaseNumber) => {
+        clearTimers();
         setCurrentPhase(phaseNumber);
         setCurrentWordIndex(0);
         setMetrics([]);
@@ -57,7 +79,7 @@ const { useState, useEffect } = React;
 
       // Lógica principal: Verifica se o acento e a letra estão corretos
       const checkAnswer = (accentSymbol, dropIndex) => {
-        if (isSuccess || wrongAnswers.includes(accentSymbol)) return;
+        if (isSuccess || answerLocked.current || wrongAnswers.includes(accentSymbol)) return;
 
         const phaseWords = PHASES[currentPhase - 1];
         const currentItem = phaseWords[currentWordIndex];
@@ -81,7 +103,7 @@ const { useState, useEffect } = React;
         if (finalDropIndex !== targetIndex) {
           // Errou a letra onde se coloca o acento
           setShakeIndex(finalDropIndex);
-          setTimeout(() => setShakeIndex(null), 300);
+          later(() => setShakeIndex(null), 300);
           return; // Não bloqueia o acento, pois ele pode ser o correto, apenas colocado no lugar errado
         }
 
@@ -90,14 +112,18 @@ const { useState, useEffect } = React;
           // Acertou na mouche!
           HY.playWin();
           HY.score.correct();
+          answerLocked.current = true;
           setIsSuccess(true);
           const timeTaken = ((Date.now() - startTime) / 1000).toFixed(1); 
           setMetrics(prev => [...prev, { word: currentItem.word, time: timeTaken }]);
 
-          setTimeout(() => {
+          const myToken = runToken.current;
+          later(() => {
             if (currentWordIndex + 1 < phaseWords.length) {
               // fade-out/fade-in entre desafios (utils/elapsed.js)
               HY.transition.next(() => {
+                if (myToken !== runToken.current) return; // saiu do jogo durante o fade
+                answerLocked.current = false;
                 setCurrentWordIndex(prev => prev + 1);
                 setWrongAnswers([]);
                 setIsSuccess(false);
@@ -123,7 +149,7 @@ const { useState, useEffect } = React;
           HY.score.wrong();
           setWrongAnswers(prev => [...prev, accentSymbol]);
           setShakeIndex(targetIndex);
-          setTimeout(() => setShakeIndex(null), 300);
+          later(() => setShakeIndex(null), 300);
         }
       };
 
@@ -277,7 +303,7 @@ const { useState, useEffect } = React;
           <button 
             aria-label="Voltar"
             title="Voltar"
-            onClick={() => setGameState('phaseSelect')}
+            onClick={() => { clearTimers(); setGameState('phaseSelect'); }}
             className="hy-back-btn"
           >
             ← Voltar

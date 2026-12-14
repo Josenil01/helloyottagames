@@ -107,9 +107,32 @@ const { useState, useEffect } = React;
       const [selectedLeft, setSelectedLeft] = useState(null);
       const [solvedPairs, setSolvedPairs] = useState([]);
 
+
+      // Timeouts pendentes: guardados para cancelar ao voltar/desmontar.
+      // runToken invalida callbacks de HY.transition.next que ainda estejam no fade-out.
+      const timersRef = React.useRef([]);
+      const runToken = React.useRef(0);
+      const answerLocked = React.useRef(false);
+      const later = (fn, ms) => {
+        const id = setTimeout(() => {
+          timersRef.current = timersRef.current.filter(t => t !== id);
+          fn();
+        }, ms);
+        timersRef.current.push(id);
+        return id;
+      };
+      const clearTimers = () => {
+        timersRef.current.forEach(clearTimeout);
+        timersRef.current = [];
+        runToken.current++;
+        answerLocked.current = false;
+      };
+      useEffect(() => () => clearTimers(), []);
+
       const level = LEVELS[currentPhaseIndex];
 
       const startTrack = (trackIdx) => {
+        clearTimers();
         setCurrentTrack(trackIdx);
         setCurrentPhaseIndex(trackIdx * 5);
         setStars(0);
@@ -130,15 +153,20 @@ const { useState, useEffect } = React;
 
       // Função genérica de vitória
       const handleWin = () => {
+        if (answerLocked.current) return;
+        answerLocked.current = true;
+        const myToken = runToken.current;
         HY.playWin();
         HY.score.correct();
         setIsSuccess(true);
         setStars(prev => prev + 1);
-        setTimeout(() => {
+        later(() => {
           const phaseInTrack = (currentPhaseIndex - currentTrack * 5);
           if (phaseInTrack + 1 < 5) {
             // fade-out/fade-in entre desafios (utils/elapsed.js)
             HY.transition.next(() => {
+              if (myToken !== runToken.current) return; // saiu do jogo durante o fade
+              answerLocked.current = false;
               setCurrentPhaseIndex(prev => prev + 1);
               resetTurn();
             });
@@ -153,7 +181,7 @@ const { useState, useEffect } = React;
 
       // Lógica de Validação: Match, Intruder, Sentence
       const checkAnswer = (value) => {
-        if (isSuccess || wrongAnswers.includes(value)) return;
+        if (isSuccess || answerLocked.current || wrongAnswers.includes(value)) return;
 
         if (value === level.answer) {
           handleWin();
@@ -162,12 +190,13 @@ const { useState, useEffect } = React;
           HY.score.wrong();
           setWrongAnswers(prev => [...prev, value]);
           setShakeWrong(value);
-          setTimeout(() => setShakeWrong(null), 400);
+          later(() => setShakeWrong(null), 400);
         }
       };
 
       // Lógica de Validação: Ligar Pontos
       const handleConnectRight = (rightWord) => {
+        if (isSuccess || answerLocked.current) return;
         if (!selectedLeft) {
           alert("Escolha primeiro uma palavra da coluna da esquerda!");
           return;
@@ -186,7 +215,7 @@ const { useState, useEffect } = React;
         } else {
           // Errou a ligação
           setShakeWrong(rightWord);
-          setTimeout(() => setShakeWrong(null), 400);
+          later(() => setShakeWrong(null), 400);
           setSelectedLeft(null); // Limpa a seleção para a criança tentar novamente do zero
         }
       };
@@ -318,7 +347,7 @@ const { useState, useEffect } = React;
 
           {/* CABEÇALHO */}
           <div className="w-full flex justify-end items-center p-6 z-10 bg-white/30 backdrop-blur-sm shadow-sm rounded-b-3xl">
-            <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
+            <button aria-label="Voltar" title="Voltar" onClick={() => { clearTimers(); setGameState('trackSelect'); }} className="hy-back-btn">← Voltar</button>
             <div className="flex items-center text-3xl font-black text-amber-500 drop-shadow-md">
               <span className="mr-2">x{stars}</span>
               <span>⭐</span>

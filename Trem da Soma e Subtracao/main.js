@@ -16,7 +16,77 @@
           function(c) { return                 c.valorMax > 30  && c.unknown === 'answer'; }, // T12 Desafio máximo
         ];
 
+        // Banco local de contas por trilha (substitui HY.rand.NUMEROS, que deixava trilhas com
+        // menos de 5 itens -- utils/rand.js e compartilhado e nao foi alterado).
+        // Cada faixa: op, lo/hi = intervalo de valorMax (soma: resultado; subtracao: minuendo).
+        // 1o ano (T1-T4): somas ate 5, 8, 10 e 15; 2o/3o anos mantem a progressao anterior.
+        const FAIXAS = [
+          { op: '+', lo: 2,  hi: 5  },  // T1
+          { op: '+', lo: 5,  hi: 8  },  // T2
+          { op: '+', lo: 8,  hi: 10 },  // T3
+          { op: '+', lo: 10, hi: 15 },  // T4
+          { op: '-', lo: 4,  hi: 10 },  // T5
+          { op: '-', lo: 10, hi: 15 },  // T6
+          { op: '-', lo: 15, hi: 20 },  // T7
+          { op: '+', lo: 15, hi: 21 },  // T8
+          { op: '+', lo: 20, hi: 25 },  // T9
+          { op: '-', lo: 20, hi: 28 },  // T10
+          { op: '+', lo: 25, hi: 40 },  // T11
+          { op: '*', lo: 31, hi: 50 },  // T12 mistura (+ e -)
+        ];
+
+        function buildPool(idx) {
+          const f = FAIXAS[idx];
+          const pool = [];
+          for (let m = f.lo; m <= f.hi; m++) {
+            for (let b = 1; b < m; b++) {
+              const a = m - b;
+              if (f.op === '+' || f.op === '*') {
+                if (a >= b) pool.push({ n1: a, n2: b, op: '+', valorMax: m, unknown: 'answer' });
+                else pool.push({ n1: a, n2: b, op: '+', valorMax: m, unknown: 'answer' });
+              }
+              if (f.op === '-' || f.op === '*') {
+                // minuendo m, subtraendo b (1..m-1), resultado >= 1
+                pool.push({ n1: m, n2: b, op: '-', valorMax: m, unknown: 'answer' });
+              }
+            }
+          }
+          return pool;
+        }
+
+        // Sorteia 5 contas distintas (sem repetir a mesma conta nem a mesma resposta quando possivel).
+        function pickChallenges(idx) {
+          const pool = HY.shuffle(buildPool(idx));
+          const out = [];
+          const usedKey = new Set();
+          const usedAns = new Set();
+          for (const c of pool) {
+            const ans = c.op === '+' ? c.n1 + c.n2 : c.n1 - c.n2;
+            const key = c.n1 + c.op + c.n2;
+            if (usedKey.has(key) || usedAns.has(ans)) continue;
+            usedKey.add(key); usedAns.add(ans); out.push(c);
+            if (out.length === 5) return out;
+          }
+          // fallback: completa sem exigir respostas distintas
+          for (const c of pool) {
+            const key = c.n1 + c.op + c.n2;
+            if (usedKey.has(key)) continue;
+            usedKey.add(key); out.push(c);
+            if (out.length === 5) break;
+          }
+          return out;
+        }
+
         let trackChallenges = [];
+        let pendingTimeout = null;  // setTimeout do fim de desafio (cancelado ao sair)
+        let runToken = 0;           // invalida callbacks de animacao de uma rodada abandonada
+
+        function stopGameTimers() {
+          if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
+          if (pendingTimeout) { clearTimeout(pendingTimeout); pendingTimeout = null; }
+          runToken++;
+          document.querySelectorAll('.flying-num').forEach(n => n.remove());
+        }
 
         const SKEY = 'math_train_v4';
         let userData = loadData();
@@ -112,6 +182,11 @@
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
             SFX.click();
+            if (id !== 'game') {
+                stopGameTimers(); // sair do gameplay cancela timer e timeouts pendentes
+                const rm = document.getElementById('result-modal');
+                if (rm) rm.style.display = 'none';
+            }
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
             if(id === 'levels') renderLevelGrid();
@@ -120,7 +195,9 @@
         function startLevel(idx) {
             currentTrack = idx;
             challengeInTrack = 0;
-            trackChallenges = HY.rand.pick(HY.rand.NUMEROS.filter(CRITERIOS[idx]), 5);
+            stopGameTimers();
+            // trackChallenges = HY.rand.pick(HY.rand.NUMEROS.filter(CRITERIOS[idx]), 5); // antigo: bancos pequenos davam <5 itens
+            trackChallenges = pickChallenges(idx);
             tries = 0;
             isLocked = false;
             timeLeft = 30;
@@ -162,7 +239,7 @@
 
             const btnContainer = document.getElementById('options');
             btnContainer.innerHTML = '';
-            [...options].sort(() => Math.random() - 0.5).forEach(val => {
+            HY.shuffle([...options]).forEach(val => {
                 const btn = document.createElement('button');
                 btn.className = 'opt-btn';
                 btn.textContent = val;
@@ -191,6 +268,7 @@
                 HY.playWin();
                 HY.score.correct();
 
+                const token = runToken;
                 const target = document.getElementById('target-wagon');
                 const targetRect = target.getBoundingClientRect();
                 
@@ -199,10 +277,11 @@
                     { left: targetRect.left + 'px', top: targetRect.top + 'px', transform: 'scale(0.8)' }
                 ], { duration: 600, easing: 'cubic-bezier(0.175, 0.885, 0.32, 1.275)', fill: 'forwards' })
                 .onfinish = () => {
+                    flying.remove();
+                    if (token !== runToken) return; // jogador saiu do gameplay
                     target.textContent = selected;
                     target.classList.add('filled');
-                    flying.remove();
-                    setTimeout(() => endLevel(true), 600);
+                    pendingTimeout = setTimeout(() => { pendingTimeout = null; endLevel(true); }, 600);
                 };
 
             } else {

@@ -59,6 +59,7 @@
             activeLevelIdx = idx;
             activePhaseIdx = 0;
             shields = 3;
+            clearPendingTimeouts();
             HY.score.reset();
             updateShieldsUI();
             showScreen('screen-game');
@@ -171,7 +172,7 @@
                 slot.className = "w-24 h-24 md:w-32 md:h-32 border-4 border-green-500 rounded-3xl flex items-center justify-center text-6xl font-game text-green-400 bg-green-500/10 correct-anim";
                 HY.playWin();
                 HY.score.correct();
-                setTimeout(nextPhase, 1200);
+                later(nextPhase, 1200);
             } else {
                 HY.playLose();
                 HY.score.wrong();
@@ -181,7 +182,7 @@
                 shields--;
                 updateShieldsUI();
 
-                setTimeout(() => {
+                later(() => {
                     panel.classList.remove('shake-anim');
                     if (shields <= 0) {
                         document.getElementById('game-over-modal').classList.remove('hidden');
@@ -234,7 +235,7 @@
             shields--;
             updateShieldsUI();
 
-            setTimeout(() => {
+            later(() => {
                 panel.classList.remove('shake-anim');
                 if (shields <= 0) {
                     document.getElementById('game-over-modal').classList.remove('hidden');
@@ -266,7 +267,7 @@
             void ufo.offsetWidth;
             ufo.classList.add('travel-anim');
 
-            setTimeout(() => {
+            later(() => {
                 screen.classList.add('hidden');
                 // Exibe o modal de vitória somente após a nave terminar de viajar
                 showWinModal();
@@ -300,8 +301,25 @@
             startLevel(activeLevelIdx); // startLevel já reinicia a energia e a fase para 0
         }
 
+        // Timeouts pendentes do gameplay: guardados para serem cancelados ao sair (voltar/retry)
+        let pendingTimeouts = [];
+        function later(fn, ms) {
+            const id = setTimeout(() => {
+                pendingTimeouts = pendingTimeouts.filter(x => x !== id);
+                fn();
+            }, ms);
+            pendingTimeouts.push(id);
+            return id;
+        }
+        function clearPendingTimeouts() {
+            pendingTimeouts.forEach(clearTimeout);
+            pendingTimeouts = [];
+        }
+
         function quitGame() {
             stopTimer();
+            clearPendingTimeouts();
+            document.getElementById('screen-transition').classList.add('hidden');
             showScreen('screen-levels');
         }
 

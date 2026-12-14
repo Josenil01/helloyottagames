@@ -140,8 +140,31 @@ const { useState, useEffect } = React;
       const [dragOverZone, setDragOverZone] = useState(null);
       const [shakeZone, setShakeZone] = useState(null);
 
+      // Timeouts pendentes (vitória 800 ms, tremor 400 ms): guardados para poder cancelar ao sair/reiniciar
+      const timersRef = React.useRef([]);
+      const addTimer = (fn, ms) => {
+        const id = setTimeout(() => {
+          timersRef.current = timersRef.current.filter(t => t !== id);
+          fn();
+        }, ms);
+        timersRef.current.push(id);
+        return id;
+      };
+      const clearTimers = () => {
+        timersRef.current.forEach(clearTimeout);
+        timersRef.current = [];
+      };
+      // Cleanup ao desmontar o App
+      useEffect(() => clearTimers, []);
+      // Ao sair do gameplay (voltar às fases), cancela timeouts pendentes
+      useEffect(() => {
+        if (gameState !== 'playing') { clearTimers(); setShakeZone(null); }
+      }, [gameState]);
+
       const startLevel = (levelId) => {
         const levelData = LEVELS.find(l => l.id === levelId);
+        if (!levelData) return; // fase inexistente (grade do stars.js tem 12 cartões, o jogo só 6)
+        clearTimers();
         setCurrentLevel(levelData);
         setPendingItems(HY.shuffle(levelData.items));
 
@@ -176,7 +199,7 @@ const { useState, useEffect } = React;
             const newPending = prev.filter(i => i.id !== item.id);
             // Verifica se ganhou a fase
             if (newPending.length === 0) {
-              setTimeout(() => {
+              addTimer(() => {
                 if (window.HY && window.HY.stars) HY.stars.trackComplete(currentLevel.id - 1);
                 if (currentLevel.id === unlockedLevels && currentLevel.id < LEVELS.length) {
                   setUnlockedLevels(prev => prev + 1);
@@ -194,7 +217,7 @@ const { useState, useEffect } = React;
           HY.playLose();
           HY.score.wrong();
           setShakeZone(zoneId);
-          setTimeout(() => setShakeZone(null), 400);
+          addTimer(() => setShakeZone(null), 400);
           setSelectedItem(null);
         }
       };
@@ -251,6 +274,9 @@ const { useState, useEffect } = React;
       useEffect(() => {
         if (gameState === 'levelSelect' && window.HY && window.HY.stars) {
           HY.stars.renderGrid('hy-track-grid', { onPlay: (i) => startLevel(i + 1), accentColor: '#10b981' });
+          // stars.js sempre desenha 12 cartões; o jogo tem só LEVELS.length fases: remove os cartões inexistentes
+          const grid = document.getElementById('hy-track-grid');
+          if (grid) Array.from(grid.children).slice(LEVELS.length).forEach(c => c.remove());
         }
       }, [gameState]);
 

@@ -56,7 +56,21 @@ function updateGlobalStats() {
     if (tracksBadge) tracksBadge.textContent = `⭐ ${total}`;
 }
 
+// Trava de resposta e timer de avanço (cancelado ao sair do gameplay)
+let answerLocked = false;
+let advanceTimer = null;
+function scheduleAdvance() {
+    answerLocked = true;
+    advanceTimer = setTimeout(() => {
+        advanceTimer = null;
+        if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
+        else nextChallenge();
+    }, 900);
+}
+
 function changeScreen(id) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    answerLocked = false;
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -184,6 +198,7 @@ if (window.ResizeObserver) {
 const ANSWER_INPUTS = ['single-input', 'count-input', 'group-input'];
 
 function loadChallenge() {
+    answerLocked = false; // destrava dentro do fn de HY.transition.next
     currentChallenge = generateChallenge();
 
     animalFigure(document.getElementById('single-animal'), currentChallenge.singleAnimal);
@@ -211,6 +226,7 @@ ANSWER_INPUTS.forEach((id, i) => {
 });
 
 function verifyChallenge() {
+    if (answerLocked) return;
     const singleInput = document.getElementById('single-input');
     const countInput = document.getElementById('count-input');
     const groupInput = document.getElementById('group-input');
@@ -232,10 +248,7 @@ function verifyChallenge() {
     if (singleCorrect && countCorrect && groupCorrect) {
         HY.playWin();
         HY.score.correct();
-        setTimeout(() => {
-            if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
-            else nextChallenge();
-        }, 900);
+        scheduleAdvance();
     } else {
         HY.playLose();
         HY.score.wrong();

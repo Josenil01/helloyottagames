@@ -55,7 +55,20 @@ function updateGlobalStats() {
     if (tracksBadge) tracksBadge.textContent = `⭐ ${total}`;
 }
 
+// timeouts pendentes (avanco/feedback): cancelados ao sair do gameplay
+let pendingTimers = [];
+function later(fn, ms) {
+    const t = setTimeout(() => { pendingTimers = pendingTimers.filter(x => x !== t); fn(); }, ms);
+    pendingTimers.push(t);
+    return t;
+}
+function clearPendingTimers() { pendingTimers.forEach(clearTimeout); pendingTimers = []; }
+
 function changeScreen(id) {
+    if (id !== 'game') {
+        clearPendingTimers();
+        if (currentChallenge) currentChallenge.locked = true; // nada de avancar em segundo plano
+    }
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -430,6 +443,7 @@ function fillPlaceholder(instance) {
 
 function handleChoice(isCorrect, cardEl, instance) {
     if (currentChallenge.locked) return;
+    if (cardEl.classList.contains('wrong-attempted')) return; // clique repetido na mesma opcao errada
 
     if (isCorrect) {
         currentChallenge.locked = true;
@@ -437,12 +451,12 @@ function handleChoice(isCorrect, cardEl, instance) {
         HY.score.correct();
         fillPlaceholder(instance);
         cardEl.classList.add('state-correct', 'pop-in');
-        setTimeout(advanceChallenge, 900);
+        later(advanceChallenge, 900);
     } else {
         HY.playLose();
         HY.score.wrong();
-        cardEl.classList.add('shake-anim');
-        setTimeout(() => cardEl.classList.add('wrong-disabled'), 400);
+        cardEl.classList.add('shake-anim', 'wrong-attempted');
+        later(() => cardEl.classList.add('wrong-disabled'), 400);
     }
 }
 

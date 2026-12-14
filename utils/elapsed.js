@@ -339,6 +339,7 @@ window.HY = window.HY || {};
   var _inTransition = false;
   var _challengeCount = 0;
   var _fadeInTimer = null;
+  var _transitionToken = 0;
 
   function _fadeRoot() {
     var root = document.querySelector('.hy-play-root');
@@ -367,7 +368,15 @@ window.HY = window.HY || {};
       root.classList.add('hy-fade-out');
       // conta o tempo do fade-out a partir do proximo quadro (paginas pesadas iniciam a animacao com atraso)
       var raf = window.requestAnimationFrame || function (cb) { return setTimeout(cb, 16); };
+      var token = ++_transitionToken;
       raf(function () { setTimeout(function () {
+        // Se o jogador saiu do gameplay durante o fade-out (botao voltar) ou cancel() foi chamado,
+        // nao monta o proximo desafio.
+        if (token !== _transitionToken || !_fadeRoot() || !document.documentElement.classList.contains('hy-playing')) {
+          root.classList.remove('hy-fade-out');
+          _inTransition = false;
+          return;
+        }
         try { fn(); }
         finally {
           // espera o jogo (inclusive React) desenhar o novo desafio antes de mostrar
@@ -381,6 +390,8 @@ window.HY = window.HY || {};
         }
       }, FADE_OUT_MS); });
     },
+    // Cancela uma transicao em andamento (fn nao sera chamada).
+    cancel: function () { _transitionToken++; },
     fadeIn: function () { _fadeIn(); },
     isRunning: function () { return _inTransition; }
   };

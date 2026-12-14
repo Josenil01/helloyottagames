@@ -37,7 +37,21 @@ function updateGlobalStats() {
     if (tracksBadge) tracksBadge.textContent = `⭐ ${total}`;
 }
 
+// Trava de resposta e timer de avanço (cancelado ao sair do gameplay)
+let answerLocked = false;
+let advanceTimer = null;
+function scheduleAdvance() {
+    answerLocked = true;
+    advanceTimer = setTimeout(() => {
+        advanceTimer = null;
+        if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
+        else nextChallenge();
+    }, 900);
+}
+
 function changeScreen(id) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    answerLocked = false;
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -135,6 +149,7 @@ function isTrocoChallenge(idx) {
 }
 
 function loadChallenge() {
+    answerLocked = false; // destrava dentro do fn de HY.transition.next
     if (isTrocoChallenge(challengeIdx)) {
         loadTrocoChallenge();
     } else {
@@ -232,6 +247,7 @@ function handleZoneClick(zone) {
 }
 
 function verifyMarket() {
+    if (answerLocked) return;
     const btn = document.getElementById('verify-market-btn');
     if (btn.disabled) return;
 
@@ -242,10 +258,7 @@ function verifyMarket() {
         HY.playWin();
         HY.score.correct();
         btn.disabled = true;
-        setTimeout(() => {
-            if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
-            else nextChallenge();
-        }, 900);
+        scheduleAdvance();
     } else {
         HY.playLose();
         HY.score.wrong();
@@ -443,6 +456,7 @@ function renderTrocoTable() {
 }
 
 function verifyTroco() {
+    if (answerLocked) return;
     let allCorrect = true;
 
     trocoData.rows.forEach((row, idx) => {
@@ -458,10 +472,7 @@ function verifyTroco() {
     if (allCorrect) {
         HY.playWin();
         HY.score.correct();
-        setTimeout(() => {
-            if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
-            else nextChallenge();
-        }, 900);
+        scheduleAdvance();
     } else {
         HY.playLose();
         HY.score.wrong();

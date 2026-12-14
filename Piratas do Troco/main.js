@@ -50,7 +50,23 @@ const LEVELS = [
             } catch(e) {}
         }
 
+        // Timeouts pendentes do gameplay (vitória/próximo desafio): cancelados ao trocar de tela
+        let pendingTimeouts = [];
+        function later(fn, ms) {
+            const id = setTimeout(() => {
+                pendingTimeouts = pendingTimeouts.filter(x => x !== id);
+                fn();
+            }, ms);
+            pendingTimeouts.push(id);
+            return id;
+        }
+        function clearPendingTimeouts() {
+            pendingTimeouts.forEach(clearTimeout);
+            pendingTimeouts = [];
+        }
+
         function changeScreen(id) {
+    clearPendingTimeouts();
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -174,6 +190,7 @@ const LEVELS = [
         }
 
         function moveToChest(el) {
+            if (el.classList.contains('spent')) return; // moeda já guardada: não conta de novo
             playSfx(1200, 'sine', 0.03);
             el.classList.add('spent');
             el.classList.remove('selected');
@@ -184,7 +201,7 @@ const LEVELS = [
             const remaining = total - cost;
 
             if(chestCount === remaining) {
-                setTimeout(showVictory, 600);
+                later(showVictory, 600);
             }
         }
 
@@ -195,7 +212,7 @@ const LEVELS = [
             const remaining = total - cost;
 
             if(challengeInTrack < 4) {
-                setTimeout(() => HY.transition.next(nextChallenge), 1000); // fade-out/fade-in entre desafios
+                later(() => HY.transition.next(nextChallenge), 1000); // fade-out/fade-in entre desafios
             } else {
                 const modal = document.getElementById('result-modal');
                 document.getElementById('result-msg').textContent = `Pagaste o pirata e guardaste as tuas ${remaining} moedas no BAU!`;

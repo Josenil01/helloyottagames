@@ -455,7 +455,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** exercitar cálculo de soma e diferença e relacionar a resposta à operação apresentada. Pode apoiar fluência em fatos conhecidos, desde que a pressão do timer não preceda a compreensão.
 
-**Progressão efetiva:** somas com filtros até 5, 8, 10 e 15; subtrações até 10, 15 e 20; retomadas em faixas maiores e mistura final. A seleção depende do número de itens elegíveis no banco, não apenas do teto do filtro.
+**Progressão efetiva (14/12/2026):** o jogo gera as contas por trilha (`FAIXAS` em `main.js`), sempre 5 contas distintas. 1º ano: T1 soma até 5, T2 de 5 a 8, T3 de 8 a 10, T4 de 10 a 15. 2º ano: T5 subtração até 10, T6 de 10 a 15, T7 de 15 a 20, T8 soma de 15 a 21. 3º ano: T9 soma de 20 a 25, T10 subtração de 20 a 28, T11 soma de 25 a 40, T12 mistura acima de 30. Faixas do 2º e 3º ano ainda sem validação pedagógica.
 
 **Indicadores individuais:**
 
@@ -475,7 +475,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** associar uma letra visível à tecla correspondente e explorar palavras iniciadas por ela. A resposta exigida é uma letra, não a digitação da palavra inteira.
 
-**Progressão efetiva:** trilhas por A, B, C, D, E, F, G, H, I, J, L e M, com cinco exemplos por letra. O prazo de 10 segundos é fixo. Ordem de letras e palavras não constitui aumento de complexidade fonológica.
+**Progressão efetiva (14/12/2026):** a capa leva direto à seleção de trilhas (sem "Quem vai jogar?"). Cada trilha tem 5 letras distintas (`TRACK_LETTERS`), com uma palavra por letra. O prazo de 10 segundos é fixo. Ordem de letras e palavras não constitui aumento de complexidade fonológica.
 
 **Indicadores individuais:**
 
@@ -531,7 +531,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** completar uma palavra com uma vogal e relacionar pistas gráficas e semânticas. O emoji auxilia a identificação da palavra, mas não oferece evidência direta da análise de seu som.
 
-**Progressão efetiva:** filtra entradas com `vogalFaltante` na ordem do banco, sem gradação por posição ou complexidade. Há modos de caixa. O banco atual tem 39 itens para uma navegação que pode solicitar 60 posições; a partir do quinto desafio da trilha 8 falta conteúdo.
+**Progressão efetiva:** 60 itens em `TRACK_WORDS` (`vowel/main.js`), crescente por ano: trilhas 1–4 (1º ano) palavras curtas de 3–5 letras, lacuna no fim e depois no meio; 5–8 (2º ano) 5–7 letras; 9–12 (3º ano) 6–11 letras, lacuna no meio. Há modos de caixa. Calibragem inicial por critério de extensão e posição da lacuna, sem validação com estudantes.
 
 **Indicadores individuais:**
 

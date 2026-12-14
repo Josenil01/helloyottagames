@@ -112,6 +112,8 @@ Escolha do resultado entre alternativas, cronômetro e animação de disparo. Ca
 
 ## 4. Detetives da Ortografia
 
+> Atualização 14/12/2026: o `main.js` embaralha as opções (Match e Sentence) e as palavras do Intruso a cada desafio (`useMemo` com `shuffleSeed`), pois no banco a resposta vinha sempre primeiro; a checagem segue pelo valor. Connect não muda.
+
 **Pasta:** `Detetives da Ortografia/`
 **Stack:** React 18 + Babel
 **Categoria de conteúdo:** Português — ortografia
@@ -157,6 +159,8 @@ Gera adições e subtrações e recebe o resultado pelo teclado. `maxVal` vai de
 
 ## 7. Duelo dos Monstros
 
+> Atualização 14/12/2026: o avanço de 800 ms (`advanceTimer`) é cancelado ao sair do gameplay, e o próximo desafio não monta se a criança sair durante o fade-out.
+
 **Pasta:** `Duelo dos Monstros/`
 **Stack:** Vanilla JS
 **Categoria de conteúdo:** Matemática — comparação de números
@@ -171,6 +175,8 @@ Compara pares numéricos por `>`, `<` ou `=`, com feedback de monstros. Não é 
 ---
 
 ## 8. Escola de Magia VSA
+
+> Atualização 14/12/2026: o `main.js` embaralha por desafio `options`, `words`, `leftWords` e `rightWords` antes de passar ao componente; a conferência é por valor. Os timeouts de vitória e de shake ficam em `timersRef` e são cancelados ao voltar, ao iniciar trilha e ao desmontar.
 
 **Pasta:** `Escola de Magia VSA/`
 **Stack:** React 18 + Babel
@@ -201,6 +207,8 @@ Usa `HY.challenges.buildLevels('rimas', HYWords, 12)` e componentes compartilhad
 ---
 
 ## 10. Fábrica de Acentos
+
+> Atualização 14/12/2026: todos os timeouts passam por `later()` e são cancelados no botão voltar, em `startPhase` e ao desmontar; um token invalida a transição pendente. Resposta travada (`answerLocked`) após o acerto.
 
 **Pasta:** `Fabrica de Acentos/`
 **Stack:** React 18 + Babel
@@ -284,13 +292,15 @@ Deriva os pares e distratores de `HYLetters`. Permite maiúscula → minúscula 
 
 ### Mecânica e comportamento atuais
 
-Sorteia de `HY.rand.NUMEROS` pelos critérios de cada trilha. O gabarito ativo é `level[level.unknown || 'answer']`; permite resultado ou termo oculto conforme o filtro. Acerto inclui `PirateCannonFeedback`, com navio, disparo parabólico e explosão do barril; o código está separado em `cannon-feedback.js/css`. Alternativas podem ser selecionadas/arrastadas; erros são desabilitados. O antigo array `_LEVELS_LEGADO` não define os itens da partida.
+Sorteia de `HY.rand.NUMEROS` pelos critérios de cada trilha. O gabarito ativo é `level[level.unknown || 'answer']`; permite resultado ou termo oculto conforme o filtro. Acerto inclui `PirateCannonFeedback`, com navio, disparo parabólico e explosão do barril; o código está separado em `cannon-feedback.js/css`. Alternativas podem ser selecionadas/arrastadas; erros são desabilitados. As alternativas de cada desafio são embaralhadas em `startTrack` (`HY.shuffle`, com Fisher-Yates local de reserva), então a correta não fica fixa no meio; a checagem é pelo valor. Transição pendente é descartada se a criança sair da trilha (`trackRunId`). O antigo array `_LEVELS_LEGADO` não define os itens da partida.
 
 **Fontes locais:** `main.js`, `cannon-feedback.js`, `cannon-feedback.css`, `utils/rand.js`.
 
 ---
 
 ## 16. Mercado Alien
+
+> Atualização 14/12/2026: timeouts passam por `later()` e são cancelados em `quitGame()` e `startLevel()`; a tela de transição da nave some ao sair.
 
 **Pasta:** `Mercado Alien/`
 **Stack:** Vanilla JS
@@ -329,13 +339,15 @@ Escolhe o maior ou menor entre objetos SVG de tamanhos diferentes. O gabarito us
 
 ### Mecânica e comportamento atuais
 
-Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. O banco contém seis conjuntos, não 12 trilhas de cinco palavras; não é um jogo de reorganizar letras. Cada objeto correto pontua. A grade pode liberar a trilha 7, para a qual `LEVELS.find` não fornece conteúdo. Essa incompatibilidade permanece pendente.
+Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. O banco contém seis conjuntos, não 12 trilhas de cinco palavras; não é um jogo de reorganizar letras. Cada objeto correto pontua. `stars.js` desenha sempre 12 cartões; `main.js` remove os cartões além das 6 fases (e `startLevel` ignora fase inexistente), então a 7ª não aparece. Timeouts (tremor 400 ms e vitória 800 ms) ficam em `timersRef` e são cancelados ao sair do gameplay, ao reiniciar fase e ao desmontar.
 
 **Fontes locais:** `main.js` (`LEVELS`, `startLevel`, `handleAttempt`).
 
 ---
 
 ## 19. Piratas do Troco
+
+> Atualização 14/12/2026: timeouts de vitória e de próximo desafio são cancelados ao sair; `moveToChest` ignora moeda já guardada (evita contar duas vezes).
 
 **Pasta:** `Piratas do Troco/`
 **Stack:** Vanilla JS
@@ -351,6 +363,8 @@ Usa pares fixos de custo e total de moedas. O jogador paga e guarda o restante n
 ---
 
 ## 20. Sinônimos
+
+> Atualização 14/12/2026: timeouts cancelados no voltar, em `startTrack` e ao desmontar; resposta travada após o acerto; clique extra na ligação de pares durante a espera não chama a vitória de novo.
 
 **Pasta:** `Sinonimos/`
 **Stack:** React 18 + Babel
@@ -374,13 +388,15 @@ Usa `HY.challenges.buildLevels('sinonimos', HYWords, 12)` e os componentes compa
 
 ### Mecânica e comportamento atuais
 
-Sorteia `HY.rand.NUMEROS` por `CRITERIOS`, com resultado desconhecido nas primeiras trilhas. Escolhe/preenche o vagão numérico e usa cronômetro. Mantém armazenamento próprio (`math_train_v4`) e `HY.stars`. A substituição do catálogo por palavras cruzadas permanece planejada; não há jogo de palavras cruzadas carregado nesta página.
+Desde 14/12/2026 o jogo gera o próprio banco por trilha (`FAIXAS`/`buildPool`/`pickChallenges` em `main.js`), sempre com 5 contas distintas (sem repetir conta nem resposta quando possível); `HY.rand.NUMEROS` não é mais usado (tinha só 4 itens na trilha 1). Faixas: T1 soma ≤5, T2 5–8, T3 8–10, T4 10–15 (1º ano); T5 subtração ≤10, T6 10–15, T7 15–20, T8 soma 15–21, T9 20–25, T10 subtração 20–28, T11 soma 25–40, T12 mistura >30. Alternativas embaralhadas com `HY.shuffle`; sair do gameplay cancela timer e timeouts. (Texto antigo:) Sorteia `HY.rand.NUMEROS` por `CRITERIOS`, com resultado desconhecido nas primeiras trilhas. Escolhe/preenche o vagão numérico e usa cronômetro. Mantém armazenamento próprio (`math_train_v4`) e `HY.stars`. A substituição do catálogo por palavras cruzadas permanece planejada; não há jogo de palavras cruzadas carregado nesta página.
 
 **Fontes locais:** `main.js`, `utils/rand.js`.
 
 ---
 
 ## 22. Aprendendo a Digitar
+
+> Atualização 14/12/2026: carrega `utils/animations.js` (antes `HY.shake` falhava e travava o jogo ao esgotar o tempo); os timeouts de reinício e de próxima fase são cancelados em `quitGame`.
 
 > Antigo **Monster Typer I** (o jogo não tem monstros). A pasta `monster_typer I/`, o slug da API `monster-typer-i` e a chave de estrelas `monster-typer-1` foram mantidos.
 
@@ -440,7 +456,7 @@ Deriva itens com `silabas` de `HYWords`, ordena por quantidade de sílabas e ace
 
 ### Mecânica e comportamento atuais
 
-Entrada excepcional: `vowel.html`. Deriva itens com `vogalFaltante` de `HYWords`; recebe vogal por botão ou teclado e acessa `trilha*5 + desafio`. O banco cobre sete trilhas completas e quatro itens da oitava, em vez dos 60 necessários. A falta do quinto item da trilha 8 pode interromper o fluxo; a grade não representa conteúdo completo.
+Entrada excepcional: `vowel.html`. Desde 14/12/2026 o percurso é a tabela `TRACK_WORDS` em `main.js` (12 trilhas x 5 desafios = 60 itens; cada entrada é [palavra de `HYWords`, índice da vogal que falta], com emoji vindo do banco). Recebe vogal por botão ou teclado e acessa `trilha*5 + desafio`. Calibragem: trilhas 1–4 (1º ano) palavras de 3–5 letras, lacuna no fim (T1) e depois no meio; 5–8 (2º ano) 5–7 letras; 9–12 (3º ano) 6–11 letras com lacuna no meio. Carrega `utils/animations.js` (`HY.shake`, com guarda). Timeouts pendentes são cancelados ao sair do gameplay (`showScreen`) e `initPhase` ignora transição atrasada fora da tela de jogo. O derivador antigo (39 itens `vogalFaltante`) ficou como `LEVELS_LEGACY`, sem uso.
 
 **Fontes locais:** `vowel.html`, `main.js`, `utils/words.js`.
 
@@ -705,6 +721,8 @@ function drawLineOverlay(container, key) {
 
 ## 29. Qual é o próximo
 
+> Atualização 14/12/2026: o embaralhamento já existia (600 sorteios: posições 195/202/203). Timeouts passam por `later()` e são cancelados ao sair; clique repetido numa opção errada não desconta de novo.
+
 **Pasta:** `Qual e o proximo/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Padrões e Rotação Geométrica
@@ -773,6 +791,8 @@ let wrong2Instance = candidates.find(cand => !usedKeys.includes(instanceKey(cand
 ---
 
 ## 30. Fábrica das Formas
+
+> Atualização 14/12/2026: o avanço de 900 ms (`advanceTimer`) é cancelado ao sair do gameplay.
 
 **Pasta:** `Fabrica das Formas/`
 **Stack:** Vanilla JS
@@ -995,6 +1015,8 @@ const GRID_BY_BLOCK = [
 
 ## 33. Sudoku Mágico
 
+> Atualização 14/12/2026: o avanço (`advanceTimer`) é cancelado ao sair do gameplay.
+
 **Pasta:** `Sudoku Magico/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Lógica e Raciocínio (Sudoku)
@@ -1149,6 +1171,8 @@ const FLAVOR_COUNT_BY_BLOCK = [2, 3, 4, 5];
 
 ## 35. Mercado Matemágico
 
+> Atualização 14/12/2026: `verifyMarket` e `verifyTroco` travam a resposta após o acerto (antes o clique duplo no troco pulava desafio); avanço cancelado ao sair.
+
 **Pasta:** `Mercado Matematico/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Dinheiro, Orçamento e Troco
@@ -1212,6 +1236,8 @@ function formatCents(cents, decimalMode) {
 ---
 
 ## 36. O Caminho Mais Rápido
+
+> Atualização 14/12/2026: as duas verificações travam a resposta após o acerto (antes o clique duplo no multi-personagem pontuava duas vezes); avanço cancelado ao sair.
 
 **Pasta:** `O Caminho Mais Rapido/`
 **Stack:** Vanilla JS
@@ -1293,6 +1319,8 @@ function pickPairThroughHub(adjacency, n, hub, distFromHub, usedNodes, usedEdges
 
 ## 37. Balança da Descoberta
 
+> Atualização 14/12/2026: `verifyWeightGuess` e `verifyBalance` travam a resposta após o acerto; avanço cancelado ao sair.
+
 **Pasta:** `Balanca da Descoberta/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Adição e Comparação de Pesos
@@ -1356,6 +1384,8 @@ function setScaleAngle(prefix, angleDeg) {
 ---
 
 ## 38. Complete a Sequência
+
+> Atualização 14/12/2026: `verifySequence` trava a resposta após o acerto; avanço cancelado ao sair.
 
 **Pasta:** `Complete a Sequencia/`
 **Stack:** Vanilla JS
@@ -1434,6 +1464,8 @@ function hasAdjacentPositions(sortedPositions) {
 
 ## 39. Contando as Patas
 
+> Atualização 14/12/2026: `verifyChallenge` trava a resposta após o acerto; avanço cancelado ao sair.
+
 **Pasta:** `Contando as Patas/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Multiplicação (Contagem de Grupos)
@@ -1488,6 +1520,8 @@ function verifyChallenge() {
 ---
 
 ## 40. Qual é o Grupo?
+
+> Atualização 14/12/2026: `verifyDiagram` trava a resposta após o acerto; avanço cancelado ao sair.
 
 **Pasta:** `Qual e o Grupo/`
 **Stack:** Vanilla JS

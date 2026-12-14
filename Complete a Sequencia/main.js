@@ -77,7 +77,21 @@ function updateGlobalStats() {
     if (tracksBadge) tracksBadge.textContent = `⭐ ${total}`;
 }
 
+// Trava de resposta e timer de avanço (cancelado ao sair do gameplay)
+let answerLocked = false;
+let advanceTimer = null;
+function scheduleAdvance() {
+    answerLocked = true;
+    advanceTimer = setTimeout(() => {
+        advanceTimer = null;
+        if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
+        else nextChallenge();
+    }, 900);
+}
+
 function changeScreen(id) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    answerLocked = false;
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -173,6 +187,7 @@ function pickBlankPositions(count, length = SEQUENCE_LENGTH) {
    Desafio
 --------------------------------------------------------- */
 function loadChallenge() {
+    answerLocked = false; // destrava dentro do fn de HY.transition.next
     const cfg = firstYearConfig();
     let key, guard = 0;
     do {
@@ -205,6 +220,7 @@ function renderSequence() {
 }
 
 function verifySequence() {
+    if (answerLocked) return;
     let allCorrect = true;
 
     blankPositions.forEach(pos => {
@@ -219,10 +235,7 @@ function verifySequence() {
     if (allCorrect) {
         HY.playWin();
         HY.score.correct();
-        setTimeout(() => {
-            if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
-            else nextChallenge();
-        }, 900);
+        scheduleAdvance();
     } else {
         HY.playLose();
         HY.score.wrong();

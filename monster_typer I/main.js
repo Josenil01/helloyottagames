@@ -78,6 +78,8 @@ let currentPhases = [];
 
 let timeLeft = 100;
 let timerInterval = null;
+let timeoutRestartId = null; // setTimeout que reinicia o cronômetro após o tempo esgotar
+let nextPhaseTimeoutId = null; // setTimeout que avança para o próximo desafio após acerto
 const PHASE_TIME = 10000;
 
 function showScreen(screenId) {
@@ -186,7 +188,8 @@ function handleTimeOut() {
     const bigLetter = document.getElementById('big-letter-display');
     HY.shake(bigLetter);
 
-    setTimeout(() => {
+    timeoutRestartId = setTimeout(() => {
+        timeoutRestartId = null;
         if (document.getElementById('screen-game').classList.contains('active-screen')) {
             resetTimer();
         }
@@ -195,6 +198,14 @@ function handleTimeOut() {
 
 function quitGame() {
     stopTimer();
+    if (timeoutRestartId) {
+        clearTimeout(timeoutRestartId);
+        timeoutRestartId = null;
+    }
+    if (nextPhaseTimeoutId) {
+        clearTimeout(nextPhaseTimeoutId);
+        nextPhaseTimeoutId = null;
+    }
     showScreen('screen-levels');
 }
 
@@ -211,7 +222,10 @@ window.addEventListener('keydown', (e) => {
         bigLetter.classList.remove('shake-anim');
         bigLetter.classList.add('correct-anim');
         bigLetter.style.color = '#22c55e';
-        setTimeout(nextPhase, 1100);
+        nextPhaseTimeoutId = setTimeout(() => {
+            nextPhaseTimeoutId = null;
+            nextPhase();
+        }, 1100);
     } else {
         if (e.key.length === 1 && /[a-zA-Záàâãéèêíïóôõúüç]/.test(e.key)) {
             HY.playLose();

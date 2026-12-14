@@ -85,7 +85,12 @@ const MONSTERS = [
             localStorage.setItem('monstros_comparacao_v1', JSON.stringify({ unlocked, stars }));
         }
 
+        // Timeout pendente do acerto (800 ms): cancelado ao sair do gameplay
+        let advanceTimer = null;
+        let inGame = false;
         function changeScreen(id) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    inGame = (id === 'game');
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -150,13 +155,16 @@ const MONSTERS = [
                     unlocked = Math.max(unlocked, currentTrack + 2);
                     saveProgress();
                     updateStats();
-                    setTimeout(() => {
+                    advanceTimer = setTimeout(() => {
+                        advanceTimer = null;
                         HY.elapsed.stopTrail();
                         document.getElementById('result-modal').style.display = 'flex';
                     }, 800);
                 } else {
-                    setTimeout(() => {
-                        HY.transition.next(nextChallenge); // fade-out/fade-in entre desafios
+                    advanceTimer = setTimeout(() => {
+                        advanceTimer = null;
+                        // se saiu do gameplay durante o fade-out, não avança o desafio
+                        HY.transition.next(() => { if (inGame) nextChallenge(); }); // fade-out/fade-in entre desafios
                     }, 800);
                 }
             } else {

@@ -51,7 +51,21 @@ function updateGlobalStats() {
     if (tracksBadge) tracksBadge.textContent = `⭐ ${total}`;
 }
 
+// Trava de resposta e timer de avanço (cancelado ao sair do gameplay)
+let answerLocked = false;
+let advanceTimer = null;
+function scheduleAdvance() {
+    answerLocked = true;
+    advanceTimer = setTimeout(() => {
+        advanceTimer = null;
+        if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
+        else nextChallenge();
+    }, 900);
+}
+
 function changeScreen(id) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    answerLocked = false;
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -88,6 +102,7 @@ function isBalanceChallenge(idx) {
 }
 
 function loadChallenge() {
+    answerLocked = false; // destrava dentro do fn de HY.transition.next
     // Desafios 4-5 agora usam a mesma mecanica de "Descubra o Peso" dos 1-3
     // (o jogador nao gostou do drag-and-drop). loadBalanceChallenge() fica
     // sem uso, mas o codigo continua no arquivo por causa da regra do
@@ -236,6 +251,7 @@ function updateWeightGuess() {
 }
 
 function verifyWeightGuess() {
+    if (answerLocked) return;
     const input = document.getElementById('weight-guess-input');
     const guess = parseInt(input.value, 10);
     const isCorrect = !isNaN(guess) && guess === currentWeights[currentBlankIdx];
@@ -246,10 +262,7 @@ function verifyWeightGuess() {
         input.classList.remove('state-wrong');
         input.classList.add('state-correct');
         setScaleAngle('wscale', 0);
-        setTimeout(() => {
-            if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
-            else nextChallenge();
-        }, 900);
+        scheduleAdvance();
     } else {
         HY.playLose();
         HY.score.wrong();
@@ -354,6 +367,7 @@ function removeFromPan(itemId) {
 }
 
 function verifyBalance() {
+    if (answerLocked) return;
     const inPan = trayItems.filter(i => i.location === 'pan');
     const sum = inPan.reduce((s, i) => s + i.weight, 0);
     const isCorrect = sum === targetObjectWeight;
@@ -362,10 +376,7 @@ function verifyBalance() {
         HY.playWin();
         HY.score.correct();
         document.getElementById('verify-balance-btn').disabled = true;
-        setTimeout(() => {
-            if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
-            else nextChallenge();
-        }, 900);
+        scheduleAdvance();
     } else {
         HY.playLose();
         HY.score.wrong();

@@ -101,6 +101,7 @@ const { useState, useEffect, useRef } = React;
       const trackChallengesRef = useRef([]);
       const feedbackTimers = useRef([]);
       const answerLocked = useRef(false);
+      const trackRunId = useRef(0); // invalida transicao pendente se a crianca sair da trilha
       const scheduleFeedback = (callback, delay) => {
         feedbackTimers.current.push(setTimeout(callback, delay));
       };
@@ -111,11 +112,14 @@ const { useState, useEffect, useRef } = React;
         feedbackTimers.current.forEach(clearTimeout);
         feedbackTimers.current = [];
         answerLocked.current = false;
+        trackRunId.current += 1; // saiu da tela: descarta transicao pendente
       }, [gameState]);
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
       }, [gameState]); // cover, trackSelect, playing, trackComplete
+      const gameStateRef = useRef('cover');
+      gameStateRef.current = gameState;
       const [currentTrack, setCurrentTrack] = useState(0);
       const [currentPhaseIndex, setCurrentPhaseIndex] = useState(0);
       const [coins, setCoins] = useState(0);
@@ -131,7 +135,10 @@ const { useState, useEffect, useRef } = React;
       const startTrack = (trackIdx) => {
         answerLocked.current = false;
         const raw = HY.rand.pick(HY.rand.NUMEROS.filter(CRITERIOS[trackIdx]), 5);
-        trackChallengesRef.current = raw.map(c => ({ ...c, emoji: TRACK_EMOJIS[trackIdx] }));
+        // Embaralha as alternativas de cada desafio (a correta nao fica sempre no meio); a checagem e pelo valor.
+        const shuffleOpts = (arr) => (window.HY && HY.shuffle) ? HY.shuffle(arr) : (() => { const x = [...arr]; for (let i = x.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [x[i], x[j]] = [x[j], x[i]]; } return x; })();
+        trackChallengesRef.current = raw.map(c => ({ ...c, options: shuffleOpts(c.options), emoji: TRACK_EMOJIS[trackIdx] }));
+        trackRunId.current += 1;
         setCurrentTrack(trackIdx);
         setCurrentPhaseIndex(0);
         setCoins(0);
@@ -177,7 +184,9 @@ const { useState, useEffect, useRef } = React;
           scheduleFeedback(() => {
             if (currentPhaseIndex + 1 < 5) {
               // fade-out/fade-in entre desafios (utils/elapsed.js); destrava so na troca
+              const runAtual = trackRunId.current;
               HY.transition.next(() => {
+                if (runAtual !== trackRunId.current || gameStateRef.current !== 'playing') return;
                 answerLocked.current = false;
                 setCurrentPhaseIndex(prev => prev + 1);
                 setIsSuccess(false);

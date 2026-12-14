@@ -62,7 +62,9 @@ function updateGlobalStats() {
     if (tracksBadge) tracksBadge.textContent = `⭐ ${total}`;
 }
 
+let advanceTimer = null; // id do setTimeout de avanço (cancelado ao sair do gameplay)
 function changeScreen(id) {
+    if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -559,7 +561,7 @@ function checkComplete() {
     challengeComplete = true;
     HY.playWin();
     HY.score.correct();
-    setTimeout(advanceChallenge, 900);
+    advanceTimer = setTimeout(() => { advanceTimer = null; advanceChallenge(); }, 900);
 }
 
 function advanceChallenge() {
