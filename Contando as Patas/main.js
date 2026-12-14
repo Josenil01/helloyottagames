@@ -3,23 +3,23 @@ HY.stars.init('contando-as-patas');
 const TRACK_COUNT = 12;
 const CHALLENGES_PER_TRACK = 5;
 
-// Modelos 3D (SVG em assets/image/SVG/) em que todas as patas aparecem na figura.
-// Os Cube Pets (gato, cão, leão...) mostram só as patas da frente e confundiriam a contagem.
-// Não há modelo 3D com 8 patas no acervo; por isso o máximo é 6.
+// Ilustrações PNG da nova identidade (assets/image/Assets/) em que todas as patas aparecem na figura.
+// Formiga, joaninha, abelha e libélula mostram só parte das patas e confundiriam a contagem;
+// por isso 6 patas usa só o mosquito. O máximo continua 6.
 const LEG_ANIMALS = {
     2: [
-        { name: 'galinha', file: 'words/galinha.svg' },
-        { name: 'pato', file: 'words/pato.svg' },
-        { name: 'pinguim', file: 'objects/penguin.svg' }
+        { name: 'galinha', file: 'HY-Galinha.png' },
+        { name: 'pato', file: 'HY-Pato.png' },
+        { name: 'pinguim', file: 'HY-Pinguim.png' }
     ],
     4: [
-        { name: 'cavalo', file: 'objects/horse.svg' },
-        { name: 'zebra', file: 'words/zebra.svg' },
-        { name: 'ovelha', file: 'words/ovelha.svg' }
+        { name: 'cavalo', file: 'HY-Cavalo.png' },
+        { name: 'zebra', file: 'HY-Afrika-Zebra.png' },
+        { name: 'ovelha', file: 'HY-Ovelha.png' }
     ],
     6: [
-        { name: 'formiga', file: 'words/formiga.svg' },
-        { name: 'mosquito', file: 'words/mosquito.svg' }
+        // { name: 'formiga', file: 'HY-Formiga.png' } — a arte nova mostra só parte das patas
+        { name: 'mosquito', file: 'HY-Mosquito.png' }
     ]
 };
 

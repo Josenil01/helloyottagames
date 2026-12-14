@@ -1442,7 +1442,7 @@ Cada desafio mostra um quadro com o enunciado no topo e três cartões (figura, 
 
 #### Banco de Animais por Número de Patas
 
-Modelos 3D do acervo (SVG, pintados por `utils/visual-assets.js` via `data-hy-file`), só os que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — formiga, mosquito. Os Cube Pets mostram só as patas da frente e não são usados. Não há modelo de 8 patas, então os blocos 3 e 4 usam 2, 4 e 6 patas (`LEG_OPTIONS_BY_BLOCK`). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
+Ilustrações PNG da nova identidade (`assets/image/Assets/HY-*.png`, pintadas por `utils/visual-assets.js` via `data-hy-file`), só as que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — mosquito (formiga, joaninha, abelha e libélula mostram só parte das patas e ficam de fora). Não há animal de 8 patas em uso, então os blocos 3 e 4 usam 2, 4 e 6 patas (`LEG_OPTIONS_BY_BLOCK`). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
 
 #### Animal do Grupo Podendo Diferir do Animal Individual (Trilhas Avançadas)
 

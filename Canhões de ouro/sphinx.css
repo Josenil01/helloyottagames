@@ -32,7 +32,7 @@ html:has(.sphinx-body), body.sphinx-body { height: auto; min-height: 100%; max-h
 .sphinx-blockie img { display: block; width: 100%; height: 100%; object-fit: contain; }
 .sphinx-cover-art .sphinx-blockie { height: min(35vh, 265px); aspect-ratio: auto; }
 .sphinx-guardian .sphinx-blockie { height: 100%; }
-.sphinx-mouth-anchor { position: absolute; left: 49%; top: 43%; width: 3%; height: 3%; pointer-events: none; }
+.sphinx-mouth-anchor { position: absolute; left: 47%; top: 42%; width: 3%; height: 3%; pointer-events: none; }
 .sucking .sphinx-person { animation: sphinx-suction 1.5s ease-in forwards; }
 @keyframes sphinx-suction { 0%,12% { transform: translate(0,0) rotate(0) scale(1); opacity: 1; } 45% { transform: translate(calc(var(--suck-x)*.25), -25px) rotate(-15deg) scale(.85); } 90%,100% { transform: translate(var(--suck-x), var(--suck-y)) rotate(540deg) scale(.02); opacity: 0; } }
 .sphinx-wind { display: none; position: absolute; left: 28%; right: 34%; top: 40%; z-index: 4; }

@@ -20,6 +20,9 @@ window.HY = window.HY || {};
       '@media (max-width:420px){:root{--hy-bar-top:8px;--hy-bar-h:20px;--hy-row-top:44px;--hy-band:94px}}',
       '@media (max-height:520px){:root{--hy-bar-top:6px;--hy-bar-h:16px;--hy-row-top:32px;--hy-band:80px}}',
       '.hy-play-root{padding-top:var(--hy-root-pad,0px)!important;box-sizing:border-box!important}',
+      // Area segura do gameplay no desktop/laptop (html.hy-fit-area, ver _fitArea): margens laterais
+      // e inferior; o conteudo do desafio fica dentro dela (~85% da tela, abaixo da faixa do topo).
+      'html.hy-fit-area .hy-play-root{padding-left:var(--hy-root-pl)!important;padding-right:var(--hy-root-pr)!important;padding-bottom:var(--hy-root-pb)!important}',
       // Instrucoes do gameplay sempre em letras maiusculas (padrao em todos os jogos): marcar o elemento com .hy-instruction.
       '.hy-instruction{text-transform:uppercase!important}',
       // Painel de pontos/tempo: igual a barra de etapas, so aparece na tela do desafio (html.hy-playing,
@@ -146,10 +149,112 @@ window.HY = window.HY || {};
 
   function _release() {
     if (!_playRoot) return;
+    _clearFit();
     _playRoot.classList.remove('hy-play-root');
     _playRoot.style.removeProperty('--hy-root-pad');
     _playRoot = null;
+    _playBtn = null;
     document.documentElement.classList.remove('hy-playing');
+  }
+
+  // ---------------------------------------------------------------------------------------------
+  // Area segura do gameplay (padrao em todos os jogos, desktop/laptop >= 900x500): o conteudo do
+  // desafio fica abaixo da faixa do topo, com margens nas laterais (2,5% da largura) e embaixo
+  // (3,5% da altura) - cerca de 85% da tela. Se o conteudo nao couber, ele e reduzido por inteiro,
+  // na mesma proporcao (CSS zoom, que refaz o layout), ate caber; nunca abaixo de 60%.
+  // O zoom vai nos filhos da raiz do gameplay que nao contem o botao voltar (o botao e o painel
+  // continuam no tamanho padrao). Nenhum codigo por jogo e necessario.
+  var FIT_SIDE = 0.025, FIT_BOTTOM = 0.035, FIT_MIN = 0.6;
+  var _playBtn = null;
+  var _fitZoom = 1;
+  var _fitted = [];
+  var _fitQueued = false;
+  var _fitRuns = 0;
+
+  function _fitEnabled() {
+    return window.innerWidth >= 900 && window.innerHeight >= 500;
+  }
+
+  function _fitTargets(root, btn) {
+    var out = [];
+    (function walk(el) {
+      for (var i = 0; i < el.children.length; i++) {
+        var c = el.children[i];
+        if (c === btn || c.classList.contains('hy-back-spacer')) continue;
+        var pos = getComputedStyle(c).position;
+        if (pos === 'fixed' || pos === 'absolute') continue;
+        if (btn && c.contains(btn)) walk(c); else out.push(c);
+      }
+    })(root);
+    return out;
+  }
+
+  function _setZoom(el, z) {
+    var val = z >= 0.999 ? '' : String(Math.round(z * 1000) / 1000);
+    if (el.style.zoom !== val) el.style.zoom = val;
+  }
+
+  function _clearFit() {
+    _fitted.forEach(function (el) { _setZoom(el, 1); });
+    _fitted = [];
+    _fitZoom = 1;
+    document.documentElement.classList.remove('hy-fit-area');
+  }
+
+  function _fitArea() {
+    _fitQueued = false;
+    var root = _playRoot;
+    if (!root || !_fitEnabled()) { _clearFit(); return; }
+    var w = window.innerWidth, h = window.innerHeight;
+    var side = Math.round(w * FIT_SIDE), bottom = Math.round(h * FIT_BOTTOM);
+    ['pl', 'pr', 'pb'].forEach(function (k, i) {
+      var key = 'data-hy-' + k + '0';
+      if (!root.hasAttribute(key)) {
+        var cs = getComputedStyle(root);
+        root.setAttribute(key, String(parseFloat([cs.paddingLeft, cs.paddingRight, cs.paddingBottom][i]) || 0));
+      }
+      var val = Math.max(parseFloat(root.getAttribute(key)) || 0, i < 2 ? side : bottom) + 'px';
+      if (root.style.getPropertyValue('--hy-root-' + k) !== val) root.style.setProperty('--hy-root-' + k, val);
+    });
+    document.documentElement.classList.add('hy-fit-area');
+
+    var targets = _fitTargets(root, _playBtn);
+    // Mede o conteudo (inclui o que transborda de dentro de cada bloco) com o zoom atual.
+    var top = _bandPx(), maxB = 0, minL = Infinity, maxR = 0, any = false;
+    targets.forEach(function (t) {
+      var r = t.getBoundingClientRect();
+      if (!r.width && !r.height) return;
+      any = true;
+      var sh = t.clientHeight ? Math.max(1, t.scrollHeight / t.clientHeight) : 1;
+      var sw = t.clientWidth ? Math.max(1, t.scrollWidth / t.clientWidth) : 1;
+      var mb = (parseFloat(getComputedStyle(t).marginBottom) || 0) * _fitZoom;
+      maxB = Math.max(maxB, r.top + r.height * sh + mb);
+      minL = Math.min(minL, r.left);
+      maxR = Math.max(maxR, r.left + r.width * sw);
+    });
+    if (!any) return;
+    var availB = h - bottom;
+    var ratioV = (maxB - top) / Math.max(1, availB - top);
+    // A propria raiz nao pode passar da tela (evita rolagem da pagina no gameplay).
+    var rootB = root.getBoundingClientRect().bottom;
+    if (rootB > h + 1) ratioV = Math.max(ratioV, (rootB - top) / Math.max(1, h - top));
+    var ratioH = (maxR - Math.min(minL, side)) / Math.max(1, w - 2 * side);
+    var ratio = Math.max(ratioV, ratioH);
+    var next = Math.min(1, Math.max(FIT_MIN, _fitZoom / ratio));
+    var changed = Math.abs(next - _fitZoom) > 0.003;
+    if (changed) _fitZoom = next;
+    // Aplica o zoom atual a todos os blocos (inclusive os recriados pelo jogo).
+    _fitted = targets;
+    targets.forEach(function (t) { _setZoom(t, _fitZoom); });
+    if (changed && _fitRuns < 6) { _fitRuns++; _queueFit(); } else { _fitRuns = 0; }
+  }
+
+  function _queueFit() {
+    if (_fitQueued) return;
+    _fitQueued = true;
+    (window.requestAnimationFrame || setTimeout)(function () {
+      (window.requestAnimationFrame || setTimeout)(_fitArea);
+    });
   }
 
   function _layoutBand() {
@@ -162,6 +267,7 @@ window.HY = window.HY || {};
     var root = btn ? _findRoot(btn) : null;
     if (root !== _playRoot) _release();
     if (!root) return;
+    _playBtn = btn;
     if (!root.hasAttribute('data-hy-pad0')) {
       root.setAttribute('data-hy-pad0', String(parseFloat(getComputedStyle(root).paddingTop) || 0));
     }
@@ -172,6 +278,7 @@ window.HY = window.HY || {};
     if (!root.classList.contains('hy-play-root')) root.classList.add('hy-play-root');
     document.documentElement.classList.add('hy-playing');
     _playRoot = root;
+    _queueFit();
   }
 
   function _queueBand() {
@@ -186,6 +293,7 @@ window.HY = window.HY || {};
     });
     window.addEventListener('resize', function () {
       if (_playRoot) _playRoot.removeAttribute('data-hy-pad0');
+      _fitZoom = 1;
       _release();
       _queueBand();
     });

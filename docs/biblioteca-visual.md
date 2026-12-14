@@ -1,5 +1,7 @@
 # Biblioteca visual dos jogos
 
+> **Atualização 14/12/2026 — nova identidade visual.** Os jogos deixaram de usar os SVGs Blockie 3D descritos abaixo e passaram a usar os PNGs `HY-*.png` de `assets/image/Assets/`, os mesmos das outras plataformas Hello Yotta. Correspondência em `scripts/blockie-to-png-map.json`, aplicada por `node scripts/apply-png-assets.cjs`. Itens sem PNG equivalente mantêm o emoji. O restante deste documento descreve o padrão Blockie anterior e fica como histórico.
+
 Atualização: 30/10/2026.
 
 Os 40 jogos e o catálogo carregam uma camada visual compartilhada. Cada card recebeu uma composição própria com objetos do tema. Por solicitação do usuário, as caixas sobrepostas com símbolos da habilidade foram removidas; as imagens exibem apenas os objetos. As capas, trilhas e ícones compatíveis usam a mesma biblioteca. A Matemática Pirata mantém suas ilustrações dedicadas, aprovadas anteriormente.

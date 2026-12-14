@@ -28,26 +28,26 @@ const TRACKS = [
 
 // Cartazes da parede da sala de aula (figura + letra inicial). Imagens da biblioteca visual.
 const WALL_CARDS = [
-  { l: 'A', w: 'Abelha', img: 'bee' },
-  { l: 'B', w: 'Banana', img: 'food-banana' },
-  { l: 'C', w: 'Cachorro', img: 'dog' },
-  { l: 'E', w: 'Elefante', img: 'elephant' },
-  { l: 'G', w: 'Girafa', img: 'giraffe' },
-  { l: 'L', w: 'Leão', img: 'lion' },
-  { l: 'M', w: 'Maçã', img: 'food-apple' },
-  { l: 'P', w: 'Pera', img: 'food-pear' },
-  { l: 'U', w: 'Uva', img: 'food-grapes' },
-  { l: 'V', w: 'Vaca', img: 'cow' },
-  { l: 'T', w: 'Tigre', img: 'tiger' },
-  { l: 'M', w: 'Macaco', img: 'monkey' },
-  { l: 'P', w: 'Porco', img: 'pig' },
-  { l: 'L', w: 'Laranja', img: 'food-orange' },
-  { l: 'C', w: 'Coelho', img: 'bunny' },
-  { l: 'R', w: 'Raposa', img: 'fox' },
-  { l: 'A', w: 'Abacaxi', img: 'food-pineapple' },
-  { l: 'M', w: 'Morango', img: 'food-strawberry' },
-  { l: 'G', w: 'Gato', img: 'cat' },
-  { l: 'P', w: 'Pinguim', img: 'penguin' },
+  { l: 'A', w: 'Abelha', img: 'HY-Abelha' },
+  { l: 'B', w: 'Banana', img: 'HY-Banana' },
+  { l: 'C', w: 'Cachorro', img: 'HY-Cachorro' },
+  { l: 'E', w: 'Elefante', img: 'HY-Afrika-Elefante' },
+  { l: 'G', w: 'Girafa', img: 'HY-Afrika-Girafa' },
+  { l: 'L', w: 'Leão', img: 'HY-Afrika-Leao' },
+  { l: 'M', w: 'Maçã', img: 'HY-Maca' },
+  { l: 'P', w: 'Pera', img: 'HY-Pera' },
+  { l: 'U', w: 'Urso', img: 'HY-Urso-Marrom' },
+  { l: 'V', w: 'Vaca', img: 'HY-Vaca' },
+  { l: 'T', w: 'Tigre', img: 'HY-Afrika-Tigre' },
+  { l: 'M', w: 'Macaco', img: 'HY-Afrika-Macaco' },
+  { l: 'P', w: 'Porco', img: 'HY-Porco' },
+  { l: 'L', w: 'Laranja', img: 'HY-Laranja' },
+  { l: 'C', w: 'Coelho', img: 'HY-Coelho' },
+  { l: 'R', w: 'Raposa', img: 'HY-Raposa' },
+  { l: 'A', w: 'Abacaxi', img: 'HY-Abacaxi' },
+  { l: 'M', w: 'Morango', img: 'HY-Morango' },
+  { l: 'G', w: 'Gato', img: 'HY-Gato' },
+  { l: 'P', w: 'Pinguim', img: 'HY-Pinguim' },
 ];
 const WALL_TILTS = [-4, 3, -2, 4, -3, 2];
 
@@ -64,7 +64,7 @@ function WallPoster({ card, tilt }) {
   return (
     <figure className="mvm-poster" style={{ '--tilt': tilt + 'deg' }}>
       <span className="mvm-poster-letter">{card.l}<small>{card.l.toLowerCase()}</small></span>
-      <img src={`../assets/image/SVG/objects/${card.img}.svg`} alt="" draggable="false" />
+      <img src={`../assets/image/Assets/${card.img}.png`} alt="" draggable="false" />
       <figcaption>{card.w}</figcaption>
     </figure>
   );

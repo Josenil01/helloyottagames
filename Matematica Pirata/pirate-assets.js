@@ -1,16 +1,30 @@
-// Kenney Pirate Kit (CC0). SVGs vetoriais exportados pelo 3DSVG.
-// Regenerar com scripts/prepare-game-svg.py e scripts/export-game-svg.cjs.
+// PNGs da nova identidade visual (assets/image/Assets/). Antes: Kenney Pirate Kit em SVG (assets/image/SVG/pirate/).
+// files: nome usado no jogo -> PNG; null = sem equivalente (a peça não é desenhada).
 window.PirateAssets = {
-  base: '../assets/image/SVG/pirate/',
-  tracks: ['patch-sand', 'patch-grass', 'patch-sand-foliage', 'palm-bend',
-    'crate', 'barrel', 'boat-row-small', 'cannon', 'ship-pirate-small',
-    'tower-complete-small', 'ship-pirate-medium', 'chest']
+  base: '../assets/image/Assets/',
+  files: {
+    'patch-sand': null, 'patch-grass': null, 'patch-sand-foliage': null, 'rocks-sand-a': 'HY-PedraRio',
+    'palm-bend': 'HY-Palmeira', 'palm-straight': 'HY-Palmeira', 'crate': 'HY-Caixote', 'barrel': 'HY-Barril',
+    'boat-row-small': 'HY-Barco', 'cannon': 'HY-Canhao', 'cannon-ball': 'HY-BalaDeCanhao',
+    'ship-pirate-small': 'HY-Navio', 'ship-pirate-medium': 'HY-Navio', 'ship-pirate-large': 'HY-Navio',
+    'tower-complete-small': 'HY-Torre', 'chest': 'HY-BauTesouro', 'flag-pirate': 'HY-BandeiraPirata'
+  },
+  // Emblemas das 12 trilhas (um PNG diferente por trilha).
+  tracks: ['HY-Palmeira', 'HY-Ancora', 'HY-Bussola', 'HY-LunetaPirata', 'HY-Caixote', 'HY-Barril',
+    'HY-Barco', 'HY-Canhao', 'HY-PapagaioPirata', 'HY-Torre', 'HY-Navio', 'HY-BauTesouro'],
+  src(name) {
+    const file = name in this.files ? this.files[name] : name;
+    return file ? this.base + file + '.png' : null;
+  },
+  trackSrc(i) { return this.base + this.tracks[i % this.tracks.length] + '.png'; }
 };
 
 window.PirateArt = function PirateArt({ name, alt = '', className = '', children, title }) {
   const [failed, setFailed] = React.useState(false);
-  if (failed) return <span className={'pirate-art-fallback ' + className} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={!alt} title={title}>{children || '🏴‍☠️'}</span>;
-  return <img src={window.PirateAssets.base + name + '.svg'} alt={alt}
+  const src = window.PirateAssets.src(name);
+  if (!src && !children) return null; // peça sem equivalente na nova identidade (ex.: chão de areia)
+  if (failed || !src) return <span className={'pirate-art-fallback ' + className} role={alt ? 'img' : undefined} aria-label={alt || undefined} aria-hidden={!alt} title={title}>{children || '🏴‍☠️'}</span>;
+  return <img src={src} alt={alt}
     className={'pirate-art ' + className} draggable="false" title={title}
     onError={() => setFailed(true)} />;
 };

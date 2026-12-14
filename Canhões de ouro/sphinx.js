@@ -8,9 +8,12 @@ window.SphinxApp = function SphinxApp() {
   const [message, setMessage] = React.useState('');
   const [characterIndex, setCharacterIndex] = React.useState(0);
   const characters = ['female-a','male-a','female-b','male-b','female-c','male-c','female-d','male-d','female-e','male-e','female-f','male-f'];
-  const characterFile = '../assets/image/SVG/sphinx-visitors/character-' + characters[characterIndex] + '.svg';
+  // Visitantes na nova identidade visual (PNG em assets/image/Assets/); antes: SVG/sphinx-visitors/character-*.svg.
+  const VISITOR_ART = {'female-a':'HY-Menina1','male-a':'HY-Menino','female-b':'HY-Menina2','male-b':'HY-Allan','female-c':'HY-Menina3','male-c':'HY-Cavalheiro','female-d':'HY-Cris','male-d':'HY-Padeiro','female-e':'HY-Ruby','male-e':'HY-Medico','female-f':'HY-Professora','male-f':'HY-VovoM'};
+  const visitorFile = name => '../assets/image/Assets/' + VISITOR_ART[name] + '.png';
+  const characterFile = visitorFile(characters[characterIndex]);
   React.useEffect(() => {
-    characters.forEach(name => { const image = new Image(); image.src = '../assets/image/SVG/sphinx-visitors/character-' + name + '.svg'; });
+    characters.forEach(name => { const image = new Image(); image.src = visitorFile(name); });
   }, []);
   const timer = React.useRef(null);
   const busy = React.useRef(false);
@@ -74,7 +77,7 @@ window.SphinxApp = function SphinxApp() {
     if (failed) return <LegacySphinx happy={happy} sucking={sucking}/>;
     const state = sucking ? '-sucking' : happy ? '-happy' : '';
     return <span className="sphinx-blockie">
-      <img src={`../assets/image/SVG/objects/sphinx${state}.svg`} alt={happy ? 'Esfinge Blockie feliz' : sucking ? 'Esfinge Blockie abrindo a boca para o redemoinho' : 'Esfinge Blockie guardiã dos enigmas'} draggable="false" onError={() => setFailed(true)}/>
+      <img src="../assets/image/Assets/HY-Esfinge.png" data-state={state || 'idle'} alt={happy ? 'Esfinge feliz' : sucking ? 'Esfinge abrindo a boca para o redemoinho' : 'Esfinge guardiã dos enigmas'} draggable="false" onError={() => setFailed(true)}/>
       <span ref={mouth} className="sphinx-mouth-anchor" aria-hidden="true"/>
     </span>;
   }

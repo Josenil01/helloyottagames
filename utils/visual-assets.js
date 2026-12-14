@@ -1,4 +1,4 @@
-/* Hello Yotta visual layer. Kenney CC0 renders; no changes to game state/data.
+/* Hello Yotta visual layer. PNGs da nova identidade visual (assets/image/Assets/); no changes to game state/data.
  * Emoji text and SVG nodes remain in place for React, event handlers and labels.
  * Images are painted with CSS only after successful loading. */
 (function () {
@@ -6,7 +6,7 @@
   const library = window.HYArtwork;
   if (!library) return;
   const currentScript = document.currentScript;
-  const base = new URL(library.base || '../assets/visuals/', currentScript.src).href;
+  const base = new URL(library.base || '../assets/image/Assets/', currentScript.src).href;
   const folder = decodeURIComponent(location.pathname).split('/').filter(Boolean).slice(-2, -1)[0];
   const config = library.games[folder];
   const cache = new Map();
@@ -16,7 +16,7 @@
   const normalize = value => value.replace(/\uFE0F/g, '').trim();
   const symbols = new Map(Object.entries(library.emoji).map(([symbol, key]) => [normalize(symbol), key]));
 
-  /* Word bank (utils/words.js) in 3D: utils/word-visuals.js maps every word to its SVG.
+  /* Word bank (utils/words.js): utils/word-visuals.js maps every word to its PNG (file null = keep the emoji).
    * Shared emojis are resolved by the word written nearby (e.g. 🌙 LUA / NOITE).
    * Interface symbols and abstract-only emojis change only when the word is written nearby,
    * so arrows, checks, hearts and feedback faces in buttons and messages stay as they are. */
@@ -28,7 +28,7 @@
     const art = window.HYWordArt;
     if (!art || wordEmoji.size) return;
     Object.entries(art.words).forEach(([word, item]) => {
-      if (!item.emoji) return;
+      if (!item.emoji || !item.file) return;
       const key = normalize(item.emoji);
       if (!wordEmoji.has(key)) wordEmoji.set(key, []);
       wordEmoji.get(key).push({word, token: strip(word), file: item.file, abstract: !!item.abstrato, exact: item.match === 'exato'});
@@ -96,7 +96,7 @@
   function load(file) {
     if (!cache.has(file)) {
       const url = imageUrl(file);
-      cache.set(file, underLiveServer()
+      cache.set(file, !/\.svg$/i.test(file) ? probe(url).then(ok => ok ? url : null) : underLiveServer()
         ? repairLiveServerSvg(url).then(src => src || probe(url).then(ok => ok ? url : null))
         : probe(url).then(ok => ok ? url : repairLiveServerSvg(url)));
     }
@@ -218,7 +218,7 @@
   /* Opt-in decorativo: qualquer elemento com data-hy-object="<chave do manifesto>" recebe a
    * arte do objeto (mesmo carregamento seguro para o Live Server). Ex.: praia do Complete a Cobra. */
   function decorateObjects() {
-    // data-hy-file="<caminho relativo a assets/image/SVG/>" aceita SVGs fora do manifesto de objetos (ex.: words/zebra.svg).
+    // data-hy-file="<arquivo em assets/image/Assets/>" aceita PNGs fora do manifesto de objetos (ex.: HY-Afrika-Zebra.png).
     document.querySelectorAll('[data-hy-object],[data-hy-file]').forEach(e => paint(e, e.dataset.hyFile || objectFile(e.dataset.hyObject), 'hy-art-model'));
   }
 

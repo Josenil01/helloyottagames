@@ -146,7 +146,7 @@ const { useState, useEffect, useRef } = React;
 
       useEffect(() => {
         if (gameState === 'trackSelect' && window.HY && window.HY.stars) {
-          HY.stars.renderGrid('hy-track-grid', { onPlay: startTrack, accentColor: '#fbbf24', emoji: i => '<img class="pirate-track-art" src="' + window.PirateAssets.base + window.PirateAssets.tracks[i] + '.svg" alt="" draggable="false">' });
+          HY.stars.renderGrid('hy-track-grid', { onPlay: startTrack, accentColor: '#fbbf24', emoji: i => '<img class="pirate-track-art" src="' + window.PirateAssets.trackSrc(i) + '" alt="" draggable="false">' });
         }
       }, [gameState]);
 
