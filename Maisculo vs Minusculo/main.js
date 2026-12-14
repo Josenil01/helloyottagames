@@ -91,6 +91,7 @@ function App() {
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide(); // tela de resultado padrão
       }, [gameState]);
   const [mode, setMode] = useState('upperToLower');
   const [currentTrack, setCurrentTrack] = useState(0);
@@ -126,6 +127,7 @@ function App() {
   };
 
   const startTrack = (trackIdx) => {
+    if (window.HY && HY.result) HY.result.hide();
     setCurrentTrack(trackIdx);
     setLetterInTrack(0);
     setGameState('playing');
@@ -151,7 +153,20 @@ function App() {
         } else {
           if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
           HY.elapsed.stopTrail();
-          setGameState('trackComplete');
+          if (window.HY && HY.result) {
+            // tela de resultado padrão; o gameplay (já resolvido) fica por trás até Continuar
+            const lastTrack = currentTrack + 1 >= 12;
+            HY.result.show({
+              title: lastTrack ? 'Jogo concluído!' : undefined,
+              onContinue: () => {
+                HY.result.hide();
+                // if (!lastTrack) startTrack(currentTrack + 1); else setGameState('trackSelect'); // antigo: próxima trilha
+                setGameState('trackSelect'); // decisão do usuário: Continuar sempre volta à seleção
+              }
+            });
+          } else {
+            setGameState('trackComplete'); // fallback: modal antigo
+          }
         }
       }, 1500);
     } else {

@@ -66,8 +66,19 @@ function App() {
       if (window.HY && window.HY.stars) HY.stars.trackComplete(track);
       HY.elapsed.stopTrail();
       setGameState('trackComplete');
+      // tela de resultado padrão (utils/result.js); a tela antiga 'trackComplete' fica como fallback
+      if (window.HY && HY.result) {
+        HY.result.show({
+          title: track >= 11 ? 'Jogo concluído!' : undefined,
+          onContinue: () => setGameState('trackSelect')
+        });
+      }
     }
   };
+
+  useEffect(() => {
+    if (gameState !== 'trackComplete' && window.HY && HY.result) HY.result.hide();
+  }, [gameState]);
 
   useEffect(() => {
     if (gameState === 'trackSelect' && window.HY && window.HY.stars) {

@@ -117,6 +117,7 @@ const { useState, useEffect, useRef } = React;
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide();
       }, [gameState]); // cover, trackSelect, playing, trackComplete
       const gameStateRef = useRef('cover');
       gameStateRef.current = gameState;
@@ -198,7 +199,15 @@ const { useState, useEffect, useRef } = React;
             } else {
               if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
               HY.elapsed.stopTrail();
-              setGameState('trackComplete');
+              if (window.HY && HY.result) {
+                // Tela de resultado padrao (utils/result.js); Continuar volta ao mapa de ilhas (como o botao "Mapa" antigo).
+                HY.result.show({
+                  title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+                  onContinue: () => setGameState('trackSelect')
+                });
+              } else {
+                setGameState('trackComplete');
+              }
             }
           }, 2000); // 2 segundos para ver a animação de sucesso
         } else {

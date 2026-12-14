@@ -94,6 +94,7 @@ function changeScreen(id) {
     answerLocked = false;
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
+    if (window.HY && HY.result) HY.result.hide();
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + id).classList.add('active');
     updateGlobalStats();
@@ -260,8 +261,17 @@ function finishTrack() {
     const earned = HY.stars.trackComplete(currentTrack);
     HY.elapsed.stopTrail();
 
-    document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
-    document.getElementById('result-modal').style.display = 'flex';
+    if (window.HY && HY.result) {
+        // Tela de resultado padrão (utils/result.js). Modal antigo mantido como fallback.
+        const isFinalTrack = currentTrack + 1 >= 12;
+        HY.result.show(Object.assign(
+            { onContinue: handleModalContinue },
+            isFinalTrack ? { title: 'Jogo concluído!' } : {}
+        ));
+    } else {
+        document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+        document.getElementById('result-modal').style.display = 'flex';
+    }
     updateGlobalStats();
 }
 

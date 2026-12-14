@@ -67,6 +67,7 @@ const LEVELS = [
 
         function changeScreen(id) {
     clearPendingTimeouts();
+    if (window.HY && HY.result) HY.result.hide();
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -216,9 +217,18 @@ const LEVELS = [
             } else {
                 const modal = document.getElementById('result-modal');
                 document.getElementById('result-msg').textContent = `Pagaste o pirata e guardaste as tuas ${remaining} moedas no BAU!`;
-                HY.elapsed.stopTrail(); modal.style.display = 'flex';
-                HY.stars.trackComplete(currentTrack);
+                HY.elapsed.stopTrail();
+                HY.stars.trackComplete(currentTrack); // antes do resultado: define as estrelas mostradas
                 if(currentLevelIdx + 1 >= unlocked) unlocked = currentTrack + 2;
+                if (HY.result) {
+                    // Tela de resultado padrão (utils/result.js)
+                    HY.result.show({
+                        title: currentTrack + 1 >= Math.floor(LEVELS.length / 5) ? 'Jogo concluído!' : undefined,
+                        onContinue: handleNext
+                    });
+                } else {
+                    modal.style.display = 'flex';
+                }
             }
         }
 

@@ -68,7 +68,9 @@ let unlockedTracks = 1;
 let currentTrack = 0;
 let challengeInTrack = 0;
 let canType = false;
-let gameMode = 'infantil';
+// A tela "Como vamos jogar?" (#screen-mode) foi desativada em 14/12/2026 (mantida no HTML, sem acesso):
+// a capa vai direto para as trilhas no modo Escola (maiúsculas e minúsculas), como em Aprendendo a Digitar.
+let gameMode = 'fundamental';
 
 function showScreen(screenId) {
     if (screenId !== 'screen-game') { clearPendingTimers(); canType = false; }
@@ -77,6 +79,7 @@ function showScreen(screenId) {
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = screenId === 'screen-game' ? 'flex' : 'none';
     document.getElementById('win-modal').classList.add('hidden');
+    if (window.HY && HY.result) HY.result.hide();
     if (screenId === 'screen-levels') renderTracksGrid();
 }
 
@@ -204,6 +207,14 @@ function nextPhase() {
         const isFinalTrack = currentTrack + 1 >= Math.floor(LEVELS.length / 5);
         document.getElementById('modal-title').innerText = isFinalTrack ? 'JOGO CONCLUÍDO!' : 'TRILHA CONCLUÍDA!';
         HY.elapsed.stopTrail();
-        document.getElementById('win-modal').classList.remove('hidden');
+        if (HY.result) {
+            // Tela de resultado padrão (utils/result.js): estrelas da trilha + troféu + Continuar.
+            HY.result.show({
+                title: isFinalTrack ? 'Jogo concluído!' : 'Trilha concluída!',
+                onContinue: () => showScreen('screen-levels')
+            });
+        } else {
+            document.getElementById('win-modal').classList.remove('hidden');
+        }
     }
 }

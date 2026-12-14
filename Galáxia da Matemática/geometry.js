@@ -18,6 +18,7 @@
     function showScene(name) {
         stopFlight();
         flight = null;
+        if (window.HY && HY.result) HY.result.hide();
         ['home', 'levels', 'game'].forEach(scene => $('geo-' + scene).hidden = scene !== name);
         if (name !== 'game') { HY.elapsed.stopTrail(); HY.elapsed.hide(); }
         if (name === 'levels') {
@@ -121,6 +122,15 @@
         $('geo-result-text').textContent = phase < 3 ? `${quiz[phase].target.name}: resposta correta! +100 pontos.` : `10 formas corretas coletadas! Pontuação da trilha: ${HY.score.get()}.`;
         $('geo-result-stars').textContent = stars ? '⭐'.repeat(stars) + '☆'.repeat(3 - stars) : '';
         $('geo-next').textContent = final ? track === 11 ? 'VOLTAR AO MAPA' : 'PRÓXIMA TRILHA →' : phase === 2 ? 'INICIAR PILOTAGEM →' : 'PRÓXIMO DESAFIO →';
+        if (final && window.HY && HY.result) {
+            // Tela de resultado padrão (utils/result.js); o painel antigo (#geo-result) fica como fallback.
+            $('geo-result').hidden = true;
+            HY.result.show({
+                title: track === 11 ? 'Jogo concluído!' : undefined,
+                onContinue: () => showScene('levels') // antes: () => { if (track === 11) showScene('levels'); else startTrack(track + 1); }
+            });
+            return;
+        }
         $('geo-next').focus({ preventScroll: true });
     }
     function nextChallenge() {

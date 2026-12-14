@@ -312,6 +312,23 @@ if (gameState === 'trackSelect') {
 
 ---
 
+### `utils/result.js` — `window.HY.result` (tela de resultado padrão, 14/12/2026)
+
+Tela de fim de trilha igual em todos os jogos: painel branco com borda laranja, título "Trilha concluída!", as 3 estrelas de desempenho (as mesmas do card da trilha), troféu `HY-Trofeu.png`, "Você foi incrível!" e botão verde "Continuar" (sempre numa linha só). Carregar logo após `stars.js`.
+
+```js
+HY.stars.trackComplete(trackIdx);           // antes: define as estrelas mostradas
+HY.result.show({ onContinue: () => voltarParaTrilhas() });
+// opcionais: stars (0–3), title ('Jogo concluído!' na última trilha), message, button
+HY.result.hide();                            // chamar ao trocar de tela
+```
+
+**O "Continuar" sempre leva à tela de seleção de trilhas/fases** (decisão do usuário, 14/12/2026), nunca direto à próxima trilha. Substitui os modais de vitória próprios dos jogos (mantidos no HTML como fallback, sem uso). Em React, chame `HY.result.show` no lugar de `setGameState('victory')`/modal e faça `onContinue` chamar o `setState` que o botão antigo chamava.
+
+**Regra de texto:** uma palavra **nunca** é dividida entre linhas. `styles/game-viewport.css` usa `overflow-wrap:normal; word-break:normal`; não use `break-all`, `overflow-wrap:anywhere` nem `hyphens:auto`. Se não couber, reduza a fonte (`clamp`) ou use `white-space:nowrap`.
+
+**Sem tela de modo:** a tela "Como vamos jogar?" (Infantil × Escola) foi desativada nos jogos que a tinham; a capa leva direto às trilhas no modo Escola (como em Aprendendo a Digitar). O HTML da tela fica no arquivo, sem acesso.
+
 ### `utils/rand.js` — `window.HY.rand`
 
 Seleção aleatória de desafios a partir de um pool fixo com critérios pedagógicos por trilha. Depende de `HY.shuffle` — carregar após `shuffle.js`.

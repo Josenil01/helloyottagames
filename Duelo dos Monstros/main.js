@@ -93,6 +93,7 @@ const MONSTERS = [
     inGame = (id === 'game');
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
+            if (window.HY && HY.result) HY.result.hide();
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
             if(id === 'levels') renderLevelGrid();
@@ -158,7 +159,15 @@ const MONSTERS = [
                     advanceTimer = setTimeout(() => {
                         advanceTimer = null;
                         HY.elapsed.stopTrail();
-                        document.getElementById('result-modal').style.display = 'flex';
+                        if (window.HY && HY.result) {
+                            // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+                            HY.result.show({
+                                title: currentTrack >= 11 ? 'Jogo concluído!' : undefined,
+                                onContinue: () => changeScreen('levels')
+                            });
+                        } else {
+                            document.getElementById('result-modal').style.display = 'flex';
+                        }
                     }, 800);
                 } else {
                     advanceTimer = setTimeout(() => {

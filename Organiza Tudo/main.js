@@ -126,6 +126,7 @@ const { useState, useEffect } = React;
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide();
       }, [gameState]);
       const [unlockedLevels, setUnlockedLevels] = useState(() => window.HY && window.HY.stars ? HY.stars.getUnlocked() : 1);
 
@@ -205,7 +206,15 @@ const { useState, useEffect } = React;
                   setUnlockedLevels(prev => prev + 1);
                 }
                 HY.elapsed.stopTrail();
-                setGameState('levelComplete');
+                if (window.HY && HY.result) {
+                  // Tela de resultado padrao (utils/result.js); Continuar volta a selecao de fases ("Voltar as Fases" antigo).
+                  HY.result.show({
+                    title: currentLevel.id >= LEVELS.length ? 'Jogo concluído!' : undefined,
+                    onContinue: () => setGameState('levelSelect')
+                  });
+                } else {
+                  setGameState('levelComplete');
+                }
               }, 800);
             }
             return newPending;

@@ -85,6 +85,7 @@ const PHASE_TIME = 10000;
 function showScreen(screenId) {
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = screenId === 'screen-game' ? 'flex' : 'none';
+    if (window.HY && HY.result) HY.result.hide();
     stopTimer();
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
     document.getElementById(screenId).classList.add('active-screen');
@@ -250,6 +251,14 @@ function nextPhase() {
         const isFinal = activeTrackIdx + 1 === TRACKS.length;
         document.getElementById('modal-title').innerText = isFinal ? 'JOGO CONCLUÍDO!' : 'TRILHA CONCLUÍDA!';
         HY.elapsed.stopTrail();
-        document.getElementById('win-modal').classList.remove('hidden');
+        if (HY.result) {
+            // Tela de resultado padrão (utils/result.js)
+            HY.result.show({
+                title: isFinal ? 'Jogo concluído!' : undefined,
+                onContinue: () => showScreen('screen-levels')
+            });
+        } else {
+            document.getElementById('win-modal').classList.remove('hidden');
+        }
     }
 }

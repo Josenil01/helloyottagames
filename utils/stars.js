@@ -11,6 +11,7 @@ window.HY = window.HY || {};
   var _onPlay = null;
   var _lastContainerId = null;
   var _lastOpts = null;
+  var _lastEarned = 0;
 
   /* ── CSS injetado uma vez ── */
   if (!document.getElementById('hy-stars-css')) {
@@ -81,6 +82,7 @@ window.HY = window.HY || {};
     if (earned > (_data.stars[trackIdx] || 0)) _data.stars[trackIdx] = earned;
     if (trackIdx + 2 > _data.unlocked) _data.unlocked = Math.min(TOTAL, trackIdx + 2);
     _persist();
+    _lastEarned = earned; // usado por HY.result (tela de resultado padrão)
     return earned;
   }
 
@@ -196,6 +198,7 @@ window.HY = window.HY || {};
     init: init,
     trackComplete: trackComplete,
     getStars: getStars,
+    getLastEarned: function () { return _lastEarned; },
     getUnlocked: getUnlocked,
     renderGrid: renderGrid
   };

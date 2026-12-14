@@ -1,16 +1,16 @@
 # Graph Report - helloyottagames  (2026-12-14)
 
 ## Corpus Check
-- 211 files · ~310,045 words
+- 213 files · ~315,717 words
 - Verdict: corpus is large enough that graph structure adds value.
 
 ## Summary
-- 2760 nodes · 3895 edges · 238 communities (201 shown, 37 thin omitted)
+- 2784 nodes · 3930 edges · 240 communities (203 shown, 37 thin omitted)
 - Extraction: 100% EXTRACTED · 0% INFERRED · 0% AMBIGUOUS · INFERRED: 7 edges (avg confidence: 0.84)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `202f984d`
+- Built from commit: `0e188246`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -229,6 +229,8 @@
 - [[_COMMUNITY_Community 235|Community 235]]
 - [[_COMMUNITY_Community 236|Community 236]]
 - [[_COMMUNITY_Community 237|Community 237]]
+- [[_COMMUNITY_Community 238|Community 238]]
+- [[_COMMUNITY_Community 239|Community 239]]
 
 ## God Nodes (most connected - your core abstractions)
 1. `box()` - 74 edges
@@ -265,7 +267,7 @@
 - **Vanilla JS Games (Mercado Alien, Mercado Maior/Menor, Piratas do Troco, Trem, Monster Typer I/II, Syllables, Vowel)** — mercado_alien_index_game, mercado_maior_ou_menor_index_game, piratas_do_troco_index_game, trem_da_soma_index_game, monster_typer_i_index_game, monster_typer_ii_index_game, syllables_index_game, vowel_vowel_game, concept_vanilla_js_spa [EXTRACTED 1.00]
 - **All Chunk-2 Games Share utils/audio.js, utils/score.js, utils/elapsed.js** — utils_audio_js, utils_score_js, utils_elapsed_js, maisculo_vs_minusculo_index_game, matematica_pirata_index_game, mercado_alien_index_game, mercado_maior_ou_menor_index_game, organiza_tudo_index_game, piratas_do_troco_index_game, sinonimos_index_game, trem_da_soma_index_game, monster_typer_i_index_game, monster_typer_ii_index_game, syllables_index_game, vowel_vowel_game [EXTRACTED 1.00]
 
-## Communities (238 total, 37 thin omitted)
+## Communities (240 total, 37 thin omitted)
 
 ### Community 0 - "Babel Runtime Internals"
 Cohesion: 0.06
@@ -293,7 +295,7 @@ Nodes (46): 10. Fábrica de Acentos, 11. Galáxia Geométrica, 12. Galáxia dos 
 
 ### Community 6 - "React DOM Reconciler A"
 Cohesion: 0.08
-Nodes (42): blockForTrack(), buildScaleSvg(), changeScreen(), cleanupPointerDrag(), computeTiltAngle(), createGhost(), currentPairIndices, currentWeights (+34 more)
+Nodes (46): blockForTrack(), buildScaleSvg(), changeScreen(), cleanupPointerDrag(), computeTiltAngle(), createGhost(), currentPairIndices, currentWeights (+38 more)
 
 ### Community 7 - "React DOM Reconciler B"
 Cohesion: 0.04
@@ -333,7 +335,7 @@ Nodes (31): changeScreen(), checkCoordAnswer(), DECOY_COUNTS, finishTrack(), gen
 
 ### Community 16 - "React Commit Phase"
 Cohesion: 0.06
-Nodes (32): 1. URLs dos jogos, 2. Formato da API JSON, 3. Estrutura HTML dos game-cards, Calibragem pedagógica — trilhas por ano, Classes de feedback e animação, Como adicionar um novo jogo, Como gerar a API após mudanças no index.html, Escopo de trabalho (+24 more)
+Nodes (33): 1. URLs dos jogos, 2. Formato da API JSON, 3. Estrutura HTML dos game-cards, Calibragem pedagógica — trilhas por ano, Classes de feedback e animação, Como adicionar um novo jogo, Como gerar a API após mudanças no index.html, Escopo de trabalho (+25 more)
 
 ### Community 17 - "Babel AST Visitors"
 Cohesion: 0.10
@@ -400,8 +402,8 @@ Cohesion: 0.27
 Nodes (11): checkWin(), deselectSyllable(), handleNextLevel(), handleSyllablePlacement(), initLevel(), levels, renderTracksGrid(), selectSyllable() (+3 more)
 
 ### Community 33 - "Babel ES Modules"
-Cohesion: 0.07
-Nodes (26): Base de estilo para o prompt do gerador de imagem, - [ ] `HY-Balanca.png` — balança de dois pratos (300×300), - [ ] `HY-Boi.png` — boi (300×300), - [ ] `HY-BolaDeCristal.png` — bola de cristal (300×300), - [ ] `HY-BoteRemo.png` — bote a remo de madeira (300×300), - [ ] `HY-Concavo.png` — forma côncava (300×300), - [ ] `HY-Dente.png` — dente (300×300), - [ ] `HY-DiscoVoador.png` — disco voador (300×300) (+18 more)
+Cohesion: 0.06
+Nodes (30): Base de estilo para o prompt do gerador de imagem, Cenário de Balança da Descoberta — referências criadas em estado de exceção (14/12/2026), - [ ] `HY-Balanca.png` — balança de dois pratos (300×300), - [ ] `HY-Boi.png` — boi (300×300), - [ ] `HY-BolaDeCristal.png` — bola de cristal (300×300), - [ ] `HY-BoteRemo.png` — bote a remo de madeira (300×300), - [ ] `HY-Cenario-Mercado-Balcao-Tile.png` — módulo de balcão repetível na horizontal (800×420), - [ ] `HY-Cenario-Mercado-Bancada.png` — balcão de mercado sob a balança (1600×420) (+22 more)
 
 ### Community 34 - "React Reconciler Extras"
 Cohesion: 0.12
@@ -469,7 +471,7 @@ Nodes (3): LEVELS, _oldLevels, root
 
 ### Community 56 - "Babel Optional Chaining"
 Cohesion: 0.16
-Nodes (14): agua(), bola(), chuva(), coco(), oceano(), orient(), penalti(), pessego() (+6 more)
+Nodes (14): agua(), bola(), chuva(), coqueiro(), oceano(), orient(), penalti(), pessego() (+6 more)
 
 ### Community 57 - "Babel Async/Await"
 Cohesion: 0.15
@@ -560,12 +562,12 @@ Cohesion: 0.18
 Nodes (10): Balança Animada via Rotação CSS em Torno do Pino Central, Descrição, Ficha do jogo — Balança da Descoberta, Fluxo de telas, Identificação, Mecânica e implementação, Mecânicas, Pedagogia (+2 more)
 
 ### Community 86 - "Community 86"
-Cohesion: 0.25
-Nodes (9): artista(), disc(), luva(), medico(), pata(), pergaminho(), pessoa(), pino() (+1 more)
+Cohesion: 0.20
+Nodes (11): artista(), coco(), disc(), luva(), medico(), pata(), pergaminho(), pessoa() (+3 more)
 
 ### Community 87 - "Community 87"
-Cohesion: 0.17
-Nodes (12): aviao(), certo(), concha(), conversa(), coqueiro(), prism(), raio(), Polygon in the XZ plane (front view), extruded along Y. (+4 more)
+Cohesion: 0.20
+Nodes (10): aviao(), certo(), concha(), conversa(), prism(), raio(), Polygon in the XZ plane (front view), extruded along Y., Scallop shell standing up, front (-Y): fan with ribs and the small 'ears' at the (+2 more)
 
 ### Community 88 - "Community 88"
 Cohesion: 0.22
@@ -612,8 +614,8 @@ Cohesion: 0.46
 Nodes (7): build(), buildSteps(), _hide(), injectStyle(), _setPercent(), _setSteps(), wrapScore()
 
 ### Community 99 - "Community 99"
-Cohesion: 0.29
-Nodes (7): Utilitários compartilhados (utils/), `utils/audio.js` — `HY.playWin()` / `HY.playLose()`, `utils/elapsed.js` — `window.HY.elapsed`, `utils/progress.js` — `window.HY.progress`, `utils/rand.js` — `window.HY.rand`, `utils/score.js` — `window.HY.score`, `utils/stars.js` — `window.HY.stars`
+Cohesion: 0.25
+Nodes (8): Utilitários compartilhados (utils/), `utils/audio.js` — `HY.playWin()` / `HY.playLose()`, `utils/elapsed.js` — `window.HY.elapsed`, `utils/progress.js` — `window.HY.progress`, `utils/rand.js` — `window.HY.rand`, `utils/result.js` — `window.HY.result` (tela de resultado padrão, 14/12/2026), `utils/score.js` — `window.HY.score`, `utils/stars.js` — `window.HY.stars`
 
 ### Community 100 - "Community 100"
 Cohesion: 0.29
@@ -748,8 +750,8 @@ Cohesion: 0.29
 Nodes (6): Ficha do jogo — Vowel (Vogais), Identificação, Mecânica e comportamento atuais, Mecânica e implementação, Pedagogia, Telemetria (indicadores específicos)
 
 ### Community 133 - "Community 133"
-Cohesion: 0.29
-Nodes (6): Agentes e modelos, Cuidados, Fluxo de um pedido, Fonte de verdade por jogo, Regras da chefia (14/12/2026), Trabalho com múltiplos agentes
+Cohesion: 0.25
+Nodes (7): Agentes e modelos, Cuidados, Estado de exceção à regra 1 (aberto em 14/12/2026 pelo usuário) — **ENCERRADO em 14/12/2026**, Fluxo de um pedido, Fonte de verdade por jogo, Regras da chefia (14/12/2026), Trabalho com múltiplos agentes
 
 ### Community 134 - "Community 134"
 Cohesion: 0.33
@@ -806,6 +808,14 @@ Nodes (3): Exercise the real root-folder upload, update and persistent repositor
 ### Community 154 - "Community 154"
 Cohesion: 0.67
 Nodes (3): Como interpretar esta análise, O que existe hoje e o que ainda precisa ser coletado, Regras comuns de cálculo
+
+### Community 158 - "Community 158"
+Cohesion: 0.46
+Nodes (7): build(), esc(), fitOneLine(), fitWords(), hide(), injectCss(), show()
+
+### Community 160 - "Community 160"
+Cohesion: 0.40
+Nodes (4): O que fazer em cada jogo, Regras, Tarefa: tela de resultado padrão e fim da tela de modo (14/12/2026), Teste (obrigatório, skill hy-teste-headless)
 
 ### Community 196 - "Community 196"
 Cohesion: 0.13
@@ -976,21 +986,21 @@ Cohesion: 0.25
 Nodes (7): 1. Situação atual, 2. Stack recomendada (opção A), 3. Componentes a criar (por ordem de ganho), 4. Plano sugerido, 5. Skills sugeridas, Alternativas consideradas, Proposta de padronização da stack e de componentização
 
 ## Knowledge Gaps
-- **1225 isolated node(s):** `OBJECT_POOL`, `FIXED_OBJECTS`, `WEIGHT_RANGE_BY_BLOCK`, `TRAY_SIZE_BY_BLOCK`, `currentWeights` (+1220 more)
+- **1234 isolated node(s):** `OBJECT_POOL`, `FIXED_OBJECTS`, `FIXED_OBJECT_NAMES`, `WEIGHT_RANGE_BY_BLOCK`, `TRAY_SIZE_BY_BLOCK` (+1229 more)
   These have ≤1 connection - possible missing edges or undocumented components.
 - **37 thin communities (<3 nodes) omitted from report** — run `graphify query` to explore isolated nodes.
 
 ## Suggested Questions
 _Questions this graph is uniquely positioned to answer:_
 
-- **Why does `Hello Yotta Games — Documentação Técnica dos Jogos` connect `Babel Transform Layer C` to `Platform Architecture & Design Rules`, `Community 134`, `Community 135`, `Community 158`, `Community 159`, `Community 160`, `Community 161`, `Community 92`, `Community 100`, `Community 101`, `Community 102`, `Community 103`, `Community 104`, `Community 105`, `Community 106`, `Community 107`, `Community 108`, `Community 109`, `Community 110`, `Community 111`, `Community 112`?**
-  _High betweenness centrality (0.014) - this node is a cross-community bridge._
-- **Why does `Hello Yotta Games — Requisitos de telemetria pedagógica` connect `Babel Transform Layer D` to `Platform Architecture & Design Rules`?**
-  _High betweenness centrality (0.005) - this node is a cross-community bridge._
-- **What connects `OBJECT_POOL`, `FIXED_OBJECTS`, `WEIGHT_RANGE_BY_BLOCK` to the rest of the system?**
-  _1268 weakly-connected nodes found - possible documentation gaps or missing edges._
+- **Why does `Hello Yotta Games — Documentação Técnica dos Jogos` connect `Babel Transform Layer C` to `Platform Architecture & Design Rules`, `Community 134`, `Community 135`, `Community 159`, `Community 161`, `Community 92`, `Community 100`, `Community 101`, `Community 102`, `Community 103`, `Community 104`, `Community 105`, `Community 106`, `Community 107`, `Community 108`, `Community 109`, `Community 238`, `Community 110`, `Community 111`, `Community 239`, `Community 112`?**
+  _High betweenness centrality (0.013) - this node is a cross-community bridge._
+- **Why does `Hello Yotta Games — Análise Pedagógica dos Jogos` connect `React DOM Reconciler B` to `Community 154`, `Platform Architecture & Design Rules`, `Community 146`?**
+  _High betweenness centrality (0.007) - this node is a cross-community bridge._
+- **What connects `OBJECT_POOL`, `FIXED_OBJECTS`, `FIXED_OBJECT_NAMES` to the rest of the system?**
+  _1277 weakly-connected nodes found - possible documentation gaps or missing edges._
 - **Should `Babel Runtime Internals` be split into smaller, more focused modules?**
-  _Cohesion score 0.057971014492753624 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.058385093167701865 - nodes in this community are weakly interconnected._
 - **Should `Babel Transform Layer A` be split into smaller, more focused modules?**
   _Cohesion score 0.05961426066627703 - nodes in this community are weakly interconnected._
 - **Should `Babel Transform Layer B` be split into smaller, more focused modules?**

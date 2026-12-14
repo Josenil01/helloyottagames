@@ -58,6 +58,7 @@ function updateGlobalStats() {
 
 let advanceTimer = null; // id do setTimeout de avanço (cancelado ao sair do gameplay)
 function changeScreen(id) {
+    if (window.HY && HY.result) HY.result.hide();
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
@@ -399,8 +400,16 @@ function advanceChallenge() {
 function finishTrack() {
     const earned = HY.stars.trackComplete(currentTrack);
     HY.elapsed.stopTrail();
+    if (window.HY && HY.result) {
+        // Tela de resultado padrao (utils/result.js); o modal antigo fica como fallback.
+        HY.result.show({
+            title: currentTrack + 1 >= 12 ? "Jogo concluído!" : undefined,
+            onContinue: handleModalContinue
+        });
+    } else {
     document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
     document.getElementById('result-modal').style.display = 'flex';
+    }
     updateGlobalStats();
 }
 

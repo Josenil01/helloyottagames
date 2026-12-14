@@ -91,6 +91,7 @@ const { useState, useEffect } = React;
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide();
       }, [gameState]);
       const [currentPhaseIndex, setCurrentPhaseIndex] = useState(0);
       const [stars, setStars] = useState(0);
@@ -174,7 +175,15 @@ const { useState, useEffect } = React;
             if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
             setUnlockedTracks(prev => Math.max(prev, currentTrack + 2));
             HY.elapsed.stopTrail();
-            setGameState('trackComplete');
+            if (window.HY && HY.result) {
+              // Tela de resultado padrao (utils/result.js); Continuar volta a selecao de trilhas (como o botao antigo).
+              HY.result.show({
+                title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+                onContinue: () => setGameState('trackSelect')
+              });
+            } else {
+              setGameState('trackComplete');
+            }
           }
         }, 2500);
       };

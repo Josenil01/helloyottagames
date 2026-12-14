@@ -27,6 +27,7 @@ window.SphinxApp = function SphinxApp() {
     if (hud) hud.style.display = screen === 'playing' ? 'flex' : 'none';
     if (screen !== 'playing') { HY.elapsed.stopTrail(); HY.progress.hide(); }
   }, [screen]);
+  React.useEffect(() => { if (screen !== 'complete' && window.HY && HY.result) HY.result.hide(); }, [screen]);
   function leave(destination) {
     clearTimeout(timer.current); busy.current = false; setMood('idle'); setScreen(destination);
   }
@@ -70,7 +71,11 @@ window.SphinxApp = function SphinxApp() {
   function next() {
     if (mood !== 'happy') return;
     if (step < 4) HY.transition.next(() => prepare(track, step + 1)); // fade-out/fade-in entre desafios
-    else leave('complete');
+    else {
+      leave('complete'); // tela 'complete' antiga fica por baixo como fallback
+      // tela de resultado padrão (utils/result.js); onContinue = "Ver trilhas" da tela antiga
+      if (window.HY && HY.result) HY.result.show({ title: track >= 11 ? 'Jogo concluído!' : undefined, onContinue: () => leave('map') });
+    }
   }
   function Sphinx({ happy = false, sucking = false }) {
     const [failed, setFailed] = React.useState(false);

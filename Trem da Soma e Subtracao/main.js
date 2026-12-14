@@ -179,6 +179,7 @@
         }
 
         function changeScreen(id) {
+    if (window.HY && HY.result) HY.result.hide();
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
             SFX.click();
@@ -338,7 +339,16 @@
                 btn.textContent = "TENTAR DENOVO";
             }
 
-            HY.elapsed.stopTrail(); modal.style.display = 'flex';
+            HY.elapsed.stopTrail();
+            if (HY.result && success && challengeInTrack >= 4) {
+                // Fim de trilha: tela de resultado padrão (utils/result.js). Derrota e desafios intermediários seguem no modal.
+                HY.result.show({
+                    title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+                    onContinue: () => { SFX.click(); changeScreen('levels'); }
+                });
+            } else {
+                modal.style.display = 'flex';
+            }
             updateGlobalStats();
         }
 

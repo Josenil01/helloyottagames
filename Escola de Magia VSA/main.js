@@ -12,6 +12,10 @@ const { useState, useEffect } = React;
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
       }, [gameState]);
+      // Fecha a tela de resultado padrão sempre que o jogo sai do gameplay.
+      React.useEffect(() => {
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide();
+      }, [gameState]);
       const [currentPhaseIndex, setCurrentPhaseIndex] = useState(0);
       const [stars, setStars] = useState(0);
       const [currentTrack, setCurrentTrack] = useState(0);
@@ -93,7 +97,15 @@ const { useState, useEffect } = React;
             if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
             setUnlockedTracks(prev => Math.max(prev, currentTrack + 2));
             HY.elapsed.stopTrail();
-            setGameState('trackComplete');
+            if (window.HY && HY.result) {
+              // Tela de resultado padrão (utils/result.js); o jogo segue em 'playing' por baixo do overlay.
+              HY.result.show({
+                title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+                onContinue: () => setGameState('trackSelect')
+              });
+            } else {
+              setGameState('trackComplete'); // fallback: tela antiga
+            }
           }
         }, 2500);
       };

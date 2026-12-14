@@ -19,7 +19,9 @@ const gameLevels = [
         let activeLevelIdx = 0;
         let activePhaseIdx = 0;
         let canType = false;
-        let gameMode = 'infantil';
+        // Tela "Como vamos jogar?" (#screen-mode) desativada em 14/12/2026: a capa vai direto às trilhas no modo Escola ('fundamental'),
+        // sem a ajuda visual de ícones do modo Infantil.
+        let gameMode = 'fundamental';
         let currentOperation = null;
         let typedInput = "";
         let currentIcon = '🍎';
@@ -34,6 +36,7 @@ const gameLevels = [
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
             document.getElementById(screenId).classList.add('active-screen');
             document.getElementById('win-modal').classList.add('hidden');
+            if (window.HY && HY.result) HY.result.hide();
             if (screenId === 'screen-levels') renderLevelsGrid();
         }
 
@@ -239,6 +242,15 @@ const gameLevels = [
                 }
                 const isFinal = activeLevelIdx + 1 === gameLevels.length;
                 document.getElementById('modal-title').innerText = isFinal ? "MESTRE!" : "NÍVEL CONCLUÍDO!";
-                HY.elapsed.stopTrail(); document.getElementById('win-modal').classList.remove('hidden');
+                HY.elapsed.stopTrail();
+                if (window.HY && HY.result) {
+                    // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+                    HY.result.show({
+                        title: isFinal ? 'Jogo concluído!' : undefined,
+                        onContinue: () => showScreen('screen-levels')
+                    });
+                } else {
+                    document.getElementById('win-modal').classList.remove('hidden');
+                }
             }
         }

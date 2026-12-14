@@ -35,6 +35,16 @@ A regra de modelo por tipo de tarefa vale também para a coordenadora. A execuç
 7. **Componentizar** o que se repete entre jogos (ver a proposta de stack).
 8. **Criar skills** quando um procedimento se repetir e valer a pena reaproveitar.
 
+### Estado de exceção à regra 1 (aberto em 14/12/2026 pelo usuário) — **ENCERRADO em 14/12/2026**
+
+> Estado de exceção encerrado em 14/12/2026: a tematização de Balança da Descoberta foi aprovada pelo usuário. A regra 1 volta a valer integralmente. Peças criadas como referência: `HY-Cenario-Mercado-Fundo`, `HY-Cenario-Mercado-Bancada` e `HY-Cenario-Mercado-Balcao-Tile` (registradas em `assets/pedidos-de-assets.md`).
+
+- **O que libera:** o agente `hy-arte`, rodando no modelo Opus, pode criar imagens (ilustração vetorial SVG ou PNG gerado por código, no estilo da skill `hy-asset-style`).
+- **Para quê:** criar **referências** para as imagens definitivas geradas depois pela LLM de assets.
+- **Escopo:** só a tematização de **Balança da Descoberta** (cenário de mercado: prateleiras com produtos ao fundo e bancada sob a balança).
+- **Onde salvar:** `assets/image/Assets/`. Registrar cada peça criada em `assets/pedidos-de-assets.md` como referência para a versão definitiva.
+- **Fim:** quando a tematização do jogo for concluída e aprovada pelo usuário. A coordenadora então registra aqui "Estado de exceção encerrado em DD/MM/AAAA", e a regra 1 volta a valer integralmente. Qualquer outra exceção precisa ser aberta de novo pelo usuário.
+
 ## Fluxo de um pedido
 
 1. **Classificar:** decidir o jogo, o tipo (ajuste, jogabilidade ou arte) e se toca em arquivo compartilhado.

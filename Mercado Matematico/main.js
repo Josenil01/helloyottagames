@@ -50,6 +50,7 @@ function scheduleAdvance() {
 }
 
 function changeScreen(id) {
+    if (window.HY && HY.result) HY.result.hide();
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     answerLocked = false;
     const hud = document.getElementById('hy-hud');
@@ -492,8 +493,16 @@ function finishTrack() {
     const earned = HY.stars.trackComplete(currentTrack);
     HY.elapsed.stopTrail();
 
-    document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+    if (window.HY && HY.result) {
+        // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+        HY.result.show({
+            title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+            onContinue: function () { changeScreen('tracks'); }
+        });
+    } else {
+        document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
     document.getElementById('result-modal').style.display = 'flex';
+    }
     updateGlobalStats();
 }
 

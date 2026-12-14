@@ -24,6 +24,7 @@ const { useState, useEffect } = React;
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide(); // tela de resultado padrão
       }, [gameState]); 
       const [unlockedPhases, setUnlockedPhases] = useState(() => window.HY && window.HY.stars ? HY.stars.getUnlocked() : 1);
       
@@ -64,6 +65,7 @@ const { useState, useEffect } = React;
 
       const startPhase = (phaseNumber) => {
         clearTimers();
+        if (window.HY && HY.result) HY.result.hide();
         setCurrentPhase(phaseNumber);
         setCurrentWordIndex(0);
         setMetrics([]);
@@ -139,7 +141,20 @@ const { useState, useEffect } = React;
                 setUnlockedPhases(prev => prev + 1);
               }
               HY.elapsed.stopTrail();
-              setGameState('phaseComplete');
+              if (window.HY && HY.result) {
+                // tela de resultado padrão; o gameplay (já resolvido) fica por trás até Continuar
+                const lastPhase = currentPhase >= PHASES.length;
+                HY.result.show({
+                  title: lastPhase ? 'Jogo concluído!' : undefined,
+                  onContinue: () => {
+                    HY.result.hide();
+                    // if (!lastPhase) startPhase(currentPhase + 1); else setGameState('phaseSelect'); // antigo: próxima fase
+                    setGameState('phaseSelect'); // decisão do usuário: Continuar sempre volta à seleção
+                  }
+                });
+              } else {
+                setGameState('phaseComplete'); // fallback: modal antigo
+              }
             }
           }, 1500); 
           

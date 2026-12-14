@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<symbol id="apple" viewBox="-40 -48 80 90"><path d="M0-30C-14-44-38-38-38-6C-38 20-20 40 0 34C20 40 38 20 38-6C38-38 14-44 0-30Z" fill="#e8665f" stroke="#4a2c1a" stroke-width="5"/><path d="M-22-14c4-8 10-12 16-12" stroke="#fff" stroke-opacity=".6" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M0-30L4-44" stroke="#4a2c1a" stroke-width="5" stroke-linecap="round"/><path d="M4-40c8-8 18-6 20-2c-8 6-16 6-20 2Z" fill="#7cc27a" stroke="#4a2c1a" stroke-width="4"/></symbol>
+<symbol id="orange" viewBox="-40 -42 80 84"><circle r="36" fill="#f6b25a" stroke="#4a2c1a" stroke-width="5"/><circle cx="-12" cy="-14" r="7" fill="#fff" fill-opacity=".5"/><path d="M-4-34l8-6" stroke="#4a2c1a" stroke-width="5" stroke-linecap="round"/></symbol>
+<symbol id="banana" viewBox="-50 -40 100 80"><path d="M-44-20C-30 20 20 30 44 4C30 12-10 8-30-26Z" fill="#f7d96b" stroke="#4a2c1a" stroke-width="5" stroke-linejoin="round"/><path d="M-40-30C-20 6 22 14 42-8C26-2-14-6-30-34Z" fill="#fae38a" stroke="#4a2c1a" stroke-width="5" stroke-linejoin="round"/></symbol>
+<symbol id="box" viewBox="-50 -45 100 90"><rect x="-44" y="-40" width="88" height="80" rx="8" fill="#d9a86c" stroke="#4a2c1a" stroke-width="5"/><path d="M-44-14H44M-10-40v26h20v-26" stroke="#4a2c1a" stroke-width="4" fill="#c58f52"/><rect x="-22" y="4" width="44" height="22" rx="5" fill="#f3e2c4" stroke="#4a2c1a" stroke-width="4"/></symbol>
+<symbol id="jar" viewBox="-36 -50 72 100"><rect x="-26" y="-46" width="52" height="16" rx="5" fill="#e07a6a" stroke="#4a2c1a" stroke-width="5"/><path d="M-30-30H30V36Q30 46 20 46H-20Q-30 46-30 36Z" fill="#cfe9f0" stroke="#4a2c1a" stroke-width="5"/><rect x="-24" y="-6" width="48" height="36" rx="4" fill="#e9a3c0"/><circle cx="-8" cy="12" r="6" fill="#fff" fill-opacity=".7"/><path d="M-20-20v14" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".7"/></symbol>
+<symbol id="bottle" viewBox="-30 -70 60 140"><path d="M-8-64H8V-36Q24-24 24-4V58Q24 66 16 66H-16Q-24 66-24 58V-4Q-24-24-8-36Z" fill="#9bd3c7" stroke="#4a2c1a" stroke-width="5" stroke-linejoin="round"/><rect x="-11" y="-70" width="22" height="12" rx="3" fill="#5a7fc0" stroke="#4a2c1a" stroke-width="4"/><rect x="-24" y="8" width="48" height="30" fill="#fff4d6" stroke="#4a2c1a" stroke-width="4"/><path d="M-14-14v18" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".7"/></symbol>
+<symbol id="can" viewBox="-30 -45 60 90"><rect x="-24" y="-40" width="48" height="80" rx="8" fill="#b7a2d8" stroke="#4a2c1a" stroke-width="5"/><rect x="-24" y="-14" width="48" height="28" fill="#f6c86b" stroke="#4a2c1a" stroke-width="4"/><path d="M-14-30v10" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-opacity=".7"/></symbol>
+<symbol id="milk" viewBox="-36 -60 72 120"><path d="M-28-30L-14-54H14L28-30V54H-28Z" fill="#f4f7fb" stroke="#4a2c1a" stroke-width="5" stroke-linejoin="round"/><path d="M-28-30H28" stroke="#4a2c1a" stroke-width="4"/><rect x="-28" y="0" width="56" height="26" fill="#8fb8e8"/><path d="M-28 0H28M-28 26H28" stroke="#4a2c1a" stroke-width="4"/></symbol>
+<radialGradient id="glow" cx="50%" cy="48%" r="38%"><stop offset="0" stop-color="#fffaf0" stop-opacity=".55"/><stop offset="1" stop-color="#fffaf0" stop-opacity="0"/></radialGradient>
+<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6e9d2"/><stop offset="1" stop-color="#efdcbc"/></linearGradient>
+<pattern id="tiles" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#e9d2ad"/><path d="M0 0H80V80" fill="none" stroke="#dcc196" stroke-width="3"/></pattern></defs>
+<rect width="1920" height="1080" fill="url(#wall)"/>
+<path d="M0 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M96 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M192 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M288 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M384 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M480 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M576 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M672 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M768 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M864 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M960 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M1056 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M1152 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M1248 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M1344 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M1440 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M1536 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M1632 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/><path d="M1728 0h96v70q-48 34-96 0Z" fill="#f2a0a0" stroke="#4a2c1a" stroke-width="5"/><path d="M1824 0h96v70q-48 34-96 0Z" fill="#fff6ea" stroke="#4a2c1a" stroke-width="5"/>
+<rect x="0" y="930" width="1920" height="150" fill="url(#tiles)"/><path d="M0 930H1920" stroke="#4a2c1a" stroke-width="6"/>
+<rect x="40" y="70" width="1840" height="230" fill="#f0d9b5" stroke="#4a2c1a" stroke-width="5" rx="6"/>
+
+
+<use href="#bottle" xlink:href="#bottle" x="60" y="168" width="56" height="130"/>
+<use href="#can" xlink:href="#can" x="138" y="214" width="56" height="84"/>
+<use href="#can" xlink:href="#can" x="183" y="214" width="56" height="84"/>
+<use href="#can" xlink:href="#can" x="228" y="214" width="56" height="84"/>
+<use href="#orange" xlink:href="#orange" x="303" y="228" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="355" y="228" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="408" y="228" width="66" height="70"/>
+<use href="#bottle" xlink:href="#bottle" x="495" y="168" width="56" height="130"/>
+<use href="#apple" xlink:href="#apple" x="587" y="218" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="643" y="218" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="699" y="218" width="70" height="80"/>
+<use href="#orange" xlink:href="#orange" x="979" y="228" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="1081" y="228" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="1134" y="228" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="1187" y="228" width="66" height="70"/>
+<use href="#apple" xlink:href="#apple" x="1291" y="218" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="1347" y="218" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="1403" y="218" width="70" height="80"/>
+<use href="#can" xlink:href="#can" x="1509" y="214" width="56" height="84"/>
+<use href="#apple" xlink:href="#apple" x="1590" y="218" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="1646" y="218" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="1702" y="218" width="70" height="80"/>
+<use href="#jar" xlink:href="#jar" x="1794" y="202" width="70" height="96"/>
+<rect x="30" y="298" width="1860" height="26" rx="6" fill="#c98f5a" stroke="#4a2c1a" stroke-width="5"/><rect x="34" y="302" width="1852" height="6" fill="#e0ad7a"/>
+<use href="#banana" xlink:href="#banana" x="60" y="478" width="100" height="80"/>
+<use href="#orange" xlink:href="#orange" x="195" y="488" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="248" y="488" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="301" y="488" width="66" height="70"/>
+<use href="#banana" xlink:href="#banana" x="394" y="478" width="100" height="80"/>
+<use href="#box" xlink:href="#box" x="515" y="458" width="110" height="100"/>
+<use href="#orange" xlink:href="#orange" x="654" y="488" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="706" y="488" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="759" y="488" width="66" height="70"/>
+<use href="#apple" xlink:href="#apple" x="845" y="478" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="901" y="478" width="70" height="80"/>
+<use href="#can" xlink:href="#can" x="1006" y="474" width="56" height="84"/>
+<use href="#can" xlink:href="#can" x="1051" y="474" width="56" height="84"/>
+<use href="#box" xlink:href="#box" x="1239" y="458" width="110" height="100"/>
+<use href="#box" xlink:href="#box" x="1372" y="458" width="110" height="100"/>
+<use href="#jar" xlink:href="#jar" x="1502" y="462" width="70" height="96"/>
+<use href="#milk" xlink:href="#milk" x="1606" y="448" width="66" height="110"/>
+<use href="#milk" xlink:href="#milk" x="1700" y="448" width="66" height="110"/>
+<use href="#orange" xlink:href="#orange" x="1793" y="488" width="66" height="70"/>
+<rect x="30" y="558" width="1860" height="26" rx="6" fill="#c98f5a" stroke="#4a2c1a" stroke-width="5"/><rect x="34" y="562" width="1852" height="6" fill="#e0ad7a"/>
+<use href="#can" xlink:href="#can" x="60" y="734" width="56" height="84"/>
+<use href="#banana" xlink:href="#banana" x="144" y="738" width="100" height="80"/>
+<use href="#can" xlink:href="#can" x="277" y="734" width="56" height="84"/>
+<use href="#bottle" xlink:href="#bottle" x="353" y="688" width="56" height="130"/>
+<use href="#bottle" xlink:href="#bottle" x="437" y="688" width="56" height="130"/>
+<use href="#milk" xlink:href="#milk" x="530" y="708" width="66" height="110"/>
+<use href="#milk" xlink:href="#milk" x="632" y="708" width="66" height="110"/>
+<use href="#orange" xlink:href="#orange" x="718" y="748" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="771" y="748" width="66" height="70"/>
+<use href="#jar" xlink:href="#jar" x="966" y="722" width="70" height="96"/>
+<use href="#jar" xlink:href="#jar" x="1068" y="722" width="70" height="96"/>
+<use href="#apple" xlink:href="#apple" x="1167" y="738" width="70" height="80"/>
+<use href="#apple" xlink:href="#apple" x="1223" y="738" width="70" height="80"/>
+<use href="#banana" xlink:href="#banana" x="1322" y="738" width="100" height="80"/>
+<use href="#orange" xlink:href="#orange" x="1459" y="748" width="66" height="70"/>
+<use href="#orange" xlink:href="#orange" x="1512" y="748" width="66" height="70"/>
+<use href="#box" xlink:href="#box" x="1597" y="718" width="110" height="100"/>
+<use href="#banana" xlink:href="#banana" x="1734" y="738" width="100" height="80"/>
+<use href="#can" xlink:href="#can" x="1859" y="734" width="56" height="84"/>
+<use href="#can" xlink:href="#can" x="1903" y="734" width="56" height="84"/>
+<rect x="30" y="818" width="1860" height="26" rx="6" fill="#c98f5a" stroke="#4a2c1a" stroke-width="5"/><rect x="34" y="822" width="1852" height="6" fill="#e0ad7a"/>
+<rect x="20" y="60" width="24" height="870" rx="6" fill="#b47a48" stroke="#4a2c1a" stroke-width="5"/>
+<rect x="1876" y="60" width="24" height="870" rx="6" fill="#b47a48" stroke="#4a2c1a" stroke-width="5"/>
+<rect width="1920" height="1080" fill="#fbf3e4" opacity=".38"/><rect width="1920" height="1080" fill="url(#glow)"/>
+</svg>

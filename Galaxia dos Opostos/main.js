@@ -91,6 +91,7 @@ const { useState, useEffect } = React;
       React.useLayoutEffect(() => {
         const hud = document.getElementById('hy-hud');
         if (hud) hud.style.display = gameState === 'playing' ? 'flex' : 'none';
+        if (gameState !== 'playing' && window.HY && HY.result) HY.result.hide(); // tela de resultado padrão
       }, [gameState]);
       const [currentPhaseIndex, setCurrentPhaseIndex] = useState(0);
       const [stars, setStars] = useState(0);
@@ -110,6 +111,7 @@ const { useState, useEffect } = React;
       const level = LEVELS[currentPhaseIndex];
 
       const startTrack = (trackIdx) => {
+        if (window.HY && HY.result) HY.result.hide();
         setCurrentTrack(trackIdx);
         setCurrentPhaseIndex(trackIdx * 5);
         setStars(0);
@@ -146,7 +148,15 @@ const { useState, useEffect } = React;
             if (window.HY && window.HY.stars) HY.stars.trackComplete(currentTrack);
             setUnlockedTracks(prev => Math.max(prev, currentTrack + 2));
             HY.elapsed.stopTrail();
-            setGameState('trackComplete');
+            if (window.HY && HY.result) {
+              // tela de resultado padrão; o gameplay (já resolvido) fica por trás até Continuar
+              HY.result.show({
+                title: currentTrack >= 11 ? 'Jogo concluído!' : undefined,
+                onContinue: () => { HY.result.hide(); setGameState('trackSelect'); }
+              });
+            } else {
+              setGameState('trackComplete'); // fallback: modal antigo
+            }
           }
         }, 2500);
       };

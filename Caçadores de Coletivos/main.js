@@ -73,6 +73,13 @@ const { useState, useEffect } = React;
             setUnlockedTracks(prev => Math.max(prev, currentTrack + 2));
             HY.elapsed.stopTrail();
             setGameState('trackComplete');
+            // tela de resultado padrão (utils/result.js); a tela antiga 'trackComplete' fica como fallback
+            if (window.HY && HY.result) {
+              HY.result.show({
+                title: currentTrack >= 11 ? 'Jogo concluído!' : undefined,
+                onContinue: () => setGameState('trackSelect')
+              });
+            }
           }
         }, 2500);
       };
@@ -127,6 +134,10 @@ const { useState, useEffect } = React;
         const value = e.dataTransfer.getData('text/plain');
         if (value) checkAnswer(value);
       };
+
+      useEffect(() => {
+        if (gameState !== 'trackComplete' && window.HY && HY.result) HY.result.hide();
+      }, [gameState]);
 
       useEffect(() => {
         if (gameState === 'trackSelect' && window.HY && window.HY.stars) {

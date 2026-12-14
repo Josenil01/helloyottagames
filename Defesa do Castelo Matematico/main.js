@@ -157,6 +157,7 @@ const LEVELS = [
             clearInterval(timerInterval);
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
+            if (window.HY && HY.result) HY.result.hide();
 
             // Atualiza os cards com desbloqueio e estrelas ao abrir a tela de niveis.
             if (id === 'levels') {
@@ -381,6 +382,16 @@ const LEVELS = [
                     document.getElementById('result-title').textContent = "Trilha Completa!";
                     document.getElementById('result-msg').textContent = "Todos os desafios vencidos! Os zumbis fugiram!";
                     btn.textContent = (currentTrack < 11) ? "PROXIMA TRILHA" : "MENU";
+                    if (window.HY && HY.result) {
+                        // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+                        HY.elapsed.stopTrail();
+                        updateGlobalStats();
+                        HY.result.show({
+                            title: currentTrack >= 11 ? 'Jogo concluído!' : undefined,
+                            onContinue: () => changeScreen('levels')
+                        });
+                        return;
+                    }
                 } else {
                     // Desafio intermediario: nao salvar estrelas ainda
                     starDiv.textContent = "⭐".repeat(earned) + "☆".repeat(3-earned);

@@ -60,6 +60,7 @@ function updateGlobalStats() {
 
 function changeScreen(id) {
     document.getElementById('result-modal').style.display = 'none';
+    if (window.HY && HY.result) HY.result.hide();
     document.querySelectorAll('.screen').forEach(screen => screen.classList.remove('active'));
     document.getElementById('screen-' + id).classList.add('active');
     if (id !== 'game') {
@@ -192,8 +193,16 @@ function finishPuzzle() {
     document.getElementById('result-msg').textContent = `Todas as cores separadas em ${moves} movimentos!`;
     const next = document.getElementById('modal-next-btn');
     next.textContent = challengeInTrack < 4 ? 'PRÓXIMA POÇÃO' : 'TRILHA COMPLETA';
-    document.getElementById('result-modal').style.display = 'flex';
     updateGlobalStats();
+    if (challengeInTrack === 4 && window.HY && HY.result) {
+        // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+        HY.result.show({
+            title: currentTrack >= 11 ? 'Jogo concluído!' : undefined,
+            onContinue: () => changeScreen('levels')
+        });
+        return;
+    }
+    document.getElementById('result-modal').style.display = 'flex';
     next.focus();
 }
 

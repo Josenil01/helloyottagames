@@ -37,6 +37,7 @@
             document.getElementById('screen-transition').classList.add('hidden');
             const target = document.getElementById(screenId);
             if(target) target.classList.add('active-screen');
+            if (window.HY && HY.result) HY.result.hide();
             document.getElementById('win-modal').classList.add('hidden');
             document.getElementById('game-over-modal').classList.add('hidden');
             if (screenId === 'screen-levels') renderLevelsGrid();
@@ -292,7 +293,16 @@
                 btn.onclick = handleNextLevelClick;
             }
 
-            HY.elapsed.stopTrail(); document.getElementById('win-modal').classList.remove('hidden');
+            HY.elapsed.stopTrail();
+            if (HY.result) {
+                // Tela de resultado padrão (utils/result.js)
+                HY.result.show({
+                    title: isFinal ? 'Jogo concluído!' : undefined,
+                    onContinue: () => showScreen('screen-levels') // antes: isFinal ? () => showScreen('screen-levels') : handleNextLevelClick
+                });
+            } else {
+                document.getElementById('win-modal').classList.remove('hidden');
+            }
         }
 
         function handleNextLevelClick() {

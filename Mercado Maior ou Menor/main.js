@@ -126,6 +126,7 @@ const TYPES = {
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
             playSfx(440, 'triangle', 0.05);
+            if (window.HY && HY.result) HY.result.hide();
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
             if(id === 'levels') renderLevelGrid();
@@ -204,7 +205,17 @@ const TYPES = {
                         HY.transition.next(nextChallenge); // fade-out/fade-in entre desafios
                     } else {
                         const modal = document.getElementById('result-modal');
-                        HY.elapsed.stopTrail(); modal.style.display = 'flex';
+                        HY.elapsed.stopTrail();
+                        if (HY.result) {
+                            // Tela de resultado padrão (utils/result.js)
+                            const isFinalTrack = currentTrack + 1 >= Math.floor(LEVELS.length / 5);
+                            HY.result.show({
+                                title: isFinalTrack ? 'Jogo concluído!' : undefined,
+                                onContinue: handleModalAction
+                            });
+                        } else {
+                            modal.style.display = 'flex';
+                        }
                     }
                 }, 800);
             } else {

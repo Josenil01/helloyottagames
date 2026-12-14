@@ -12,13 +12,15 @@
             margin: 0;
             padding: 0;
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(160deg, #ffa800 0%, #d046d9 100%);
-            color: #fff;
+            /* degrade antigo (laranja->rosa), substituido pelo cenario de mercado:
+            background: linear-gradient(160deg, #ffa800 0%, #d046d9 100%); */
+            background: #f5e6c8 url('../assets/image/Assets/HY-Cenario-Mercado-Fundo.svg') center / cover no-repeat fixed;
+            color: var(--hy-purple, #48076a);
             overflow: hidden;
         }
 
         .container {
-            max-width: 900px;
+            max-width: 1300px; /* antes 900px; balanca e tabela maiores no desktop */
             margin: 0 auto;
             height: 100dvh;
             display: flex;
@@ -27,11 +29,26 @@
             position: relative;
         }
 
+        /* balcao do mercado de ponta a ponta na faixa inferior do gameplay: pseudo-elemento do .container
+           (fora da raiz do gameplay, entao nao entra na area segura do elapsed.js).
+           Modulos da bancada repetidos na horizontal; tampo a ~9,5% da altura. */
+        :root { --counter-h: clamp(120px, 22.5vh, 260px); /* topo do tampo ~80% da altura da tela */ --bottom-off: 20px; }
+        html.hy-fit-area { --bottom-off: calc(20px + 3.5vh); }
+        .container.in-game::after {
+            content: '';
+            position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
+            width: 100vw; height: var(--counter-h);
+            /* antes (modulo unico com frestas): url('../assets/image/Assets/HY-Cenario-Mercado-Bancada.svg') center bottom / auto var(--counter-h) repeat-x; */
+            background: url('../assets/image/Assets/HY-Cenario-Mercado-Balcao-Tile.svg') left bottom / auto var(--counter-h) repeat-x;
+            z-index: 0; pointer-events: none;
+        }
+        .container > .screen { position: relative; z-index: 1; }
+
         .screen { display: none; flex-direction: column; align-items: center; height: 100%; }
         .screen.active { display: flex; }
 
-        h1.font-game { font-size: clamp(1.4rem, 6vw, 2.2rem); color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.25); margin: 10px 0 0; text-align: center; }
-        h2.font-game { font-size: clamp(1.05rem, 4vw, 1.5rem); color: #fff; margin: 10px 0; text-align: center; }
+        h1.font-game { font-size: clamp(1.4rem, 6vw, 2.2rem); color: var(--hy-purple, #48076a); text-shadow: 2px 2px 0 rgba(255,255,255,0.8); margin: 10px 0 0; text-align: center; }
+        h2.font-game { font-size: clamp(1.05rem, 4vw, 1.5rem); color: var(--hy-purple, #48076a); margin: 10px 0; text-align: center; }
 
         .btn-large {
             background: var(--hy-purple);
@@ -50,7 +67,8 @@
         .btn-large:disabled { background: #9aa5a0; box-shadow: 0 6px 0 #6d756f; cursor: not-allowed; opacity: 0.7; }
         .btn-large:disabled:active { transform: none; box-shadow: 0 6px 0 #6d756f; }
 
-        #total-stars { font-size: 1.1rem; font-weight: 800; color: #fff; }
+        #total-stars { font-size: 1.1rem; font-weight: 800; color: var(--hy-purple, #48076a); background: rgba(255,255,255,0.92); padding: 4px 16px; border-radius: 999px; }
+        #screen-cover h1.font-game, #screen-cover h2.font-game { text-shadow: 0 0 6px #fff, 0 0 12px #fff, 2px 2px 0 rgba(255,255,255,0.9); }
 
         /* ---- Tela de trilhas ---- */
         #screen-tracks { justify-content: flex-start; padding-top: 30px; overflow-y: auto; }
@@ -77,7 +95,12 @@
             font-size: clamp(0.8rem, 3vw, 1.05rem);
             text-align: center;
             margin-bottom: 10px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+            color: var(--hy-purple, #48076a);
+            background: rgba(255,255,255,0.88);
+            border-radius: 999px;
+            padding: 6px 16px;
+            max-width: 100%;
+            /* text-shadow: 1px 1px 0 rgba(0,0,0,0.15); (texto era branco no degrade) */
         }
 
         .weight-challenge, .balance-challenge {
@@ -94,13 +117,27 @@
         .scale-wrap {
             flex: 1 1 auto;
             width: 100%;
-            max-width: 480px;
+            max-width: min(1100px, 100%); /* antes 480px */
             min-height: 0;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
+            justify-content: flex-end;
         }
-        .scale-wrap svg { width: 100%; height: 100%; max-height: 100%; }
+        /* antes: align-items:center em linha; agora coluna = balanca + bancada */
+        .scale-wrap svg { width: 100%; flex: 1 1 0; min-height: 0; position: relative; z-index: 1; }
+        /* bancada do mercado sustentando a balanca (face do tampo a ~9,5% da altura: sobrepoe ~10%) */
+        /* (bancada do tamanho da balanca, substituida pelo balcao de largura total em .container::after)
+        .scale-wrap::after {
+            content: '';
+            flex: 0 0 auto;
+            width: 108%;
+            aspect-ratio: 1600 / 420;
+            margin-top: -2.6%;
+            background: url('../assets/image/Assets/HY-Cenario-Mercado-Bancada.svg') center / 100% 100% no-repeat;
+        } */
+        /* pes da balanca levemente dentro do tampo (face do tampo = base do .scale-wrap) */
+        .scale-wrap { margin-bottom: calc(var(--counter-h) * -0.11); }
 
         .controls-bar {
             flex: 0 0 auto;
@@ -111,6 +148,8 @@
             gap: 16px;
             flex-wrap: wrap;
             padding: 6px 0;
+            /* ocupa a frente do balcao (abaixo do tampo): altura do balcao menos o tampo e a margem inferior */
+            min-height: calc(var(--counter-h) * 0.9 - var(--bottom-off));
         }
         .controls-bar .btn-large { margin: 0; }
 
@@ -135,11 +174,12 @@
             gap: 10px;
             justify-content: center;
             flex-wrap: wrap;
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.93); box-shadow: 0 3px 10px rgba(72,7,106,0.18);
             border-radius: 18px;
-            padding: 10px 14px;
+            padding: clamp(8px, 1.6vh, 18px) 14px;
             width: 100%;
-            max-width: 480px;
+            max-width: min(820px, 100%); /* antes 480px */
+            gap: clamp(8px, 1.4vw, 20px);
         }
         .table-cell {
             display: flex;
@@ -149,12 +189,19 @@
             background: #fff;
             border-radius: 12px;
             padding: 6px 8px;
-            min-width: 44px;
+            min-width: clamp(52px, 11vw, 120px);
         }
         .table-cell-blank { background: #fff3cd; border: 2px dashed var(--hy-orange); }
-        .table-icon { font-size: clamp(1.1rem, 4vw, 1.4rem); }
-        .table-value { font-size: 0.85rem; font-weight: 800; color: #7a2d99; }
+        .table-icon { font-size: clamp(1.1rem, 4vw, 1.4rem); display: flex; align-items: center; justify-content: center; }
+        .table-icon img, .tray-icon img { width: clamp(30px, min(9vh, 11vw), 76px); height: clamp(30px, min(9vh, 11vw), 76px); object-fit: contain; display: block; pointer-events: none; }
+        .table-value { font-size: clamp(0.95rem, 2.4vh, 1.5rem); font-weight: 800; color: #7a2d99; }
         .table-cell-blank .table-value { color: var(--hy-orange); }
+
+        @media (max-width: 600px) {
+            .object-table { gap: 4px; padding: 8px 6px; flex-wrap: nowrap; }
+            .table-cell { min-width: 0; flex: 1 1 0; padding: 6px 2px; }
+            .table-icon img { width: min(9vh, 10vw); height: min(9vh, 10vw); }
+        }
 
         .tray {
             flex: 0 0 auto;
@@ -163,7 +210,7 @@
             flex-wrap: wrap;
             gap: 10px;
             justify-content: center;
-            background: rgba(255,255,255,0.15);
+            background: rgba(255,255,255,0.93); box-shadow: 0 3px 10px rgba(72,7,106,0.18);
             border-radius: 18px;
             padding: 10px;
             min-height: 76px;
@@ -247,7 +294,7 @@
 
                 <div class="weight-challenge" id="weight-challenge">
                     <div class="object-table" id="object-table"></div>
-                    <div class="scale-wrap" id="weight-scale-wrap"><svg id="weight-scale-svg" viewBox="0 0 400 260"></svg></div>
+                    <div class="scale-wrap" id="weight-scale-wrap"><svg id="weight-scale-svg" viewBox="20 95 360 165" preserveAspectRatio="xMidYMax meet"></svg></div>
                     <div class="controls-bar">
                         <input type="text" inputmode="numeric" id="weight-guess-input" placeholder="?" oninput="updateWeightGuess()">
                         <button class="btn-large" onclick="verifyWeightGuess()">VERIFICAR</button>
@@ -255,7 +302,7 @@
                 </div>
 
                 <div class="balance-challenge" id="balance-challenge">
-                    <div class="scale-wrap" id="balance-scale-wrap"><svg id="balance-scale-svg" viewBox="0 0 400 260"></svg></div>
+                    <div class="scale-wrap" id="balance-scale-wrap"><svg id="balance-scale-svg" viewBox="20 95 360 165" preserveAspectRatio="xMidYMax meet"></svg></div>
                     <div class="tray" id="balance-tray"></div>
                     <div class="controls-bar">
                         <button class="btn-large" id="verify-balance-btn" onclick="verifyBalance()" disabled>VERIFICAR</button>
@@ -279,6 +326,7 @@
     <script src="../utils/elapsed.js"></script>
     <script src="../utils/progress.js"></script>
     <script src="../utils/stars.js"></script>
+    <script src="../utils/result.js"></script>
     <script src="../utils/shuffle.js"></script>
     <script src="../utils/rand.js"></script>
     <script src="main.js"></script>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 420" width="800" height="420">
+<!-- Modulo de balcao repetivel em X (repeat-x). Face de cima do tampo: y=40 de 420 = 9,524% da altura. -->
+<defs><linearGradient id="top" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7f2ec"/><stop offset="1" stop-color="#e2d8cc"/></linearGradient>
+<linearGradient id="wood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#c8834a"/><stop offset="1" stop-color="#a9673a"/></linearGradient>
+<clipPath id="c"><rect width="800" height="420"/></clipPath></defs>
+<g clip-path="url(#c)">
+<rect x="0" y="398" width="800" height="14" fill="#000" opacity=".15"/>
+<rect x="0" y="100" width="800" height="296" fill="url(#wood)"/>
+<rect x="50" y="140" width="320" height="200" rx="14" fill="#d79a62" stroke="#4a2c1a" stroke-width="6"/><path d="M70 160h120" stroke="#eabb8a" stroke-width="10" stroke-linecap="round"/><rect x="180" y="232" width="60" height="14" rx="7" fill="#8f5530" stroke="#4a2c1a" stroke-width="4"/><rect x="430" y="140" width="320" height="200" rx="14" fill="#d79a62" stroke="#4a2c1a" stroke-width="6"/><path d="M450 160h120" stroke="#eabb8a" stroke-width="10" stroke-linecap="round"/><rect x="560" y="232" width="60" height="14" rx="7" fill="#8f5530" stroke="#4a2c1a" stroke-width="4"/>
+<g transform="translate(-800 0)"><rect x="-22" y="104" width="44" height="256" fill="#b47a48" stroke="#4a2c1a" stroke-width="6"/><path d="M-8 120v220" stroke="#cf9663" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(0 0)"><rect x="-22" y="104" width="44" height="256" fill="#b47a48" stroke="#4a2c1a" stroke-width="6"/><path d="M-8 120v220" stroke="#cf9663" stroke-width="6" stroke-linecap="round"/></g><g transform="translate(800 0)"><rect x="-22" y="104" width="44" height="256" fill="#b47a48" stroke="#4a2c1a" stroke-width="6"/><path d="M-8 120v220" stroke="#cf9663" stroke-width="6" stroke-linecap="round"/></g>
+<rect x="0" y="356" width="800" height="40" fill="#8f5530"/>
+<path d="M0 356H800M0 396H800" stroke="#4a2c1a" stroke-width="8"/>
+<rect x="0" y="40" width="800" height="70" fill="url(#top)"/>
+<path d="M0 40H800M0 110H800" stroke="#4a2c1a" stroke-width="8"/>
+<path d="M0 62H800" stroke="#fff" stroke-width="10" opacity=".9"/>
+<g transform="translate(-800 0)"><path d="M120 92q120-14 260 0M520 80q140 10 300-4" stroke="#cbbfb2" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(0 0)"><path d="M120 92q120-14 260 0M520 80q140 10 300-4" stroke="#cbbfb2" stroke-width="5" fill="none" stroke-linecap="round"/></g><g transform="translate(800 0)"><path d="M120 92q120-14 260 0M520 80q140 10 300-4" stroke="#cbbfb2" stroke-width="5" fill="none" stroke-linecap="round"/></g>
+</g>
+</svg>

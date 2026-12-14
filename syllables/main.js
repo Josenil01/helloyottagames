@@ -26,6 +26,7 @@ const levels = (function () {
         let selectedSyllable = null;
 
         function showScreen(screenId) {
+            if (window.HY && HY.result) HY.result.hide();
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active-screen'));
             document.getElementById(screenId).classList.add('active-screen');
             const hud = document.getElementById('hy-hud');
@@ -177,7 +178,15 @@ const levels = (function () {
                     }
                     setTimeout(() => {
                         HY.elapsed.stopTrail();
-                        document.getElementById('win-modal').classList.remove('hidden');
+                        if (window.HY && HY.result) {
+                            // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+                            HY.result.show({
+                                title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+                                onContinue: () => showScreen('screen-levels')
+                            });
+                        } else {
+                            document.getElementById('win-modal').classList.remove('hidden');
+                        }
                     }, 600);
                 }
             }

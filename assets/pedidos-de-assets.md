@@ -161,6 +161,31 @@ Hoje estas palavras usam uma imagem aproximada. Elas funcionam, mas ganham clare
 
 ---
 
+## Cenário de Balança da Descoberta — referências criadas em estado de exceção (14/12/2026)
+
+Referências vetoriais desenhadas pelo agente `hy-arte` durante o estado de exceção à regra 1 (`docs/agentes.md`). Servem de guia de composição; a versão definitiva deve ser gerada pela LLM de assets e substituir o PNG de mesmo nome.
+
+### - [ ] `HY-Cenario-Mercado-Fundo.png` — fundo de mercado em tela cheia (1920×1080)
+- **Onde aparece:** fundo da tela de jogo de Balança da Descoberta (`background-size: cover`, também em celular retrato, que mostra só a faixa central de ~600 px).
+- **Referência criada:** `assets/image/Assets/HY-Cenario-Mercado-Fundo.svg` (+ `.png` renderizado).
+- **O que desenhar:** parede creme de mercado com toldo listrado rosa/creme no topo, três prateleiras de madeira cheias de frutas, caixas, potes, garrafas, latas e caixas de leite; piso de lajotas embaixo. Cores suaves e dessaturadas, centro um pouco mais claro e vazio, onde ficam a balança e os cartões. Sem texto. Fundo opaco.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view of a cozy grocery store wall: pastel pink and cream striped awning along the top, three long wooden shelves full of cute products (red apples, oranges, banana bunches, cardboard boxes, jam jars, glass bottles, cans, milk cartons), light tiled floor at the bottom. Thick soft dark-brown outlines, flat pastel colors with gentle shading, kawaii, low saturation and high brightness so foreground UI stands out, the center area lighter and less busy, no text, no characters, no logos.` + base de estilo.
+- **Referências de estilo:** `HY-Mercado.png`, `HY-BancadaH.png`.
+
+### - [ ] `HY-Cenario-Mercado-Bancada.png` — balcão de mercado sob a balança (1600×420)
+- **Onde aparece:** logo abaixo da balança, como se a sustentasse.
+- **Referência criada:** `assets/image/Assets/HY-Cenario-Mercado-Bancada.svg` (+ `.png`, fundo transparente).
+- **O que desenhar:** balcão largo em vista frontal: tampo de mármore claro (borda arredondada, um pouco mais largo que a frente) e frente de madeira com 4 painéis e rodapé escuro. A face de cima do tampo fica entre 9,5% e 26% da altura (apoio da balança em ~10%). Fundo transparente.
+- **Prompt:** `Flat 2D cartoon sticker-style asset, wide front view of a grocery store counter: light marble countertop slightly wider than the body, warm wooden front with four rounded panels and a darker baseboard, thick dark-brown outline, flat colors with soft shading, kawaii, transparent background, no text, no objects on top.` + base de estilo.
+- **Referências de estilo:** `HY-BancadaH.png`, `HY-Mercado.png`.
+
+### - [ ] `HY-Cenario-Mercado-Balcao-Tile.png` — módulo de balcão repetível na horizontal (800×420)
+- **Onde aparece:** sob a balança, repetido com `repeat-x` para formar um balcão contínuo de largura total (substitui a bancada única, que deixava frestas entre as cópias).
+- **Referência criada:** `assets/image/Assets/HY-Cenario-Mercado-Balcao-Tile.svg` (+ `.png`, fundo transparente acima do tampo). Teste com 4 repetições no Chrome headless: sem fresta nem degrau.
+- **O que desenhar:** tampo de mármore de borda a borda (sem cantos arredondados nas laterais, veios que continuam na emenda), frente de madeira com 2 gavetas por módulo, meio pilar em cada borda (juntos formam um pilar inteiro na emenda), rodapé escuro contínuo. Mesma paleta e altura da bancada. **Face de cima do tampo em y=40 de 420 = 9,524% da altura**; tampo até 26,2%; rodapé de 84,8% a 94,3%; sombra até 98%.
+- **Prompt:** `Flat 2D cartoon sticker-style seamless horizontal tile of a grocery store counter, front view: light marble countertop running edge to edge with no rounded side corners, veins that continue across the seam, warm wooden front with two rounded drawer panels and a half wooden pillar at each side edge, continuous darker baseboard, thick dark-brown outline, flat colors with soft shading, transparent background, no text.` + base de estilo.
+- **Referências de estilo:** `HY-Cenario-Mercado-Bancada.svg`, `HY-BancadaH.png`.
+
 ## Para conferir antes de entregar
 
 1. Coloque o PNG novo ao lado de 3 assets existentes da mesma categoria. Ninguém deve perceber qual é o novo.

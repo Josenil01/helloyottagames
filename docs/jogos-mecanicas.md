@@ -3,6 +3,13 @@
 > Revisão documental: 08/10/2026. Fontes: catálogo local, páginas HTML e scripts efetivamente carregados por cada jogo. Inspeção estática; esta revisão não executou gameplay no navegador.
 > Objetivo: servir de referência para desenvolvedores que vão dar manutenção e para o time de produto entender o que foi implementado.
 
+> **Atualização geral 14/12/2026 — tela de resultado padrão.**
+>
+> - **Tela de fim de trilha:** os 40 jogos usam `HY.result` (`utils/result.js`): "Trilha concluída!" ("Jogo concluído!" na última), as 3 estrelas da trilha, troféu e botão "Continuar" numa linha só. Os modais antigos ficam no código como fallback. Avisos entre desafios e telas de derrota não mudaram.
+> - **Destino do "Continuar":** sempre a tela de seleção de trilhas/fases, nos 40 jogos (decisão do usuário, 14/12/2026). Fábrica de Acentos, Maiúsculo vs Minúsculo, Teclado Monstro, Mercado Alien e Galáxia Geométrica antes iniciavam a próxima trilha; a linha antiga ficou comentada no código.
+> - **Tela "Como vamos jogar?" desativada:** em Aprendendo a Digitar, Vogais, Digite o Resultado e Mercado Alien a capa vai direto às trilhas no modo Escola. No Digite o Resultado e no Mercado Alien isso desligou a ajuda visual de contar objetos, que só existia no modo Infantil.
+> - **Palavras inteiras:** nenhuma palavra é dividida entre linhas (`styles/game-viewport.css`).
+
 
 ---
 
@@ -1320,7 +1327,11 @@ function pickPairThroughHub(adjacency, n, hub, distFromHub, usedNodes, usedEdges
 ## 37. Balança da Descoberta
 
 > Atualização 14/12/2026: `verifyWeightGuess` e `verifyBalance` travam a resposta após o acerto; avanço cancelado ao sair.
+>
+> Visual 14/12/2026: o degradê laranja→rosa foi trocado pelo cenário de mercado (`HY-Cenario-Mercado-Fundo.svg`, no `body`, valendo para capa, trilhas e jogo); a balança fica sobre a bancada (`HY-Cenario-Mercado-Bancada.svg`, via `.scale-wrap::after`). Textos em roxo; instrução em pílula branca; painéis com fundo branco translúcido.
 
+> Visual 14/12/2026 (2): a bancada virou balcão de ponta a ponta: `.container.in-game::after` (classe alternada em `changeScreen`) repete o tile sem costura `HY-Cenario-Mercado-Balcao-Tile.svg` em `repeat-x` (a bancada de módulo único ficou comentada), largura 100vw, altura `--counter-h` (`clamp(110px,18vh,160px)`), fora da raiz do gameplay; `.controls-bar` ocupa a frente do balcão e a balança apoia no tampo (`.scale-wrap` com `margin-bottom: calc(var(--counter-h) * -0.11)`). Objetos em PNG (`FIXED_OBJECTS` agora são arquivos): maçã `HY-Maca.png`, banana `HY-Banana.png`, melancia `HY-Melancia.png` (substituiu o balão, sem PNG de balão de festa), bola `HY-BolaPraia.png`, livro `HY-Livro.png`. `renderPanItems` desenha `<image>` SVG; a tabela usa `<img>`. Pesos e lógica inalterados.
+>
 **Pasta:** `Balanca da Descoberta/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Adição e Comparação de Pesos

@@ -68,6 +68,7 @@ function updateGlobalStats() {
 }
 
 function changeScreen(id) {
+    if (window.HY && HY.result) HY.result.hide();
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -424,6 +425,15 @@ function advanceChallenge() {
 function finishTrack() {
     const earned = HY.stars.trackComplete(currentTrack);
     HY.elapsed.stopTrail();
+    if (window.HY && HY.result) {
+        // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+        HY.result.show({
+            title: currentTrack + 1 >= TRACK_COUNT ? 'Jogo concluído!' : undefined,
+            onContinue: () => changeScreen('tracks')
+        });
+        updateGlobalStats();
+        return;
+    }
     document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
     document.getElementById('result-modal').style.display = 'flex';
     updateGlobalStats();

@@ -50,7 +50,7 @@ body[data-hy-theme] .hy-art-hero { display: block; width: clamp(110px, 20vmin, 1
 .hy-catalog-artwork .game-card::before { font-family: Nunito,sans-serif; font-weight: 900; letter-spacing: .02em; font-size: .72rem; }
 .hy-catalog-artwork .game-card:hover, .hy-catalog-artwork .game-card:focus-visible { transform: translateY(-6px); box-shadow: 0 10px 0 #342c55, 0 22px 32px #18092d30 !important; }
 @media (max-width: 600px) {
-  body[data-hy-theme] .hy-art-cover h1 { font-size: clamp(2rem, 8vw, 3rem); max-width: 94vw; overflow-wrap: anywhere; }
+  body[data-hy-theme] .hy-art-cover h1 { font-size: clamp(2rem, 8vw, 3rem); max-width: 94vw; overflow-wrap: normal; word-break: normal; }
   .hy-art-cover { --hy-scene-size: 88px; }
   .hy-art-scene::before { opacity: .30; background-position: 0 98%, 100% 98%; }
   .hy-catalog-artwork #games-grid { gap: 26px 16px; }

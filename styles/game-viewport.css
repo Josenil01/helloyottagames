@@ -103,12 +103,16 @@ body {
 }
 
 /* ---- 5. SEGURANÇA TIPOGRÁFICA ---- */
-/* Evita texto cortado em telas pequenas */
+/* Regra da casa (14/12/2026): uma palavra NUNCA é dividida entre linhas.
+   Quebra só entre palavras; textos longos devem reduzir a fonte (clamp) em vez de partir a palavra.
+   (Antes: overflow-wrap:anywhere; word-break:break-word — partia "CONTINUAR" em "CONTIN/UAR".) */
 :where(h1, h2, h3, h4, p, button, span, .title, .subtitle, .chip, .btn, .lvl, .phase) {
   max-width: 100%;
-  overflow-wrap: anywhere;
-  word-break: break-word;
+  overflow-wrap: normal;
+  word-break: normal;
+  hyphens: manual;
 }
+html, body { overflow-wrap: normal; word-break: normal; hyphens: manual; }
 
 /* Mantém controles legíveis sem overflow */
 :where(button, .btn, .btn-large, .lvl, .phase, .chip, .opt, .wagon, .answer-box) {

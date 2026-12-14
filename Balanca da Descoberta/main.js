@@ -10,7 +10,16 @@ const OBJECT_POOL = [
 
 // 5 objetos fixos usados nos desafios 1-3 do jogo inteiro (nunca mudam) — so
 // o peso de cada um eh sorteado de novo a cada desafio.
-const FIXED_OBJECTS = ['🍎', '🍌', '🎈', '⚽', '📚'];
+// const FIXED_OBJECTS = ['🍎', '🍌', '🎈', '⚽', '📚']; // antigo: emojis (agora PNGs do acervo; balao -> melancia por falta de balao de festa)
+const ART_BASE = '../assets/image/Assets/';
+const FIXED_OBJECTS = ['HY-Maca.png', 'HY-Banana.png', 'HY-Melancia.png', 'HY-BolaPraia.png', 'HY-Livro.png'];
+const FIXED_OBJECT_NAMES = ['maçã', 'banana', 'melancia', 'bola', 'livro'];
+
+// Item de arte: nome de PNG (HY-*.png) vira imagem; qualquer outra string (emoji legado) continua texto.
+function isArtFile(icon) { return typeof icon === 'string' && /\.png$/i.test(icon); }
+function iconHtml(icon, alt) {
+    return isArtFile(icon) ? `<img src="${ART_BASE}${icon}" alt="${alt || ''}" draggable="false">` : icon;
+}
 const MAX_OBJECT_WEIGHT = 20;
 
 const WEIGHT_RANGE_BY_BLOCK = [
@@ -21,8 +30,12 @@ const WEIGHT_RANGE_BY_BLOCK = [
 ];
 const TRAY_SIZE_BY_BLOCK = [2, 3, 4, 5];
 
-const MAX_TILT_ANGLE = 15;
-const TILT_SENSITIVITY = 2.5;
+// const MAX_TILT_ANGLE = 15; const TILT_SENSITIVITY = 2.5; // antigo: a 15 graus o prato baixo entrava no balcao
+// 9 graus: o prato do lado baixo continua acima do tampo (desktop e celular).
+const MAX_TILT_ANGLE = 9;
+const TILT_SENSITIVITY = 1.5;
+// Lado do prato que carrega o objeto incognita ('left' ou 'right'); o outro leva o par de referencia.
+const BLANK_SIDE = 'left';
 
 let currentTrack = 0;
 let challengeIdx = 0;
@@ -64,8 +77,12 @@ function scheduleAdvance() {
 }
 
 function changeScreen(id) {
+    if (window.HY && HY.result) HY.result.hide();
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
     answerLocked = false;
+    // balcao do mercado de ponta a ponta so no gameplay (pseudo-elemento do .container)
+    const box = document.querySelector('.container');
+    if (box) box.classList.toggle('in-game', id === 'game');
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
@@ -115,7 +132,39 @@ function loadChallenge() {
    Desenho da balanca (SVG) — viga + pratos giram juntos ao
    redor do pino central, animando via transform + transicao CSS.
 --------------------------------------------------------- */
+// Em retrato (largura < 600px) a balanca usa um SVG mais alto: haste longa (pivo e viga
+// subidos PORTRAIT_LIFT unidades) e viewBox recortado nas laterais, para preencher a altura livre.
+const PORTRAIT_LIFT = 140;
+function isPortraitPhone() { return window.matchMedia && window.matchMedia('(max-width: 600px)').matches; }
+
 function buildScaleSvg(svg, prefix) {
+    if (isPortraitPhone()) {
+        // altura da haste ajustada ao espaco livre (flex): preenche a area entre a tabela e o balcao
+        let L = PORTRAIT_LIFT;
+        const box = svg.getBoundingClientRect();
+        if (box.width > 0 && box.height > 0) {
+            L = Math.max(PORTRAIT_LIFT, Math.min(260, Math.floor(box.height * 310 / box.width - 167)));
+        }
+        svg.setAttribute('viewBox', `45 ${95 - L - 2} 310 ${165 + L + 2}`);
+        svg.innerHTML = `
+        <ellipse cx="200" cy="248" rx="75" ry="10" fill="#6b4226"></ellipse>
+        <rect x="185" y="${175 - L}" width="30" height="${75 + L}" rx="4" fill="#8b5e34"></rect>
+        <g transform="translate(0,${-L})">
+            <circle cx="200" cy="172" r="10" fill="#ffd54f" stroke="#8b5e34" stroke-width="2"></circle>
+            <g id="${prefix}-beam" style="transform-origin: 200px 172px; transition: transform 0.4s ease;">
+                <rect x="55" y="167" width="290" height="10" rx="4" fill="#8b5e34"></rect>
+                <line x1="80" y1="172" x2="80" y2="215" stroke="#8b5e34" stroke-width="3"></line>
+                <path class="pan-zone" data-zone="pan" onclick="handleZoneClick('pan')" d="M45,215 Q80,250 115,215 Z" fill="#c9924a" stroke="#8b5e34" stroke-width="2"></path>
+                <g id="${prefix}-left-content" style="pointer-events:none;"></g>
+                <line x1="320" y1="172" x2="320" y2="215" stroke="#8b5e34" stroke-width="3"></line>
+                <path d="M285,215 Q320,250 355,215 Z" fill="#c9924a" stroke="#8b5e34" stroke-width="2"></path>
+                <g id="${prefix}-right-content" style="pointer-events:none;"></g>
+            </g>
+        </g>
+    `;
+        return;
+    }
+    svg.setAttribute('viewBox', '20 95 360 165');
     svg.innerHTML = `
         <ellipse cx="200" cy="248" rx="75" ry="10" fill="#6b4226"></ellipse>
         <rect x="185" y="175" width="30" height="75" rx="4" fill="#8b5e34"></rect>
@@ -141,11 +190,16 @@ function renderPanItems(prefix, side, items) {
     const g = document.getElementById(`${prefix}-${side}-content`);
     if (!g) return;
     const centerX = side === 'left' ? 80 : 320;
-    const spacing = 30;
+    const spacing = 32;
     const startX = centerX - (items.length - 1) * spacing / 2;
     g.innerHTML = items.map((item, i) => {
         const x = startX + i * spacing;
         const onclickAttr = item.onclick ? `onclick="${item.onclick}" style="pointer-events:auto; cursor:pointer;"` : '';
+        if (isArtFile(item.label)) {
+            // PNG do acervo apoiado no prato: tamanho derivado do fontSize antigo
+            const size = (item.fontSize || 22) * 1.25;
+            return `<image href="${ART_BASE}${item.label}" x="${x - size / 2}" y="${216 - size}" width="${size}" height="${size}" preserveAspectRatio="xMidYMax meet" ${onclickAttr}></image>`;
+        }
         return `<text x="${x}" y="195" font-size="${item.fontSize || 22}" text-anchor="middle" ${onclickAttr}>${item.label}</text>`;
     }).join('');
 }
@@ -213,7 +267,7 @@ function renderObjectTable() {
     table.innerHTML = FIXED_OBJECTS.map((icon, i) => {
         const isBlank = i === currentBlankIdx;
         return `<div class="table-cell${isBlank ? ' table-cell-blank' : ''}">
-            <div class="table-icon">${icon}</div>
+            <div class="table-icon">${iconHtml(icon, FIXED_OBJECT_NAMES[i])}</div>
             <div class="table-value">${isBlank ? '?' : currentWeights[i]}</div>
         </div>`;
     }).join('');
@@ -238,15 +292,20 @@ function loadWeightChallenge() {
 
     const svg = document.getElementById('weight-scale-svg');
     buildScaleSvg(svg, 'wscale');
-    renderPanItems('wscale', 'left', [{ label: FIXED_OBJECTS[currentBlankIdx], fontSize: 34 }]);
-    renderPanItems('wscale', 'right', currentPairIndices.map(i => ({ label: FIXED_OBJECTS[i], fontSize: 26 })));
+    const otherSide = BLANK_SIDE === 'left' ? 'right' : 'left';
+    renderPanItems('wscale', BLANK_SIDE, [{ label: FIXED_OBJECTS[currentBlankIdx], fontSize: 30 }]);
+    renderPanItems('wscale', otherSide, currentPairIndices.map(i => ({ label: FIXED_OBJECTS[i], fontSize: 24 })));
     setScaleAngle('wscale', 0);
 }
 
 function updateWeightGuess() {
     const input = document.getElementById('weight-guess-input');
     const guess = parseInt(input.value, 10);
-    const angle = isNaN(guess) ? 0 : computeTiltAngle(currentWeights[currentBlankIdx], guess);
+    // O palpite eh o peso do prato da INCOGNITA; o outro prato pesa o valor real (par somado).
+    // (antes estava invertido: palpite menor fazia descer o prato da incognita)
+    const real = currentWeights[currentBlankIdx];
+    const angle = isNaN(guess) ? 0
+        : (BLANK_SIDE === 'left' ? computeTiltAngle(guess, real) : computeTiltAngle(real, guess));
     setScaleAngle('wscale', angle);
 }
 
@@ -336,7 +395,7 @@ function renderTrayItems() {
         const el = document.createElement('div');
         el.className = 'tray-item draggable' + (item.id === selectedTrayItemId ? ' selected' : '');
         el.dataset.itemId = item.id;
-        el.innerHTML = `<div class="tray-icon">${item.icon}</div><div class="tray-weight">${item.weight}</div>`;
+        el.innerHTML = `<div class="tray-icon">${iconHtml(item.icon)}</div><div class="tray-weight">${item.weight}</div>`;
         el.addEventListener('pointerdown', (e) => startPointerDrag(e, el, item.id));
         tray.appendChild(el);
     });
@@ -461,7 +520,7 @@ function createGhost(drag) {
     const item = trayItems.find(i => i.id === drag.itemId);
     const ghost = document.createElement('div');
     ghost.className = 'tray-item drag-ghost';
-    ghost.innerHTML = `<div class="tray-icon">${item.icon}</div><div class="tray-weight">${item.weight}</div>`;
+    ghost.innerHTML = `<div class="tray-icon">${iconHtml(item.icon)}</div><div class="tray-weight">${item.weight}</div>`;
     document.body.appendChild(ghost);
     drag.ghostEl = ghost;
     moveGhost(drag.startX, drag.startY);
@@ -497,8 +556,16 @@ function finishTrack() {
     const earned = HY.stars.trackComplete(currentTrack);
     HY.elapsed.stopTrail();
 
-    document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
+    if (window.HY && HY.result) {
+        // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
+        HY.result.show({
+            title: currentTrack + 1 >= 12 ? 'Jogo concluído!' : undefined,
+            onContinue: function () { changeScreen('tracks'); }
+        });
+    } else {
+        document.getElementById('result-stars').textContent = '⭐'.repeat(earned) + '☆'.repeat(3 - earned);
     document.getElementById('result-modal').style.display = 'flex';
+    }
     updateGlobalStats();
 }
 
