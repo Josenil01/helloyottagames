@@ -799,7 +799,7 @@ As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica
 
 **Benefícios e avaliação:** relacionar quantidade por animal, número de animais e total. Pode apoiar a passagem da contagem unitária para adição de parcelas iguais e multiplicação.
 
-**Progressão efetiva:** grupos de 2–4, 2–6, 2–8 e 2–10 animais. Entram animais de 2/4 patas, depois 6 (não há modelo 3D de 8 patas no acervo). No bloco final o animal individual pode diferir daquele do grupo. Três respostas são verificadas juntas: patas de um animal, quantidade de animais no grupo e total de patas do grupo.
+**Progressão efetiva (regra de 14/12/2026):** no máximo 2 cartões por desafio, sempre do mesmo animal, e a pergunta é sempre sobre patas (animal: patas dele; grupo: patas do grupo todo). 1º ano (trilhas 1–4): 2 e 4 patas, grupos de 2–3 a 2–5; trilhas 1–3 ainda têm desafios de 1 cartão (só o animal ou só o grupo), a 4 já é sempre o par. 2º ano (5–8): par animal + grupo de 2–6 a 3–8; o mosquito (6 patas) entra na trilha 7. 3º ano (9–12): 2, 4 e 6 patas, grupos de 3–8 até 5–10. Tabela completa em `docs/jogos-mecanicas.md` (seção 39).
 
 **Indicadores individuais:**
 
@@ -812,6 +812,8 @@ As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica
 **Base local:** `Contando as Patas/main.js`.
 
 ## 40. Qual é o Grupo?
+
+> **Atualização 14/12/2026 (sem interseção):** classificação em grupos disjuntos (sem união): círculos separados e itens que não combinam ficam fora. Rótulos em MAIÚSCULAS e simples ("SERVE PARA ESCREVER", "VIVEM NA ÁGUA"). Calibragem por ano: 1º ano (trilhas 1–4) 2 grupos com 4 a 6 objetos e até 2 iscas; 2º ano (5–8) 2 grupos com 8 a 11 objetos e 2–3 iscas; 3º ano (9–12) 3 grupos com 7 a 12 objetos e 1–3 iscas. Os textos abaixo sobre interseções referem-se à versão anterior; os indicadores de interseção deixam de se aplicar (restam região de cada grupo e exterior).
 
 **Entrada sugerida:** 2º–5º ano, com explicação inicial das regiões do diagrama.
 

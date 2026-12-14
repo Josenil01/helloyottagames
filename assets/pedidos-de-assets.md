@@ -186,9 +186,55 @@ Referências vetoriais desenhadas pelo agente `hy-arte` durante o estado de exce
 - **Prompt:** `Flat 2D cartoon sticker-style seamless horizontal tile of a grocery store counter, front view: light marble countertop running edge to edge with no rounded side corners, veins that continue across the seam, warm wooden front with two rounded drawer panels and a half wooden pillar at each side edge, continuous darker baseboard, thick dark-brown outline, flat colors with soft shading, transparent background, no text.` + base de estilo.
 - **Referências de estilo:** `HY-Cenario-Mercado-Bancada.svg`, `HY-BancadaH.png`.
 
+## Combinando Sorvete (sorveteria): referências criadas em estado de exceção (14/12/2026)
+
+Referências vetoriais do `hy-arte`. A versão definitiva, gerada pela LLM de assets, substitui o PNG de mesmo nome e mantém as mesmas proporções.
+
+### - [ ] `HY-Sorvete-Cone.png`: casquinha vazia (300×360)
+- **Referência criada:** `assets/image/Assets/HY-Sorvete-Cone.svg` (+ `.png` transparente). Waffle laranja com grade, aro superior plano de y=14 a 52 (3,9% a 14,4% da altura), largura do aro 6% a 94%.
+- **Prompt:** `Flat 2D cartoon sticker-style asset, empty waffle ice cream cone with a flat rounded rim on top, golden waffle grid, thick dark-brown outline, soft shading, transparent background, no ice cream, no text.` + base de estilo.
+- **Referência de estilo:** `HY-Sorvete.png`.
+
+### - [ ] `HY-Sorvete-Bola.png`: bola de sorvete neutra para colorir (300×260)
+- **Referência criada:** `HY-Sorvete-Bola.svg` (+ `.png`) e a máscara `HY-Sorvete-Bola-Mascara.svg` (silhueta sólida, mesmo viewBox 300×260).
+- **O que desenhar:** a bola de `HY-Sorvete.png` com a borda derretida embaixo, quase branca (#fafafa), sombra em cinza (#cfcfcf), brilhos brancos e contorno marrom-escuro. Precisa ficar em tons neutros: o jogo colore por sabor.
+- **Como colorir:** num contêiner com `isolation:isolate`, uma camada `background:<cor do sabor>` com `mask: url(HY-Sorvete-Bola-Mascara.svg) center/100% 100% no-repeat`, e por cima o PNG da bola com `mix-blend-mode:multiply`. A máscara não funciona por `file://` (CORS): use Live Server ou um data URI.
+- **Encaixe:** bola com a mesma largura do cone; altura da bola = 86,67% da largura. Bola 1: `top = topo do cone − 70% da altura da bola` (os 30% de baixo, com os pingos, cobrem o aro). Bola 2: `top = top da bola 1 − 70% da altura da bola` (sobrepõe 30% da de baixo; vem depois no DOM).
+- **Prompt:** `Flat 2D cartoon sticker-style asset, single ice cream scoop with dripping melted bottom edge, neutral near-white color with light grey shading and white glossy highlights, thick dark-brown outline, transparent background, no cone, no text.` + base de estilo.
+
+### - [ ] `HY-Cenario-Sorveteria-Fundo.png`: fundo de sorveteria (1920×1080)
+- **Referência criada:** `HY-Cenario-Sorveteria-Fundo.svg` (+ `.png` opaco). Parede listrada rosa pastel, toldo rosa/creme, prateleira com potes e copinhos à esquerda, quadro de sabores sem texto à direita, rodapé rosa e piso xadrez menta. Centro limpo e mais claro. Com `cover` em retrato aparecem o toldo e a parede.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view of a cute ice cream parlor wall: pastel pink striped wallpaper, pink and cream scalloped awning on top, shelves with jars and cups on the left, a flavor board with little cone icons on the right, mint checkered floor, thick soft dark-brown outlines, pastel low-saturation colors, clean lighter center, no text, no characters.` + base de estilo.
+
+### - [ ] `HY-Cenario-Sorveteria-Balcao-Tile.png`: vitrine repetível em X (800×420)
+- **Referência criada:** `HY-Cenario-Sorveteria-Balcao-Tile.svg` (+ `.png`, transparente acima do tampo). Tampo creme, vitrine de vidro com 6 potes coloridos por módulo, frente rosa com babado, rodapé pink. Testado com 4 repetições: sem emenda visível.
+- **Medidas:** face de cima do tampo em y=40 de 420 (**9,524%**); tampo até 20%; vidro de 20% a 57%; rodapé de 84,8% a 94,3%.
+- **Prompt:** `Flat 2D cartoon sticker-style seamless horizontal tile of an ice cream shop display counter, front view: cream countertop edge to edge, glass display with colorful ice cream tubs, pastel pink front with scalloped trim, hot pink baseboard, thick dark-brown outline, transparent background, no text.` + base de estilo.
+
 ## Para conferir antes de entregar
 
 1. Coloque o PNG novo ao lado de 3 assets existentes da mesma categoria. Ninguém deve perceber qual é o novo.
 2. Reduza para 48 px e confira se ainda dá para saber o que é.
 3. Em pedidos com pista (patas, número, forma), confira a pista em tamanho pequeno.
 4. Confira que o fundo é transparente e que não há sombra no chão.
+
+## Ícones Aumentar/Diminuir e baldes de tinta (14/12/2026, estado de exceção)
+
+- [x] `HY-Icone-Aumentar.png` — ícone enviado pelo usuário (bonecos crescendo da esquerda para a direita), normalizado 512x512 transparente. Origem pequena (~60 px), ficou ampliada e suave; pedir versão vetorial/maior se a nitidez incomodar.
+- [x] `HY-Icone-Diminuir.png` — ícone enviado pelo usuário (grande para pequeno), mesma normalização e mesma ressalva.
+- [x] `HY-Balde-Tinta-Azul.png` (#3b6fd8), `HY-Balde-Tinta-Vermelha.png` (#ff3041), `HY-Balde-Tinta-Amarela.png` (#ffd400) — referência desenhada em SVG (fonte `HY-Balde-Tinta-*.svg` na mesma pasta): balde metálico chibi com rosto kawaii, tinta escorrendo da borda (~40–50% do corpo), poça no chão e pincel apoiado com a ponta da mesma cor; contorno marrom #5A2A10. 512x512 transparente. Prompt para versão definitiva: "cute chibi metal paint bucket with kawaii face, glossy {color} paint dripping from the rim covering half the bucket, a wooden paintbrush leaning in with {color}-wet bristles, thick dark brown outline, flat cel shading, sticker style, transparent background". Refs: `HY-Pincel.png`, `HY-PaletaDeTintas.png`.
+
+## Fábrica das Formas: cenário de fábrica (14/12/2026, estado de exceção)
+
+### - [x] `HY-Cenario-Fabrica-Fundo.png`: interior de fábrica (1920×1080)
+- **Referência criada:** `HY-Cenario-Fabrica-Fundo.svg` (+ `.png` opaco). Parede lilás-acinzentada em painéis, viga treliçada no teto com faixa amarela, 4 janelas altas arredondadas nas laterais, engrenagens pastel (lilás, amarela, menta), duas luminárias laranja, cano azul à esquerda e cano rosa com manômetro à direita, piso cinza-lilás com faixa de segurança. Centro liso e mais claro (brilho radial).
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view of a cute factory interior wall: soft lilac-gray paneled wall, truss ceiling beam with yellow stripe, tall rounded windows on the sides, pastel gears, orange hanging lamps, blue and pink pipes with a pressure gauge, gray floor with yellow hazard stripe, thick soft dark-brown outlines, pastel low-saturation colors, clean lighter center, no text, no characters.` + base de estilo.
+
+### - [x] `HY-Cenario-Fabrica-Esteira-Tile.png`: esteira repetível em X (800×200)
+- **Referência criada:** `HY-Cenario-Fabrica-Esteira-Tile.svg` (+ `.png`, transparente acima da lona e entre as pernas). Lona escura com faixas, 16 roletes por módulo, viga amarela com listras de segurança, pernas cinza a cada 400 px e travessa. Testado com 3 repetições: sem emenda.
+- **Medidas:** topo da lona em y=30 de 200 (**15%**); lona até 28%; roletes 28% a 48%; viga amarela 48% a 63%; pernas até o fim.
+- **Prompt:** `Flat 2D cartoon sticker-style seamless horizontal tile of a factory conveyor belt, front view: dark belt with light segments, row of round rollers, yellow beam with hazard stripes, gray metal legs, thick dark-brown outline, transparent background, no text.` + base de estilo.
+
+### - [x] `HY-Fabrica-Braco-Robo.png`: braço robótico (512×512, transparente)
+- **Referência criada:** `HY-Fabrica-Braco-Robo.svg` (+ `.png`). Pende de uma placa cinza no alto (encosta na borda superior), dois segmentos laranja #ffa800 com rostinho kawaii, articulações cinza, garra aberta apontando para baixo (ponta da garra em ~93% da altura, x≈60%).
+- **Prompt:** `Flat 2D cartoon sticker-style cute robotic arm hanging from a ceiling mount, orange segments with gray joints and an open gray claw pointing down, small kawaii face, thick dark-brown outline, transparent background, no text.` + base de estilo.

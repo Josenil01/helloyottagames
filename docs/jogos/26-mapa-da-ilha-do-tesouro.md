@@ -8,10 +8,10 @@
 - **Pasta:** `Mapa da Ilha do Tesouro/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-MapaTesouro.png`; objetos da capa/trilhas: island → HY-MapaTesouro.png; treasure → HY-BauTesouro.png; palm → HY-Palmeira.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/26-mapa-da-ilha-do-tesouro.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:449, jogos-pedagogia.md:546, telemetria.md:707
+- **Fontes desta ficha:** jogos-mecanicas.md:472, jogos-pedagogia.md:546, telemetria.md:707
 
 ## Mecânica e implementação
 

@@ -8,12 +8,14 @@
 - **Pasta:** `Duelo dos Monstros/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Orc.png`; objetos da capa/trilhas: orc → HY-Orc.png; alien → HY-Alienigena.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/07-duelo-dos-monstros.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:158, jogos-pedagogia.md:196, telemetria.md:224
+- **Fontes desta ficha:** jogos-mecanicas.md:167, jogos-pedagogia.md:196, telemetria.md:224
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: o avanço de 800 ms (`advanceTimer`) é cancelado ao sair do gameplay, e o próximo desafio não monta se a criança sair durante o fade-out.
 
 **Pasta:** `Duelo dos Monstros/`
 **Stack:** Vanilla JS

@@ -8,12 +8,14 @@
 - **Pasta:** `Contando as Patas/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-PataPegada.png`; objetos da capa/trilhas: horse → HY-Cavalo.png; cow → HY-Vaca.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/39-contando-as-patas.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1435, jogos-pedagogia.md:796, telemetria.md:1011
+- **Fontes desta ficha:** jogos-mecanicas.md:1482, jogos-pedagogia.md:796, telemetria.md:1011
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: `verifyChallenge` trava a resposta após o acerto; avanço cancelado ao sair.
 
 **Pasta:** `Contando as Patas/`
 **Stack:** Vanilla JS
@@ -23,48 +25,46 @@
 
 #### Descrição
 
-Cada desafio mostra um quadro com o enunciado no topo e três cartões (figura, pergunta, resposta): (1) um animal de 2, 4 ou 6 patas — quantas patas ele tem; (2) um grupo de outro animal — quantos animais há no grupo (desafio independente: animal e quantidade sempre diferentes dos do cartão 3); (3) um grupo — quantas patas tem o grupo todo (nos blocos 1–3, o mesmo animal do cartão 1, que serve de pista). Nas trilhas mais avançadas o animal do grupo pode diferir do animal individual. Só conta como acerto quando as três respostas estão corretas ao mesmo tempo. Enter passa para a próxima resposta e, na última, verifica. Fundo de savana africana. No celular, os cartões ficam empilhados (figura à esquerda, pergunta e resposta à direita).
+> Atualização 14/12/2026 (regra nova): cada desafio tem **no máximo 2 cartões, sempre do mesmo animal**, e a pergunta é **sempre sobre patas**. Cartão de 1 animal: "Quantas patas tem esse animal?"; cartão de grupo: "Quantas patas tem o grupo todo?". A pergunta "Quantos animais tem no grupo?" foi removida (cartão comentado em `index.html`; gerador antigo mantido como `generateChallengeAntigo`).
+
+Cada desafio mostra um quadro com o enunciado no topo e 1 ou 2 cartões (figura, pergunta, resposta), centralizados e grandes (até 560 px cada). Modos (`mode`): `single` (só o animal), `group` (só o grupo do mesmo animal), `both` (animal + grupo do mesmo animal, formato típico). Só conta como acerto quando todas as respostas visíveis estão corretas; cartão oculto não entra. Enter passa para a próxima resposta visível e, na última, verifica. Fundo de savana africana. No celular, os cartões ficam empilhados (figura à esquerda, pergunta e resposta à direita).
+
+#### Calibragem por trilha (`TRACK_RULES` em `main.js`)
+
+| Trilhas | Ano | Patas | Grupo | Modos sorteados |
+| --- | --- | --- | --- | --- |
+| 1 | 1º | 2, 4 | 2–3 | single, group |
+| 2 | 1º | 2, 4 | 2–3 | single, group, both |
+| 3 | 1º | 2, 4 | 2–4 | group, both (2/3 both) |
+| 4 | 1º | 2, 4 | 2–5 | both |
+| 5 | 2º | 2, 4 | 2–6 | both |
+| 6 | 2º | 2, 4 | 3–6 | both |
+| 7 | 2º | 2, 4, 6 | 2–6 | both |
+| 8 | 2º | 2, 4, 6 | 3–8 | both |
+| 9 | 3º | 2, 4, 6 | 3–8 | both |
+| 10 | 3º | 2, 4, 6 | 4–9 | both |
+| 11 | 3º | 2, 4, 6 | 4–10 | both |
+| 12 | 3º | 2, 4, 6 | 5–10 | both |
 
 #### Mecânicas
 
 ##### Banco de Animais por Número de Patas
 
-Ilustrações PNG da nova identidade (`assets/image/Assets/HY-*.png`, pintadas por `utils/visual-assets.js` via `data-hy-file`), só as que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — mosquito (formiga, joaninha, abelha e libélula mostram só parte das patas e ficam de fora). Não há animal de 8 patas em uso, então os blocos 3 e 4 usam 2, 4 e 6 patas (`LEG_OPTIONS_BY_BLOCK`). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
+Ilustrações PNG da nova identidade (`assets/image/Assets/HY-*.png`, pintadas por `utils/visual-assets.js` via `data-hy-file`), só as que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — mosquito (formiga, joaninha, abelha e libélula mostram só parte das patas e ficam de fora). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
 
-##### Animal do Grupo Podendo Diferir do Animal Individual (Trilhas Avançadas)
-
-Nos 3 primeiros blocos, a mesma espécie é usada nas duas perguntas do desafio. No bloco mais avançado, cada pergunta sorteia sua própria espécie independentemente.
-
-```js
-const SAME_ANIMAL_BY_BLOCK = [true, true, true, false];
-
-function generateChallenge() {
-    ...
-    let groupLegCount, groupAnimal;
-    if (sameAnimal) {
-        groupLegCount = singleLegCount;
-        groupAnimal = singleAnimal;
-    } else {
-        groupLegCount = pickLegCount(legOptions);
-        groupAnimal = pickAnimal(groupLegCount);
-    }
-    ...
-}
-```
-
-##### Verificação Dupla Simultânea
+##### Verificação
 
 ```js
 function verifyChallenge() {
-    const singleCorrect = !isNaN(singleGuess) && singleGuess === currentChallenge.singleLegCount;
-    const groupCorrect = !isNaN(groupGuess) && groupGuess === currentChallenge.groupTotal;
+    const singleCorrect = !c.showSingle || singleGuess === c.legCount;
+    const groupCorrect  = !c.showGroup  || groupGuess === c.groupTotal; // legCount * groupSize
     // so avanca se singleCorrect && groupCorrect
 }
 ```
 
 #### Fluxo de telas
 
-`screen-cover` → `screen-tracks` → `screen-game` (2 painéis lado a lado: animal individual e grupo, cada um com campo de resposta) → modal de resultado → `screen-tracks`.
+`screen-cover` → `screen-tracks` → `screen-game` (1 ou 2 cartões centralizados: animal individual e/ou grupo do mesmo animal, cada um com campo de resposta) → modal de resultado → `screen-tracks`.
 
 ---
 
@@ -74,7 +74,7 @@ function verifyChallenge() {
 
 **Benefícios e avaliação:** relacionar quantidade por animal, número de animais e total. Pode apoiar a passagem da contagem unitária para adição de parcelas iguais e multiplicação.
 
-**Progressão efetiva:** grupos de 2–4, 2–6, 2–8 e 2–10 animais. Entram animais de 2/4 patas, depois 6 (não há modelo 3D de 8 patas no acervo). No bloco final o animal individual pode diferir daquele do grupo. Três respostas são verificadas juntas: patas de um animal, quantidade de animais no grupo e total de patas do grupo.
+**Progressão efetiva (regra de 14/12/2026):** no máximo 2 cartões por desafio, sempre do mesmo animal, e a pergunta é sempre sobre patas (animal: patas dele; grupo: patas do grupo todo). 1º ano (trilhas 1–4): 2 e 4 patas, grupos de 2–3 a 2–5; trilhas 1–3 ainda têm desafios de 1 cartão (só o animal ou só o grupo), a 4 já é sempre o par. 2º ano (5–8): par animal + grupo de 2–6 a 3–8; o mosquito (6 patas) entra na trilha 7. 3º ano (9–12): 2, 4 e 6 patas, grupos de 3–8 até 5–10. Tabela completa em `docs/jogos-mecanicas.md` (seção 39).
 
 **Indicadores individuais:**
 

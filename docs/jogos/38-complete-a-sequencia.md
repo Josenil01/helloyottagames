@@ -8,12 +8,14 @@
 - **Pasta:** `Complete a Sequencia/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Dado.png`; objetos da capa/trilhas: cube → HY-Cubo.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/38-complete-a-sequencia.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1358, jogos-pedagogia.md:778, telemetria.md:989
+- **Fontes desta ficha:** jogos-mecanicas.md:1403, jogos-pedagogia.md:778, telemetria.md:989
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: `verifySequence` trava a resposta após o acerto; avanço cancelado ao sair.
 
 **Pasta:** `Complete a Sequencia/`
 **Stack:** Vanilla JS

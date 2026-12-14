@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+<g stroke="#5A2A10" stroke-linejoin="round" stroke-linecap="round">
+<!-- alca -->
+<path d="M126 206 C120 60 392 60 386 206" fill="none" stroke-width="22"/>
+<path d="M126 206 C120 60 392 60 386 206" fill="none" stroke="#b9c3cf" stroke-width="9"/>
+<!-- corpo -->
+<path d="M110 206 L146 446 Q256 476 366 446 L402 206 Z" fill="#c9d3de" stroke-width="10"/>
+<path d="M330 214 L366 446 Q330 458 300 462 L312 214 Z" fill="#a7b3c1" stroke="none"/>
+<path d="M150 236 L176 420" stroke="#ffffff" stroke-width="12" opacity=".8" fill="none"/>
+<path d="M140 400 Q256 430 372 400" fill="none" stroke-width="6" opacity=".55"/>
+<!-- tinta escorrendo -->
+<path d="M114 212 L398 212 L392 252 Q388 300 372 300 Q356 300 356 268 Q352 318 330 322 Q308 322 310 276 Q300 342 274 344 Q250 344 252 288 Q244 312 226 312 Q206 312 206 270 Q198 336 172 336 Q150 336 150 290 Q140 262 124 266 Z" fill="#3b6fd8" stroke-width="9"/>
+<path d="M176 300 Q176 318 172 322" stroke="#89a8e7" stroke-width="7" fill="none"/>
+<path d="M276 306 Q278 326 270 332" stroke="#89a8e7" stroke-width="7" fill="none"/>
+<path d="M352 284 Q356 296 346 300" stroke="#2e56a8" stroke-width="0" fill="none"/>
+<!-- gota no chao -->
+<ellipse cx="232" cy="470" rx="46" ry="12" fill="#3b6fd8" stroke-width="7"/>
+<!-- borda -->
+<ellipse cx="256" cy="206" rx="152" ry="38" fill="#dfe6ee" stroke-width="10"/>
+<ellipse cx="256" cy="208" rx="130" ry="26" fill="#3b6fd8" stroke-width="7"/>
+<ellipse cx="226" cy="202" rx="44" ry="8" fill="#89a8e7" stroke="none"/>
+<!-- rosto -->
+<ellipse cx="216" cy="384" rx="13" ry="17" fill="#3A1E10" stroke="none"/>
+<ellipse cx="296" cy="384" rx="13" ry="17" fill="#3A1E10" stroke="none"/>
+<circle cx="220" cy="377" r="5" fill="#fff" stroke="none"/><circle cx="300" cy="377" r="5" fill="#fff" stroke="none"/>
+<path d="M240 404 Q256 420 272 404" fill="none" stroke-width="7"/>
+<ellipse cx="188" cy="408" rx="15" ry="8" fill="#F6A0A8" stroke="none"/>
+<ellipse cx="324" cy="408" rx="15" ry="8" fill="#F6A0A8" stroke="none"/>
+<!-- pincel apoiado -->
+<g transform="rotate(28 330 200)">
+<rect x="316" y="20" width="30" height="150" rx="14" fill="#c98a4b" stroke-width="10"/>
+<rect x="322" y="34" width="8" height="110" rx="4" fill="#e3b27a" stroke="none"/>
+<rect x="308" y="160" width="46" height="40" rx="6" fill="#c9d3de" stroke-width="10"/>
+<path d="M308 198 L354 198 L360 250 Q331 290 302 250 Z" fill="#3b6fd8" stroke-width="10"/>
+<path d="M318 212 L316 248" stroke="#89a8e7" stroke-width="7" fill="none"/>
+</g>
+</g></svg>

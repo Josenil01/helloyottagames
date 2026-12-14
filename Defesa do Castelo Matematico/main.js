@@ -154,6 +154,7 @@ const LEVELS = [
         function changeScreen(id) {
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
+            document.body.classList.toggle('in-game', id === 'game');
             clearInterval(timerInterval);
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
@@ -294,8 +295,10 @@ const LEVELS = [
 
             // Posicao inicial (boca do canhao)
             const cannonRect = cannon.getBoundingClientRect();
-            const startX = cannonRect.right - 20;
-            const startY = cannonRect.top + cannonRect.height * 0.3;
+            // Boca do canhao: no PNG fica a ~(82%, 23%); apos girar -14deg em torno de (40%, 75%) vai a ~(68%, 14%)
+            const startX = cannonRect.left + cannonRect.width * 0.68 - 12;
+            const startY = cannonRect.top + cannonRect.height * 0.14 - 12;
+            // antigo: startX = cannonRect.right - 20; startY = cannonRect.top + cannonRect.height * 0.3;
 
             // Posicao final (alvo: zumbi)
             const wolfRect = target.getBoundingClientRect();
@@ -380,7 +383,7 @@ const LEVELS = [
 
                     starDiv.textContent = "⭐".repeat(earned) + "☆".repeat(3-earned);
                     document.getElementById('result-title').textContent = "Trilha Completa!";
-                    document.getElementById('result-msg').textContent = "Todos os desafios vencidos! Os zumbis fugiram!";
+                    document.getElementById('result-msg').textContent = "Todos os desafios vencidos! Os orcs fugiram!";
                     btn.textContent = (currentTrack < 11) ? "PROXIMA TRILHA" : "MENU";
                     if (window.HY && HY.result) {
                         // Tela de resultado padrão (utils/result.js); o modal antigo fica como fallback.
@@ -402,7 +405,7 @@ const LEVELS = [
             } else {
                 document.getElementById('result-title').textContent = "Derrota!";
                 starDiv.textContent = "☆☆☆";
-                document.getElementById('result-msg').textContent = message || "Os zumbis invadiram!";
+                document.getElementById('result-msg').textContent = message || "Os orcs invadiram!";
                 btn.textContent = "RECONSTRUIR";
             }
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 260" width="300" height="260">
+<!-- Bola neutra para colorir por sabor (multiply sobre cor mascarada por HY-Sorvete-Bola-Mascara.svg). -->
+<defs><clipPath id="b"><path d="M22 182 C8 70 78 12 150 12 C222 12 292 70 278 182 Q286 212 262 214 Q242 214 240 198 Q238 244 210 242 Q186 240 190 206 Q178 224 158 220 Q146 252 118 248 Q94 244 100 212 Q86 228 64 222 Q46 214 52 200 Q42 218 26 210 Q12 200 22 182 Z"/></clipPath></defs>
+<path d="M22 182 C8 70 78 12 150 12 C222 12 292 70 278 182 Q286 212 262 214 Q242 214 240 198 Q238 244 210 242 Q186 240 190 206 Q178 224 158 220 Q146 252 118 248 Q94 244 100 212 Q86 228 64 222 Q46 214 52 200 Q42 218 26 210 Q12 200 22 182 Z" fill="#fafafa"/>
+<g clip-path="url(#b)">
+<path d="M0 150 Q60 196 150 186 Q240 196 300 150 V260 H0Z" fill="#cfcfcf"/>
+<path d="M0 150 Q60 196 150 186 Q240 196 300 150" stroke="#b8b8b8" stroke-width="6" fill="none"/>
+<path d="M200 30 Q290 80 270 170 Q240 120 200 30Z" fill="#e3e3e3"/>
+</g>
+<path d="M22 182 C8 70 78 12 150 12 C222 12 292 70 278 182 Q286 212 262 214 Q242 214 240 198 Q238 244 210 242 Q186 240 190 206 Q178 224 158 220 Q146 252 118 248 Q94 244 100 212 Q86 228 64 222 Q46 214 52 200 Q42 218 26 210 Q12 200 22 182 Z" fill="none" stroke="#4a2c1a" stroke-width="8" stroke-linejoin="round"/>
+<ellipse cx="92" cy="66" rx="30" ry="18" transform="rotate(-35 92 66)" fill="#fff"/>
+<circle cx="66" cy="108" r="9" fill="#fff"/>
+<path d="M150 34 Q190 34 214 54" stroke="#fff" stroke-width="9" stroke-linecap="round" fill="none"/>
+</svg>

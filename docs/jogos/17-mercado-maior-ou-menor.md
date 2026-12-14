@@ -8,10 +8,10 @@
 - **Pasta:** `Mercado Maior ou Menor/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Mercado.png`; objetos da capa/trilhas: cart → HY-Carrinho.png; food-apple → HY-Maca.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/17-mercado-maior-ou-menor.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:308, jogos-pedagogia.md:380, telemetria.md:513
+- **Fontes desta ficha:** jogos-mecanicas.md:325, jogos-pedagogia.md:380, telemetria.md:513
 
 ## Mecânica e implementação
 

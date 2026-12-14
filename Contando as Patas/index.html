@@ -185,11 +185,20 @@
         color: var(--hy-purple);
       }
 
+      /* No máximo 2 cartões (mesmo animal): ficam centralizados e grandes. */
       .panels-row {
-        display: grid;
-        grid-template-columns: repeat(3, minmax(0, 1fr));
-        gap: clamp(10px, 1.6vw, 24px);
+        display: flex;
+        justify-content: center;
+        gap: clamp(14px, 2.4vw, 36px);
         width: 100%;
+      }
+      .panels-row .panel {
+        flex: 1 1 0;
+        min-width: 0;
+        max-width: 560px;
+      }
+      .panel[hidden] {
+        display: none;
       }
 
       .panel {
@@ -206,7 +215,7 @@
 
       .panel-figure {
         width: 100%;
-        height: clamp(120px, 30vh, 270px);
+        height: clamp(150px, 38vh, 360px);
         border: 3px solid var(--hy-purple);
         border-radius: 18px;
         background: #fffaf0;
@@ -241,7 +250,7 @@
 
       .panel-question {
         font-weight: 900;
-        font-size: clamp(0.85rem, 2vh, 1.1rem);
+        font-size: clamp(0.95rem, 2.4vh, 1.35rem);
         text-align: center;
         color: var(--hy-purple);
       }
@@ -267,8 +276,13 @@
       /* Celular: cartões empilhados, figura à esquerda e pergunta/resposta à direita */
       @media (max-width: 700px) {
         .panels-row {
-          grid-template-columns: 1fr;
+          flex-direction: column;
+          align-items: center;
           gap: 10px;
+        }
+        .panels-row .panel {
+          width: 100%;
+          max-width: none;
         }
         .panel {
           display: grid;
@@ -418,7 +432,7 @@
           <div class="panels-wrap">
             <div class="board">
               <div class="instruction hy-instruction" id="instruction">
-                Conte as patas e os animais. Digite as respostas!
+                Conte as patas. Digite as respostas!
               </div>
               <div class="panels-row">
                 <div class="panel">
@@ -441,6 +455,7 @@
                     aria-label="Patas do animal"
                   />
                 </div>
+                <!-- Cartão "Quantos animais tem no grupo?" removido (regra 2026-12-14: perguntas só sobre patas, no máximo 2 cartões do mesmo animal).
                 <div class="panel">
                   <div class="panel-figure">
                     <div
@@ -461,6 +476,7 @@
                     aria-label="Animais no grupo"
                   />
                 </div>
+                -->
                 <div class="panel">
                   <div class="panel-figure">
                     <div

@@ -8,10 +8,10 @@
 - **Pasta:** `Laboratorio das Pocoes/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `color-sort.css`, `color-sort.js`, `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `color-sort.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `color-sort.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Pocao.png`; objetos da capa/trilhas: potion → HY-Pocao.png; food-pot → HY-Panela.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/13-laboratorio-das-pocoes.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:248, jogos-pedagogia.md:306, telemetria.md:428
+- **Fontes desta ficha:** jogos-mecanicas.md:263, jogos-pedagogia.md:306, telemetria.md:428
 
 ## Mecânica e implementação
 

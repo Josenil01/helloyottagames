@@ -8,10 +8,10 @@
 - **Pasta:** `Organiza Tudo/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-CaixaPapelao.png`; objetos da capa/trilhas: crate → HY-Caixote.png; food-apple → HY-Maca.png; car → HY-Carro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/18-organiza-tudo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:323, jogos-pedagogia.md:398, telemetria.md:533
+- **Fontes desta ficha:** jogos-mecanicas.md:340, jogos-pedagogia.md:398, telemetria.md:533
 
 ## Mecânica e implementação
 
@@ -22,7 +22,7 @@
 
 #### Mecânica e comportamento atuais
 
-Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. O banco contém seis conjuntos, não 12 trilhas de cinco palavras; não é um jogo de reorganizar letras. Cada objeto correto pontua. A grade pode liberar a trilha 7, para a qual `LEVELS.find` não fornece conteúdo. Essa incompatibilidade permanece pendente.
+Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. O banco contém seis conjuntos, não 12 trilhas de cinco palavras; não é um jogo de reorganizar letras. Cada objeto correto pontua. `stars.js` desenha sempre 12 cartões; `main.js` remove os cartões além das 6 fases (e `startLevel` ignora fase inexistente), então a 7ª não aparece. Timeouts (tremor 400 ms e vitória 800 ms) ficam em `timersRef` e são cancelados ao sair do gameplay, ao reiniciar fase e ao desmontar.
 
 **Fontes locais:** `main.js` (`LEVELS`, `startLevel`, `handleAttempt`).
 

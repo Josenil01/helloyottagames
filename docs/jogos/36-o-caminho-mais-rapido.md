@@ -8,12 +8,14 @@
 - **Pasta:** `O Caminho Mais Rapido/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-PinoDeMapa.png`; objetos da capa/trilhas: house → HY-Casa1.png; road → HY-Estrada.png; car → HY-Carro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/36-o-caminho-mais-rapido.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1214, jogos-pedagogia.md:741, telemetria.md:943
+- **Fontes desta ficha:** jogos-mecanicas.md:1251, jogos-pedagogia.md:741, telemetria.md:943
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: as duas verificações travam a resposta após o acerto (antes o clique duplo no multi-personagem pontuava duas vezes); avanço cancelado ao sair.
 
 **Pasta:** `O Caminho Mais Rapido/`
 **Stack:** Vanilla JS

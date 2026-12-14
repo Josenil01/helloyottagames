@@ -8,10 +8,10 @@
 - **Pasta:** `Maisculo vs Minusculo/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/letters.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/shuffle.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/letters.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/shuffle.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Caderno.png`; objetos da capa/trilhas: books → HY-Livro.png; keyboard → HY-Teclado.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/14-maiusculo-vs-minusculo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:263, jogos-pedagogia.md:326, telemetria.md:451, proximos_passos.md
+- **Fontes desta ficha:** jogos-mecanicas.md:278, jogos-pedagogia.md:326, telemetria.md:451, proximos_passos.md
 
 ## Mecânica e implementação
 

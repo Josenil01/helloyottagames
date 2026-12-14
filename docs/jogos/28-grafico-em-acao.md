@@ -8,10 +8,10 @@
 - **Pasta:** `Grafico em Acao/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Grafico.png`; objetos da capa/trilhas: food-apple → HY-Maca.png; food-banana → HY-Banana.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/28-grafico-em-acao.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:608, jogos-pedagogia.md:583, telemetria.md:760
+- **Fontes desta ficha:** jogos-mecanicas.md:631, jogos-pedagogia.md:583, telemetria.md:760
 
 ## Mecânica e implementação
 

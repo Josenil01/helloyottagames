@@ -8,10 +8,10 @@
 - **Pasta:** `Digitado/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/words.js` → `../utils/shuffle.js` → `../utils/rand.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/words.js` → `../utils/shuffle.js` → `../utils/rand.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Teclado.png`; objetos da capa/trilhas: keyboard → HY-Teclado.png; laptop → HY-Notebook.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/05-digitado.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:128, jogos-pedagogia.md:159, telemetria.md:193, proximos_passos.md
+- **Fontes desta ficha:** jogos-mecanicas.md:137, jogos-pedagogia.md:159, telemetria.md:193, proximos_passos.md
 
 ## Mecânica e implementação
 

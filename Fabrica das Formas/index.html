@@ -81,13 +81,113 @@
         }
 
         .game-layout { width: 100%; max-width: 780px; margin: 0 auto; padding-bottom: 20px; }
+        .container:has(#screen-game.active) { max-width: none; }
+        /* Layout ampliado: cadeia ocupa o miolo, bandeja na faixa inferior */
+        #screen-game { overflow-y: hidden; }
+        #screen-game.hy-play-root { height: 100vh; height: 100dvh; box-sizing: border-box; }
+        #screen-game .instruction { margin-bottom: clamp(6px, 1.5vh, 14px); font-size: clamp(0.95rem, 2.4vmin, 1.5rem); flex: 0 0 auto; }
+        #screen-game .game-layout { max-width: none; width: 100%; flex: 1 1 0; min-height: 0; display: flex; flex-direction: column; gap: clamp(8px, 2vh, 20px); padding-bottom: 0; }
+        #screen-game .chain-row { flex: 1 1 0; min-height: 0; align-content: center; }
+        #screen-game .cards-tray { flex: 0 0 auto; width: 90%; margin: 0 auto; flex-wrap: nowrap; gap: clamp(6px, 1.5vw, 20px); }
+        #screen-game .action-card { flex: 1 1 0; width: auto; min-width: 0; max-width: 280px; padding: clamp(6px, 1.6vh, 16px) 4px; }
+        #screen-game .card-art { width: clamp(40px, 11vmin, 120px); height: clamp(40px, 11vmin, 120px); }
+        #screen-game .action-card .label { font-size: clamp(0.72rem, 2.1vmin, 1.3rem); }
+        #screen-game .action-card .swatch { width: clamp(30px, 8vmin, 80px); height: clamp(30px, 8vmin, 80px); }
+        #screen-game .action-card .icon { font-size: clamp(1.8rem, 7vmin, 4rem); }
+
+        /* ---- Tema fabrica: fundo, esteira e braco robotico ---- */
+        body:has(#screen-game.active) {
+            background: #2a2f45 url('../assets/image/Assets/HY-Cenario-Fabrica-Fundo.png') center / cover no-repeat;
+        }
+        #screen-game .instruction {
+            background: #fff; color: #48076a; text-shadow: none;
+            padding: 6px 18px; border-radius: 999px; border: 3px solid #48076a;
+            box-shadow: 0 3px 0 rgba(0,0,0,0.25); max-width: 94%;
+        }
+        #screen-game .chain-row {
+            /* antes: painel cinza translucido (rgba(255,255,255,0.08)); agora a esteira faz o papel de chao */
+            background: none;
+            position: relative;
+            padding: 0 26px;
+            margin-left: -14px; margin-right: -14px;
+            align-items: flex-end;
+            align-content: flex-end;
+            --belt-h: clamp(80px, calc(60px * var(--k, 1)), 190px);
+            margin-bottom: calc(var(--belt-h) * 0.85);
+        }
+        #screen-game .chain-row::before {
+            content: ''; position: absolute; z-index: 0; pointer-events: none;
+            left: 0; width: 100%; /* antes: 100vw centralizado; agora a esteira ocupa o painel */
+            top: calc(100% - var(--belt-h) * 0.15); height: var(--belt-h);
+            background: url('../assets/image/Assets/HY-Cenario-Fabrica-Esteira-Tile.png') repeat-x left top / auto 100%;
+        }
+        #screen-game .chain-step { position: relative; z-index: 1; align-items: flex-end; }
+        #screen-game .chain-arrow { margin-bottom: calc(13px * var(--k, 1)); }
+        @media (min-width: 900px) {
+            /* margem lateral: canos e manometro do fundo ficam fora da faixa da cadeia */
+            /* (substituido pelo painel de metal opaco, que cobre o fundo; margem lateral nao e mais necessaria)
+            #screen-game .chain-row { padding-left: 15vw; padding-right: 15vw; } */
+        }
+        #robot-arm {
+            position: absolute; z-index: 0; pointer-events: none; display: none;
+            transition: left 0.45s ease; /* sem transicao em top/width/height: a garra nunca passa do espaco */
+            transform-origin: 50% 0;
+        }
+        #robot-arm.descend { animation: arm-descend 0.5s ease; }
+        @keyframes arm-descend { 0%,100% { transform: translateY(0); } 40% { transform: translateY(10%); } }
+
+        /* fundo dos cards por tipo de acao */
+        #screen-game .action-card[data-card-id="aumentar"],
+        #screen-game .action-card[data-card-id="diminuir"] { background: #9b6bf2; border-color: #6d3fc4; color: #fff; }
+        #screen-game .action-card[data-card-id="aumentar"] .label,
+        #screen-game .action-card[data-card-id="diminuir"] .label { color: #fff; text-shadow: 0 1px 0 rgba(0,0,0,0.3); }
+        #screen-game .action-card[data-card-id="aumentar"] .card-art,
+        #screen-game .action-card[data-card-id="diminuir"] .card-art { background: #fff; border-radius: 50%; padding: 4px; }
+        #screen-game .action-card[data-card-id="cor-azul"] { background: #cfe0ff; border-color: #0a40b5; color: #48076a; }
+        #screen-game .action-card[data-card-id="cor-vermelha"] { background: #ffd3d8; border-color: #d11f31; color: #48076a; }
+        #screen-game .action-card[data-card-id="cor-amarela"] { background: #fff2b3; border-color: #d99500; color: #48076a; }
+        #screen-game .action-card[data-card-id^="cor-"] .label { color: #48076a; }
+        #screen-game .blank-slot { background: rgba(255,255,255,0.75); border-color: #48076a; }
+        #screen-game .blank-slot.correct { background: rgba(108,230,125,0.55); border-color: var(--hy-green-dark, #2fa84a); }
+
+        /* ---- Painel de chapa de metal (cobre o fundo atras da cadeia e da bandeja) ---- */
+        #screen-game .game-layout {
+            position: relative; overflow: hidden; width: 96%; margin: 0 auto;
+            padding: 14px 14px 16px;
+            border: 12px solid transparent; border-radius: 24px;
+            background:
+                linear-gradient(180deg, #dbe3ee 0%, #bcc8d8 100%) padding-box,
+                repeating-linear-gradient(45deg, #ffd400 0 14px, #2b2b2b 14px 28px) border-box;
+            box-shadow: 0 6px 0 rgba(0,0,0,0.3), inset 0 0 0 2px rgba(255,255,255,0.5);
+        }
+        #screen-game .game-layout::before { /* escovado */
+            content: ''; position: absolute; inset: 0; pointer-events: none; z-index: 0;
+            background: repeating-linear-gradient(90deg, rgba(255,255,255,0.18) 0 2px, rgba(0,0,0,0.03) 2px 5px);
+        }
+        #screen-game .game-layout::after { /* rebites nos cantos */
+            content: ''; position: absolute; inset: 6px; pointer-events: none; z-index: 3;
+            background:
+                radial-gradient(circle at 7px 7px, #8d99aa 0 4px, #4b5565 4.5px 5.5px, transparent 6px),
+                radial-gradient(circle at calc(100% - 7px) 7px, #8d99aa 0 4px, #4b5565 4.5px 5.5px, transparent 6px),
+                radial-gradient(circle at 7px calc(100% - 7px), #8d99aa 0 4px, #4b5565 4.5px 5.5px, transparent 6px),
+                radial-gradient(circle at calc(100% - 7px) calc(100% - 7px), #8d99aa 0 4px, #4b5565 4.5px 5.5px, transparent 6px);
+        }
+        #screen-game .game-layout > * { position: relative; z-index: 1; }
+        #screen-game .blank-slot { background: #fff; border: 3px dashed #48076a; }
+        @media (max-width: 600px) {
+            #screen-game .cards-tray { flex-wrap: wrap; width: 100%; justify-content: center; }
+            #screen-game .action-card { flex: 0 0 30%; max-width: none; }
+            #screen-game .card-art { width: 15vw; height: 15vw; }
+            #screen-game .action-card .label { font-size: 0.85rem; }
+        }
+        #screen-game .chip { width: calc(30px * var(--k, 1)); height: calc(30px * var(--k, 1)); font-size: calc(1.1rem * var(--k, 1)); }
 
         /* ---- Linha de montagem ---- */
         .chain-row {
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 10px 4px; /* antes: 10px (setas agora separam as etapas) */
             align-items: center;
             justify-content: center;
             background: rgba(255,255,255,0.08);
@@ -95,6 +195,14 @@
             padding: 18px 12px;
         }
 
+        .chain-row { --k: 1; }
+        .chain-step { display: flex; align-items: center; flex: 0 0 auto; }
+        .chain-arrow { display: flex; align-items: center; justify-content: center; margin: 0 calc(10px * var(--k)); width: calc(30px * var(--k)); flex: 0 0 auto; }
+        .chain-arrow svg { width: 100%; height: auto; display: block; filter: drop-shadow(0 1px 0 rgba(0,0,0,0.25)); }
+        .shape-visual { flex: 0 0 auto; }
+        .card-art { width: 38px; height: 38px; display: flex; align-items: center; justify-content: center; }
+        .card-art .icon { font-size: 1.5rem; }
+        .card-img { width: 100%; height: 100%; object-fit: contain; pointer-events: none; }
         .shape-visual { box-shadow: 0 3px 0 rgba(0,0,0,0.2); }
         .shape-visual.circle { border-radius: 50%; }
         .shape-visual.square { border-radius: 8px; }
@@ -103,8 +211,8 @@
         .shape-visual.diamond { clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%); box-shadow: none; }
 
         .blank-slot {
-            min-width: 56px;
-            min-height: 56px;
+            min-width: calc(56px * var(--k, 1));
+            min-height: calc(56px * var(--k, 1));
             border: 3px dashed rgba(255,255,255,0.55);
             border-radius: 12px;
             display: flex;
@@ -210,7 +318,7 @@
         <div id="screen-game" class="screen">
             <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
-            <div class="instruction hy-instruction">Arraste os cards certos pros espaços em branco!</div>
+            <div class="instruction hy-instruction">Arraste os cards certos para os espaços em branco!</div>
 
             <div class="game-layout">
                 <div class="chain-row" id="chain-row"></div>

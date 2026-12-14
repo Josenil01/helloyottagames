@@ -59,6 +59,7 @@ function changeScreen(id) {
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
     document.getElementById('screen-' + id).classList.add('active');
+    document.body.classList.toggle('in-game', id === 'game');
     updateGlobalStats();
     if (id === 'tracks') renderTracksGrid();
 }
@@ -92,6 +93,7 @@ function loadChallenge() {
 
     renderCones();
     renderFlavorBox();
+    fitLayout();
     HY.score.startChallenge();
 }
 
@@ -102,44 +104,74 @@ function pairKeyOf(cone) {
     return cone.scoops.slice().sort().join('|');
 }
 
+/* ---------------------------------------------------------
+   Desenho isolado: para trocar por PNG, altere SO estas funcoes
+   (renderScoop e renderConeShape); a logica do jogo nao as conhece.
+--------------------------------------------------------- */
+// Bola de sorvete: camada de cor mascarada (silhueta da bola) + PNG de sombreado por cima (multiply).
+// Sem hex = vaga vazia (silhueta branca translucida). Tamanho vem do CSS (.ic-scoop).
+function renderScoop(hex, extraClass) {
+    const el = document.createElement('div');
+    el.className = 'ic-scoop ' + (extraClass || '');
+    const color = document.createElement('div');
+    color.className = 'ic-scoop-color';
+    if (hex) color.style.background = hex;
+    const img = document.createElement('img');
+    img.className = 'ic-scoop-img';
+    img.src = '../assets/image/Assets/HY-Sorvete-Bola.png';
+    img.alt = '';
+    img.draggable = false;
+    el.appendChild(color);
+    el.appendChild(img);
+    return el;
+}
+
+// Casquinha (so o cone, sem as bolas): PNG HY-Sorvete-Cone.png.
+// (antes: <div class="cone-shape"> com clip-path)
+function renderConeShape() {
+    const el = document.createElement('img');
+    el.className = 'ic-cone cone-shape';
+    el.src = '../assets/image/Assets/HY-Sorvete-Cone.png';
+    el.alt = '';
+    el.draggable = false;
+    return el;
+}
+
+// Casquinha completa com suas bolas: .cone-card > .scoops-stack + .ic-cone
+function renderCone(cone, idx) {
+    const card = document.createElement('div');
+    card.className = 'cone-card dropzone' + (cone.locked ? ' locked' : '');
+    card.dataset.coneIdx = idx;
+
+    const stack = document.createElement('div');
+    stack.className = 'scoops-stack';
+
+    for (let s = 0; s < 2; s++) {
+        let slot;
+        if (s < cone.scoops.length) {
+            const flavor = flavorById(cone.scoops[s]);
+            slot = renderScoop(flavor.hex, 'scoop-slot filled');
+            if (!cone.locked) {
+                slot.onclick = (e) => { e.stopPropagation(); removeScoop(idx, s); };
+            }
+        } else {
+            slot = renderScoop(null, 'scoop-slot empty');
+        }
+        stack.appendChild(slot);
+    }
+
+    card.appendChild(stack);
+    card.appendChild(renderConeShape());
+    card.onclick = () => {
+        if (selectedFlavorId) { tryAddScoop(idx, selectedFlavorId); }
+    };
+    return card;
+}
+
 function renderCones() {
     const row = document.getElementById('cones-row');
     row.innerHTML = '';
-
-    cones.forEach((cone, idx) => {
-        const card = document.createElement('div');
-        card.className = 'cone-card dropzone' + (cone.locked ? ' locked' : '');
-        card.dataset.coneIdx = idx;
-
-        const stack = document.createElement('div');
-        stack.className = 'scoops-stack';
-
-        for (let s = 0; s < 2; s++) {
-            const slot = document.createElement('div');
-            if (s < cone.scoops.length) {
-                const flavor = flavorById(cone.scoops[s]);
-                slot.className = 'scoop-slot filled';
-                slot.style.background = flavor.hex;
-                if (!cone.locked) {
-                    slot.onclick = (e) => { e.stopPropagation(); removeScoop(idx, s); };
-                }
-            } else {
-                slot.className = 'scoop-slot empty';
-            }
-            stack.appendChild(slot);
-        }
-
-        const cshape = document.createElement('div');
-        cshape.className = 'cone-shape';
-
-        card.appendChild(stack);
-        card.appendChild(cshape);
-        card.onclick = () => {
-            if (selectedFlavorId) { tryAddScoop(idx, selectedFlavorId); }
-        };
-
-        row.appendChild(card);
-    });
+    cones.forEach((cone, idx) => row.appendChild(renderCone(cone, idx)));
 }
 
 function renderFlavorBox() {
@@ -149,11 +181,68 @@ function renderFlavorBox() {
         const el = document.createElement('div');
         el.className = 'flavor-card draggable';
         el.dataset.flavorId = flavor.id;
-        el.innerHTML = `<div class="flavor-scoop" style="background:${flavor.hex}"></div><div class="flavor-label">${flavor.label}</div>`;
+        el.appendChild(renderScoop(flavor.hex, 'flavor-scoop'));
+        const label = document.createElement('div');
+        label.className = 'flavor-label';
+        label.textContent = flavor.label;
+        el.appendChild(label);
         el.addEventListener('pointerdown', (e) => startPointerDrag(e, el, flavor.id));
         box.appendChild(el);
     });
 }
+
+/* ---------------------------------------------------------
+   Dimensionamento: usa a metade de cima para os cones e a de baixo
+   para a caixa de sabores, escolhendo o maior tamanho que cabe.
+--------------------------------------------------------- */
+function fitLayout() {
+    const row = document.getElementById('cones-row');
+    const box = document.getElementById('flavor-box');
+    if (!row || !box) return;
+    row.style.width = ''; // libera a largura para medir a area real
+    if (!row.clientWidth || !row.clientHeight) return;
+
+    // painel (#cones-row): desconta padding e borda para medir so a area dos cones
+    const rcs = getComputedStyle(row);
+    const padX = (parseFloat(rcs.paddingLeft) || 0) + (parseFloat(rcs.paddingRight) || 0);
+    const padY = (parseFloat(rcs.paddingTop) || 0) + (parseFloat(rcs.paddingBottom) || 0);
+    const borX = (parseFloat(rcs.borderLeftWidth) || 0) + (parseFloat(rcs.borderRightWidth) || 0);
+    const borY = (parseFloat(rcs.borderTopWidth) || 0) + (parseFloat(rcs.borderBottomWidth) || 0);
+
+    // cones: busca o maior --scoop-size em que n cones cabem em linhas
+    const n = cones.length || 1;
+    const W = row.clientWidth - padX, H = row.clientHeight - padY, g = 12;
+    let best = 20;
+    for (let s = 220; s >= 20; s--) {
+        const w = s + 18;                 // largura do cartao (bola + padding/borda)
+        const h = s * 2.42 + 18;          // 2 bolas encaixadas (1,21s) + cone (1,2s) + padding/borda
+        const cols = Math.max(1, Math.floor((W + g) / (w + g)));
+        const rows = Math.ceil(n / cols);
+        if (rows * (h + g) - g <= H) { best = s; break; }
+    }
+    row.style.setProperty('--scoop-size', best + 'px');
+    // equilibra as linhas (evita 1 cone sozinho na ultima): largura = cones por linha
+    const bw0 = best + 18;
+    const cols0 = Math.max(1, Math.floor((W + g) / (bw0 + g)));
+    const rows0 = Math.ceil(n / cols0);
+    const perRow = Math.ceil(n / rows0);
+    row.style.width = Math.min(W, perRow * (bw0 + g) + 2) + padX + borX + 'px';
+    row.style.alignSelf = 'center';
+
+    // sabores: bola + rotulo numa linha (quebra se faltar largura)
+    const m = currentFlavors.length || 1;
+    const bw = box.clientWidth - 20, bh = box.clientHeight - 20;
+    let fs = 30;
+    for (let s = 200; s >= 30; s--) {
+        const w = Math.ceil(s * 1.3) + 12;    // rotulo pode ser mais largo que a bola (nome + padding + borda)
+        const h = s * 0.8667 + s * 0.26 + 20; // bola + rotulo (+ borda 2px do rotulo, folga)
+        const cols = Math.max(1, Math.floor((bw + g) / (w + g)));
+        const rows = Math.ceil(m / cols);
+        if (rows * (h + g) - g <= bh) { fs = s; break; }
+    }
+    box.style.setProperty('--flavor-size', fs + 'px');
+}
+window.addEventListener('resize', fitLayout);
 
 /* ---------------------------------------------------------
    Arrastar via Pointer Events — mais confiavel entre navegadores
@@ -230,9 +319,9 @@ function cleanupPointerDrag() {
 
 function createGhost(drag) {
     const flavor = flavorById(drag.flavorId);
-    const ghost = document.createElement('div');
-    ghost.className = 'flavor-scoop drag-ghost';
-    ghost.style.background = flavor.hex;
+    let ghost = renderScoop(flavor.hex, 'flavor-scoop drag-ghost');
+    const fsz = getComputedStyle(document.getElementById('flavor-box')).getPropertyValue('--flavor-size');
+    if (fsz) { ghost.style.setProperty('--flavor-size', fsz.trim()); }
     document.body.appendChild(ghost);
     drag.ghostEl = ghost;
     moveGhost(drag.startX, drag.startY);

@@ -8,10 +8,10 @@
 - **Pasta:** `Combinando Sorvete/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Sorvete.png`; objetos da capa/trilhas: food-ice-cream → HY-Sorvete.png; food-ice-cream-cne → HY-Sorvete.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/34-combinando-sorvete.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1079, jogos-pedagogia.md:704, telemetria.md:890
+- **Fontes desta ficha:** jogos-mecanicas.md:1108, jogos-pedagogia.md:704, telemetria.md:890
 
 ## Mecânica e implementação
 
@@ -24,6 +24,12 @@
 #### Descrição
 
 O jogador monta casquinhas de sorvete com todas as combinações possíveis de 2 bolas a partir de um conjunto de sabores (2 a 5, conforme a trilha), incluindo repetir o mesmo sabor duas vezes na mesma casquinha. O número de casquinhas exibidas é exatamente o total de combinações possíveis — o jogador deve preenchê-las todas sem repetir nenhuma combinação já usada.
+
+#### Layout do desafio (14/12/2026)
+
+Metade de cima da área segura: cones (`#cones-row`); metade de baixo: caixa de sabores (`#flavor-box`). `fitLayout()` em `main.js` calcula o maior `--scoop-size` (cones) e `--flavor-size` (sabores) que cabem, quebrando em linhas equilibradas (até 15 cones na trilha 12); recalcula no `resize`. O desenho está isolado em `renderScoop()`, `renderConeShape()` e `renderCone()` (classes `.ic-scoop`, `.ic-cone`), para trocar por PNG sem mexer na lógica. Sem rolagem em 1920x900, 1366x768 e 390x844.
+
+Tematização (14/12/2026): fundo `HY-Cenario-Sorveteria-Fundo.svg`; balcão `HY-Cenario-Sorveteria-Balcao-Tile.svg` em `body.in-game .container::after`; cone = `HY-Sorvete-Cone.png`; bola = camada de cor mascarada por `HY-Sorvete-Bola-Mascara.svg` + `HY-Sorvete-Bola.png` em multiply (bolas encaixadas a 0,70 da altura; vaga vazia = silhueta branca translúcida); instrução em pílula branca com texto roxo.
 
 #### Mecânicas
 

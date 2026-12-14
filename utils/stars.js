@@ -20,12 +20,16 @@ window.HY = window.HY || {};
     s.textContent =
       '.hy-track-card{background:#fff;border-radius:24px;padding:16px 8px 14px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;border:3px solid #e2e8f0;cursor:pointer;transition:transform .2s,box-shadow .2s;aspect-ratio:1;user-select:none;font-family:inherit}' +
       '.hy-track-card:not(.hy-locked):hover{transform:translateY(-5px);box-shadow:0 10px 20px rgba(0,0,0,.12)}' +
-      '.hy-track-card.hy-locked{filter:grayscale(1);opacity:.55;cursor:not-allowed}' +
-      '.hy-track-emoji{font-size:2.2rem;line-height:1;margin-bottom:5px}' +
-      '.hy-track-label{font-family:"Luckiest Guy",cursive;font-size:.8rem;letter-spacing:1px;color:#334155;margin-bottom:5px}' +
-      '.hy-track-stars{font-size:1rem;line-height:1;letter-spacing:2px}' +
-      '.hy-star-full{color:#fbbf24}' +
-      '.hy-star-empty{color:#cbd5e1}';
+      /* Legibilidade (14/12/2026): bloqueado = fundo sólido, sem grayscale, cadeado grande e rótulo escuro (antigo: grayscale(1) + opacity .55, quase invisível) */
+      '.hy-track-card.hy-locked{background:#e8edf3;border-color:#64748b;opacity:1;cursor:not-allowed;box-shadow:0 4px 10px rgba(0,0,0,.18)}' +
+      '.hy-track-card{box-shadow:0 4px 10px rgba(0,0,0,.15)}' +
+      '.hy-track-emoji{font-size:clamp(2.4rem,7vw,3.2rem);line-height:1;margin-bottom:6px}' +
+      '.hy-track-card.hy-locked .hy-track-emoji{filter:drop-shadow(0 1px 0 rgba(0,0,0,.35))}' +
+      '.hy-track-label{font-family:"Luckiest Guy",cursive;font-size:clamp(1.1rem,3.6vw,1.3rem);letter-spacing:1px;color:#48076a;margin-bottom:6px}' +
+      '.hy-track-card.hy-locked .hy-track-label{color:#334155}' +
+      '.hy-track-stars{font-size:clamp(1.3rem,4vw,1.5rem);line-height:1;letter-spacing:2px}' +
+      '.hy-star-full{color:#f59e0b;text-shadow:0 1px 0 rgba(0,0,0,.25)}' +
+      '.hy-star-empty{color:#94a3b8}';
     document.head.appendChild(s);
   }
 

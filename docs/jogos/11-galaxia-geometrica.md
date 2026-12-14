@@ -8,10 +8,10 @@
 - **Pasta:** `Galáxia da Matemática/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `geometry-core.js`, `geometry-score.js`, `geometry.css`, `geometry.js`, `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `geometry-score.js` → `../utils/elapsed.js` → `../utils/stars.js` → `geometry-core.js` → `geometry.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `geometry-score.js` → `../utils/elapsed.js` → `../utils/stars.js` → `../utils/result.js` → `geometry-core.js` → `geometry.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Foguete.png`; objetos da capa/trilhas: spaceship → HY-Foguete.png; crystal → HY-Cristal.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/11-galaxia-geometrica.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:218, jogos-pedagogia.md:268, telemetria.md:349
+- **Fontes desta ficha:** jogos-mecanicas.md:233, jogos-pedagogia.md:268, telemetria.md:349
 
 ## Mecânica e implementação
 

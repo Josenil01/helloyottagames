@@ -35,15 +35,17 @@ A regra de modelo por tipo de tarefa vale também para a coordenadora. A execuç
 7. **Componentizar** o que se repete entre jogos (ver a proposta de stack).
 8. **Criar skills** quando um procedimento se repetir e valer a pena reaproveitar.
 
-### Estado de exceção à regra 1 (aberto em 14/12/2026 pelo usuário) — **ENCERRADO em 14/12/2026**
+### Estado de exceção à regra 1 (aberto em 14/12/2026 pelo usuário) — **EM VIGOR**
 
-> Estado de exceção encerrado em 14/12/2026: a tematização de Balança da Descoberta foi aprovada pelo usuário. A regra 1 volta a valer integralmente. Peças criadas como referência: `HY-Cenario-Mercado-Fundo`, `HY-Cenario-Mercado-Bancada` e `HY-Cenario-Mercado-Balcao-Tile` (registradas em `assets/pedidos-de-assets.md`).
+> **Correção (14/12/2026):** registrei por engano o encerramento da exceção ao fim da Balança da Descoberta. O usuário esclareceu que a exceção vale para **todas as alterações estéticas e visuais dos jogos do Hello Yotta Games** e só termina quando a tematização de **todos** os jogos estiver concluída. Peças já criadas: `HY-Cenario-Mercado-Fundo`, `HY-Cenario-Mercado-Bancada`, `HY-Cenario-Mercado-Balcao-Tile` (Balança da Descoberta).
+>
+> Os itens abaixo continuam valendo, com o escopo ampliado para todos os jogos.
 
 - **O que libera:** o agente `hy-arte`, rodando no modelo Opus, pode criar imagens (ilustração vetorial SVG ou PNG gerado por código, no estilo da skill `hy-asset-style`).
 - **Para quê:** criar **referências** para as imagens definitivas geradas depois pela LLM de assets.
-- **Escopo:** só a tematização de **Balança da Descoberta** (cenário de mercado: prateleiras com produtos ao fundo e bancada sob a balança).
+- **Escopo:** alterações estéticas e visuais (cenários, fundos, personagens, objetos de jogo) de **todos os jogos** do Hello Yotta Games. Começou pela Balança da Descoberta (mercado).
 - **Onde salvar:** `assets/image/Assets/`. Registrar cada peça criada em `assets/pedidos-de-assets.md` como referência para a versão definitiva.
-- **Fim:** quando a tematização do jogo for concluída e aprovada pelo usuário. A coordenadora então registra aqui "Estado de exceção encerrado em DD/MM/AAAA", e a regra 1 volta a valer integralmente. Qualquer outra exceção precisa ser aberta de novo pelo usuário.
+- **Fim:** quando a tematização de **todos os jogos** for concluída e aprovada pelo usuário. A coordenadora então registra aqui "Estado de exceção encerrado em DD/MM/AAAA", e a regra 1 volta a valer integralmente. Qualquer outra exceção precisa ser aberta de novo pelo usuário.
 
 ## Fluxo de um pedido
 

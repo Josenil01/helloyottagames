@@ -8,12 +8,14 @@
 - **Pasta:** `Detetives da Ortografia/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/ortografia.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/ortografia.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-LupaExploracao.png`; objetos da capa/trilhas: books → HY-Livro.png; lamp → HY-Luminaria.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/04-detetives-da-ortografia.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:113, jogos-pedagogia.md:141, telemetria.md:149
+- **Fontes desta ficha:** jogos-mecanicas.md:120, jogos-pedagogia.md:141, telemetria.md:149
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: o `main.js` embaralha as opções (Match e Sentence) e as palavras do Intruso a cada desafio (`useMemo` com `shuffleSeed`), pois no banco a resposta vinha sempre primeiro; a checagem segue pelo valor. Connect não muda.
 
 **Pasta:** `Detetives da Ortografia/`
 **Stack:** React 18 + Babel

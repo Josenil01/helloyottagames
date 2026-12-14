@@ -8,12 +8,14 @@
 - **Pasta:** `Sudoku Magico/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Cubo.png`; objetos da capa/trilhas: cube → HY-Cubo.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/33-sudoku-magico.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:996, jogos-pedagogia.md:686, telemetria.md:867
+- **Fontes desta ficha:** jogos-mecanicas.md:1023, jogos-pedagogia.md:686, telemetria.md:867
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: o avanço (`advanceTimer`) é cancelado ao sair do gameplay.
 
 **Pasta:** `Sudoku Magico/`
 **Stack:** Vanilla JS

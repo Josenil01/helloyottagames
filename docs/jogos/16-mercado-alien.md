@@ -8,12 +8,14 @@
 - **Pasta:** `Mercado Alien/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Alienigena.png`; objetos da capa/trilhas: alien → HY-Alienigena.png; spaceship → HY-Foguete.png; cart → HY-Carrinho.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/16-mercado-alien.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:293, jogos-pedagogia.md:362, telemetria.md:491
+- **Fontes desta ficha:** jogos-mecanicas.md:308, jogos-pedagogia.md:362, telemetria.md:491
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: timeouts passam por `later()` e são cancelados em `quitGame()` e `startLevel()`; a tela de transição da nave some ao sair.
 
 **Pasta:** `Mercado Alien/`
 **Stack:** Vanilla JS

@@ -113,6 +113,8 @@ O HTML carrega `riddles.js` e `sphinx.js` antes de `main.js`; o final de `main.j
 
 Escolha do resultado entre alternativas, cronômetro e animação de disparo. Cada desafio tem **3 contas** e **3 zumbis distintos** (`zombie-girl`, `zombie-redhead`, `zombie-cap`; substituíram os lobos para não sugerir maus-tratos a cães): cada conta certa faz o canhão (`defense-cannon`) acertar o próximo zumbi; o desafio é vencido quando os 3 caem. A cada zumbi derrotado, os restantes se aproximam do castelo **50% mais rápido** (acumulativo: 1×, 1,5×, 2,25×; `SPEEDUP_PER_ZOMBIE`). A primeira conta do desafio vem de `LEVELS`; as outras duas são geradas por `buildChallengeCalcs` na mesma faixa da trilha (operações e tamanho dos números dos 5 itens da trilha). O cronômetro vale para as 3 contas e pausa durante o disparo; a velocidade geral (`BASE_SPEED = 1.5`) é 50% maior que a do primeiro ajuste, então o desafio dura cerca de 60 s sem acertos (era ~90 s), antes das acelerações por zumbi. A barra de etapas conta desafios (5), não contas: `HY.progress.show` só avança ao derrubar o 3º zumbi. Os ids internos `#wolf-pack`/`.wolf` foram mantidos. Erros aumentam a escala do grupo. A soma predomina nas trilhas 1–4, subtração nas 5–8 e operações variam nas finais. Mantém dados próprios em `localStorage` (`math_castle_cannon_v3`) além de `HY.stars`.
 
+**Layout (14/12/2026):** o castelo é o PNG `HY-Castelo.png` (`data-hy-object="castle"`; o SVG antigo ficou oculto no HTML), com lado `--cs = min(75% da altura acima do chão, 30vw)` (46vw até 700 px de largura). O canhão fica sobre a torre direita (posição/tamanho relativos a `--cs`) e a bala (`#cannon-ball`) sai da boca do canhão, calculada em `animateCannonShot`. Na capa, o canhão `HY-Canhao.png` substitui a catapulta decorativa (CSS `#screen-home.hy-art-scene::before`); o castelo e o canhão do gameplay ficam ocultos fora de `body.in-game`.
+
 **Fontes locais:** `main.js` (`LEVELS`, `CALCS_PER_CHALLENGE`, `buildChallengeCalcs`, `checkAnswer`, `animateCannonShot`).
 
 ---
@@ -801,6 +803,8 @@ let wrong2Instance = candidates.find(cand => !usedKeys.includes(instanceKey(cand
 
 > Atualização 14/12/2026: o avanço de 900 ms (`advanceTimer`) é cancelado ao sair do gameplay.
 
+> Layout/tema (14/12/2026): gameplay tematizado como fábrica. Fundo `HY-Cenario-Fabrica-Fundo.png` no body durante o jogo; a cadeia (formas, espaços tracejados e setas SVG roxas entre cada etapa) pousa sobre a esteira `HY-Cenario-Fabrica-Esteira-Tile.png` (repeat-x, topo da lona a 15% da altura; altura proporcional a `--k`); o painel cinza antigo foi removido. `fitChain()` escala tudo por `--k` (0,45 a 2,6, por largura e altura; em tela estreita aceita 2 linhas). Braço `HY-Fabrica-Braco-Robo.png` pende do alto, atrás das formas, com a garra no próximo espaço vazio (desce ao acertar; some se o espaço estiver em linha quebrada). Bandeja na faixa inferior (90% da largura, cards até 280 px; 3+2 no celular), com ícones PNG (fallback emoji/cor) e fundos por tipo: Aumentar/Diminuir roxo `#9b6bf2` com ícone em círculo branco e rótulo branco; cores em tom claro da própria cor. Instrução em pílula branca com texto roxo ("PARA OS"). Cadeia e bandeja ficam num único painel de chapa de metal opaco (CSS puro: gradiente escovado, rebites e borda listrada amarelo/preto de 12 px), que cobre os canos do fundo; a esteira ocupa a largura do painel e a garra para ~8 px acima do espaço (posição convertida por CSS zoom e recalculada após o layout assentar).
+
 **Pasta:** `Fabrica das Formas/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Atributos e Transformações (Tamanho/Cor)
@@ -1116,6 +1120,12 @@ function maxGivensPerSymbol(n) {
 ### Descrição
 
 O jogador monta casquinhas de sorvete com todas as combinações possíveis de 2 bolas a partir de um conjunto de sabores (2 a 5, conforme a trilha), incluindo repetir o mesmo sabor duas vezes na mesma casquinha. O número de casquinhas exibidas é exatamente o total de combinações possíveis — o jogador deve preenchê-las todas sem repetir nenhuma combinação já usada.
+
+### Layout do desafio (14/12/2026)
+
+Metade de cima da área segura: cones (`#cones-row`); metade de baixo: caixa de sabores (`#flavor-box`). `fitLayout()` em `main.js` calcula o maior `--scoop-size` (cones) e `--flavor-size` (sabores) que cabem, quebrando em linhas equilibradas (até 15 cones na trilha 12); recalcula no `resize`. O desenho está isolado em `renderScoop()`, `renderConeShape()` e `renderCone()` (classes `.ic-scoop`, `.ic-cone`), para trocar por PNG sem mexer na lógica. Sem rolagem em 1920x900, 1366x768 e 390x844.
+
+Tematização (14/12/2026): fundo `HY-Cenario-Sorveteria-Fundo.svg`; balcão `HY-Cenario-Sorveteria-Balcao-Tile.svg` em `body.in-game .container::after`; cone = `HY-Sorvete-Cone.png`; bola = camada de cor mascarada por `HY-Sorvete-Bola-Mascara.svg` + `HY-Sorvete-Bola.png` em multiply (bolas encaixadas a 0,70 da altura; vaga vazia = silhueta branca translúcida); instrução em pílula branca com texto roxo.
 
 ### Mecânicas
 
@@ -1485,54 +1495,54 @@ function hasAdjacentPositions(sortedPositions) {
 
 ### Descrição
 
-Cada desafio mostra um quadro com o enunciado no topo e três cartões (figura, pergunta, resposta): (1) um animal de 2, 4 ou 6 patas — quantas patas ele tem; (2) um grupo de outro animal — quantos animais há no grupo (desafio independente: animal e quantidade sempre diferentes dos do cartão 3); (3) um grupo — quantas patas tem o grupo todo (nos blocos 1–3, o mesmo animal do cartão 1, que serve de pista). Nas trilhas mais avançadas o animal do grupo pode diferir do animal individual. Só conta como acerto quando as três respostas estão corretas ao mesmo tempo. Enter passa para a próxima resposta e, na última, verifica. Fundo de savana africana. No celular, os cartões ficam empilhados (figura à esquerda, pergunta e resposta à direita).
+> Atualização 14/12/2026 (regra nova): cada desafio tem **no máximo 2 cartões, sempre do mesmo animal**, e a pergunta é **sempre sobre patas**. Cartão de 1 animal: "Quantas patas tem esse animal?"; cartão de grupo: "Quantas patas tem o grupo todo?". A pergunta "Quantos animais tem no grupo?" foi removida (cartão comentado em `index.html`; gerador antigo mantido como `generateChallengeAntigo`).
+
+Cada desafio mostra um quadro com o enunciado no topo e 1 ou 2 cartões (figura, pergunta, resposta), centralizados e grandes (até 560 px cada). Modos (`mode`): `single` (só o animal), `group` (só o grupo do mesmo animal), `both` (animal + grupo do mesmo animal, formato típico). Só conta como acerto quando todas as respostas visíveis estão corretas; cartão oculto não entra. Enter passa para a próxima resposta visível e, na última, verifica. Fundo de savana africana. No celular, os cartões ficam empilhados (figura à esquerda, pergunta e resposta à direita).
+
+### Calibragem por trilha (`TRACK_RULES` em `main.js`)
+
+| Trilhas | Ano | Patas | Grupo | Modos sorteados |
+| --- | --- | --- | --- | --- |
+| 1 | 1º | 2, 4 | 2–3 | single, group |
+| 2 | 1º | 2, 4 | 2–3 | single, group, both |
+| 3 | 1º | 2, 4 | 2–4 | group, both (2/3 both) |
+| 4 | 1º | 2, 4 | 2–5 | both |
+| 5 | 2º | 2, 4 | 2–6 | both |
+| 6 | 2º | 2, 4 | 3–6 | both |
+| 7 | 2º | 2, 4, 6 | 2–6 | both |
+| 8 | 2º | 2, 4, 6 | 3–8 | both |
+| 9 | 3º | 2, 4, 6 | 3–8 | both |
+| 10 | 3º | 2, 4, 6 | 4–9 | both |
+| 11 | 3º | 2, 4, 6 | 4–10 | both |
+| 12 | 3º | 2, 4, 6 | 5–10 | both |
 
 ### Mecânicas
 
 #### Banco de Animais por Número de Patas
 
-Ilustrações PNG da nova identidade (`assets/image/Assets/HY-*.png`, pintadas por `utils/visual-assets.js` via `data-hy-file`), só as que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — mosquito (formiga, joaninha, abelha e libélula mostram só parte das patas e ficam de fora). Não há animal de 8 patas em uso, então os blocos 3 e 4 usam 2, 4 e 6 patas (`LEG_OPTIONS_BY_BLOCK`). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
+Ilustrações PNG da nova identidade (`assets/image/Assets/HY-*.png`, pintadas por `utils/visual-assets.js` via `data-hy-file`), só as que mostram todas as patas: 2 patas — galinha, pato, pinguim; 4 — cavalo, zebra, ovelha; 6 — mosquito (formiga, joaninha, abelha e libélula mostram só parte das patas e ficam de fora). O tamanho de cada animal do grupo é calculado em `fitGroup()` para o grupo inteiro caber na figura.
 
-#### Animal do Grupo Podendo Diferir do Animal Individual (Trilhas Avançadas)
-
-Nos 3 primeiros blocos, a mesma espécie é usada nas duas perguntas do desafio. No bloco mais avançado, cada pergunta sorteia sua própria espécie independentemente.
-
-```js
-const SAME_ANIMAL_BY_BLOCK = [true, true, true, false];
-
-function generateChallenge() {
-    ...
-    let groupLegCount, groupAnimal;
-    if (sameAnimal) {
-        groupLegCount = singleLegCount;
-        groupAnimal = singleAnimal;
-    } else {
-        groupLegCount = pickLegCount(legOptions);
-        groupAnimal = pickAnimal(groupLegCount);
-    }
-    ...
-}
-```
-
-#### Verificação Dupla Simultânea
+#### Verificação
 
 ```js
 function verifyChallenge() {
-    const singleCorrect = !isNaN(singleGuess) && singleGuess === currentChallenge.singleLegCount;
-    const groupCorrect = !isNaN(groupGuess) && groupGuess === currentChallenge.groupTotal;
+    const singleCorrect = !c.showSingle || singleGuess === c.legCount;
+    const groupCorrect  = !c.showGroup  || groupGuess === c.groupTotal; // legCount * groupSize
     // so avanca se singleCorrect && groupCorrect
 }
 ```
 
 ### Fluxo de telas
 
-`screen-cover` → `screen-tracks` → `screen-game` (2 painéis lado a lado: animal individual e grupo, cada um com campo de resposta) → modal de resultado → `screen-tracks`.
+`screen-cover` → `screen-tracks` → `screen-game` (1 ou 2 cartões centralizados: animal individual e/ou grupo do mesmo animal, cada um com campo de resposta) → modal de resultado → `screen-tracks`.
 
 ---
 
 ## 40. Qual é o Grupo?
 
 > Atualização 14/12/2026: `verifyDiagram` trava a resposta após o acerto; avanço cancelado ao sair.
+
+> **Atualização 14/12/2026 (sem interseção):** os grupos NÃO se sobrepõem. Os bambolês são círculos separados (2 lado a lado; 3 em triângulo, sem área comum) e os objetos sem grupo ficam fora de todos. `THEMES` agora tem `groups` (rótulo em MAIÚSCULAS, simples, sem "pra") com objetos exclusivos de cada grupo e `decoys` (iscas); cada desafio sorteia 2 ou 3 grupos do tema, então nenhum objeto pertence a dois grupos (conferido em 3600 sorteios). Calibragem em `TRACK_PARAMS` [grupos, objetos por grupo, iscas]: 1º ano (trilhas 1–4) 2 grupos, 2/3/3/3 por grupo e 0/0/1/2 iscas; 2º ano (5–8) 2 grupos, 3/4/4/4 por grupo e 2/2/3/3 iscas; 3º ano (9–12) 3 grupos, 2/3/3/3 por grupo e 1/1/2/3 iscas. Vagas pelo `buildSlots` automático (4 por círculo, até 8 fora). O banco antigo (`THEMES_LEGACY`), o layout sobreposto (`getCircleLayoutLegacy`) e `generateChallengeLegacy` ficam no arquivo sem uso; as cores de mistura permanecem no código mas não aparecem. A descrição abaixo sobre interseções, mistura de cores e `SLOT_LAYOUT` descreve o comportamento anterior.
 
 **Pasta:** `Qual e o Grupo/`
 **Stack:** Vanilla JS

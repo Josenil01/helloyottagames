@@ -8,12 +8,14 @@
 - **Pasta:** `monster_typer I/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/animations.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Teclado.png`; objetos da capa/trilhas: books → HY-Livro.png; laptop → HY-Notebook.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/22-aprendendo-a-digitar.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:383, jogos-pedagogia.md:470, telemetria.md:621
+- **Fontes desta ficha:** jogos-mecanicas.md:404, jogos-pedagogia.md:470, telemetria.md:621
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: carrega `utils/animations.js` (antes `HY.shake` falhava e travava o jogo ao esgotar o tempo); os timeouts de reinício e de próxima fase são cancelados em `quitGame`.
 
 > Antigo **Monster Typer I** (o jogo não tem monstros). A pasta `monster_typer I/`, o slug da API `monster-typer-i` e a chave de estrelas `monster-typer-1` foram mantidos.
 
@@ -40,7 +42,7 @@ Cada trilha tem 5 letras diferentes (`TRACK_LETTERS`), uma por desafio; nenhuma 
 
 **Benefícios e avaliação:** associar uma letra visível à tecla correspondente e explorar palavras iniciadas por ela. A resposta exigida é uma letra, não a digitação da palavra inteira.
 
-**Progressão efetiva:** trilhas por A, B, C, D, E, F, G, H, I, J, L e M, com cinco exemplos por letra. O prazo de 10 segundos é fixo. Ordem de letras e palavras não constitui aumento de complexidade fonológica.
+**Progressão efetiva (14/12/2026):** a capa leva direto à seleção de trilhas (sem "Quem vai jogar?"). Cada trilha tem 5 letras distintas (`TRACK_LETTERS`), com uma palavra por letra. O prazo de 10 segundos é fixo. Ordem de letras e palavras não constitui aumento de complexidade fonológica.
 
 **Indicadores individuais:**
 

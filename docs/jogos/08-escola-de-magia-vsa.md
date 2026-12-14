@@ -8,12 +8,14 @@
 - **Pasta:** `Escola de Magia VSA/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/gramatica.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/gramatica.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Mago.png`; objetos da capa/trilhas: potion → HY-Pocao.png; books → HY-Livro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/08-escola-de-magia-vsa.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:173, jogos-pedagogia.md:214, telemetria.md:243
+- **Fontes desta ficha:** jogos-mecanicas.md:184, jogos-pedagogia.md:214, telemetria.md:243
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: o `main.js` embaralha por desafio `options`, `words`, `leftWords` e `rightWords` antes de passar ao componente; a conferência é por valor. Os timeouts de vitória e de shake ficam em `timersRef` e são cancelados ao voltar, ao iniciar trilha e ao desmontar.
 
 **Pasta:** `Escola de Magia VSA/`
 **Stack:** React 18 + Babel

@@ -12,11 +12,11 @@ const COLORS = [
 ];
 
 const ACTION_CARDS = [
-    { id: 'aumentar', icon: '⬆️', label: 'Aumentar' },
-    { id: 'diminuir', icon: '⬇️', label: 'Diminuir' },
-    { id: 'cor-azul', swatch: '#0a40b5', label: 'Azul' },
-    { id: 'cor-vermelha', swatch: '#ff3041', label: 'Vermelha' },
-    { id: 'cor-amarela', swatch: '#ffa800', label: 'Amarela' },
+    { id: 'aumentar', icon: '⬆️', label: 'Aumentar', img: '../assets/image/Assets/HY-Icone-Aumentar.png' },
+    { id: 'diminuir', icon: '⬇️', label: 'Diminuir', img: '../assets/image/Assets/HY-Icone-Diminuir.png' },
+    { id: 'cor-azul', swatch: '#0a40b5', label: 'Azul', img: '../assets/image/Assets/HY-Balde-Tinta-Azul.png' },
+    { id: 'cor-vermelha', swatch: '#ff3041', label: 'Vermelha', img: '../assets/image/Assets/HY-Balde-Tinta-Vermelha.png' },
+    { id: 'cor-amarela', swatch: '#ffa800', label: 'Amarela', img: '../assets/image/Assets/HY-Balde-Tinta-Amarela.png' },
 ];
 
 function tierForTrack(idx) {
@@ -146,8 +146,8 @@ function renderShape(state, shapeType) {
     const el = document.createElement('div');
     el.className = 'shape-visual ' + shapeType;
     const size = SIZES[state.size];
-    el.style.width = size + 'px';
-    el.style.height = size + 'px';
+    el.style.width = 'calc(' + size + 'px * var(--k, 1))';
+    el.style.height = 'calc(' + size + 'px * var(--k, 1))';
     el.style.background = COLORS[state.color].hex;
     return el;
 }
@@ -156,21 +156,112 @@ function renderChain() {
     const row = document.getElementById('chain-row');
     row.innerHTML = '';
 
+    const n = currentChallenge.states.length;
+    const addArrow = (host) => {
+        const a = document.createElement('span');
+        a.className = 'chain-arrow';
+        a.setAttribute('aria-hidden', 'true');
+        a.innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 9h10V4l9 8-9 8v-5H3z" fill="#fff" stroke="#48076a" stroke-width="2" stroke-linejoin="round"/></svg>';
+        host.appendChild(a);
+    };
     currentChallenge.states.forEach((state, i) => {
-        row.appendChild(renderShape(state, currentChallenge.shapeType));
+        /* cada etapa agrupa o item e a seta que o segue (seta nunca fica sozinha numa linha) */
+        const step = document.createElement('div');
+        step.className = 'chain-step';
+        step.appendChild(renderShape(state, currentChallenge.shapeType));
+        if (i < n - 1) addArrow(step);
+        row.appendChild(step);
 
-        if (i < currentChallenge.states.length - 1) {
+        if (i < n - 1) {
+            const step2 = document.createElement('div');
+            step2.className = 'chain-step';
             const slot = document.createElement('div');
             slot.className = 'blank-slot dropzone';
             slot.dataset.blankIdx = i;
             slot.onclick = () => {
                 if (selectedCardId) { tryPlaceCard(i, selectedCardId); clearSelection(); }
             };
-            row.appendChild(slot);
+            step2.appendChild(slot);
+            addArrow(step2);
+            row.appendChild(step2);
         }
     });
 
+    fitChain();
     renderAllSlots();
+    ensureArm();
+    positionArm(false);
+    /* o layout ainda pode assentar (fontes, bandeja): reposiciona o braco depois */
+    requestAnimationFrame(() => positionArm(false));
+    setTimeout(() => positionArm(false), 250);
+}
+
+/* Reduz tudo proporcionalmente (--k) para a cadeia caber numa linha quando possivel. */
+function fitChain() {
+    const row = document.getElementById('chain-row');
+    if (!row || !currentChallenge) return;
+    const states = currentChallenge.states;
+    const n = states.length;
+    const arrowW = 30 + 2 * 10; // seta + margens
+    let need = (n - 1) * 56 + (2 * n - 2) * arrowW;
+    states.forEach(s => { need += SIZES[s.size]; });
+    const cs = getComputedStyle(row);
+    const avail = row.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 16;
+    need += (2 * n - 2) * 4; // gaps fixos entre etapas
+    const availH = row.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+    /* escala sobe ate 2.6x (antes max 1) para a cadeia ocupar a area; limitada pela altura */
+    const kMax = Math.max(0.45, Math.min(2.6, availH / 160));
+    need *= 1.08; // folga p/ nao quebrar a ultima etapa
+    let k = Math.max(0.45, Math.min(kMax, avail / need));
+    /* tela estreita: aceita 2 linhas (etapas nunca separam a seta) e amplia as formas */
+    if (k < 0.8) k = Math.max(k, Math.min(1.1, kMax, avail / (need * 0.62)));
+    row.style.setProperty('--k', k.toFixed(3));
+    positionArm(false);
+}
+window.addEventListener('resize', () => { try { fitChain(); } catch (e) {} });
+
+/* Braco robotico: pende do alto e a garra aponta para o proximo espaco a preencher.
+   Fica atras das formas (z-index 0) e e escondido se o espaco estiver numa linha quebrada. */
+const ARM_SRC = '../assets/image/Assets/HY-Fabrica-Braco-Robo.png';
+function ensureArm() {
+    const row = document.getElementById('chain-row');
+    let arm = document.getElementById('robot-arm');
+    if (!arm) {
+        arm = document.createElement('img');
+        arm.id = 'robot-arm';
+        arm.src = ARM_SRC;
+        arm.alt = '';
+        arm.draggable = false;
+        arm.onerror = () => { arm.style.display = 'none'; arm.dataset.broken = '1'; };
+    }
+    row.appendChild(arm); // renderChain limpou o row; reanexa
+    return arm;
+}
+
+function positionArm(animate) {
+    const row = document.getElementById('chain-row');
+    const arm = document.getElementById('robot-arm');
+    if (!row || !arm || arm.dataset.broken || !slotsState.length) return;
+    const idx = slotsState.findIndex(s => !s.locked);
+    const slot = idx >= 0 ? row.querySelector(`.blank-slot[data-blank-idx="${idx}"]`) : null;
+    const first = row.querySelector('.chain-step');
+    if (!slot || !first) { arm.style.display = 'none'; return; }
+    const rr = row.getBoundingClientRect();
+    const sr = slot.getBoundingClientRect();
+    const fr = first.getBoundingClientRect();
+    /* getBoundingClientRect vem escalado se um ancestral tem CSS zoom (elapsed.js): converte p/ unidades do row */
+    const sc = (row.offsetWidth ? rr.width / row.offsetWidth : 1) || 1;
+    const topRel = (sr.top - rr.top) / sc - 8; // ~8px de folga acima do espaco
+    if (sr.top > fr.bottom + 2 || topRel < 40) { arm.style.display = 'none'; return; }
+    const h = Math.min(topRel / 0.93, 340);
+    arm.style.display = 'block';
+    arm.style.height = h + 'px';
+    arm.style.width = h + 'px';
+    arm.style.top = (topRel - 0.93 * h) + 'px';
+    arm.style.left = ((sr.left - rr.left + sr.width / 2) / sc - 0.6 * h) + 'px';
+    if (animate) {
+        arm.classList.remove('descend'); void arm.offsetWidth; arm.classList.add('descend');
+    }
 }
 
 function renderAllSlots() {
@@ -194,17 +285,23 @@ function renderSlotChips(blankIdx) {
     });
 }
 
+/* Conteudo visual de um card: PNG novo (se existir); onerror mantem o icone/cor antigo. */
+function cardInnerHTML(card) {
+    const fallback = card.swatch
+        ? `<div class="swatch" style="background:${card.swatch}"></div>`
+        : `<div class="icon">${card.icon}</div>`;
+    if (!card.img) return `${fallback}<div class="label">${card.label}</div>`;
+    return `<div class="card-art"><img class="card-img" src="${card.img}" alt="" draggable="false" onerror="this.parentNode.innerHTML=this.parentNode.dataset.fb" /></div><div class="label">${card.label}</div>`.replace('<div class="card-art">', `<div class="card-art" data-fb='${fallback.replace(/'/g, "&#39;")}'>`);
+}
+
 function renderTray() {
     const tray = document.getElementById('cards-tray');
     tray.innerHTML = '';
     ACTION_CARDS.forEach(card => {
         const el = document.createElement('div');
         el.className = 'action-card draggable';
-        if (card.swatch) {
-            el.innerHTML = `<div class="swatch" style="background:${card.swatch}"></div><div class="label">${card.label}</div>`;
-        } else {
-            el.innerHTML = `<div class="icon">${card.icon}</div><div class="label">${card.label}</div>`;
-        }
+        /* antigo: swatch/icon direto; agora via cardInnerHTML (PNG com fallback) */
+        el.innerHTML = cardInnerHTML(card);
         el.dataset.cardId = card.id;
         el.addEventListener('pointerdown', (e) => startPointerDrag(e, el, card.id));
         tray.appendChild(el);
@@ -288,9 +385,8 @@ function createGhost(drag) {
     const card = ACTION_CARDS.find(c => c.id === drag.cardId);
     const ghost = document.createElement('div');
     ghost.className = 'action-card drag-ghost';
-    ghost.innerHTML = card.swatch
-        ? `<div class="swatch" style="background:${card.swatch}"></div><div class="label">${card.label}</div>`
-        : `<div class="icon">${card.icon}</div><div class="label">${card.label}</div>`;
+    ghost.dataset.cardId = drag.cardId;
+    ghost.innerHTML = cardInnerHTML(card);
     document.body.appendChild(ghost);
     drag.ghostEl = ghost;
     moveGhost(drag.startX, drag.startY);
@@ -359,7 +455,7 @@ function tryPlaceCard(blankIdx, cardId) {
     }
     renderSlotChips(blankIdx);
 
-    if (slot.locked) checkChainComplete();
+    if (slot.locked) { positionArm(true); checkChainComplete(); }
 }
 
 function removeChip(blankIdx, cardId) {

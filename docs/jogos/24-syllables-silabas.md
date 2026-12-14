@@ -8,10 +8,10 @@
 - **Pasta:** `syllables/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/words.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/words.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Livro.png`; objetos da capa/trilhas: books → HY-Livro.png; keyboard → HY-Teclado.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/24-syllables-silabas.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:419, jogos-pedagogia.md:510, telemetria.md:664
+- **Fontes desta ficha:** jogos-mecanicas.md:442, jogos-pedagogia.md:510, telemetria.md:664
 
 ## Mecânica e implementação
 

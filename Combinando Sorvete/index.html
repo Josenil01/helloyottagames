@@ -21,7 +21,8 @@
         margin: 0;
         padding: 0;
         font-family: "Nunito", sans-serif;
-        background: linear-gradient(160deg, #ffa800 0%, #ff3041 100%);
+        /* antes: background: linear-gradient(160deg, #ffa800 0%, #ff3041 100%); */
+        background: #ffe9f1 url("../assets/image/Assets/HY-Cenario-Sorveteria-Fundo.svg") center / cover no-repeat;
         color: #fff;
         overflow: hidden;
       }
@@ -48,14 +49,15 @@
 
       h1.font-game {
         font-size: clamp(1.5rem, 6vw, 2.3rem);
-        color: #fff;
-        text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.25);
+        color: var(--hy-purple, #48076a); /* antes: #fff (fundo escuro) */
+        text-shadow: 2px 2px 0 rgba(255, 255, 255, 0.85);
         margin: 10px 0 0;
         text-align: center;
       }
       h2.font-game {
         font-size: clamp(1.1rem, 4vw, 1.6rem);
-        color: #fff;
+        color: var(--hy-purple, #48076a); /* antes: #fff */
+        text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.85);
         margin: 10px 0;
         text-align: center;
       }
@@ -81,7 +83,7 @@
       #total-stars {
         font-size: 1.1rem;
         font-weight: 800;
-        color: #fff;
+        color: var(--hy-purple, #48076a); /* antes: #fff */
       }
 
       /* ---- Tela de trilhas ---- */
@@ -133,7 +135,13 @@
         cursor: pointer;
       }
 
+      /* instrucao em pilula branca com texto roxo (legivel sobre o fundo claro) */
       .instruction {
+        background: #fff;
+        color: var(--hy-purple, #48076a);
+        padding: 6px 18px;
+        border-radius: 999px;
+        box-shadow: 0 3px 0 rgba(72, 7, 106, 0.18);
         font-weight: 800;
         font-size: clamp(0.95rem, 3.5vw, 1.2rem);
         text-align: center;
@@ -141,27 +149,62 @@
         text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
       }
 
+      /* Layout do desafio: metade de cima = cones, metade de baixo = caixa de sabores.
+         Os tamanhos (--scoop-size / --flavor-size) sao calculados em fitLayout() (main.js). */
+      body.in-game .container {
+        max-width: 1500px;
+      }
+      #screen-game {
+        overflow: hidden;
+      }
+      /* balcao da sorveteria de ponta a ponta na faixa inferior: pseudo-elemento do .container
+         (fora da raiz do gameplay, nao entra na area segura do elapsed.js). Tampo a ~9,5% da altura. */
+      :root {
+        --counter-h: clamp(120px, 24vh, 260px);
+      }
+      body.in-game .container::after {
+        content: "";
+        position: absolute;
+        left: 50%;
+        bottom: 0;
+        transform: translateX(-50%);
+        width: 100vw;
+        height: var(--counter-h);
+        background: url("../assets/image/Assets/HY-Cenario-Sorveteria-Balcao-Tile.svg") left bottom / auto var(--counter-h) repeat-x;
+        z-index: 0;
+        pointer-events: none;
+      }
+      .container > .screen {
+        position: relative;
+        z-index: 1;
+      }
       .game-layout {
         width: 100%;
-        max-width: 780px;
+        flex: 1 1 0;
+        min-height: 0;
         margin: 0 auto;
-        padding-bottom: 20px;
         display: flex;
         flex-direction: column;
-        align-items: center;
-        gap: 22px;
+        align-items: stretch;
+        gap: 12px;
       }
 
       /* ---- Caixa de sabores ---- */
       #flavor-box {
+        flex: 1 1 0;
+        min-height: 0;
+        align-items: center;
+        align-content: center;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
         gap: 12px;
         justify-content: center;
-        background: rgba(255, 255, 255, 0.15);
+        /* antes: background: rgba(255, 255, 255, 0.15); (fundo escuro) */
+        /* antes: rgba(255,255,255,0.55) - o balcao da sorveteria ja serve de apoio */
+        background: transparent;
         border-radius: 18px;
-        padding: 14px;
+        padding: 10px;
       }
       .flavor-card {
         display: flex;
@@ -179,12 +222,12 @@
       .flavor-card.dragging {
         opacity: 0.35;
       }
+      /* antes (bola = circulo CSS):
+      .flavor-scoop { width: var(--flavor-size, 60px); height: var(--flavor-size, 60px); border-radius: 50%;
+        border: 3px solid rgba(255, 255, 255, 0.85); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2); } */
       .flavor-scoop {
-        width: var(--scoop-size);
-        height: var(--scoop-size);
-        border-radius: 50%;
-        border: 3px solid rgba(255, 255, 255, 0.85);
-        box-shadow: 0 3px 0 rgba(0, 0, 0, 0.2);
+        width: var(--flavor-size, 60px);
+        height: calc(var(--flavor-size, 60px) * 0.8667);
       }
       .flavor-scoop.drag-ghost {
         position: fixed;
@@ -193,28 +236,74 @@
         transform: translate(-50%, -50%) scale(1.1);
         pointer-events: none;
         z-index: 9999;
-        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.35);
+        filter: drop-shadow(0 10px 12px rgba(0, 0, 0, 0.35));
       }
       .flavor-label {
-        font-size: 0.7rem;
+        font-size: calc(var(--flavor-size, 60px) * 0.2);
         font-weight: 800;
-        text-shadow: 1px 1px 0 rgba(0, 0, 0, 0.2);
+        color: var(--hy-purple, #48076a); /* antes: branco sobre fundo escuro */
+        text-shadow: 1px 1px 0 rgba(255, 255, 255, 0.8);
+        background: #fff;
+        border: 2px solid var(--hy-purple, #48076a); /* borda para separar do fundo */
+        white-space: nowrap; /* nome nunca quebra em 2 linhas (altura prevista em fitLayout) */
+        padding: 0 0.6em;
+        border-radius: 999px;
+        box-shadow: 0 2px 0 rgba(72, 7, 106, 0.2);
+      }
+
+      /* ---- Bola de sorvete (renderScoop) ---- */
+      .ic-scoop {
+        position: relative;
+        isolation: isolate;
+      }
+      .ic-scoop-color {
+        position: absolute;
+        inset: 0;
+        -webkit-mask: url("../assets/image/Assets/HY-Sorvete-Bola-Mascara.svg") center / 100% 100% no-repeat;
+        mask: url("../assets/image/Assets/HY-Sorvete-Bola-Mascara.svg") center / 100% 100% no-repeat;
+      }
+      .ic-scoop-img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        mix-blend-mode: multiply;
+        pointer-events: none;
+        display: block;
+      }
+      /* vaga a preencher: silhueta branca translucida */
+      .ic-scoop.empty .ic-scoop-color {
+        background: rgba(72, 7, 106, 0.14); /* antes: rgba(255,255,255,0.4) (some sobre o creme) */
+      }
+      .ic-scoop.empty .ic-scoop-img {
+        opacity: 0.18;
       }
 
       /* ---- Cones ---- */
+      /* painel (14/12/2026): retangulo claro atras dos cones para destacar as vagas.
+         O padding e descontado em fitLayout() (main.js). */
       #cones-row {
+        flex: 1 1 0;
+        min-height: 0;
+        align-content: center;
+        align-items: center;
         display: flex;
         flex-direction: row;
         flex-wrap: wrap;
-        gap: 16px;
+        gap: 12px;
         justify-content: center;
+        background: #fff8f2;
+        border: 3px solid #48076a;
+        border-radius: 24px;
+        box-shadow: 0 4px 0 rgba(72, 7, 106, 0.18);
+        padding: 16px 18px;
       }
       .cone-card {
         display: flex;
         flex-direction: column;
         align-items: center;
         cursor: pointer;
-        padding: 8px;
+        padding: 6px;
         border-radius: 14px;
         border: 3px solid transparent;
       }
@@ -222,32 +311,41 @@
         border-color: var(--hy-green);
         background: rgba(108, 230, 125, 0.15);
       }
+      /* Encaixe: bola1 top = topo do cone - 0,70 x altura da bola; bola2 top = top da bola1 - 0,70 x altura.
+         Bola: largura = largura do cone (--scoop-size), altura 86,67% da largura. */
       .scoops-stack {
-        display: flex;
-        flex-direction: column-reverse;
-        align-items: center;
-      }
-      .scoop-slot {
+        position: relative;
         width: var(--scoop-size);
-        height: var(--scoop-size);
-        border-radius: 50%;
-        margin-bottom: calc(var(--scoop-size) * -0.28);
+        height: calc(var(--scoop-size) * 0.8667 * 1.4);
       }
-      .scoop-slot.empty {
-        border: 2px dashed rgba(255, 255, 255, 0.5);
-        background: rgba(255, 255, 255, 0.1);
+      .scoops-stack .ic-scoop {
+        position: absolute;
+        left: 0;
+        width: var(--scoop-size);
+        height: calc(var(--scoop-size) * 0.8667);
+      }
+      .scoops-stack .ic-scoop:nth-child(1) {
+        top: calc(var(--scoop-size) * 0.8667 * 0.7);
+      }
+      .scoops-stack .ic-scoop:nth-child(2) {
+        top: 0;
       }
       .scoop-slot.filled {
-        border: 2px solid rgba(0, 0, 0, 0.2);
         cursor: pointer;
       }
-      .cone-shape {
-        width: calc(var(--scoop-size) * 0.85);
-        height: calc(var(--scoop-size) * 1.1);
-        background: linear-gradient(160deg, #e8b96a 0%, #c9924a 100%);
-        clip-path: polygon(50% 100%, 0% 0%, 100% 0%);
-        margin-top: 2px;
+      .ic-cone {
+        display: block;
+        width: var(--scoop-size);
+        height: calc(var(--scoop-size) * 1.2);
+        pointer-events: none;
       }
+      /* antes (cone e bolas em CSS puro):
+      .scoops-stack { display: flex; flex-direction: column-reverse; align-items: center; }
+      .scoop-slot { width: var(--scoop-size); height: var(--scoop-size); border-radius: 50%; margin-bottom: calc(var(--scoop-size) * -0.28); }
+      .scoop-slot.empty { border: 2px dashed rgba(255, 255, 255, 0.5); background: rgba(255, 255, 255, 0.1); }
+      .scoop-slot.filled { border: 2px solid rgba(0, 0, 0, 0.2); cursor: pointer; }
+      .cone-shape { width: calc(var(--scoop-size) * 0.85); height: calc(var(--scoop-size) * 1.1);
+        background: linear-gradient(160deg, #e8b96a 0%, #c9924a 100%); clip-path: polygon(50% 100%, 0% 0%, 100% 0%); margin-top: 2px; } */
 
       /* ---- Modal ---- */
       .modal {

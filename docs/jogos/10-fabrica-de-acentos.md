@@ -8,12 +8,14 @@
 - **Pasta:** `Fabrica de Acentos/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/words.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/acentos.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
+- **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/words.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/acentos.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Fabrica.png`; objetos da capa/trilhas: factory → HY-Fabrica.png; books → HY-Livro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/10-fabrica-de-acentos.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:203, jogos-pedagogia.md:250, telemetria.md:334
+- **Fontes desta ficha:** jogos-mecanicas.md:216, jogos-pedagogia.md:250, telemetria.md:334
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: todos os timeouts passam por `later()` e são cancelados no botão voltar, em `startPhase` e ao desmontar; um token invalida a transição pendente. Resposta travada (`answerLocked`) após o acerto.
 
 **Pasta:** `Fabrica de Acentos/`
 **Stack:** React 18 + Babel

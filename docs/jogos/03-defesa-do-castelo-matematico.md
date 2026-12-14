@@ -8,10 +8,10 @@
 - **Pasta:** `Defesa do Castelo Matematico/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Castelo.png`; objetos da capa/trilhas: castle → HY-Castelo.png; catapult → HY-Catapulta.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/03-defesa-do-castelo-matematico.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:98, jogos-pedagogia.md:123, telemetria.md:132, proximos_passos.md
+- **Fontes desta ficha:** jogos-mecanicas.md:105, jogos-pedagogia.md:123, telemetria.md:132, proximos_passos.md
 
 ## Mecânica e implementação
 

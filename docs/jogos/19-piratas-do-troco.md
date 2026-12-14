@@ -8,12 +8,14 @@
 - **Pasta:** `Piratas do Troco/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-BauTesouro.png`; objetos da capa/trilhas: treasure → HY-BauTesouro.png; coin → HY-Moeda.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/19-piratas-do-troco.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:338, jogos-pedagogia.md:416, telemetria.md:555
+- **Fontes desta ficha:** jogos-mecanicas.md:355, jogos-pedagogia.md:416, telemetria.md:555
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: timeouts de vitória e de próximo desafio são cancelados ao sair; `moveToChest` ignora moeda já guardada (evita contar duas vezes).
 
 **Pasta:** `Piratas do Troco/`
 **Stack:** Vanilla JS

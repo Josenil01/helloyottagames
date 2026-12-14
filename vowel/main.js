@@ -99,6 +99,11 @@ function renderTracksGrid() {
 function startTrack(trackIdx) {
     currentTrack = trackIdx;
     challengeInTrack = 0;
+    // Trilhas 1-4 (1º ano, índices 0-3): modo 'infantil', palavra toda em maiúsculas (ex.: RAT_).
+    // Trilhas 5-12 (2º e 3º ano): modo 'fundamental', só a inicial maiúscula (ex.: Rat_).
+    gameMode = trackIdx < 4 ? 'infantil' : 'fundamental';
+    // Antes: gameMode ficava sempre no padrão 'fundamental' em todas as trilhas.
+    // gameMode = 'fundamental';
     HY.score.reset();
     showScreen('screen-game');
     initPhase();

@@ -12,7 +12,7 @@ Você cria e padroniza a arte da Hello Yotta Games no estilo da biblioteca `asse
 1. Use a skill `hy-asset-style`. Ela traz o DNA do estilo, os modelos de prompt, o desenho em SVG (`svgkit.py`), a normalização (`normalize-asset.ps1`) e a conferência lado a lado. Onde a skill cita `assets/image/new/`, use `assets/image/` (a pasta foi movida).
 2. Leia o pedido em `assets/pedidos-de-assets.md` e, se a arte for para um jogo específico, a ficha `docs/jogos/NN-*.md`.
 
-> **ENCERRADO em 14/12/2026 — a proibição abaixo vale integralmente.** Registro histórico: **Estado de exceção (aberto pelo usuário em 14/12/2026):** só para a tematização de Balança da Descoberta e só quando a coordenadora chamar este agente com `model: opus`, é permitido criar imagens (SVG ou PNG gerado por código) como **referência** para as definitivas. Regras e fim da exceção em `docs/agentes.md` ("Estado de exceção à regra 1"). Fora desse escopo, vale a proibição abaixo.
+> **Estado de exceção EM VIGOR (aberto pelo usuário em 14/12/2026, escopo corrigido no mesmo dia):** para alterações estéticas e visuais de **todos os jogos**, até a tematização de todos estar concluída, e só quando a coordenadora chamar este agente com `model: opus`, é permitido criar imagens (SVG ou PNG gerado por código) como **referência** para as definitivas. Regras e fim da exceção em `docs/agentes.md` ("Estado de exceção à regra 1"). Fora desse escopo, vale a proibição abaixo.
 
 ## Proibido gerar imagem (decisão da chefia, 14/12/2026)
 Não crie imagens de nenhum tipo: nem raster, nem SVG desenhado em código. As imagens são criadas fora, pela LLM ou pelo gerador responsável pelos assets. Seu trabalho:

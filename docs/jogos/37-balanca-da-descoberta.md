@@ -8,13 +8,19 @@
 - **Pasta:** `Balanca da Descoberta/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Cesta.png`; objetos da capa/trilhas: food-apple → HY-Maca.png; crate → HY-Caixote.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/37-balanca-da-descoberta.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1294, jogos-pedagogia.md:760, telemetria.md:967
+- **Fontes desta ficha:** jogos-mecanicas.md:1333, jogos-pedagogia.md:760, telemetria.md:967
 
 ## Mecânica e implementação
 
+> Atualização 14/12/2026: `verifyWeightGuess` e `verifyBalance` travam a resposta após o acerto; avanço cancelado ao sair.
+>
+> Visual 14/12/2026: o degradê laranja→rosa foi trocado pelo cenário de mercado (`HY-Cenario-Mercado-Fundo.svg`, no `body`, valendo para capa, trilhas e jogo); a balança fica sobre a bancada (`HY-Cenario-Mercado-Bancada.svg`, via `.scale-wrap::after`). Textos em roxo; instrução em pílula branca; painéis com fundo branco translúcido.
+
+> Visual 14/12/2026 (2): a bancada virou balcão de ponta a ponta: `.container.in-game::after` (classe alternada em `changeScreen`) repete o tile sem costura `HY-Cenario-Mercado-Balcao-Tile.svg` em `repeat-x` (a bancada de módulo único ficou comentada), largura 100vw, altura `--counter-h` (`clamp(110px,18vh,160px)`), fora da raiz do gameplay; `.controls-bar` ocupa a frente do balcão e a balança apoia no tampo (`.scale-wrap` com `margin-bottom: calc(var(--counter-h) * -0.11)`). Objetos em PNG (`FIXED_OBJECTS` agora são arquivos): maçã `HY-Maca.png`, banana `HY-Banana.png`, melancia `HY-Melancia.png` (substituiu o balão, sem PNG de balão de festa), bola `HY-BolaPraia.png`, livro `HY-Livro.png`. `renderPanItems` desenha `<image>` SVG; a tabela usa `<img>`. Pesos e lógica inalterados.
+>
 **Pasta:** `Balanca da Descoberta/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Adição e Comparação de Pesos

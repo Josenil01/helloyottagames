@@ -15,7 +15,88 @@ function mixColor(indices) {
     return MIX_COLORS[indices.slice().sort().join('-')];
 }
 
+// Banco ATUAL (sem interseção): cada tema tem grupos que NUNCA se sobrepõem (cada objeto pertence a
+// um único grupo) e objetos-isca (`decoys`) que não pertencem a nenhum. Rótulos em MAIÚSCULAS,
+// curtos e simples (1º-3º ano). O desafio sorteia 2 ou 3 grupos do tema, então qualquer par é disjunto.
 const THEMES = [
+    {
+        nome: 'Animais',
+        groups: [
+            { label: 'VOAM', items: ['🦅', '🦋', '🐝', '🦉', '🦜'] },
+            { label: 'VIVEM NA ÁGUA', items: ['🐟', '🦈', '🐙', '🐳', '🐬'] },
+            { label: 'TÊM 4 PATAS', items: ['🐶', '🐱', '🐴', '🐭', '🐄'] }
+        ],
+        decoys: ['🐍', '🐌', '🕷️', '🐜']
+    },
+    {
+        nome: 'Comidas',
+        groups: [
+            { label: 'SÃO FRUTAS', items: ['🍎', '🍌', '🍇', '🍓', '🍊'] },
+            { label: 'SÃO LEGUMES', items: ['🥕', '🥦', '🌽', '🍆', '🥔'] },
+            { label: 'SÃO DOCES', items: ['🍫', '🍭', '🍰', '🍩', '🍪'] }
+        ],
+        decoys: ['🍞', '🧀', '🥛', '🍳']
+    },
+    {
+        nome: 'Transportes',
+        groups: [
+            { label: 'ANDAM NA ÁGUA', items: ['⛵', '🚤', '🛥️', '🚢'] },
+            { label: 'VOAM NO CÉU', items: ['✈️', '🚁', '🛩️', '🚀'] },
+            { label: 'ANDAM NA TERRA', items: ['🚗', '🚲', '🛵', '🚂', '🚌'] }
+        ],
+        decoys: ['🌳', '🏠', '⚽', '🎒']
+    },
+    {
+        nome: 'Esportes',
+        groups: [
+            { label: 'USAM BOLA', items: ['⚽', '🏀', '🏐', '🎾', '🏈'] },
+            { label: 'SÃO NA ÁGUA', items: ['🏊', '🏄', '🚣', '🤿'] },
+            { label: 'SÃO NA NEVE', items: ['⛷️', '🏂', '🛷', '🎿'] }
+        ],
+        decoys: ['🥊', '🏃', '🧗', '🤸']
+    },
+    {
+        nome: 'Clima',
+        groups: [
+            { label: 'É FRIO', items: ['❄️', '☃️', '🧊', '🥶'] },
+            { label: 'É QUENTE', items: ['🔥', '☀️', '🏜️', '🌋'] },
+            { label: 'É MOLHADO', items: ['💧', '🌧️', '🌊', '☔'] }
+        ],
+        decoys: ['🌈', '🌵', '🌙', '🍃']
+    },
+    {
+        nome: 'Escola',
+        groups: [
+            { label: 'SERVE PARA ESCREVER', items: ['✏️', '🖊️', '🖋️', '🖍️'] },
+            { label: 'SERVE PARA LER', items: ['📚', '📖', '📰', '🔖'] },
+            { label: 'USA ELETRICIDADE', items: ['💻', '🖥️', '💡', '📺', '🔌'] }
+        ],
+        decoys: ['🎒', '🧸', '⚽', '🍎']
+    },
+    {
+        nome: 'Espaço',
+        groups: [
+            { label: 'BRILHAM', items: ['⭐', '🌟', '✨', '💫'] },
+            { label: 'SÃO REDONDOS', items: ['🌍', '🪐', '🌕', '🌑'] },
+            { label: 'VOAM NO ESPAÇO', items: ['🚀', '🛸', '🛰️', '☄️'] }
+        ],
+        decoys: ['🪨', '🌳', '🐛', '🚗']
+    }
+];
+
+// Calibragem por trilha (0-based): [grupos (círculos), objetos por grupo, objetos-isca (fora de todos)].
+// 1º ano (trilhas 1-4): 2 grupos, poucos objetos, quase sem isca.
+// 2º ano (trilhas 5-8): 2 grupos, mais objetos e mais iscas.
+// 3º ano (trilhas 9-12): 3 grupos.
+const TRACK_PARAMS = [
+    [2, 2, 0], [2, 3, 0], [2, 3, 1], [2, 3, 2],
+    [2, 3, 2], [2, 4, 2], [2, 4, 3], [2, 4, 3],
+    [3, 2, 1], [3, 3, 1], [3, 3, 2], [3, 3, 3]
+];
+
+/* ---- BANCO ANTIGO (com interseção), desativado a pedido de 14/12/2026: "a classificação não
+   deve ter união". Mantido só como referência; o jogo não usa mais. ---- */
+const THEMES_LEGACY = [
     {
         labels: ['Voa', 'Tem 4 patas', 'Vive na água'],
         items: [
@@ -222,6 +303,25 @@ function blockForTrack(idx) {
    Geometria do diagrama
 --------------------------------------------------------- */
 function getCircleLayout(circleCount) {
+    const cx = 210, cy = 190;
+    // Círculos SEPARADOS (sem área comum), 14/12/2026. O código antigo abaixo (com sobreposição)
+    // fica inalcançável; ver getCircleLayoutLegacy abaixo se precisar.
+    if (circleCount === 2) {
+        const r = 100, d = 240; // folga de 40 entre as bordas
+        return [{ cx: cx - d / 2, cy: cy - 25, r }, { cx: cx + d / 2, cy: cy - 25, r }];
+    }
+    {
+        const r = 88;
+        return [
+            { cx: cx - 115, cy: cy - 65, r },
+            { cx: cx + 115, cy: cy - 65, r },
+            { cx: cx, cy: cy + 95, r }
+        ];
+    }
+    return getCircleLayoutLegacy(circleCount);
+}
+
+function getCircleLayoutLegacy(circleCount) {
     const cx = 210, cy = 190;
     if (circleCount === 2) {
         const r = 125, d = 105;
@@ -459,7 +559,7 @@ function returnItemToTray(item) {
 /* ---------------------------------------------------------
    Geracao do desafio
 --------------------------------------------------------- */
-function generateChallenge() {
+function generateChallengeLegacy() {
     const block = blockForTrack(currentTrack);
     const circleCount = CIRCLE_COUNT_BY_BLOCK[block];
     const itemCount = ITEM_COUNT_BY_BLOCK[block];
@@ -511,6 +611,64 @@ function generateChallenge() {
     selectedItemId = null;
 }
 
+/* Sem interseção (14/12/2026): vagas pelo cálculo automático (buildSlots), com faixa extra
+   embaixo/lados para os objetos que ficam FORA dos grupos. */
+const DISJOINT_CAPS = { 2: [8, 4, 4], 3: [8, 4, 4, 4] }; // [fora, grupo 1, ...] por nº de círculos (indexado pelo nº de 1s na região)
+const DISJOINT_EXTRA = { 2: { side: 25, bottom: 75 }, 3: { side: 40, bottom: 5 } };
+
+function generateChallenge() {
+    const [circleCount, perGroup, decoyCount] = TRACK_PARAMS[currentTrack];
+    const theme = THEMES[Math.floor(Math.random() * THEMES.length)];
+
+    currentCircles = getCircleLayout(circleCount);
+    if (!slotCache['d' + circleCount]) {
+        const box = computeUniverseRect(currentCircles, 12);
+        const ex = DISJOINT_EXTRA[circleCount];
+        const rect = { x: box.x - ex.side, y: box.y, width: box.width + 2 * ex.side, height: box.height + ex.bottom };
+        const caps = SLOT_CAPS[circleCount];
+        SLOT_CAPS[circleCount] = DISJOINT_CAPS[circleCount];
+        slotCache['d' + circleCount] = { slots: buildSlots(currentCircles, rect), rect };
+        SLOT_CAPS[circleCount] = caps;
+    }
+    currentRect = slotCache['d' + circleCount].rect;
+    currentSlots = slotCache['d' + circleCount].slots;
+
+    // Sorteia os grupos do tema (todos disjuntos entre si) e os objetos de cada um.
+    const groups = HY.rand.pick(theme.groups, circleCount);
+    const chosen = [];
+    groups.forEach((g, gi) => {
+        HY.rand.pick(g.items, perGroup).forEach(icon => {
+            chosen.push({ icon, tags: groups.map((_, k) => k === gi) });
+        });
+    });
+    // Iscas: objetos do tema que não pertencem a nenhum dos grupos escolhidos
+    // (iscas próprias + objetos dos grupos que não entraram no desafio).
+    const decoyPool = theme.decoys.slice();
+    theme.groups.forEach(g => { if (!groups.includes(g)) decoyPool.push(...g.items); });
+    HY.rand.pick(theme.decoys, Math.min(decoyCount, theme.decoys.length)).forEach(icon => {
+        chosen.push({ icon, tags: groups.map(() => false) });
+    });
+    // Se o sorteio de iscas próprias não bastar, completa com objetos dos grupos não usados.
+    const falta = decoyCount - Math.min(decoyCount, theme.decoys.length);
+    if (falta > 0) {
+        const extras = decoyPool.filter(i => !theme.decoys.includes(i));
+        HY.rand.pick(extras, falta).forEach(icon => chosen.push({ icon, tags: groups.map(() => false) }));
+    }
+
+    currentLabels = groups.map(g => g.label);
+    items = HY.rand.pick(chosen, chosen.length).map((it, i) => ({
+        id: 'item' + i,
+        icon: it.icon,
+        tags: it.tags,
+        location: 'tray',
+        slot: null,
+        x: null,
+        y: null,
+        feedback: null
+    }));
+    selectedItemId = null;
+}
+
 function loadChallenge() {
     answerLocked = false; // destrava dentro do fn de HY.transition.next
     generateChallenge();
@@ -525,7 +683,7 @@ function loadChallenge() {
 --------------------------------------------------------- */
 function renderLegend() {
     const legend = document.getElementById('legend');
-    legend.innerHTML = currentLabels.map((label, i) =>
+    legend.innerHTML = currentLabels.map(l => String(l).toUpperCase()).map((label, i) =>
         `<div class="legend-item"><span class="legend-swatch" style="color:${CIRCLE_COLORS[i]}"></span>${label}</div>`
     ).join('');
 }

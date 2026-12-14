@@ -62,22 +62,42 @@
         }
 
         /* Elementos da Batalha */
+        /* Castelo maior (pedido 14/12/2026): ocupa ~75% da altura acima do chao, limitado pela largura
+           para nao cobrir a equacao/opcoes; --cs e o lado do quadrado do castelo (PNG HY-Castelo.png) */
         #castle-container {
+            --cs: min(calc((100vh - 110px) * 0.75), 30vw);
             position: absolute;
-            bottom: 110px;
+            /* base opaca do PNG (HY-Castelo.png) fica em 117px: o PNG tem 5% de margem transparente embaixo (15 de 300px), descontada de --cs; a grama (.ground) comeca em 120px, entao a base afunda ~3px. Antigo: bottom: 110px; */
+            bottom: calc(117px - var(--cs) * 0.05);
             left: 20px;
+            width: var(--cs);
+            height: var(--cs);
             z-index: 10;
             transition: transform 0.5s;
         }
+        @media (max-width: 700px) {
+            #castle-container { --cs: min(calc((100vh - 110px) * 0.75), 46vw); left: 8px; }
+        }
+        .castle-art { position: absolute; inset: 0; }
 
-        .castle-svg { width: 180px; height: 180px; }
+        /* Castelo com canhao, zumbis, bola e selo de estrelas da capa so aparecem no gameplay (body.in-game, definido em changeScreen) */
+        body:not(.in-game) #castle-container,
+        body:not(.in-game) #wolf-pack,
+        body:not(.in-game) #cannon-ball { visibility: hidden !important; }
+        #screen-home #total-stars { display: none; } /* selo "⭐ N/36" fora da capa (o JS ainda atualiza o texto; a tela de torres tem o proprio contador) */
+
+        /* .castle-svg: castelo SVG antigo, substituido pelo PNG (.castle-art); mantido no HTML, oculto */
+        .castle-svg { width: 180px; height: 180px; display: none; }
 
         .cannon {
             position: absolute;
-            bottom: 30px;
-            left: 150px;
-            width: 120px;
-            height: 90px;
+            /* Canhao em cima da torre direita do castelo (posicao relativa a --cs) */
+            bottom: calc(var(--cs) * 0.47);
+            left: calc(var(--cs) * 0.60);
+            width: calc(var(--cs) * 0.42);
+            height: calc(var(--cs) * 0.42);
+            /* antigo (canhao ao lado do castelo): bottom: 30px; left: 150px; width: 120px; height: 90px; */
+            z-index: 2;
             transform-origin: 40% 75%;
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
@@ -85,11 +105,18 @@
         /* Canhao (assets/image/Assets/HY-Canhao.png, via data-hy-object): cano apontado para os zumbis */
         .cannon-art { position: absolute; inset: 0; }
 
+        /* Capa: o cenario decorativo (styles/visual-assets.css, ::before) pinta castelo a esquerda e a
+           catapulta (ultimo objeto do manifesto) a direita; aqui a direita vira o canhao HY-Canhao.png */
+        #screen-home.hy-art-scene::before {
+            background-image: var(--hy-scene-left), url("../assets/image/Assets/HY-Canhao.png");
+        }
+        .cover-cannon { width: clamp(120px, 22vw, 190px); aspect-ratio: 1; margin: 20px 0; }
+
         .muzzle-flash {
             position: absolute;
-            right: -45px;
-            top: -10px;
-            font-size: 3.5rem;
+            right: -10%;
+            top: 0;
+            font-size: clamp(1.8rem, 3.5vw, 3.5rem);
             opacity: 0;
             pointer-events: none;
             z-index: 20;
@@ -108,9 +135,12 @@
 
         #wolf-pack {
             position: absolute;
-            bottom: 110px;
+            /* pes dos orcs (HY-Orc.png, 84x112 contain: pes opacos 17,4px acima do fundo da caixa; medido igual ao antigo HY-Zumbi.png, base opaca na linha 287 de 300) em 117px, afundando ~3px na grama (120px). Antigo: bottom: 110px; */
+            bottom: 99.6px;
             right: 0%;
             z-index: 10;
+            /* escala (scale) em torno da linha dos pes (17,36px acima da base do pack): os pes ficam em 117px em qualquer escala. Antigo: center bottom (desce ao reduzir), e antes disso o centro (padrao) */
+            transform-origin: center calc(100% - 17.36px);
             display: flex;
             gap: 5px;
             transition: right 0.1s linear, transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
@@ -236,6 +266,18 @@
 
         .shield-btn:active { transform: translateY(4px); box-shadow: 0 4px 0 #b45309; }
 
+        /* Celular (390px): equacao (3 pedras 70px + 2 operadores 50px + gaps + padding = 372px) estourava a
+           area segura de 350px e arrastava as opcoes para fora. Pedras e espacos menores; colunas com minmax(0,1fr).
+           Fica depois das regras base para vencer a ordem do CSS. */
+        @media (max-width: 700px) {
+            .wall-row { gap: 6px; padding: 10px; }
+            .stone { width: 56px; height: 56px; font-size: 1.4rem; }
+            .stone.op { width: 40px; height: 40px; font-size: 1.1rem; }
+            .game-area { width: 100%; min-width: 0; }
+            .options-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+            .shield-btn { font-size: 1.8rem; padding: 10px 6px; min-width: 0; }
+        }
+
         /* Timer Bar */
         .timer-container {
             width: 100%;
@@ -351,6 +393,8 @@
 
     <!-- Elementos Visuais do Jogo -->
     <div id="castle-container">
+        <div class="castle-art" data-hy-object="castle" role="img" aria-label="Castelo"></div>
+        <!-- Castelo SVG antigo (oculto por .castle-svg): substituido por HY-Castelo.png -->
         <svg class="castle-svg" viewBox="0 0 100 100">
             <rect x="20" y="40" width="60" height="40" fill="#94a3b8"/>
             <rect x="20" y="30" width="15" height="15" fill="#64748b"/>
@@ -367,18 +411,19 @@
     </div>
 
     <div id="wolf-pack">
-        <div class="wolf" data-hy-object="zombie-girl" role="img" aria-label="Zumbi de cabelo castanho"></div>
-        <div class="wolf" data-hy-object="zombie-redhead" role="img" aria-label="Zumbi ruivo"></div>
-        <div class="wolf" data-hy-object="zombie-cap" role="img" aria-label="Zumbi de boné"></div>
+        <div class="wolf" data-hy-file="HY-Orc.png" role="img" aria-label="Orc"></div>
+        <div class="wolf" data-hy-file="HY-Orc.png" role="img" aria-label="Orc"></div>
+        <div class="wolf" data-hy-file="HY-Orc.png" role="img" aria-label="Orc"></div>
     </div>
 
     <div class="container">
         <!-- HOME -->
         <div id="screen-home" class="screen active">
         <a href="../index.html" class="hy-back-link btn-back" style="color:#334155">← Voltar</a>
-            <h1 style="font-size: 3rem; margin: 0; text-shadow: 2px 2px white;">🏰 Defesa do</h1>
-            <h2 style="margin: 0; color: #ea580c; text-shadow: 1px 1px white;">Castelo</h2>
+            <!-- Titulo antigo (quebrava em duas linhas): <h1>🏰 Defesa do</h1><h2>Castelo</h2> -->
+            <h1 style="font-size: clamp(2rem, 7vw, 3rem); margin: 0; text-shadow: 2px 2px white; white-space: nowrap;">🏰 Defesa do <span style="color: #ea580c;">Castelo</span></h1>
             <div style="margin: 40px 0; font-size: 4rem;">⚔️</div>
+            <!-- Canhao no lugar da catapulta decorativa: ver #screen-home.hy-art-scene::before no CSS. Tentativa anterior (canhao no centro): <div class="cover-cannon" data-hy-object="defense-cannon" role="img" aria-label="Canhão"></div> -->
             <button class="btn-large" onclick="changeScreen('levels')">DEFENDER!</button>
             <p id="total-stars">⭐ 0/36</p>
         </div>
@@ -415,7 +460,7 @@
         <div class="modal-content">
             <h2 id="result-title">Vitoria!</h2>
             <div id="result-stars" style="font-size: 2.5rem; margin: 15px 0;">⭐⭐⭐</div>
-            <p id="result-msg">Os zumbis foram expulsos!</p>
+            <p id="result-msg">Os orcs foram expulsos!</p>
             <button id="modal-next-btn" class="btn-large" onclick="handleModalAction()">PROXIMO</button>
         </div>
     </div>

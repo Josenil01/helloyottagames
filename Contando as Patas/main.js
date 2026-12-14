@@ -39,6 +39,31 @@ const GROUP_RANGE_BY_BLOCK = [
 // do grupo — antes disso, e sempre o mesmo animal nas duas perguntas.
 const SAME_ANIMAL_BY_BLOCK = [true, true, true, false];
 
+/* ---------------------------------------------------------
+   Calibragem por trilha (nova regra: no maximo 2 cartoes, sempre do MESMO animal;
+   a pergunta e sempre sobre patas).
+   modes: 'single' = so o animal ("quantas patas tem esse animal?"),
+          'group'  = so o grupo ("quantas patas tem o grupo todo?"),
+          'both'   = animal + grupo do mesmo animal.
+   1o ano (trilhas 1-4): 2 e 4 patas, grupos pequenos; comeca com 1 cartao e chega ao par.
+   2o ano (5-8): par animal+grupo; grupos ate 6 e depois 8; 6 patas (mosquito) entra na trilha 7.
+   3o ano (9-12): sempre o par; grupos ate 8 e depois 10; 2, 4 e 6 patas.
+--------------------------------------------------------- */
+const TRACK_RULES = [
+    { legs: [2, 4], min: 2, max: 3, modes: ['single', 'group'] },                 // 1
+    { legs: [2, 4], min: 2, max: 3, modes: ['single', 'group', 'both'] },         // 2
+    { legs: [2, 4], min: 2, max: 4, modes: ['group', 'both', 'both'] },           // 3
+    { legs: [2, 4], min: 2, max: 5, modes: ['both'] },                            // 4
+    { legs: [2, 4], min: 2, max: 6, modes: ['both'] },                            // 5
+    { legs: [2, 4], min: 3, max: 6, modes: ['both'] },                            // 6
+    { legs: [2, 4, 6], min: 2, max: 6, modes: ['both'] },                         // 7
+    { legs: [2, 4, 6], min: 3, max: 8, modes: ['both'] },                         // 8
+    { legs: [2, 4, 6], min: 3, max: 8, modes: ['both'] },                         // 9
+    { legs: [2, 4, 6], min: 4, max: 9, modes: ['both'] },                         // 10
+    { legs: [2, 4, 6], min: 4, max: 10, modes: ['both'] },                        // 11
+    { legs: [2, 4, 6], min: 5, max: 10, modes: ['both'] }                         // 12
+];
+
 let currentTrack = 0;
 let challengeIdx = 0;
 let currentChallenge = null;
@@ -115,7 +140,8 @@ function pickAnimal(legCount) {
 /* ---------------------------------------------------------
    Geracao do desafio
 --------------------------------------------------------- */
-function generateChallenge() {
+// Gerador antigo (3 cartoes, animais diferentes) — desativado pela regra de 2026-12-14, mantido como referencia.
+function generateChallengeAntigo() {
     const block = blockForTrack(currentTrack);
     const legOptions = LEG_OPTIONS_BY_BLOCK[block];
     const groupRange = GROUP_RANGE_BY_BLOCK[block];
@@ -158,6 +184,23 @@ function generateChallenge() {
     };
 }
 
+function generateChallenge() {
+    const rule = TRACK_RULES[Math.min(currentTrack, TRACK_RULES.length - 1)];
+    const legCount = pickLegCount(rule.legs);
+    const animal = pickAnimal(legCount);
+    const mode = rule.modes[Math.floor(Math.random() * rule.modes.length)];
+    const groupSize = rule.min + Math.floor(Math.random() * (rule.max - rule.min + 1));
+    return {
+        mode,
+        showSingle: mode !== 'group',
+        showGroup: mode !== 'single',
+        animal,
+        legCount,
+        groupSize,
+        groupTotal: legCount * groupSize
+    };
+}
+
 // Figura de um animal: a arte é pintada por utils/visual-assets.js (data-hy-file).
 function animalFigure(el, animal) {
     el.dataset.hyFile = animal.file;
@@ -186,25 +229,31 @@ function fitGroup(el, size) {
 
 function refitGroups() {
     if (!currentChallenge) return;
-    fitGroup(document.getElementById('count-animals'), currentChallenge.countSize);
     fitGroup(document.getElementById('group-animals'), currentChallenge.groupSize);
 }
 window.addEventListener('resize', refitGroups);
 // Recalcula quando a figura muda de tamanho (troca de tela, layout de celular, fontes carregando).
 if (window.ResizeObserver) {
     const groupObserver = new ResizeObserver(refitGroups);
-    ['count-animals', 'group-animals'].forEach(id => groupObserver.observe(document.getElementById(id)));
+    ['group-animals'].forEach(id => groupObserver.observe(document.getElementById(id)));
 }
 
-const ANSWER_INPUTS = ['single-input', 'count-input', 'group-input'];
+// (antes havia 'count-input' — cartao "quantos animais?" removido)
+const ANSWER_INPUTS = ['single-input', 'group-input'];
+function visibleInputs() {
+    return ANSWER_INPUTS.filter(id => !document.getElementById(id).closest('.panel').hidden);
+}
 
 function loadChallenge() {
     answerLocked = false; // destrava dentro do fn de HY.transition.next
     currentChallenge = generateChallenge();
 
-    animalFigure(document.getElementById('single-animal'), currentChallenge.singleAnimal);
-    renderGroup(document.getElementById('count-animals'), currentChallenge.countAnimal, currentChallenge.countSize);
-    renderGroup(document.getElementById('group-animals'), currentChallenge.groupAnimal, currentChallenge.groupSize);
+    const c = currentChallenge;
+    document.getElementById('single-input').closest('.panel').hidden = !c.showSingle;
+    document.getElementById('group-input').closest('.panel').hidden = !c.showGroup;
+    document.querySelector('.panels-row').dataset.cards = String((c.showSingle ? 1 : 0) + (c.showGroup ? 1 : 0));
+    animalFigure(document.getElementById('single-animal'), c.animal);
+    renderGroup(document.getElementById('group-animals'), c.animal, c.groupSize);
     requestAnimationFrame(refitGroups);
 
     ANSWER_INPUTS.forEach(id => {
@@ -221,32 +270,35 @@ ANSWER_INPUTS.forEach((id, i) => {
     document.getElementById(id).addEventListener('keydown', e => {
         if (e.key !== 'Enter') return;
         e.preventDefault();
-        if (i < ANSWER_INPUTS.length - 1) document.getElementById(ANSWER_INPUTS[i + 1]).focus();
+        const vis = visibleInputs();
+        const pos = vis.indexOf(id);
+        if (pos >= 0 && pos < vis.length - 1) document.getElementById(vis[pos + 1]).focus();
         else verifyChallenge();
     });
 });
 
 function verifyChallenge() {
     if (answerLocked) return;
+    const c = currentChallenge;
     const singleInput = document.getElementById('single-input');
-    const countInput = document.getElementById('count-input');
     const groupInput = document.getElementById('group-input');
     const singleGuess = parseInt(singleInput.value, 10);
-    const countGuess = parseInt(countInput.value, 10);
     const groupGuess = parseInt(groupInput.value, 10);
 
-    const singleCorrect = !isNaN(singleGuess) && singleGuess === currentChallenge.singleLegCount;
-    const countCorrect = !isNaN(countGuess) && countGuess === currentChallenge.countSize;
-    const groupCorrect = !isNaN(groupGuess) && groupGuess === currentChallenge.groupTotal;
+    // cartao oculto conta como certo (nao faz parte do desafio)
+    const singleCorrect = !c.showSingle || (!isNaN(singleGuess) && singleGuess === c.legCount);
+    const groupCorrect = !c.showGroup || (!isNaN(groupGuess) && groupGuess === c.groupTotal);
 
-    singleInput.classList.toggle('state-correct', singleCorrect);
-    singleInput.classList.toggle('state-wrong', !singleCorrect);
-    countInput.classList.toggle('state-correct', countCorrect);
-    countInput.classList.toggle('state-wrong', !countCorrect);
-    groupInput.classList.toggle('state-correct', groupCorrect);
-    groupInput.classList.toggle('state-wrong', !groupCorrect);
+    if (c.showSingle) {
+        singleInput.classList.toggle('state-correct', singleCorrect);
+        singleInput.classList.toggle('state-wrong', !singleCorrect);
+    }
+    if (c.showGroup) {
+        groupInput.classList.toggle('state-correct', groupCorrect);
+        groupInput.classList.toggle('state-wrong', !groupCorrect);
+    }
 
-    if (singleCorrect && countCorrect && groupCorrect) {
+    if (singleCorrect && groupCorrect) {
         HY.playWin();
         HY.score.correct();
         scheduleAdvance();

@@ -8,12 +8,16 @@
 - **Pasta:** `Qual e o Grupo/` (entrada: `index.html`; URL pública, nunca renomear)
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `index.html`, `main.js`
-- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
+- **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Alvo.png`; objetos da capa/trilhas: food-apple → HY-Maca.png; food-carrot → HY-Cenoura.png; food-broccoli → HY-Brocolis.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/40-qual-e-o-grupo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1490, jogos-pedagogia.md:814, telemetria.md:1033
+- **Fontes desta ficha:** jogos-mecanicas.md:1537, jogos-pedagogia.md:814, telemetria.md:1033
 
 ## Mecânica e implementação
+
+> Atualização 14/12/2026: `verifyDiagram` trava a resposta após o acerto; avanço cancelado ao sair.
+
+> **Atualização 14/12/2026 (sem interseção):** os grupos NÃO se sobrepõem. Os bambolês são círculos separados (2 lado a lado; 3 em triângulo, sem área comum) e os objetos sem grupo ficam fora de todos. `THEMES` agora tem `groups` (rótulo em MAIÚSCULAS, simples, sem "pra") com objetos exclusivos de cada grupo e `decoys` (iscas); cada desafio sorteia 2 ou 3 grupos do tema, então nenhum objeto pertence a dois grupos (conferido em 3600 sorteios). Calibragem em `TRACK_PARAMS` [grupos, objetos por grupo, iscas]: 1º ano (trilhas 1–4) 2 grupos, 2/3/3/3 por grupo e 0/0/1/2 iscas; 2º ano (5–8) 2 grupos, 3/4/4/4 por grupo e 2/2/3/3 iscas; 3º ano (9–12) 3 grupos, 2/3/3/3 por grupo e 1/1/2/3 iscas. Vagas pelo `buildSlots` automático (4 por círculo, até 8 fora). O banco antigo (`THEMES_LEGACY`), o layout sobreposto (`getCircleLayoutLegacy`) e `generateChallengeLegacy` ficam no arquivo sem uso; as cores de mistura permanecem no código mas não aparecem. A descrição abaixo sobre interseções, mistura de cores e `SLOT_LAYOUT` descreve o comportamento anterior.
 
 **Pasta:** `Qual e o Grupo/`
 **Stack:** Vanilla JS
@@ -102,6 +106,8 @@ const ITEM_COUNT_BY_BLOCK = [6, 8, 9, 11];
 ---
 
 ## Pedagogia
+
+> **Atualização 14/12/2026 (sem interseção):** classificação em grupos disjuntos (sem união): círculos separados e itens que não combinam ficam fora. Rótulos em MAIÚSCULAS e simples ("SERVE PARA ESCREVER", "VIVEM NA ÁGUA"). Calibragem por ano: 1º ano (trilhas 1–4) 2 grupos com 4 a 6 objetos e até 2 iscas; 2º ano (5–8) 2 grupos com 8 a 11 objetos e 2–3 iscas; 3º ano (9–12) 3 grupos com 7 a 12 objetos e 1–3 iscas. Os textos abaixo sobre interseções referem-se à versão anterior; os indicadores de interseção deixam de se aplicar (restam região de cada grupo e exterior).
 
 **Entrada sugerida:** 2º–5º ano, com explicação inicial das regiões do diagrama.
 
