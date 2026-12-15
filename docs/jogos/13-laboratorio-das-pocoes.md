@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `color-sort.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Pocao.png`; objetos da capa/trilhas: potion → HY-Pocao.png; food-pot → HY-Panela.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/13-laboratorio-das-pocoes.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:263, jogos-pedagogia.md:306, telemetria.md:428
+- **Fontes desta ficha:** jogos-mecanicas.md:275, jogos-pedagogia.md:308, telemetria.md:428
 
 ## Mecânica e implementação
 
@@ -23,6 +23,8 @@
 #### Mecânica e comportamento atuais
 
 O HTML carrega `color-sort.js`; `main.js` mantém a aritmética anterior sem ser carregado. Cada frasco comporta quatro unidades. O jogador escolhe origem e destino por clique/toque; transfere o bloco contíguo do topo para frasco vazio ou com a mesma cor no topo, respeitando o espaço. Conclui quando todos estão vazios ou completos com uma única cor. Há contagem de movimentos, desfazer e reiniciar. Cores crescem de duas a seis a cada duas trilhas; o embaralhamento usa `12 + trilha*5 + desafio*3` passos (índices zero). Cores têm símbolos para identificação adicional. Movimento inválido toca feedback, mas não chama `HY.score.wrong()`; pontuação é concedida ao resolver o quebra-cabeça. Estrelas usam `laboratorio-pocoes`; o armazenamento antigo de aritmética não é usado pelo fluxo ativo.
+
+**Tematização (15/12/2026):** laboratório de ciências. No gameplay (`html.hy-playing`) o `.scenery` usa `HY-Cenario-Laboratorio-Fundo.png` (center/cover, gradiente claro de fallback); capa e seleção mantêm o fundo escuro anterior. Enunciado numa pílula branca com texto roxo (`.sort-pill`); atividade numa bancada sólida (`.lab-bench`: tampo branco com azulejos em CSS, borda azul-petróleo `#2f6f8f`) com os frascos como tubos de ensaio de vidro (aro `.tube-rim`, brilho, base arredondada) apoiados numa barra de madeira (`.tube-rest`, criados em `renderBoard`). Cores, símbolos e regras das poções inalterados. Gameplay sem rolagem (`body` com `overflow:hidden`, container `100dvh`; altura do tubo em `clamp` com `vh`).
 
 **Fontes locais:** `color-sort.js`, `color-sort.css`, `index.html`.
 

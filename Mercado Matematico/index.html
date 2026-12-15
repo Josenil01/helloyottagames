@@ -228,6 +228,261 @@
         .modal-content h2 { font-family: 'Luckiest Guy', cursive; color: #0d3b1e; font-size: 1.3rem; }
     </style>
 
+
+    <style id="tema-conveniencia">
+        /* =====================================================================
+           Tema LOJA DE CONVENIÊNCIA (15/12/2026). Sobrescreve o CSS original acima
+           (mantido intacto). Fundo: HY-Cenario-Conveniencia-Fundo.png (criado por outro
+           agente); se não existir, vale o gradiente de fallback.
+           ===================================================================== */
+        html, body { height: 100%; }
+        body {
+            background:
+                url('../assets/image/Assets/HY-Cenario-Conveniencia-Fundo.png') center / cover no-repeat fixed,
+                linear-gradient(160deg, #6ce67d 0%, #01bebc 100%) fixed;
+            color: #0d3b1e;
+        }
+
+        /* Caixa de 95%: todo conteúdo dentro de 95% do viewport, centrado, sem rolagem */
+        .container { max-width: none; width: 100vw; height: 100dvh; padding: 0; margin: 0; }
+        .screen { width: 95vw; height: 95dvh; margin: 2.5dvh auto; min-height: 0; overflow: hidden; }
+        #screen-game {
+            width: 100%; height: 100%; margin: 0; overflow: hidden;
+            padding-left: 2.5vw; padding-right: 2.5vw; padding-bottom: 2.5dvh; /* topo: faixa do elapsed.js */
+            justify-content: flex-start;
+        }
+
+        /* Capa: painel sólido */
+        #screen-cover { justify-content: center; }
+        .cover-panel {
+            background: #fff; border: 5px solid #e8323f; border-radius: 28px;
+            box-shadow: 0 8px 0 #0d3b1e33, 0 0 0 8px #fff;
+            padding: clamp(14px, 3dvh, 36px) clamp(20px, 5vw, 70px);
+            display: flex; flex-direction: column; align-items: center; max-width: 100%;
+        }
+        .cover-panel h1.font-game { color: #48076a; text-shadow: none; font-size: clamp(1.6rem, min(7vw, 8dvh), 3.4rem); }
+        .cover-panel h2.font-game { color: #01bebc; font-size: clamp(1.1rem, min(4.5vw, 5dvh), 2rem); }
+        .cover-panel #total-stars { color: #0d3b1e; }
+        .cover-emoji { font-size: clamp(3rem, 10dvh, 5.5rem) !important; }
+
+        /* Trilhas: cabeçalho e grade sobre painel sólido */
+        #screen-tracks { padding-top: 0; justify-content: flex-start; overflow: hidden; }
+        .tracks-hud { flex: 0 0 auto; }
+        #screen-tracks h2.font-game {
+            flex: 0 0 auto; background: #e8323f; color: #fff; border: 4px solid #fff; border-radius: 16px;
+            padding: 4px 22px; margin: 4px 0 8px; font-size: clamp(1.1rem, min(4.5vw, 4.5dvh), 2rem);
+        }
+        #track-grid {
+            flex: 1 1 auto; min-height: 0; width: 100%; margin-top: 0; padding: clamp(8px, 1.6dvh, 16px);
+            background: #fff; border: 4px solid #01bebc; border-radius: 22px;
+            align-content: stretch; overflow: hidden;
+        }
+
+        /* Faixa do enunciado: toldo de loja (listras) + painel sólido */
+        .instruction {
+            flex: 0 0 auto; width: 100%; margin: 0 0 clamp(6px, 1.4dvh, 14px);
+            background: #fff; color: #0d3b1e; text-shadow: none;
+            border: 4px solid #01bebc; border-radius: 16px; position: relative;
+            padding: clamp(14px, 2.4dvh, 24px) 16px clamp(6px, 1dvh, 10px);
+            font-size: clamp(0.85rem, min(2.8vw, 3dvh), 1.6rem); line-height: 1.2;
+            box-shadow: 0 4px 0 #0d3b1e33;
+        }
+        .instruction::before {
+            content: ''; position: absolute; left: -4px; right: -4px; top: -4px; height: clamp(8px, 1.4dvh, 12px);
+            border-radius: 14px 14px 0 0;
+            background: repeating-linear-gradient(90deg, #e8323f 0 24px, #fff 24px 48px);
+            border-bottom: 2px solid #01bebc;
+        }
+
+        /* ---------- Desafio Mercado ---------- */
+        .market-challenge { max-width: none; margin: 0; padding: 0; width: 100%; flex: 1 1 auto; min-height: 0; }
+        .market-challenge.active { display: flex; }
+        .game-layout {
+            flex: 1; min-height: 0; width: 100%; display: grid; gap: clamp(6px, 1.2dvh, 12px);
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-rows: minmax(0, 1.15fr) minmax(0, auto) minmax(0, 1fr) minmax(0, 1fr) minmax(0, auto);
+            align-items: stretch; flex-wrap: nowrap;
+        }
+        .market-right { display: contents; }
+
+        .shelf-card {
+            grid-row: 1; min-height: 0; display: flex; flex-direction: column;
+            background: #fdf1d6; border: 4px solid #b9803f; border-radius: 18px;
+            box-shadow: 0 5px 0 #0d3b1e33; padding: clamp(6px, 1dvh, 12px);
+        }
+        .shelf-title { flex: 0 0 auto; text-align: center; font-weight: 800; color: #7a4a14; font-size: clamp(0.8rem, 2dvh, 1.3rem); margin-bottom: 4px; }
+        .product-tray {
+            flex: 1; min-height: 0; width: 100%; background: transparent; border-radius: 0; padding: 0;
+            display: flex; flex-wrap: wrap; align-content: space-evenly; justify-content: center; gap: clamp(6px, 1.2dvh, 12px);
+            background-image: repeating-linear-gradient(0deg, transparent 0 calc(50% - 4px), #d9a766 calc(50% - 4px) 50%, transparent 50%);
+        }
+        .product-tray { background-color: transparent; }
+
+        .product-card {
+            --ic: clamp(1.6rem, 6dvh, 3rem); --pr: clamp(0.8rem, 2.2dvh, 1.2rem);
+            padding: clamp(3px, 0.8dvh, 8px) clamp(6px, 1vw, 12px); border: 3px solid #e8e2d2; border-radius: 14px;
+        }
+        .product-card .product-icon { font-size: var(--ic); line-height: 1.1; }
+        .product-card .product-price { font-size: var(--pr); }
+        .product-card.drag-ghost { --ic: 2.8rem; --pr: 1.1rem; }
+        .buy-zone-items .product-card { --ic: clamp(1.5rem, 5dvh, 2.6rem); --pr: clamp(0.75rem, 1.9dvh, 1.05rem); }
+
+        .balance-panel {
+            grid-row: 2; min-width: 0; flex: none; background: #fff; border: 4px solid #48076a; border-radius: 16px;
+            padding: clamp(4px, 1dvh, 10px); display: flex; align-items: center; justify-content: center; gap: 10px;
+            box-shadow: 0 4px 0 #0d3b1e33;
+        }
+        .balance-label { margin: 0; font-size: clamp(0.9rem, 2.4dvh, 1.4rem); color: #48076a; }
+        .balance-value { font-size: clamp(1.4rem, 4dvh, 2.4rem); white-space: nowrap; }
+        .balance-value.positive { color: #1e9e4a; }
+
+        /* Carrinhos (zonas) */
+        .buy-zone, .cart-zone {
+            position: relative; min-width: 0; min-height: 0; flex: none; border: none; padding: 0 0 14px 0;
+            background: none; display: flex; flex-direction: column; border-radius: 0;
+        }
+        .cart-zone::before, .cart-zone::after { content: ''; position: absolute; inset: 0 0 14px 0; }
+        .cart-zone::before { background: var(--cart-edge); clip-path: polygon(0 0, 100% 0, 92% 100%, 8% 100%); }
+        .cart-zone::after {
+            inset: 4px 4px 18px 4px; clip-path: polygon(0 0, 100% 0, 92.5% 100%, 7.5% 100%);
+            background-color: var(--cart-fill);
+            background-image:
+                repeating-linear-gradient(0deg, transparent 0 15px, var(--cart-wire) 15px 17px),
+                repeating-linear-gradient(90deg, transparent 0 15px, var(--cart-wire) 15px 17px);
+        }
+        .cart-yes { --cart-edge: #1e9e4a; --cart-fill: #effcf1; --cart-wire: #cfeed6; }
+        .cart-no  { --cart-edge: #d6283a; --cart-fill: #fff0f1; --cart-wire: #f6d3d6; }
+        .buy-zone.drag-over { border: none; background: none; }
+        .cart-yes.drag-over { --cart-fill: #b8f2c4; }
+        .cart-no.drag-over { --cart-fill: #ffc4ca; }
+        .cart-zone .zone-label, .cart-zone .buy-zone-items { position: relative; z-index: 2; }
+        .cart-zone .zone-label {
+            flex: 0 0 auto; margin: clamp(4px, 1dvh, 10px) 0 2px; font-size: clamp(0.95rem, 2.6dvh, 1.6rem);
+            color: var(--cart-edge); white-space: nowrap; font-family: 'Luckiest Guy', cursive; font-weight: 400; letter-spacing: 0.02em;
+        }
+        .cart-zone .buy-zone-items {
+            flex: 1; min-height: 0; align-content: center; padding: 0 10%; gap: clamp(4px, 0.8dvh, 8px);
+        }
+        .cart-handle {
+            position: absolute; z-index: 3; left: -10px; top: 14%; width: 22px; height: 7px; border-radius: 6px 0 0 6px;
+            background: var(--cart-edge); transform: rotate(-12deg); transform-origin: right center;
+        }
+        .cart-wheels i {
+            position: absolute; z-index: 3; bottom: 1px; width: 14px; height: 14px; border-radius: 50%;
+            background: #333; border: 3px solid #9aa5a0;
+        }
+        .cart-wheels i:first-child { left: 16%; }
+        .cart-wheels i:last-child { right: 16%; }
+        #zone-comprar { grid-row: 3; }
+        #zone-naocomprar { grid-row: 4; }
+        .verify-cell { grid-row: 5; display: flex; justify-content: center; align-items: center; }
+        .verify-cell .btn-large {
+            margin: 0; width: 100%; font-size: clamp(1.1rem, 3.2dvh, 2rem); padding: clamp(6px, 1.4dvh, 16px) 10px;
+            background: #1e9e4a; box-shadow: 0 6px 0 #0f6b2e;
+        }
+        .verify-cell .btn-large:disabled { background: #9aa5a0; box-shadow: 0 6px 0 #6d756f; }
+
+        /* ---------- Desafio Tabela de Troco ---------- */
+        .troco-challenge { max-width: none; width: 100%; margin: 0; padding: 0; flex: 1 1 auto; min-height: 0; gap: clamp(6px, 1.2dvh, 12px); align-items: stretch; }
+        .troco-right { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; gap: clamp(6px, 1.2dvh, 12px); align-items: stretch; }
+        .troco-catalog {
+            flex: 0 0 auto; background: #fdf1d6; border: 4px solid #b9803f; border-radius: 18px; box-shadow: 0 5px 0 #0d3b1e33;
+            align-content: center; padding: clamp(4px, 1dvh, 10px);
+        }
+        .catalog-icon { font-size: clamp(1.6rem, 6dvh, 3.4rem); }
+        .catalog-price { color: #0d3b1e; font-size: clamp(0.85rem, 2.2dvh, 1.4rem); }
+        .troco-table { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; background: #fff; border: 4px solid #01bebc; border-radius: 18px; box-shadow: 0 5px 0 #0d3b1e33; }
+        .troco-row { flex: 1 1 0; min-height: 0; padding: 2px 12px; font-size: clamp(0.8rem, 2.2dvh, 1.35rem); }
+        .troco-header { background: #01bebc; color: #fff; }
+        .troco-icons { font-size: clamp(1.1rem, 3.4dvh, 2.2rem); }
+        .troco-input { font-size: clamp(0.9rem, 2.4dvh, 1.4rem); padding: 2px 4px; }
+        .troco-right > .btn-large { flex: 0 0 auto; margin: 0; background: #1e9e4a; box-shadow: 0 6px 0 #0f6b2e; font-size: clamp(1.1rem, 3.2dvh, 2rem); padding: clamp(6px, 1.2dvh, 14px) 10px; }
+
+        /* ---------- Desktop >= 900px: enunciado no topo; produtos à esquerda; carrinhos à direita ---------- */
+        @media (min-width: 900px) {
+            .game-layout {
+                grid-template-columns: 40% minmax(0, 1fr); grid-template-rows: minmax(0, 1fr); gap: 0;
+            }
+            .shelf-card { grid-row: 1; grid-column: 1; margin-right: clamp(8px, 1.2vw, 18px); }
+            .market-right {
+                grid-column: 2; grid-row: 1; min-height: 0; display: grid; gap: clamp(6px, 1.6dvh, 16px) clamp(6px, 1vw, 14px);
+                grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+                padding-left: clamp(10px, 1.4vw, 22px); border-left: 5px dashed #0d3b1e66;
+            }
+            .balance-panel { grid-row: 1; grid-column: 1; flex-direction: column; align-self: center; gap: 2px; padding: clamp(6px, 1.4dvh, 14px) 6px; }
+            #zone-comprar { grid-row: 1; grid-column: 2 / 5; margin-left: 12px; }
+            #zone-naocomprar { grid-row: 2; grid-column: 1 / 4; margin-left: 12px; }
+            .verify-cell { grid-row: 2; grid-column: 4; align-self: center; }
+            .product-tray { align-content: space-evenly; }
+            .product-card { --ic: clamp(2.2rem, 8.5dvh, 4.6rem); --pr: clamp(1rem, 3dvh, 1.8rem); padding: clamp(4px, 1.2dvh, 12px) clamp(8px, 1.2vw, 18px); }
+            .buy-zone-items .product-card { --ic: clamp(1.8rem, 6.5dvh, 3.4rem); --pr: clamp(0.85rem, 2.4dvh, 1.35rem); }
+            .shelf-title { font-size: clamp(1rem, 2.6dvh, 1.7rem); }
+            .balance-label { font-size: clamp(1rem, 2.8dvh, 1.8rem); }
+            .balance-value { font-size: clamp(1.4rem, 4.2dvh, 3rem); }
+            .cart-zone .zone-label { font-size: clamp(1.1rem, 3.4dvh, 2.2rem); }
+            .verify-cell .btn-large { font-size: clamp(1.1rem, 3.4dvh, 2.2rem); }
+
+            .troco-challenge.active { display: grid; grid-template-columns: 40% minmax(0, 1fr); gap: 0; }
+            .troco-catalog { margin-right: clamp(8px, 1.2vw, 18px); flex-direction: column; flex-wrap: nowrap; justify-content: space-evenly; align-items: center; min-height: 0; }
+            .troco-right { padding-left: clamp(10px, 1.4vw, 22px); border-left: 5px dashed #0d3b1e66; }
+            .catalog-icon { font-size: clamp(2.2rem, 10dvh, 5rem); }
+            .catalog-price { font-size: clamp(1rem, 3dvh, 1.9rem); }
+            .troco-row { font-size: clamp(1rem, 3dvh, 1.8rem); }
+            .troco-icons { font-size: clamp(1.4rem, 4.4dvh, 2.8rem); }
+            .troco-input { font-size: clamp(1rem, 3dvh, 1.8rem); }
+            .troco-right > .btn-large { font-size: clamp(1.1rem, 3.4dvh, 2.2rem); }
+        }
+
+        /* ---- ajustes pós-teste ---- */
+        #track-grid { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; grid-auto-rows: minmax(0, 1fr); }
+        #track-grid .hy-track-card { aspect-ratio: auto !important; height: 100%; min-height: 0; padding: 4px; }
+        .troco-header { flex: 0 0 auto; padding-top: 8px; padding-bottom: 8px; }
+        .cart-wheels i { width: 18px; height: 18px; bottom: -1px; }
+        .cart-handle { height: 9px; width: 26px; left: -12px; }
+        @media (max-width: 899px) {
+            .game-layout { grid-template-columns: minmax(0,1fr) minmax(0,1fr); grid-template-rows: minmax(0, 1.25fr) auto minmax(0, 1fr) minmax(0, 1fr); }
+            .shelf-card { grid-column: 1 / 3; grid-row: 1; }
+            .balance-panel { grid-row: 2; grid-column: 1; }
+            .verify-cell { grid-row: 2; grid-column: 2; }
+            #zone-comprar { grid-row: 3; grid-column: 1 / 3; }
+            #zone-naocomprar { grid-row: 4; grid-column: 1 / 3; }
+            .shelf-title { font-size: 0.8rem; margin-bottom: 0; }
+            .product-tray { gap: 4px; }
+            .product-card { --ic: clamp(1.3rem, 4dvh, 2rem); --pr: 0.72rem; padding: 2px 5px; border-width: 2px; }
+            .buy-zone-items .product-card { --ic: clamp(1.2rem, 3.6dvh, 1.8rem); --pr: 0.7rem; }
+            .balance-label { font-size: 0.85rem; }
+            .balance-value { font-size: clamp(1.1rem, 3.4dvh, 1.6rem); }
+            .verify-cell .btn-large { font-size: clamp(1rem, 2.8dvh, 1.4rem); padding: 8px; }
+            .cart-zone .zone-label { font-size: clamp(0.9rem, 2.4dvh, 1.2rem); margin: 2px 0; }
+        }
+        @media (min-width: 900px) {
+            /* tamanho pensado p/ até 7 itens com centavos (R$ 25,41) dentro do carrinho */
+            .buy-zone-items .product-card { --ic: clamp(1.7rem, 5.6dvh, 3.6rem); --pr: clamp(0.8rem, 2.1dvh, 1.3rem); padding: 3px 8px; }
+            .cart-zone .buy-zone-items { padding: 0 7%; }
+        }
+
+        /* ---- correções 15/12 (coordenação): painel sólido único atrás da área de interação, faixa do topo sem placa picotada, itens maiores ---- */
+        .market-challenge.active, .troco-challenge.active {
+            background: #fff8e6; border: 5px solid #e8323f; border-radius: 22px;
+            box-shadow: 0 6px 0 #0d3b1e33; padding: clamp(6px, 1.2dvh, 12px);
+        }
+        html.hy-playing body::before {
+            content: ''; position: fixed; left: 0; right: 0; top: 0; z-index: -1; pointer-events: none;
+            height: calc(var(--hy-band, 100px) + 80px);
+            background: repeating-linear-gradient(90deg, #f7b6cb 0 48px, #8fd3c7 48px 96px);
+            border-bottom: 5px solid #fff;
+        }
+        .shelf-card { background: #fdf1d6; }
+        @media (min-width: 900px) {
+            .market-right { border-left-color: #b9803f; }
+            .troco-right { border-left-color: #b9803f; }
+            .buy-zone-items .product-card { --ic: clamp(2rem, 6.6dvh, 4.2rem); --pr: clamp(0.9rem, 2.5dvh, 1.5rem); padding: 3px 8px; }
+        }
+        @media (max-width: 899px) {
+            .buy-zone-items .product-card { --ic: clamp(1.4rem, 4.2dvh, 2.1rem); --pr: 0.78rem; }
+        }
+    </style>
+
   <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->
   <link rel="stylesheet" href="../styles/visual-assets.css">
   <script defer src="../utils/visual-manifest.js"></script>
@@ -240,8 +495,9 @@
         <!-- TELA INICIAL -->
         <div id="screen-cover" class="screen active">
             <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
-            <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                <div style="font-size:4rem;">🛒</div>
+            <!-- (original) <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;"> ... mantido abaixo como .cover-panel (painel sólido temático) -->
+            <div class="cover-panel">
+                <div class="cover-emoji" style="font-size:4rem;">🛒</div>
                 <h1 class="font-game">Mercado Matemágico</h1>
                 <h2 class="font-game">Compre com sabedoria!</h2>
                 <button class="btn-large" onclick="changeScreen('tracks')">COMEÇAR</button>
@@ -265,6 +521,7 @@
 
             <div class="instruction hy-instruction" id="instruction"></div>
 
+            <!-- Layout antigo (comentado; substituído pelo layout loja de conveniência, 14-15/12/2026):
             <div class="market-challenge" id="market-challenge">
                 <div class="game-layout">
                     <div class="market-main">
@@ -290,11 +547,47 @@
                     </div>
                 </div>
             </div>
+            -->
+            <div class="market-challenge" id="market-challenge">
+                <div class="game-layout">
+                    <div class="shelf-card">
+                        <div class="shelf-title">Prateleira de produtos</div>
+                        <div class="product-tray" id="product-tray" data-zone="tray" onclick="handleZoneClick('tray')"></div>
+                    </div>
+
+                    <div class="market-right">
+                        <div class="balance-panel">
+                            <div class="balance-label">Saldo</div>
+                            <div class="balance-value" id="balance-value">R$ 0</div>
+                        </div>
+
+                        <div class="buy-zone cart-zone cart-yes" id="zone-comprar" data-zone="comprar" onclick="handleZoneClick('comprar')">
+                            <span class="cart-handle" aria-hidden="true"></span>
+                            <span class="cart-wheels" aria-hidden="true"><i></i><i></i></span>
+                            <div class="zone-label">Podemos comprar</div>
+                            <div class="buy-zone-items" id="zone-comprar-items"></div>
+                        </div>
+
+                        <div class="buy-zone cart-zone cart-no" id="zone-naocomprar" data-zone="naocomprar" onclick="handleZoneClick('naocomprar')">
+                            <span class="cart-handle" aria-hidden="true"></span>
+                            <span class="cart-wheels" aria-hidden="true"><i></i><i></i></span>
+                            <div class="zone-label">Não podemos comprar</div>
+                            <div class="buy-zone-items" id="zone-naocomprar-items"></div>
+                        </div>
+
+                        <div class="verify-cell">
+                            <button class="btn-large" id="verify-market-btn" onclick="verifyMarket()">VERIFICAR</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
             <div class="troco-challenge" id="troco-challenge">
                 <div class="troco-catalog" id="troco-catalog"></div>
-                <div class="troco-table" id="troco-table"></div>
-                <button class="btn-large" onclick="verifyTroco()">VERIFICAR</button>
+                <div class="troco-right">
+                    <div class="troco-table" id="troco-table"></div>
+                    <button class="btn-large" onclick="verifyTroco()">VERIFICAR</button>
+                </div>
             </div>
         </div>
     </div>

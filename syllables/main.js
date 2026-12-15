@@ -1,12 +1,48 @@
 HY.stars.init('syllables');
 
 /**
+ * Configuração dos níveis do jogo: 12 trilhas × 5 desafios = 60 itens.
+ * Tabela explícita de nº de sílabas por trilha (calibragem por ano):
+ *   1º ano (trilhas 1-4):  2 sílabas
+ *   2º ano (trilhas 5-8):  3 sílabas
+ *   3º ano (trilhas 9-12): 3 sílabas (9-10) e 4 sílabas (11-12)
+ * Cada trilha sorteia 5 palavras distintas do banco HYWords cujo nº de sílabas
+ * é exatamente o da tabela (monossílabos nunca entram).
+ */
+const SYLLABLES_BY_TRACK = [2, 2, 2, 2, 3, 3, 3, 3, 3, 3, 4, 4];
+
+const syllableBank = (window.HYWords || []).filter(function (w) {
+  return w.silabas && w.silabas.length && w.silabas.join('') === w.palavra;
+});
+
+function toLevel(w) {
+  var n = w.silabas.length;
+  var diff = n <= 2 ? 'Fácil' : n === 3 ? 'Médio' : 'Difícil';
+  return { difficulty: diff, word: w.palavra, syllables: w.silabas, emoji: w.emoji };
+}
+
+function pickTrackWords(trackIdx) {
+  var n = SYLLABLES_BY_TRACK[trackIdx];
+  var pool = syllableBank.filter(function (w) { return w.silabas.length === n; });
+  for (var i = pool.length - 1; i > 0; i--) {
+    var j = Math.floor(Math.random() * (i + 1));
+    var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+  }
+  return pool.slice(0, 5).map(toLevel);
+}
+
+const levels = [];
+for (var tk = 0; tk < 12; tk++) pickTrackWords(tk).forEach(function (l) { levels.push(l); });
+
+/* ANTIGO (desativado): ordenava o banco por nº de sílabas e acessava os 60 primeiros,
+   que eram só mono e dissílabos (nenhuma palavra de 3 sílabas). O comentário
+   de progressão abaixo estava errado. Código antigo:
  * Configuração dos níveis do jogo.
  * 12 Trilhas × 5 Desafios = 60 itens.
  * Trilhas 1-4: Fácil (2 sílabas).
  * Trilhas 5-8: Médio (3 sílabas).
  * Trilhas 9-12: Difícil (4 sílabas).
- */
+
 const levels = (function () {
   var banco = window.HYWords || [];
   var withSilabas = banco.filter(function (w) { return w.silabas && w.silabas.length; });
@@ -17,6 +53,8 @@ const levels = (function () {
     return { difficulty: diff, word: w.palavra, syllables: w.silabas, emoji: w.emoji };
   });
 })();
+
+*/
 
         let currentTrack = 0;
         let challengeInTrack = 0;
@@ -47,6 +85,8 @@ const levels = (function () {
             currentTrack = trackIdx;
             challengeInTrack = 0;
             currentLevelIdx = trackIdx * 5;
+            // Novo sorteio das 5 palavras da trilha (nº de sílabas pela tabela SYLLABLES_BY_TRACK).
+            pickTrackWords(trackIdx).forEach(function (l, k) { levels[trackIdx * 5 + k] = l; });
             HY.score.reset();
             showScreen('screen-game');
             initLevel();

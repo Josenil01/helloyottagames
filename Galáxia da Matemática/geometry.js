@@ -6,6 +6,21 @@
     let track = 0, phase = 0, selected = -1, quiz = [], answered = false, completed = false;
     let flight = null, frameId = 0, lastTime = 0, activePointer = null;
     const keys = new Set();
+    // Zoom in (15/12/2026): tamanhos proporcionais a min(largura, altura) da arena.
+    // Antes: nave 56x42 e formas 46px fixas, hitbox 37x31, limites 28/24.
+    function metrics(w, h) {
+        const u = Math.min(w, h);
+        const sw = Math.round(u * .28), shape = Math.round(u * .19);
+        return { sw, sh: Math.round(sw * .75), shape };
+    }
+    function applyMetrics() {
+        const m = flight.m;
+        arena.style.setProperty('--geo-ship-w', m.sw + 'px');
+        arena.style.setProperty('--geo-ship-h', m.sh + 'px');
+        arena.style.setProperty('--geo-shape', m.shape + 'px');
+    }
+    // Fundo de espaço: só ativa se o PNG existir (senão mantém o fundo escuro antigo).
+    (() => { const img = new Image(); img.onload = () => document.documentElement.classList.add('geo-bg-ok'); img.src = '../assets/image/Assets/HY-Cenario-Espaco-Fundo.png'; })();
     const clamp = (n, min, max) => Math.max(min, Math.min(max, n));
 
     function stopFlight() {
@@ -155,14 +170,17 @@
         $('geo-resume').hidden = autoSeconds > 0;
         $('geo-flight-overlay').hidden = false;
     }
+    // Multiplicador da velocidade das formas (direita -> esquerda) por trilha. 1-4 = 1o ano, 5-8 = 2o, 9-12 = 3o.
+    const TRACK_SPEED = [1.00, 1.09, 1.18, 1.27, 1.36, 1.45, 1.55, 1.64, 1.73, 1.82, 1.91, 2.00];
     function startFlight() {
         $('geo-objects').replaceChildren();
         const w = arena.clientWidth, h = arena.clientHeight;
         flight = {
             targets: G.flightTargets(track), collected: 0, running: false,
-            width: w, height: h, ship: { x: w * .2, y: h * .5 }, pointer: { x: w * .2, y: h * .5 },
+            width: w, height: h, m: metrics(w, h), ship: { x: w * .2, y: h * .5 }, pointer: { x: w * .2, y: h * .5 },
             objects: [], spawnIn: .25, spawnCount: 0, switchRemaining: 0, hitFor: 0
         };
+        applyMetrics();
         $('geo-ship').classList.remove('hit');
         updateTarget();
         drawShip();
@@ -192,8 +210,9 @@
         const node = document.createElement('div');
         node.className = 'geo-flying-shape';
         node.innerHTML = G.svg(shape, G.PALETTE[Math.floor(Math.random() * G.PALETTE.length)]);
-        const item = { shape, node, x: flight.width + 30, y: 34 + Math.random() * (flight.height - 68) };
-        node.style.transform = `translate(${item.x - 23}px, ${item.y - 23}px)`;
+        const half = flight.m.shape / 2;
+        const item = { shape, node, x: flight.width + half + 6, y: half + 6 + Math.random() * (flight.height - 2 * half - 12) };
+        node.style.transform = `translate(${item.x - half}px, ${item.y - half}px)`;
         $('geo-objects').appendChild(node);
         flight.objects.push(item);
     }
@@ -223,7 +242,8 @@
             $('geo-flight-feedback').textContent = `−50 pontos. Procure ${currentTarget().name}. Coletas mantidas: ${flight.collected}/10.`;
         }
     }
-    function drawShip() { $('geo-ship').style.transform = `translate(${flight.ship.x - 28}px, ${flight.ship.y - 21}px)`; }
+    function drawShip() { $('geo-ship').style.transform = `translate(${flight.ship.x - flight.m.sw / 2}px, ${flight.ship.y - flight.m.sh / 2}px)`; }
+    const bx = () => flight.m.sw / 2, by = () => flight.m.sh / 2;
     function tick(time) {
         if (!flight || completed) return;
         const dt = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
@@ -235,20 +255,24 @@
             const speed = Math.max(135, Math.min(300, flight.width * .48));
             if (keys.size) {
                 flight.pointer = {
-                    x: clamp(flight.ship.x + ((keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0)) * speed * dt, 28, flight.width - 28),
-                    y: clamp(flight.ship.y + ((keys.has('ArrowDown') ? 1 : 0) - (keys.has('ArrowUp') ? 1 : 0)) * speed * dt, 24, flight.height - 24)
+                    x: clamp(flight.ship.x + ((keys.has('ArrowRight') ? 1 : 0) - (keys.has('ArrowLeft') ? 1 : 0)) * speed * dt, bx(), flight.width - bx()),
+                    y: clamp(flight.ship.y + ((keys.has('ArrowDown') ? 1 : 0) - (keys.has('ArrowUp') ? 1 : 0)) * speed * dt, by(), flight.height - by())
                 };
             }
             flight.ship = G.moveToward(flight.ship, flight.pointer, speed, dt);
             drawShip();
             flight.spawnIn -= dt;
             if (flight.spawnIn <= 0) { spawnShape(); flight.spawnIn = Math.max(.65, 1.15 - track * .035); }
-            const objectSpeed = flight.width * (.10 + track * .0035);
+            // Antes: flight.width * (.10 + track * .0035) (1,0x a 1,39x ao longo das 12 trilhas).
+            // Agora: velocidade-base (10% da largura/s) x multiplicador explícito por trilha.
+            const objectSpeed = flight.width * .10 * (TRACK_SPEED[track] || 1);
             for (const item of [...flight.objects]) {
                 item.x -= objectSpeed * dt;
-                item.node.style.transform = `translate(${item.x - 23}px, ${item.y - 23}px)`;
-                const collides = Math.abs(item.x - flight.ship.x) < 37 && Math.abs(item.y - flight.ship.y) < 31;
-                if (collides || item.x < -30) {
+                const half = flight.m.shape / 2;
+                item.node.style.transform = `translate(${item.x - half}px, ${item.y - half}px)`;
+                // Hitbox proporcional (≈70% da soma das meias-medidas, como no tamanho antigo 37x31).
+                const collides = Math.abs(item.x - flight.ship.x) < (bx() + half) * .72 && Math.abs(item.y - flight.ship.y) < (by() + half) * .7;
+                if (collides || item.x < -half - 6) {
                     item.node.remove();
                     flight.objects = flight.objects.filter(object => object !== item);
                     if (collides) { collect(item); if (completed || !flight.running) break; }
@@ -263,8 +287,8 @@
         if (!flight || !flight.running || (event.pointerType !== 'mouse' && event.pointerId !== activePointer)) return;
         const rect = arena.getBoundingClientRect();
         flight.pointer = {
-            x: clamp(event.clientX - rect.left, 28, flight.width - 28),
-            y: clamp(event.clientY - rect.top - (event.pointerType === 'mouse' ? 0 : 48), 24, flight.height - 24)
+            x: clamp(event.clientX - rect.left, bx(), flight.width - bx()),
+            y: clamp(event.clientY - rect.top - (event.pointerType === 'mouse' ? 0 : by() + 20), by(), flight.height - by())
         };
     }
     arena.addEventListener('pointermove', setPointer);
@@ -293,11 +317,12 @@
         if (!flight || arena.clientWidth < 1) return;
         const w = arena.clientWidth, h = arena.clientHeight;
         const sx = w / flight.width, sy = h / flight.height;
-        flight.ship.x = clamp(flight.ship.x * sx, 28, w - 28);
-        flight.ship.y = clamp(flight.ship.y * sy, 24, h - 24);
-        flight.pointer.x = clamp(flight.pointer.x * sx, 28, w - 28);
-        flight.pointer.y = clamp(flight.pointer.y * sy, 24, h - 24);
-        flight.objects.forEach(item => { item.x *= sx; item.y = clamp(item.y * sy, 28, h - 28); });
+        flight.m = metrics(w, h); applyMetrics();
+        flight.ship.x = clamp(flight.ship.x * sx, bx(), w - bx());
+        flight.ship.y = clamp(flight.ship.y * sy, by(), h - by());
+        flight.pointer.x = clamp(flight.pointer.x * sx, bx(), w - bx());
+        flight.pointer.y = clamp(flight.pointer.y * sy, by(), h - by());
+        flight.objects.forEach(item => { item.x *= sx; item.y = clamp(item.y * sy, flight.m.shape / 2, h - flight.m.shape / 2); });
         flight.width = w; flight.height = h;
         drawShip();
     }).observe(arena);

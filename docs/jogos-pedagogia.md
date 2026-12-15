@@ -237,6 +237,8 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Progressão efetiva:** o banco de rimas é embaralhado pelo gerador compartilhado. As modalidades se repetem, sem gradação garantida de transparência sonora, frequência lexical ou extensão.
 
+> Atualização 15/12/2026: progressão por trilha com limite de extensão das palavras (alvo 4 letras nas trilhas 1–4, 5 a 6 nas 5–8, 6 a 7 nas 9–12) e distratores com final gráfico diferente (2 letras no 1º ano, 3 nos demais). O intruso "qual não rima" foi removido; o desafio central é "qual palavra rima com a figura", com o nome da figura revelado só após o acerto. Rima validada por regra de terminação a partir da vogal tônica; o limite crítico sobre intrusos deixa de se aplicar.
+
 **Indicadores individuais:**
 
 - **[E] A1 por par de rimas validado**, unidade: escolha/par, separando famílias sonoras.
@@ -271,7 +273,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** reconhecer figuras planas e manter um critério de seleção durante a pilotagem. Separar reconhecimento conceitual de coordenação motora e atenção na coleta.
 
-**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha.
+**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha, por tabela explícita de multiplicador da velocidade das formas: 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º), sobre a velocidade-base de 10% da largura da arena por segundo.
 
 **Indicadores individuais propostos:**
 
@@ -401,7 +403,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** classificar objetos por um critério e justificar pertencimento. Permite observar reconhecimento de cor, forma, função e categoria semântica.
 
-**Progressão efetiva:** o banco ativo tem seis conjuntos temáticos, com nove itens cada: cores, formas, categorias gerais, natureza, vestuário e alimentos. A troca é de critério, não de dificuldade graduada. A grade compartilhada de 12 trilhas não corresponde a 12 conjuntos implementados.
+**Progressão efetiva:** 12 trilhas. 1º ano (1–4): 2 cores com 6 objetos, 3 cores, 3 formas e animais/frutas/veículos, com 9 objetos e 3 caixas. 2º ano (5–8): classificação por função/uso e categoria (roupas por parte do corpo, doces/salgados/bebidas, água/fogo/terra) e habitat (água/terra/ar, 12 objetos). 3º ano (9–12): 4 caixas e 12 objetos (4 cores, lugares da casa, reciclagem por material), fechando com 4 categorias e 16 objetos. A dificuldade cresce em nº de caixas, nº de objetos e abstração do critério.
 
 **Indicadores individuais:**
 
@@ -513,7 +515,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** ordenar blocos silábicos e relacioná-los à estrutura gráfica da palavra. Com leitura oral e retirada do modelo, pode apoiar síntese e segmentação; na interface atual a palavra completa é mostrada como pista.
 
-**Progressão efetiva:** o banco é ordenado por número de sílabas e as trilhas acessam blocos consecutivos de cinco itens. Na versão auditada, os primeiros 60 têm oito monossílabos e 52 dissílabos. A promessa comentada de 2, 3 e 4 sílabas por blocos de trilhas não se realiza no percurso acessado.
+**Progressão efetiva (15/12/2026):** tabela explícita por trilha: 1º ano (1–4) 2 sílabas; 2º ano (5–8) 3 sílabas; 3º ano (9–10) 3 sílabas e (11–12) 4 sílabas, com palavras sorteadas a cada trilha. Sem regressão entre anos.
 
 **Indicadores individuais:**
 
@@ -521,9 +523,9 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 - **[E] Palavras montadas sem reposição incorreta ÷ palavras apresentadas**, por estrutura silábica.
 - **[M] Segmentação e recomposição oral sem modelo escrito**, separadas do desempenho de cópia dos blocos.
 
-**Limite:** não inferir evolução para palavras polissilábicas a partir das trilhas finais atuais. Revisar a segmentação do banco antes de avaliar.
+**Limite:** as sílabas seguem a segmentação do banco (`utils/words.js`); revisar com a equipe pedagógica (ex.: encontros vocálicos como BA-LEI-A, A-VI-ÃO) antes de avaliar.
 
-**Base local:** `syllables/main.js`, `utils/words.js`; contagem direta dos 60 itens acessíveis pelo índice das trilhas.
+**Base local:** `syllables/main.js`, `utils/words.js`; `SYLLABLES_BY_TRACK` (nº de sílabas por trilha).
 
 ## 25. Vogais
 
@@ -568,7 +570,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** reconhecer reflexão e conservar posições relativas e cores. Permite observar correspondência entre partes de uma figura e sua imagem refletida.
 
-**Progressão efetiva:** três níveis em blocos de quatro trilhas. Nos desafios de completar, a proporção de pistas cai de aproximadamente 60% para 30% e depois zero; também muda a complexidade das figuras. Há reconhecimento entre alternativas e construção por preenchimento.
+**Progressão efetiva:** três níveis em blocos de quatro trilhas. Nos desafios de completar, a proporção de pistas cai de aproximadamente 60% para 30% e depois zero; também muda a complexidade das figuras. Há reconhecimento entre alternativas e construção por preenchimento. Em 15/12/2026: a posição do espelho varia por trilha (1 esquerda, 2 direita, 3 em cima, 4 embaixo; 5–12 os quatro lados intercalados), com reflexo horizontal para esquerda/direita e vertical para cima/baixo, nos dois tipos de desafio; a criança arrasta a alternativa (ou a cor) até o destino. Um exemplo animado com peça diferente (trominó em L) apresenta a premissa antes do 1º desafio da sessão e pode ser revisto pelo botão "?".
 
 **Indicadores individuais:**
 

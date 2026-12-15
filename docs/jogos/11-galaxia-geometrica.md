@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `geometry-score.js` → `../utils/elapsed.js` → `../utils/stars.js` → `../utils/result.js` → `geometry-core.js` → `geometry.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Foguete.png`; objetos da capa/trilhas: spaceship → HY-Foguete.png; crystal → HY-Cristal.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/11-galaxia-geometrica.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:233, jogos-pedagogia.md:268, telemetria.md:349
+- **Fontes desta ficha:** jogos-mecanicas.md:239, jogos-pedagogia.md:270, telemetria.md:349
 
 ## Mecânica e implementação
 
@@ -24,6 +24,10 @@
 
 A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`, sem o `main.js` aritmético antigo. Os três primeiros desafios pedem selecionar uma figura entre três opções e confirmar; cada voo exige coletar dez figuras-alvo. O repertório cresce de três até doze figuras. A partir da trilha 6, o alvo muda após 3 e 6 coletas; a partir da 9, opções do reconhecimento podem aparecer rotacionadas. Nave guiada por mouse, toque ou setas. Há pausa manual e por perda de foco/visibilidade; isso pausa a simulação, sem descontar genericamente o tempo usado pelas estrelas. Pontuação fixa: +100 por resposta/coleta correta e −50 por incorreta, piso zero; erros não removem coletas. Barra de progresso própria e `HY.stars` com chave `galaxia-geometrica`.
 
+**Escala do voo (15/12/2026):** nave e formas são proporcionais a `min(largura, altura)` da arena (`metrics()` em `geometry.js`): nave = 28% (proporção 4:3), forma = 19%, expostas como `--geo-ship-w/--geo-ship-h/--geo-shape` na `#geo-arena`. Antes eram 56x42 e 46 px fixos (cerca de 2,5x a nave e 2,1x as formas em desktop; 1,8x e 1,5x no celular). Hitbox = 72% x 70% da soma das meias-medidas nave+forma (proporção igual à antiga 37x31); limites da nave, surgimento e saída das formas usam as meias-medidas; velocidades continuam em função da largura (mesmo tempo de travessia) e o `ResizeObserver` recalcula tudo. Toque: deslocamento do dedo = meia altura da nave + 20 px.
+**Velocidade das formas por trilha (15/12/2026):** as formas cruzam a arena da direita para a esquerda a `largura x 0,10 x TRACK_SPEED[trilha]` px/s (tabela `TRACK_SPEED` em `geometry.js`, sem progressão interna dentro da trilha). Antes: `largura x (0,10 + trilha x 0,0035)` (1,0x a 1,39x). Tabela (trilhas 1 a 12): 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º). Travessia teórica da arena: 10,0 s na trilha 1, 7,9 s na 4, 6,1 s na 8 e 5,0 s na 12. O intervalo de surgimento (`1,15 - trilha x 0,035`, mín. 0,65 s) permanece.
+**Visual espaço:** fundo `assets/image/Assets/HY-Cenario-Espaco-Fundo.png` na página e na arena (véu escuro 40%, borda ciano), ativado só se o PNG carregar (classe `geo-bg-ok` em `<html>`; senão vale o fundo escuro pontilhado antigo, comentado como fallback). Painéis sólidos "vidro da cabine" (#101735, borda ciano) no HUD/instrução do voo (`.geo-cabin`), no reconhecimento, no resultado e na mensagem de feedback; pontuação e fase viram cápsulas sólidas.
+
 **Fontes locais:** `geometry.js`, `geometry-core.js`, `geometry-score.js`, `geometry.css`.
 
 ---
@@ -34,7 +38,7 @@ A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`, sem o
 
 **Benefícios e avaliação:** reconhecer figuras planas e manter um critério de seleção durante a pilotagem. Separar reconhecimento conceitual de coordenação motora e atenção na coleta.
 
-**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha.
+**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha, por tabela explícita de multiplicador da velocidade das formas: 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º), sobre a velocidade-base de 10% da largura da arena por segundo.
 
 **Indicadores individuais propostos:**
 

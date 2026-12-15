@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/animations.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Teclado.png`; objetos da capa/trilhas: books → HY-Livro.png; laptop → HY-Notebook.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/22-aprendendo-a-digitar.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:404, jogos-pedagogia.md:470, telemetria.md:621
+- **Fontes desta ficha:** jogos-mecanicas.md:424, jogos-pedagogia.md:472, telemetria.md:621
 
 ## Mecânica e implementação
 

@@ -63,7 +63,7 @@ window.HYChallenges.usePointerDrag = function(enabled, onDropAnswer) {
   return { dropRef, ghost, bind, renderGhost };
 };
 
-window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswers, onAnswer, onDragStart, onDragOver, onDrop, layout, touchDrag, tone }) {
+window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswers, onAnswer, onDragStart, onDragOver, onDrop, layout, touchDrag, tone, dropHint }) {
   // touchDrag (opcional): arrastar também por toque (Pointer Events). Sem ele: HTML5 drag and drop.
   const pd = window.HYChallenges.usePointerDrag(!!touchDrag, onAnswer);
   // layout="split" (opcional): no desktop (lg), figura + palavra = resposta à esquerda e
@@ -72,7 +72,11 @@ window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswer
   if (layout === 'split') {
     // Fonte do mobile/tablet proporcional ao tamanho das palavras da questão (curtas = maiores).
     const wordLen = Math.max(String(level.target).length, String(level.answer).length);
-    const wordSize = wordLen <= 6 ? 'text-[clamp(1.5rem,7vw,3.5rem)]' : wordLen <= 8 ? 'text-[clamp(1.35rem,6vw,3.5rem)]' : 'text-[clamp(1.2rem,5vw,3.5rem)]';
+    // Valor antigo (fixo por faixa, estourava a caixa com palavras como COMEÇAR/DESCER):
+    // const wordSize = wordLen <= 6 ? 'text-[clamp(1.5rem,7vw,3.5rem)]' : wordLen <= 8 ? 'text-[clamp(1.35rem,6vw,3.5rem)]' : 'text-[clamp(1.2rem,5vw,3.5rem)]';
+    // Fonte responsiva proporcional ao comprimento; a palavra nunca quebra (nowrap) e cabe na caixa.
+    const wordSize = wordLen <= 5 ? 'text-[clamp(1.3rem,6vw,3.2rem)]' : wordLen <= 6 ? 'text-[clamp(1.2rem,5.2vw,3rem)]' : wordLen <= 8 ? 'text-[clamp(1rem,4.2vw,2.6rem)]' : 'text-[clamp(0.85rem,3.4vw,2.2rem)]';
+    const wordSizeLg = wordLen <= 5 ? 'lg:text-[clamp(2rem,2.4vw,3.6rem)]' : wordLen <= 6 ? 'lg:text-[clamp(1.8rem,2.1vw,3.2rem)]' : wordLen <= 8 ? 'lg:text-[clamp(1.5rem,1.8vw,2.7rem)]' : 'lg:text-[clamp(1.25rem,1.5vw,2.2rem)]';
     const optLen = Math.max(...level.options.map(o => String(o).length));
     // tone="dark" (opcional): painéis e "=" para jogos de fundo escuro.
     const panel = tone === 'dark' ? 'lg:bg-white/10 lg:border-2 lg:border-white/10' : 'lg:bg-white/40';
@@ -91,8 +95,8 @@ window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswer
 
           {/* Palavra = zona de soltar */}
           <div className={`flex flex-row items-center justify-center w-full gap-2 md:gap-6 ${panel} lg:rounded-[2rem] lg:p-[clamp(1rem,2.2vh,2rem)]`}>
-            <div className="min-w-0 bg-slate-800 rounded-[1.5rem] md:rounded-[2rem] border-4 border-slate-600 px-[clamp(0.75rem,3.5vw,3rem)] py-[clamp(0.6rem,2vh,1.5rem)] lg:px-[clamp(1.5rem,2vw,3rem)] lg:py-[clamp(1.25rem,3vh,2.5rem)] shadow-xl text-center relative flex items-center justify-center">
-              <span className={`${wordSize} lg:text-[clamp(2.1rem,2.9vw,4rem)] font-black text-white tracking-normal md:tracking-wider relative z-10 whitespace-nowrap`}>
+            <div className="shrink-0 bg-slate-800 rounded-[1.5rem] md:rounded-[2rem] border-4 border-slate-600 px-[clamp(0.75rem,3.5vw,3rem)] py-[clamp(0.6rem,2vh,1.5rem)] lg:px-[clamp(0.9rem,1.2vw,2rem)] lg:py-[clamp(1.25rem,3vh,2.5rem)] shadow-xl text-center relative flex items-center justify-center">
+              <span className={`${wordSize} ${wordSizeLg} font-black text-white tracking-normal relative z-10 whitespace-nowrap`}>
                 {level.target}
               </span>
             </div>
@@ -100,7 +104,7 @@ window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswer
             <div className={`text-3xl md:text-5xl font-black ${equalsColor}`}>=</div>
 
             <div
-              className={`rounded-[1.5rem] md:rounded-[2rem] border-4 px-3 md:px-8 min-w-[clamp(6.5rem,28vw,16rem)] lg:min-w-[clamp(12rem,15vw,21rem)] h-[clamp(4.5rem,11vh,8rem)] lg:h-[clamp(7rem,15vh,12rem)] shadow-xl flex items-center justify-center transition-all ${
+              className={`rounded-[1.5rem] md:rounded-[2rem] border-4 px-3 md:px-8 lg:px-4 min-w-[clamp(6.5rem,28vw,16rem)] lg:min-w-[clamp(7rem,8vw,14rem)] min-w-0 h-[clamp(4.5rem,11vh,8rem)] lg:h-[clamp(7rem,15vh,12rem)] shadow-xl flex items-center justify-center transition-all ${
                 isSuccess
                   ? 'bg-emerald-600 border-emerald-400 pop-anim shadow-[0_0_30px_rgba(16,185,129,0.5)] text-white'
                   : 'bg-slate-900/50 border-amber-500 border-dashed backdrop-blur-sm text-amber-500'
@@ -110,12 +114,12 @@ window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswer
               onDrop={onDrop}
             >
               {isSuccess ? (
-                <span className={`${wordSize} lg:text-[clamp(2.1rem,2.9vw,4rem)] font-black drop-shadow-md whitespace-nowrap`}>
+                <span className={`${wordSize} ${wordSizeLg} font-black drop-shadow-md whitespace-nowrap`}>
                   {level.answer}
                 </span>
               ) : (
-                <span className="opacity-60 text-[clamp(0.75rem,3.2vw,1.25rem)] lg:text-[clamp(1.1rem,1.4vw,1.75rem)] font-black animate-pulse uppercase text-center px-2 whitespace-nowrap">
-                  Arraste a<br/>letra aqui!
+                <span className="opacity-60 text-[clamp(0.75rem,3.2vw,1.25rem)] lg:text-[clamp(0.9rem,1.1vw,1.5rem)] font-black animate-pulse uppercase text-center px-2 whitespace-nowrap">
+                  {dropHint || <>Arraste a<br/>letra aqui!</>}
                 </span>
               )}
             </div>
@@ -144,7 +148,7 @@ window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswer
                 {...pd.bind(opt, isWrong || isSuccess)}
                 className={`${pd.ghost && pd.ghost.opt === opt ? 'opacity-40' : ''} flex-auto min-w-0 px-1.5 py-[clamp(0.6rem,1.8vh,1.25rem)] md:px-5 lg:w-full lg:flex-1 lg:max-h-[19vh] lg:min-h-[4.5rem] lg:px-6 lg:py-0 rounded-2xl md:rounded-[2rem] flex items-center justify-center transition-all duration-300 shadow-xl ${btnClass} ${shakeWrong === opt ? 'shake-anim' : ''}`}
               >
-                <span className={`${optSize} lg:text-[clamp(1.6rem,2.1vw,3rem)] font-black tracking-normal md:tracking-wider uppercase whitespace-nowrap`}>
+                <span className={`${optSize} lg:text-[clamp(1.6rem,2.1vw,3rem)] font-black tracking-normal md:tracking-wider uppercase whitespace-nowrap`} style={isWrong || isSuccess ? undefined : { color: '#0f172a' }}>
                   {opt}
                 </span>
               </button>
@@ -191,7 +195,7 @@ window.HYChallenges.Match = function({ level, isSuccess, shakeWrong, wrongAnswer
               </span>
             ) : (
               <span className="opacity-60 text-lg md:text-xl font-black animate-pulse uppercase text-center px-2 whitespace-nowrap">
-                Arraste a<br/>letra aqui!
+                {dropHint || <>Arraste a<br/>letra aqui!</>}
               </span>
             )}
           </div>

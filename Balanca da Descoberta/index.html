@@ -69,6 +69,12 @@
 
         #total-stars { font-size: 1.1rem; font-weight: 800; color: var(--hy-purple, #48076a); background: rgba(255,255,255,0.92); padding: 4px 16px; border-radius: 999px; }
         #screen-cover h1.font-game, #screen-cover h2.font-game { text-shadow: 0 0 6px #fff, 0 0 12px #fff, 2px 2px 0 rgba(255,255,255,0.9); }
+        /* capa e selecao: titulos em cartoes solidos (as prateleiras competiam com o texto) */
+        #screen-cover h1.font-game, #screen-cover h2.font-game, #screen-tracks > h2.font-game {
+            background: #fff; border: 3px solid var(--hy-purple, #48076a); border-radius: 22px;
+            padding: 6px 20px; text-shadow: none; box-shadow: 0 3px 0 rgba(72,7,106,0.25);
+        }
+        #screen-cover h2.font-game, #screen-tracks > h2.font-game { border-radius: 999px; }
 
         /* ---- Tela de trilhas ---- */
         #screen-tracks { justify-content: flex-start; padding-top: 30px; overflow-y: auto; }

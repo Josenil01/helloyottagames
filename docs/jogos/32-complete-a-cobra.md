@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Cobra.png`; objetos da capa/trilhas: snake → HY-Cobra.png; tree → HY-Tree.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/32-complete-a-cobra.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:937, jogos-pedagogia.md:656, telemetria.md:846
+- **Fontes desta ficha:** jogos-mecanicas.md:975, jogos-pedagogia.md:658, telemetria.md:846
 
 ## Mecânica e implementação
 

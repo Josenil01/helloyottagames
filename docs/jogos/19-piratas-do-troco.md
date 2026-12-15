@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-BauTesouro.png`; objetos da capa/trilhas: treasure → HY-BauTesouro.png; coin → HY-Moeda.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/19-piratas-do-troco.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:355, jogos-pedagogia.md:416, telemetria.md:555
+- **Fontes desta ficha:** jogos-mecanicas.md:375, jogos-pedagogia.md:418, telemetria.md:555
 
 ## Mecânica e implementação
 

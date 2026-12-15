@@ -211,6 +211,11 @@ Referências vetoriais do `hy-arte`. A versão definitiva, gerada pela LLM de as
 - **Medidas:** face de cima do tampo em y=40 de 420 (**9,524%**); tampo até 20%; vidro de 20% a 57%; rodapé de 84,8% a 94,3%.
 - **Prompt:** `Flat 2D cartoon sticker-style seamless horizontal tile of an ice cream shop display counter, front view: cream countertop edge to edge, glass display with colorful ice cream tubs, pastel pink front with scalloped trim, hot pink baseboard, thick dark-brown outline, transparent background, no text.` + base de estilo.
 
+### - [ ] `HY-Cenario-Palacio-Cristal-Fundo.png`: fundo de palácio de cristal para Espelho Mágico (1920×1080)
+- **Referência criada:** `HY-Cenario-Palacio-Cristal-Fundo.svg` (+ `.png` opaco). Interior original de palácio de cristal: teto lilás com pingentes de cristal, colunas facetadas azul-gelo e lilás, arcos claros na parede do fundo, feixes de luz vindos do alto, aglomerados de cristais azul-gelo/ciano/lilás/branco nas laterais e nos cantos da frente, piso de cristal espelhado (reflexos dos cristais) e brilhos (sparkles). Centro limpo e claro para o painel. Contornos em #48076a.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, interior of an original crystal palace hall: translucent ice-blue, cyan, lilac and white crystal clusters growing from the floor and sides, faceted crystal columns, soft light rays from above, glossy mirrored crystal floor with reflections, small white sparkles, thick dark-purple (#48076a) outlines, soft pastel colors (#cfeefc, #7fd8f0, #c9b6f5), clean bright empty center, details only near the edges, no text, no characters, not based on any film or franchise.` + base de estilo.
+- **Referência de estilo:** `HY-Cenario-Fabrica-Fundo.png`, `HY-Cenario-Sorveteria-Fundo.png`.
+
 ## Para conferir antes de entregar
 
 1. Coloque o PNG novo ao lado de 3 assets existentes da mesma categoria. Ninguém deve perceber qual é o novo.
@@ -238,3 +243,81 @@ Referências vetoriais do `hy-arte`. A versão definitiva, gerada pela LLM de as
 ### - [x] `HY-Fabrica-Braco-Robo.png`: braço robótico (512×512, transparente)
 - **Referência criada:** `HY-Fabrica-Braco-Robo.svg` (+ `.png`). Pende de uma placa cinza no alto (encosta na borda superior), dois segmentos laranja #ffa800 com rostinho kawaii, articulações cinza, garra aberta apontando para baixo (ponta da garra em ~93% da altura, x≈60%).
 - **Prompt:** `Flat 2D cartoon sticker-style cute robotic arm hanging from a ceiling mount, orange segments with gray joints and an open gray claw pointing down, small kawaii face, thick dark-brown outline, transparent background, no text.` + base de estilo.
+
+## Galáxia Geométrica: cenário espacial (15/12/2026, estado de exceção)
+
+### - [x] `HY-Cenario-Espaco-Fundo.png`: espaço sideral fofo (1920×1080, opaco)
+- **Referência criada:** `HY-Cenario-Espaco-Fundo.svg` (+ `.png` opaco). Degradê #0b1030→#2a1458, nebulosas suaves rosa/azul nos cantos, estrelas de vários tamanhos e brilhos ✦ amarelo-claro com contorno. Planeta rosa-salmão (#ff9f8f) com anel amarelo-claro (#ffe680) e rostinho (canto sup. esquerdo; trocado do lilás para não confundir com o círculo lilás do jogo), lua com crateras (sup. direito), cometa amarelo com cauda (topo), planeta azul-céu pequeno (direita), planeta laranja grande com rostinho saindo pelo canto inf. direito, planeta rosa com rostinho (inf. esquerdo), satélite com painéis azuis (inferior). Centro escurecido (vinheta radial) e limpo, sem verde-menta, lilás ou ciano no meio.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, cute outer space: deep navy-to-purple gradient sky, soft nebula clouds, many small stars and four-point sparkles, kawaii pastel planets with tiny faces (salmon ringed planet with pale yellow ring, orange planet, pink planet, small sky-blue planet), cratered moon, comet with tail, small satellite, all elements around the edges and corners, dark clean empty center, thick dark outlines, no text.` + base de estilo.
+
+## Enigmas da Esfinge — tematização Egito (15/12/2026, estado de exceção)
+
+### - [x] `HY-Cenario-Egito-Fundo.png`: Egito antigo ao entardecer (1920×1080, opaco)
+- **Referência criada:** `HY-Cenario-Egito-Fundo.svg` (+ `.png`). Céu pêssego→creme, sol grande à direita, nuvens, duas pirâmides de cada lado, casas de adobe à esquerda, obelisco e templo com colunas à direita, dunas, rio Nilo azul cruzando a parte de baixo com barquinho à vela e palmeiras nas bordas. Centro liso e mais claro (brilho radial) para o painel.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, ancient Egypt at warm late afternoon: big soft sun, peach sky, desert dunes, pyramids on both sides, small adobe houses, a temple with columns and an obelisk, the blue Nile river crossing the foreground with palm trees and a small sailing boat, thick soft dark-brown outlines, pastel low-saturation colors, clean lighter center, no text, no characters.` + base de estilo.
+
+### - [x] `HY-Esfinge-Brava.png` e `HY-Esfinge-Brava-Boca-Aberta.png` (300×300, transparentes)
+- **Como foi feito:** derivadas de `HY-Esfinge.png` (mesma pose, enquadramento, paleta e traço): rosto original repintado na cor da pele e olhos/sobrancelhas/boca redesenhados em SVG por cima (olhos semicerrados com pálpebra inclinada e sobrancelhas grossas em V; bochechas mantidas). Brava: boca fechada em arco para baixo. Boca aberta: oval escura com contorno marrom e língua rosa.
+- **Centro da boca aberta:** (108, 137) px em 300×300, ou seja **x 36%, y 45,7%** (raio ≈ 15×14 px, cerca de 5% da largura).
+- **Prompt (para versão definitiva):** `Same cute golden kawaii sphinx lying down, blue/yellow striped nemes, identical pose and framing, but angry: furrowed thick brows, half-lidded eyes, [closed frowning mouth | wide open dark round mouth as if sucking something in], rosy cheeks, thick dark-brown outline, transparent background.` Referência: `HY-Esfinge.png`.
+
+## Gráfico em Ação: cenário de escritório (15/12/2026, estado de exceção)
+
+### - [x] `HY-Cenario-Escritorio-Fundo.png`: interior de escritório (1920×1080, opaco)
+- **Referência criada:** `HY-Cenario-Escritorio-Fundo.svg` (+ `.png` opaco, renderizado no Edge headless). Parede creme com rodameio, janela grande com céu, sol, nuvem e prédios pastel (esquerda), planta em vaso e estante com pastas coloridas (esquerda baixa), luminária pendente amarela no topo central, relógio de parede, mural de cortiça com 5 post-its e quadro branco com gráfico de barras de 4 cores (direita), mesa com computador (gráfico na tela), caneca, gaveteiro e luminária rosa (direita baixa), piso de madeira clara. Centro liso com brilho radial (área do painel). Contorno #4a2c1a.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view of a cute cheerful office interior: cream wall, big window with pastel city skyline and sky on the left, small bookshelf with colorful binders and a potted plant, yellow pendant lamp, wall clock, cork board with sticky notes, whiteboard with a hand-drawn bar chart, desk with a computer and pink desk lamp on the right corner, light wooden floor, thick soft dark-brown outlines, pastel low-saturation colors, clean empty lighter center, no text, no characters.` + base de estilo.
+- **Refs:** `HY-Cenario-Fabrica-Fundo.png`, `HY-Cenario-Palacio-Cristal-Fundo.png`.
+
+## Laboratório das Poções: cenário de laboratório (15/12/2026, estado de exceção)
+
+### - [x] `HY-Cenario-Laboratorio-Fundo.png`: laboratório de ciências escolar (1920×1080)
+- **Referência criada:** `HY-Cenario-Laboratorio-Fundo.svg` (+ `.png` opaco). Parede azul-menta com listras suaves, sanca no teto, duas luminárias amarelas, janela com sol e nuvem e plantinha no parapeito (canto sup. esquerdo), pôster de molécula kawaii, microscópio lilás e suporte com 4 tubos de ensaio pastel na bancada à esquerda; quadro verde com "1 + 1 = 2", "2 + 3 = 5", "H₂O" e átomo (canto sup. direito), duas prateleiras com erlenmeyers, béqueres e balões pastel com bolhinhas, béquer e erlenmeyer na bancada, caderno com lápis; bancada azul-acinzentada e azulejos brancos embaixo. Centro liso e mais claro (brilho radial). Tons pastel para não competir com os frascos vivos do jogo. Contorno #4a2c1a.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view of a cute school science lab: soft mint/light-blue striped wall, window with sun and potted plant on the sill, kawaii molecule poster, lilac microscope and pastel test-tube rack on the bench, green chalkboard with simple sums and an atom, wooden shelves with pastel erlenmeyers, beakers and round flasks with tiny bubbles, white tiled lab bench at the bottom, thick soft dark-brown outlines, pastel low-saturation colors, clean empty lighter center, no characters.` + base de estilo.
+
+## HY-Cenario-Espaco-Fundo-2 (Galáxia dos Opostos) — 15/12/2026
+
+- [x] `assets/image/Assets/HY-Cenario-Espaco-Fundo-2.png` (1920x1080) + SVG fonte `HY-Cenario-Espaco-Fundo-2.svg`.
+- Variante de `HY-Cenario-Espaco-Fundo.png` (Galáxia Geométrica) para a Galáxia dos Opostos, criada sob o estado de exceção (SVG à mão + render Edge headless). Mesma paleta e contorno `#2a0d3e`; elementos trocados: planeta verde kawaii grande no canto superior esquerdo, planeta lilás com anel turquesa no canto inferior direito, foguete, astronauta pequeno, cometa azul, lua embaixo à esquerda, planetinhas rosa e laranja, nebulosas turquesa/rosa. Faixa central limpa para o painel sólido.
+
+## Mercado Matemágico (loja de conveniência): referência criada em estado de exceção (15/12/2026)
+
+### - [ ] `HY-Cenario-Conveniencia-Fundo.png` — fundo de loja de conveniência em tela cheia (1920×1080)
+- **Onde aparece:** fundo da tela de jogo do Mercado Matemágico (`background-size: cover`), com painel sólido por cima no centro.
+- **Referência criada:** `assets/image/Assets/HY-Cenario-Conveniencia-Fundo.svg` (+ `.png` opaco, renderizado no Edge headless). Faixa listrada rosa/turquesa no topo, placa laranja "ABERTO 24h" pendurada no centro, dois cartazes (bola rosa e copo de raspadinha), duas geladeiras de bebidas com porta de vidro (esquerda), máquina de raspadinha de 2 sabores sobre armário de madeira, balcão turquesa com caixa registradora lilás ("R$ 0,00"), prateleira de salgadinhos e caixinhas (direita), piso quadriculado creme/azul-claro. Centro limpo com brilho radial. Contorno #4a2c1a.
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view inside a cute convenience store: pink and teal striped trim along the top, hanging orange "OPEN 24h" sign in the center, two glass-door drink fridges full of colorful bottles and cans on the left, a two-flavor slushie machine on a wooden cabinet, a teal checkout counter with a pastel cash register, a tall shelf of snack bags and boxes on the right, cream and light-blue checkered floor. Thick soft dark-brown outlines, flat pastel colors with gentle shading, kawaii, low saturation and high brightness, center area clean and lighter for UI, no characters, no logos.` + base de estilo.
+- **Referências de estilo:** `HY-Cenario-Mercado-Fundo.png`, `HY-Cenario-Sorveteria-Fundo.png`.
+
+## O Caminho Mais Rápido — vila (15/12/2026, estado de exceção)
+
+- [x] `HY-Cenario-Vila-Fundo.png` (1920x1080) + `.svg` — vila frontal: céu, sol, nuvens, colinas, 6 casinhas coloridas, árvores, cerca branca; centro de grama claro e limpo para o painel do grafo. Render Edge headless.
+  - **Prompt:** `Flat 2D cartoon sticker-style background, small village front view: blue sky, sun, clouds, green hills, row of six colorful little houses with triangular roofs, round trees, white picket fence, large clean light-green lawn in the center, thick dark-brown outline, soft flat colors, no text.` + base de estilo.
+- [x] `HY-Estrada-Tile.png` (256x64) + `.svg` — tile horizontal repetível de rua: asfalto cinza, calçada bege nas bordas, faixa tracejada creme (traços de 96 px, vãos de 32 px, inclusive na emenda). Para as arestas do grafo. `HY-Estrada.png` existente é em perspectiva (trapézio) e não serve como tile.
+  - **Prompt:** `Flat 2D cartoon sticker-style seamless horizontal road tile, top view: grey asphalt, thin beige sidewalk on top and bottom edges, cream dashed center line, thick dark-brown outline on edges, no text.` + base de estilo.
+- Assets existentes para o jogo: personagem `HY-Menino.png`, `HY-Menina1/2/3.png`, `HY-MeninoBicicleta.png`; casa de destino `HY-Casa1/2/3.png`; `HY-Tree.png`; `HY-CercaFazenda.png`/`HY-CercaFazendaV.png`.
+
+### - [ ] `HY-Cenario-Quarto-Fundo.png`: fundo de quarto de criança para Organiza Tudo (1920×1080)
+- **Referência criada:** `HY-Cenario-Quarto-Fundo.svg` (+ `.png` opaco, render Edge headless). Papel de parede lilás claro com bolinhas e estrelas pastel, meia-parede menta, piso de madeira clara; janela com cortinas rosa à esquerda, cama com edredom azul-claro de bolinhas, criado-mudo com luminária, dois desenhos na parede e bandeirolas no alto, estante com livros e brinquedos (ursinho, bola, pirâmide) à direita, baú de brinquedos lilás e tapete redondo lilás/rosa/menta embaixo. Centro claro e limpo para o painel. Só tons pastel: nada de vermelho, azul ou amarelo puros (cores das caixas do jogo).
+- **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, front view of a cute kid's bedroom: pale lilac wallpaper with pastel dots and stars, mint wainscot, light wood floor, window with pink curtains on the left, bed with light-blue polka-dot duvet, nightstand with lamp, kid drawings and bunting on the wall, bookshelf with books and toys on the right, lilac toy chest, round pastel rug, thick soft dark-brown outlines, pastel low-saturation colors (no pure red, blue or yellow), clean lighter center, no text, no characters.` + base de estilo.
+
+## Que Horas São — relojoaria antiga (15/12/2026, estado de exceção)
+
+- [x] `HY-Cenario-Relojoaria-Fundo.png` (1920x1080) + SVG — interior de relojoaria antiga: relógio cuco, relógios de parede (redondo, quadrado, sol dourado), prateleiras com despertador, relógio de mesa e engrenagens, balcão de madeira com vitrines de relógios de bolso, lupa, pinça e chave de fenda; centro limpo para o painel sólido.
+- [x] `HY-Relogio-Pendulo.png` (600x1400, fundo transparente) + SVG — relógio de pêndulo de chão em mogno com arco e detalhes dourados, porta de vidro com pêndulo e dois pesos, base com pés. Sem mostrador: abertura circular transparente no topo para sobrepor o mostrador interativo. Centro (300, 330) px = 50% da largura, 23,57% da altura; raio transparente 180 px = 30% da largura (12,86% da altura); aro dourado de 184 a 208 px.
+- **Prompt (referência):** `Flat 2D cartoon sticker-style grandfather clock, tall dark mahogany case with arched top and gold trim, empty circular opening at the top (no clock face), glass door showing golden pendulum and two weights, base with gold feet, thick dark-brown outline, transparent background, no text.` + base de estilo.
+
+## Sudoku Mágico — jardim japonês (15/12/2026, estado de exceção)
+
+- [x] `HY-Cenario-Japones-Fundo.png` (1920x1080) + `.svg` — jardim japonês frontal: céu rosado com sol vermelho-claro, varal de lanternas de papel (salmão/amarelo) no topo, Monte Fuji lilás com neve, pagode de 4 andares à direita, torii vermelho à esquerda, quatro cerejeiras (sakura) e pétalas caindo, lago com carpas e vitórias-régias sob ponte arqueada vermelha, lanterna de pedra, casa tradicional com portas shoji e telhado azul-acinzentado. Centro de gramado claro com brilho radial, sem pétalas, para o painel da grade de cores. Render Edge headless; contorno #4a2c1a.
+  - **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, Japanese garden front view: soft pink sky, pale red sun, string of paper lanterns on top, Mount Fuji with snow cap, pagoda on the right, red torii gate on the left, cherry blossom trees with falling petals, koi pond with lily pads under an arched red bridge, stone lantern, traditional house with shoji doors, large clean light-green lawn in the center, thick dark-brown outline, soft low-saturation pastel colors, kawaii, no text, no characters.` + base de estilo.
+  - **Referências de estilo:** `HY-Cenario-Vila-Fundo.png`, `HY-Cenario-Egito-Fundo.png`.
+
+## Organiza Tudo — objetos que ainda usam emoji (15/12/2026)
+
+Os demais objetos já usam `HY-*.png`. Faltam (mesmo estilo, fundo transparente, ~512x512, contorno marrom-escuro):
+
+- [x] `HY-Cartola.png` (criado 15/12/2026 no lugar de `HY-Chapeu-Cartola.png`) (🎩, trilha 5, caixa Cabeça) e `HY-Coroa.png` (👑, trilha 5).
+- [x] `HY-Vestido.png` (👗) e `HY-Colete.png` (🦺), trilha 5, caixa Corpo (só `HY-Camiseta.png` existe; falta também um casaco).
+- [x] `HY-Garrafa-Plastico.png` (🧴) e `HY-Copo-Plastico.png` (🥤), trilha 11, caixa Plástico (só a sacola existe).
+- [x] `HY-Trompete.png` (🎺), trilha 12, caixa Instrumentos.
+- [x] Ícones de caixa (criados 15/12/2026 como `HY-Icone-Circulo/Quadrado/Triangulo/Cabeca/Corpo/Pes/Chama.png`; cama usa o `HY-Cama.png` existente): `HY-Icone-Circulo.png`, `HY-Icone-Quadrado.png`, `HY-Icone-Triangulo.png` (trilha 3), `HY-Bone.png` (Cabeça), `HY-Icone-Corpo-Camiseta.png` (se preferir outra arte além de `HY-Camiseta.png`), `HY-Icone-Pes.png` (trilha 5), `HY-Fogo.png` (chama simples, trilha 7) e `HY-Quarto-Icone.png` (cama, trilha 10; hoje 🛏️).
+- Opcional: `HY-Gelo.png` e `HY-Balao-Vermelho.png`, se quiser recuperar os objetos originais.

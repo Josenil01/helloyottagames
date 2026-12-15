@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Trem.png`; objetos da capa/trilhas: train → HY-Trem.png; carriage → HY-VagaoTrem.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/21-trem-da-soma-e-subtracao.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:389, jogos-pedagogia.md:452, telemetria.md:601
+- **Fontes desta ficha:** jogos-mecanicas.md:409, jogos-pedagogia.md:454, telemetria.md:601
 
 ## Mecânica e implementação
 

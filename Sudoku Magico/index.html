@@ -173,6 +173,250 @@
         .modal-content h2 { font-family: 'Luckiest Guy', cursive; color: #48076a; font-size: 1.3rem; }
     </style>
 
+    <!-- ===== Tema japonês (15/12/2026): sobrescreve as regras acima; as regras antigas ficam como histórico.
+         Desktop (>=900px): grade grande à esquerda + coluna de cores à direita. Mobile: empilhado. ===== -->
+    <style id="tema-japones">
+        :root {
+            --n: 6;                      /* lado da grade; definido por renderGrid() */
+            --lacre: #b3222c;            /* vermelho laca */
+            --ouro: #f4d58d;
+            --washi: #fbf3df;
+            --madeira: #7a4a28;
+            /* mobile (padrão): limitado pela largura e pela altura */
+            --cell-size: min(calc((100dvh - 330px) / (var(--n) + 0.55)), calc((100vw - 110px) / (var(--n) + 0.55)), 110px);
+            --sw: min(calc((100vw - 130px - (var(--n) - 1) * 8px) / var(--n)), 64px);
+        }
+        @media (min-width: 900px) {
+            :root {
+                --cell-size: min(calc((96dvh - 220px) / (var(--n) + 0.55)), calc(46vw / (var(--n) + 0.55)), 150px);
+                --sw: min(calc((96dvh - 220px) / var(--n) - 16px), 150px, 12vw);
+            }
+        }
+
+        body {
+            /* Fundo japonês; se o arquivo ainda não existir, cai no palácio e, por fim, na cor lisa. */
+            background:
+                url("../assets/image/Assets/HY-Cenario-Japones-Fundo.png") center / cover no-repeat,
+                url("../assets/image/Assets/HY-Cenario-Palacio-Cristal-Fundo.png") center / cover no-repeat,
+                #f3e6c8;
+            color: #3b2412;
+        }
+        .container { max-width: none; width: 95vw; padding: 0; }
+        .screen { justify-content: center; }
+
+        /* painel washi com treliça de shoji e moldura laca */
+        .panel {
+            background:
+                linear-gradient(90deg, rgba(122,74,40,.10) 2px, transparent 2px) 0 0 / 56px 56px,
+                linear-gradient(rgba(122,74,40,.10) 2px, transparent 2px) 0 0 / 56px 56px,
+                var(--washi);
+            border: 6px solid var(--lacre);
+            border-radius: 20px;
+            box-shadow: 0 0 0 4px var(--ouro), 0 10px 0 rgba(0,0,0,.28);
+        }
+
+        h1.font-game { color: var(--lacre); text-shadow: none; }
+        h2.font-game { color: #5a3a22; text-shadow: none; }
+        .btn-large { background: var(--lacre); box-shadow: 0 6px 0 #7e141c; border: 3px solid var(--ouro); }
+        .btn-large:active { box-shadow: 0 2px 0 #7e141c; }
+        #total-stars { color: #5a3a22; }
+
+        /* capa */
+        #screen-cover { justify-content: center; }
+        .cover-card { padding: clamp(18px, 4dvh, 44px) clamp(24px, 6vw, 70px); max-width: 92%; display: flex; flex-direction: column; align-items: center; text-align: center; }
+        .cover-card h1.font-game { font-size: clamp(1.8rem, 7vw, 3.4rem); white-space: nowrap; }
+        .cover-card h2.font-game { font-size: clamp(1.1rem, 3.4vw, 1.8rem); }
+
+        /* trilhas */
+        #screen-tracks { justify-content: center; padding-top: 0; overflow: hidden; }
+        .tracks-hud { position: absolute; top: 12px; right: 12px; width: auto; margin: 0; justify-content: flex-end; z-index: 5; }
+        .tracks-hud .hy-back-spacer { display: none; }
+        .stat-badge { background: var(--washi); color: var(--lacre); border: 3px solid var(--lacre); }
+        .tracks-card { width: min(980px, 95vw); padding: clamp(12px, 2.5dvh, 28px); display: flex; flex-direction: column; align-items: center; }
+        .tracks-card h2.font-game { margin: 0 0 clamp(8px, 2dvh, 20px); font-size: clamp(1.3rem, 4.5vw, 2.1rem); }
+        #track-grid { margin: 0; padding: 0; max-width: 100%; }
+        #track-grid.hy-grid-resp { grid-template-columns: repeat(3, 1fr) !important; gap: clamp(8px, 1.6dvh, 16px) !important; }
+        @media (min-width: 768px) { #track-grid.hy-grid-resp { grid-template-columns: repeat(4, 1fr) !important; } }
+        #track-grid .hy-track-card { aspect-ratio: auto; padding: clamp(6px, 1.6dvh, 16px) 4px; border-width: 4px; border-radius: 18px; background: #fff; }
+        #track-grid .hy-track-card.hy-locked { background: #e3d9c4; border-color: #6b5a44; }
+        #track-grid .hy-track-emoji { font-size: clamp(1.8rem, 7dvh, 3.2rem); margin-bottom: 2px; }
+        #track-grid .hy-track-label { font-size: clamp(.95rem, 3dvh, 1.3rem); margin-bottom: 2px; color: var(--lacre); }
+        #track-grid .hy-track-stars { font-size: clamp(1.1rem, 3.2dvh, 1.5rem); }
+
+        /* gameplay */
+        #screen-game { justify-content: flex-start; padding-top: 0; overflow: hidden; }
+        .instruction {
+            background: var(--lacre); color: #fff; border: 3px solid var(--ouro); border-radius: 999px;
+            padding: 6px 22px; margin: 0 0 10px; text-shadow: none; font-size: clamp(.85rem, 2.4vw, 1.25rem);
+            max-width: 100%;
+        }
+        .game-layout {
+            max-width: none; width: auto; margin: 0 auto; padding: clamp(10px, 1.6dvh, 18px);
+            flex-direction: column; gap: 14px; align-items: center;
+            background:
+                linear-gradient(90deg, rgba(122,74,40,.10) 2px, transparent 2px) 0 0 / 56px 56px,
+                linear-gradient(rgba(122,74,40,.10) 2px, transparent 2px) 0 0 / 56px 56px,
+                var(--washi);
+            border: 6px solid var(--lacre); border-radius: 20px;
+            box-shadow: 0 0 0 4px var(--ouro), 0 10px 0 rgba(0,0,0,.28);
+        }
+        @media (min-width: 900px) {
+            .game-layout { flex-direction: row; gap: clamp(20px, 3vw, 56px); align-items: center; justify-content: center; padding: 18px clamp(18px, 2.5vw, 40px); }
+        }
+        #sudoku-grid { background: var(--madeira); border: 5px solid #4a2812; border-radius: 10px; gap: 3px; padding: 5px; }
+        .sudoku-cell { background: #fffaf0; border-radius: 5px; color: #2b1608; }
+        .sudoku-cell.given { background: #fffaf0; }
+        .sudoku-cell.filled { background: #dff3d2; }
+        .sudoku-cell.blank { background: #ecd29b; border: 3px dashed var(--lacre); }
+        .sudoku-cell.blank.selected { border-color: #e08a00; box-shadow: 0 0 0 4px rgba(255,168,0,.6); }
+        .sudoku-cell.box-right { border-right: 5px solid var(--ouro); }
+        .sudoku-cell.box-bottom { border-bottom: 5px solid var(--ouro); }
+        .line-arrow { color: var(--ouro); opacity: .9; font-size: calc(var(--cell-size) * 0.4); }
+
+        #symbol-tray {
+            margin-top: 0; gap: 8px; padding: 10px; flex-wrap: nowrap; flex-direction: row; justify-content: center;
+            background: #8c1d27; border: 4px solid var(--ouro); border-radius: 16px; box-shadow: 0 5px 0 rgba(0,0,0,.25);
+        }
+        @media (min-width: 900px) { #symbol-tray { flex-direction: column; gap: 12px; padding: 14px; } }
+        .symbol-swatch {
+            width: var(--sw); height: var(--sw); border-radius: 16px; border: 4px solid #d9b98a;
+            font-size: calc(var(--sw) * 0.55); flex: none;
+        }
+        .symbol-swatch.selected { border-color: var(--hy-orange); box-shadow: 0 0 0 4px rgba(255,168,0,.7); }
+    </style>
+
+    <!-- ===== Redesign da grade (15/12/2026): sobrescreve as regras de grade acima (mantidas como histórico).
+         Motivo: as bordas de quadrante (box-right/box-bottom, 5px em um lado só) e a borda tracejada das casas
+         vazias deixavam a cor da peça deslocada/vazando. Agora toda casa tem a mesma borda fina nos 4 lados,
+         ocupa exatamente a sua faixa do grid, e os quadrantes são marcados por filetes dourados em faixas
+         próprias do grid (montadas por renderGrid()). ===== -->
+    <style id="grade-redesign">
+        :root {
+            --g-gap: 4px;                                   /* espaço uniforme entre casas */
+            --g-sep: 7px;                                   /* faixa do filete dourado entre quadrantes */
+            --g-bp: 8px;                                    /* borda de madeira em volta das casas */
+            --g-arrow: calc(var(--cell-size) * 0.4);        /* faixa das setas de linha/coluna */
+            --g-rad: max(6px, calc(var(--cell-size) * 0.16));
+            /* mobile: limitado pela largura e pela altura (desconta gaps, filetes, madeira e setas) */
+            --cell-size: min(calc((100dvh - 360px) / (var(--n) + 0.4)), calc((100vw - 124px) / (var(--n) + 0.4)), 110px);
+        }
+        @media (max-width: 899px) { .game-layout { padding: 8px; } }
+        @media (min-width: 900px) {
+            :root {
+                --cell-size: min(calc((96dvh - 280px) / (var(--n) + 0.4)), calc(46vw / (var(--n) + 0.4)), 140px);
+            }
+        }
+
+        #sudoku-grid {
+            position: relative;
+            background: transparent; border: 0; border-radius: 0;
+            padding: var(--g-bp); gap: var(--g-gap);
+        }
+        /* tabuleiro de madeira: ocupa só a área das casas (+ a borda --g-bp), as setas ficam fora */
+        #sudoku-grid .sudoku-board {
+            margin: calc(-1 * var(--g-bp));
+            border-radius: calc(var(--g-rad) + var(--g-bp));
+            background:
+                repeating-linear-gradient(100deg, rgba(255,255,255,.05) 0 3px, transparent 3px 11px),
+                linear-gradient(160deg, #8d5631 0%, #6e3e1e 100%);
+            box-shadow: inset 0 0 0 2px #4a2812, 0 0 0 3px var(--ouro), 0 6px 0 3px rgba(0,0,0,.22);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* casa: tamanho, borda e cantos idênticos em todos os estados */
+        #sudoku-grid .sudoku-cell {
+            position: relative; z-index: 1;
+            box-sizing: border-box;
+            width: auto; height: auto; min-width: 0; min-height: 0; margin: 0;
+            border: 2px solid rgba(74,40,18,.28);
+            border-radius: var(--g-rad);
+            background: #fffaf0;
+            background-clip: border-box;
+            box-shadow: inset 0 2px 0 rgba(255,255,255,.85), inset 0 -3px 0 rgba(122,74,40,.14);
+            font-size: calc(var(--cell-size) * 0.56);
+            line-height: 1;
+            overflow: hidden;
+            color: #2b1608;
+        }
+        /* box-right/box-bottom não mudam mais a borda (eram a causa do deslocamento) */
+        #sudoku-grid .sudoku-cell.box-right,
+        #sudoku-grid .sudoku-cell.box-bottom { border: 2px solid rgba(74,40,18,.28); }
+
+        #sudoku-grid .sudoku-cell.given { background-color: #fffaf0; }
+        #sudoku-grid .sudoku-cell.filled { background-color: #e4f3d6; border-color: rgba(64,120,40,.45); }
+
+        /* peça de cor: a cor preenche a casa inteira; borda escura translúcida + brilho, como na bandeja */
+        #sudoku-grid .sudoku-cell.sym-color,
+        #sudoku-grid .sudoku-cell.sym-color.box-right,
+        #sudoku-grid .sudoku-cell.sym-color.box-bottom {
+            border-color: rgba(0,0,0,.22);
+            box-shadow: inset 0 3px 0 rgba(255,255,255,.32), inset 0 -4px 0 rgba(0,0,0,.18);
+        }
+
+        /* casa vazia: papel em leve recesso, borda fina sólida e um pontinho no centro */
+        #sudoku-grid .sudoku-cell.blank,
+        #sudoku-grid .sudoku-cell.blank.box-right,
+        #sudoku-grid .sudoku-cell.blank.box-bottom {
+            background: #f0dfbd;
+            border: 2px solid rgba(122,74,40,.32);
+            box-shadow: inset 0 3px 6px rgba(74,40,18,.22);
+            cursor: pointer;
+        }
+        #sudoku-grid .sudoku-cell.blank::after {
+            content: ''; width: 14%; height: 14%; border-radius: 50%;
+            background: rgba(122,74,40,.22);
+        }
+        #sudoku-grid .sudoku-cell.blank.selected,
+        #sudoku-grid .sudoku-cell.blank.drop-over {
+            z-index: 2;
+            background: #fff1cf;
+            border-color: #e08a00;
+            box-shadow: inset 0 2px 5px rgba(224,138,0,.25), 0 0 0 3px rgba(255,168,0,.6);
+        }
+        #sudoku-grid .sudoku-cell.blank.selected::after,
+        #sudoku-grid .sudoku-cell.blank.drop-over::after { background: rgba(224,138,0,.55); }
+
+        /* erro: casa pisca vermelho enquanto treme (shakeCell) */
+        #sudoku-grid .sudoku-cell.blank.is-wrong {
+            z-index: 2;
+            background: #ffd9dc;
+            border-color: var(--hy-red);
+            box-shadow: inset 0 2px 5px rgba(255,48,65,.25), 0 0 0 3px rgba(255,48,65,.45);
+        }
+        #sudoku-grid .sudoku-cell.blank.is-wrong::after { background: rgba(255,48,65,.5); }
+
+        /* acerto: a peça recém-colocada "encaixa" (escala volta a 1, sem mudar a caixa) */
+        #sudoku-grid .sudoku-cell.just-filled { animation: sdk-pop .32s ease-out; }
+        @keyframes sdk-pop { 0% { transform: scale(.7); } 70% { transform: scale(1.06); } 100% { transform: scale(1); } }
+
+        /* filetes dourados entre quadrantes (4x4 e 6x6) */
+        #sudoku-grid .region-sep {
+            z-index: 1;
+            border-radius: 999px;
+            background: linear-gradient(180deg, #ffe7a8 0%, #e2b453 100%);
+            box-shadow: 0 0 0 1px rgba(74,40,18,.35);
+            pointer-events: none;
+        }
+        #sudoku-grid .region-sep.v { background: linear-gradient(90deg, #ffe7a8 0%, #e2b453 100%); }
+
+        /* setas de linha/coluna: traço fino com ponta, centralizado na linha/coluna */
+        #sudoku-grid .line-arrow {
+            display: flex; align-items: center; justify-content: center;
+            color: var(--lacre); opacity: .75; font-size: 0; transform: none;
+        }
+        #sudoku-grid .line-arrow svg { width: calc(var(--cell-size) * 0.34); height: calc(var(--cell-size) * 0.34); display: block; }
+        #sudoku-grid .line-arrow.col-arrow svg { transform: rotate(90deg); }
+
+        /* peças da bandeja de cor com o mesmo acabamento da casa preenchida */
+        .symbol-swatch.sym-color {
+            border-color: rgba(0,0,0,.22);
+            box-shadow: inset 0 3px 0 rgba(255,255,255,.32), inset 0 -4px 0 rgba(0,0,0,.18), 0 4px 0 rgba(0,0,0,.22);
+        }
+        .symbol-swatch.sym-color.selected { border-color: var(--hy-orange); box-shadow: 0 0 0 4px rgba(255,168,0,.7); }
+        .symbol-swatch { line-height: 1; color: #2b1608; } /* mesma cor de glifo da grade */
+    </style>
+
   <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->
   <link rel="stylesheet" href="../styles/visual-assets.css">
   <script defer src="../utils/visual-manifest.js"></script>
@@ -185,12 +429,13 @@
         <!-- TELA INICIAL -->
         <div id="screen-cover" class="screen active">
             <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
-            <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                <div style="font-size:4rem;">🧩</div>
+            <div class="panel cover-card">
+                <!-- antes: 🧩 -->
+                <div style="font-size:clamp(2.6rem,9dvh,4.5rem);">⛩️</div>
                 <h1 class="font-game">Sudoku Mágico</h1>
                 <h2 class="font-game">Complete o quebra-cabeça!</h2>
                 <button class="btn-large" onclick="changeScreen('tracks')">COMEÇAR</button>
-                <p id="total-stars">⭐ 0/36</p>
+                <p id="total-stars" style="margin:6px 0 0;">⭐ 0/36</p>
             </div>
         </div>
 
@@ -200,8 +445,10 @@
                 <button aria-label="Voltar" title="Voltar" class="hy-back-link stat-badge" onclick="changeScreen('cover')">← Voltar</button><span class="hy-back-spacer" aria-hidden="true"></span>
                 <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
             </div>
-            <h2 class="font-game">Escolha sua trilha</h2>
-            <div id="track-grid"></div>
+            <div class="panel tracks-card">
+                <h2 class="font-game">Escolha sua trilha</h2>
+                <div id="track-grid"></div>
+            </div>
         </div>
 
         <!-- TELA DE JOGO -->

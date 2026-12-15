@@ -77,8 +77,8 @@ function changeScreen(id) {
 function renderTracksGrid() {
     HY.stars.renderGrid('track-grid', {
         onPlay: startTrack,
-        emoji: () => '🧩',
-        accentColor: '#d046d9'
+        emoji: () => '⛩️', // antes: 🧩
+        accentColor: '#b3222c' // antes: #d046d9
     });
 }
 
@@ -336,18 +336,74 @@ function loadChallenge() {
 function renderSymbolContent(el, symbol) {
     if (symbol.kind === 'color') {
         el.style.background = symbol.value;
+        el.classList.add('sym-color'); // acabamento de peça de cor (grade-redesign no index.html)
         el.textContent = '';
     } else {
         el.textContent = symbol.value;
     }
 }
 
+/* Redesign da grade (15/12/2026): cada eixo tem as faixas das casas, uma faixa
+   estreita (--g-sep) entre quadrantes para o filete dourado, uma folga (--g-bp)
+   para a borda de madeira e, por fim, a faixa das setas (--g-arrow).
+   track = indice 1-based da faixa da casa i no eixo. */
+function axisTracks(n, boxSpan) {
+    const parts = [];
+    const track = [];
+    const seps = [];
+    for (let i = 0; i < n; i++) {
+        parts.push('var(--cell-size)');
+        track.push(parts.length);
+        if (boxSpan && (i + 1) % boxSpan === 0 && i !== n - 1) {
+            parts.push('var(--g-sep)');
+            seps.push(parts.length);
+        }
+    }
+    const cellSpan = parts.length; // faixas ocupadas pelas casas (+ filetes)
+    parts.push('var(--g-bp)', 'var(--g-arrow)');
+    return { template: parts.join(' '), track, seps, cellSpan, arrowTrack: parts.length };
+}
+
+const ARROW_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15"/><path d="M14 7l5 5-5 5"/></svg>';
+
+let lastFilledIdx = null; // casa recém-preenchida (anima o encaixe uma vez)
+
 function renderGrid() {
     const gridEl = document.getElementById('sudoku-grid');
     // 1 faixa extra na ponta de cada eixo pras setas de "sentido sem repeticao"
-    gridEl.style.gridTemplateColumns = `repeat(${gridN}, var(--cell-size)) calc(var(--cell-size) * 0.55)`;
-    gridEl.style.gridTemplateRows = `repeat(${gridN}, var(--cell-size)) calc(var(--cell-size) * 0.55)`;
+    document.documentElement.style.setProperty('--n', gridN); // dimensiona célula e peças no CSS (tema japonês)
+    // Antes (substituído pelo redesign: as bordas de quadrante deslocavam a cor das casas):
+    // gridEl.style.gridTemplateColumns = `repeat(${gridN}, var(--cell-size)) calc(var(--cell-size) * 0.55)`;
+    // gridEl.style.gridTemplateRows = `repeat(${gridN}, var(--cell-size)) calc(var(--cell-size) * 0.55)`;
+    const cols = axisTracks(gridN, boxDims ? boxDims.boxCols : 0);
+    const rows = axisTracks(gridN, boxDims ? boxDims.boxRows : 0);
+    gridEl.style.gridTemplateColumns = cols.template;
+    gridEl.style.gridTemplateRows = rows.template;
     gridEl.innerHTML = '';
+
+    // tabuleiro de madeira atrás das casas
+    const board = document.createElement('div');
+    board.className = 'sudoku-board';
+    board.setAttribute('aria-hidden', 'true');
+    board.style.gridRow = `1 / span ${rows.cellSpan}`;
+    board.style.gridColumn = `1 / span ${cols.cellSpan}`;
+    gridEl.appendChild(board);
+
+    // filetes dourados entre quadrantes
+    cols.seps.forEach(t => {
+        const sep = document.createElement('div');
+        sep.className = 'region-sep v';
+        sep.style.gridColumn = t;
+        sep.style.gridRow = `1 / span ${rows.cellSpan}`;
+        gridEl.appendChild(sep);
+    });
+    rows.seps.forEach(t => {
+        const sep = document.createElement('div');
+        sep.className = 'region-sep h';
+        sep.style.gridRow = t;
+        sep.style.gridColumn = `1 / span ${cols.cellSpan}`;
+        gridEl.appendChild(sep);
+    });
 
     cellsState.forEach((cell, idx) => {
         const el = document.createElement('div');
@@ -358,14 +414,17 @@ function renderGrid() {
             cls += ' blank';
             if (idx === selectedCellIdx) cls += ' selected';
         }
+        if (idx === lastFilledIdx) cls += ' just-filled';
         if (boxDims) {
             if ((cell.c + 1) % boxDims.boxCols === 0 && cell.c !== gridN - 1) cls += ' box-right';
             if ((cell.r + 1) % boxDims.boxRows === 0 && cell.r !== gridN - 1) cls += ' box-bottom';
         }
         el.className = cls;
         el.dataset.idx = idx;
-        el.style.gridRow = cell.r + 1;
-        el.style.gridColumn = cell.c + 1;
+        // el.style.gridRow = cell.r + 1;   (antes do redesign; agora há faixas de filete entre quadrantes)
+        // el.style.gridColumn = cell.c + 1;
+        el.style.gridRow = rows.track[cell.r];
+        el.style.gridColumn = cols.track[cell.c];
 
         if (cell.given || cell.filled) {
             renderSymbolContent(el, symbols[cell.solutionIdx]);
@@ -375,20 +434,24 @@ function renderGrid() {
         gridEl.appendChild(el);
     });
 
+    lastFilledIdx = null;
+
+    // Setas: antes eram o caractere '→' (grosso) em gridRow r+1 / gridColumn gridN+1;
+    // agora são um traço fino em SVG, na faixa própria e alinhadas à linha/coluna.
     for (let r = 0; r < gridN; r++) {
         const arrow = document.createElement('div');
         arrow.className = 'line-arrow row-arrow';
-        arrow.textContent = '→';
-        arrow.style.gridRow = r + 1;
-        arrow.style.gridColumn = gridN + 1;
+        arrow.innerHTML = ARROW_SVG; // antes: arrow.textContent = '→';
+        arrow.style.gridRow = rows.track[r];
+        arrow.style.gridColumn = cols.arrowTrack;
         gridEl.appendChild(arrow);
     }
     for (let c = 0; c < gridN; c++) {
         const arrow = document.createElement('div');
         arrow.className = 'line-arrow col-arrow';
-        arrow.textContent = '→';
-        arrow.style.gridRow = gridN + 1;
-        arrow.style.gridColumn = c + 1;
+        arrow.innerHTML = ARROW_SVG; // antes: arrow.textContent = '→';
+        arrow.style.gridRow = rows.arrowTrack;
+        arrow.style.gridColumn = cols.track[c];
         gridEl.appendChild(arrow);
     }
 }
@@ -473,7 +536,18 @@ function onSymbolDragMove(e) {
         symbolDrag.sourceEl.classList.add('dragging');
         createSymbolGhost(symbolDrag);
     }
-    if (symbolDrag.moved) moveSymbolGhost(e.clientX, e.clientY);
+    if (symbolDrag.moved) {
+        moveSymbolGhost(e.clientX, e.clientY);
+        highlightDropTarget(findBlankCellAtPoint(e.clientX, e.clientY));
+    }
+}
+
+// Destaca a casa vazia sob a peça arrastada (redesign 15/12/2026)
+function highlightDropTarget(cellEl) {
+    document.querySelectorAll('.sudoku-cell.drop-over').forEach(el => {
+        if (el !== cellEl) el.classList.remove('drop-over');
+    });
+    if (cellEl) cellEl.classList.add('drop-over');
 }
 
 function onSymbolDragEnd(e) {
@@ -500,6 +574,7 @@ function cleanupSymbolDrag() {
     symbolDrag.sourceEl.removeEventListener('pointerup', onSymbolDragEnd);
     symbolDrag.sourceEl.removeEventListener('pointercancel', onSymbolDragCancel);
     if (symbolDrag.ghostEl) symbolDrag.ghostEl.remove();
+    highlightDropTarget(null);
     symbolDrag = null;
 }
 
@@ -536,6 +611,7 @@ function tryFillCell(cellIdx, symIdx) {
 
     if (symIdx === cell.solutionIdx) {
         cell.filled = true;
+        lastFilledIdx = cellIdx; // anima o encaixe da peça
         renderGrid();
         checkComplete();
     } else {
@@ -551,8 +627,8 @@ function shakeCell(cellIdx) {
     if (!el) return;
     el.classList.remove('shake-anim');
     void el.offsetWidth;
-    el.classList.add('shake-anim');
-    setTimeout(() => el.classList.remove('shake-anim'), 400);
+    el.classList.add('shake-anim', 'is-wrong');
+    setTimeout(() => el.classList.remove('shake-anim', 'is-wrong'), 400);
 }
 
 function checkComplete() {

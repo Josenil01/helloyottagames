@@ -14,6 +14,8 @@ window.SphinxApp = function SphinxApp() {
   const characterFile = visitorFile(characters[characterIndex]);
   React.useEffect(() => {
     characters.forEach(name => { const image = new Image(); image.src = visitorFile(name); });
+    // preload das 3 expressoes da esfinge (sem piscar na troca)
+    ['HY-Esfinge-Brava','HY-Esfinge-Brava-Boca-Aberta','HY-Esfinge'].forEach(name => { const image = new Image(); image.src = '../assets/image/Assets/' + name + '.png'; });
   }, []);
   const timer = React.useRef(null);
   const busy = React.useRef(false);
@@ -80,9 +82,12 @@ window.SphinxApp = function SphinxApp() {
   function Sphinx({ happy = false, sucking = false }) {
     const [failed, setFailed] = React.useState(false);
     if (failed) return <LegacySphinx happy={happy} sucking={sucking}/>;
+    // Expressao por estado: padrao/neutro = brava; erro = boca aberta (redemoinho); acerto = sorrindo.
     const state = sucking ? '-sucking' : happy ? '-happy' : '';
+    const file = sucking ? 'HY-Esfinge-Brava-Boca-Aberta' : happy ? 'HY-Esfinge' : 'HY-Esfinge-Brava';
+    // const antigo (uma unica imagem): src="../assets/image/Assets/HY-Esfinge.png"
     return <span className="sphinx-blockie">
-      <img src="../assets/image/Assets/HY-Esfinge.png" data-state={state || 'idle'} alt={happy ? 'Esfinge feliz' : sucking ? 'Esfinge abrindo a boca para o redemoinho' : 'Esfinge guardiã dos enigmas'} draggable="false" onError={() => setFailed(true)}/>
+      <img src={'../assets/image/Assets/' + file + '.png'} data-state={state || 'idle'} alt={happy ? 'Esfinge feliz' : sucking ? 'Esfinge abrindo a boca para o redemoinho' : 'Esfinge guardiã dos enigmas'} draggable="false" onError={() => setFailed(true)}/>
       <span ref={mouth} className="sphinx-mouth-anchor" aria-hidden="true"/>
     </span>;
   }
@@ -109,7 +114,7 @@ window.SphinxApp = function SphinxApp() {
   const intro = <><p className="sphinx-kicker">PORTUGUÊS · RACIOCÍNIO LÓGICO</p><h1>Enigmas<br/><em>da Esfinge</em></h1></>;
   if (screen === 'cover') return <main className="sphinx-app sphinx-cover">
     <a className="hy-back-link sphinx-back" href="../index.html">← Todos os jogos</a>
-    {intro}<div className="sphinx-cover-art"><Sphinx happy/></div>
+    {intro}<div className="sphinx-cover-art"><Sphinx/></div>
     <p>Entre no Antigo Egito e descubra as respostas<br/>escondidas nas pistas da guardiã.</p>
     <button className="sphinx-primary" onClick={() => leave('map')}>EXPLORAR OS ENIGMAS →</button>
     <small>12 trilhas · 5 enigmas em cada jornada</small>
@@ -129,7 +134,7 @@ window.SphinxApp = function SphinxApp() {
       {mood === 'happy' && <div className="sphinx-celebration" aria-hidden="true">✦ ✨ ✦</div>}
     </div>
     <section className="sphinx-papyrus" aria-labelledby="sphinx-riddle">
-      <p className="sphinx-kicker">{SPHINX_TRACKS[track].name}</p>
+      <p className="sphinx-kicker">Trilha {track + 1} · Enigma {step + 1}/5 · {SPHINX_TRACKS[track].name}</p>
       <h2 id="sphinx-riddle">{riddle[0]}</h2>
       <div className="sphinx-options">{options.map((value, i) => <button key={value} disabled={wrong.includes(value) || mood !== 'idle'} className={(wrong.includes(value) ? 'wrong' : '') + (mood === 'happy' && value === riddle[1] ? ' correct' : '')} onClick={() => answer(value)}><span>{String.fromCharCode(65+i)}</span>{value}</button>)}</div>
       <p className="sphinx-message hy-instruction" role="status" aria-live="polite">{message || 'Leia as pistas e escolha uma das três respostas.'}</p>

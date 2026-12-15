@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Alvo.png`; objetos da capa/trilhas: food-apple → HY-Maca.png; food-carrot → HY-Cenoura.png; food-broccoli → HY-Brocolis.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/40-qual-e-o-grupo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1537, jogos-pedagogia.md:814, telemetria.md:1033
+- **Fontes desta ficha:** jogos-mecanicas.md:1579, jogos-pedagogia.md:816, telemetria.md:1033
 
 ## Mecânica e implementação
 

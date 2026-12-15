@@ -24,7 +24,72 @@ body { overflow: auto !important; }
     .tube-glass { width: 52px; height: 144px; }
     .sort-lab { padding-top: 44px; }
 }
+
+/* ===== Tematização: laboratório de ciências ===== */
+/* (o antigo "body { overflow: auto !important }" acima foi substituído: gameplay sem rolagem) */
+body { overflow: hidden !important; }
+.container { height: 100dvh !important; min-height: 0; }
+.screen.active { min-height: 0; height: 100%; }
+/* Fundo: cenário de laboratório só no gameplay; gradiente claro como fallback */
+/* antes: html.hy-playing .scenery { ... } (so no gameplay); agora tambem na capa e na selecao */
+.scenery {
+    background: url("../assets/image/Assets/HY-Cenario-Laboratorio-Fundo.png") center / cover no-repeat,
+                linear-gradient(#dff1f7 0%, #bfe0ea 60%, #8fbccb 100%);
+}
+.sort-lab { gap: 12px; padding: 8px 0 0; justify-content: flex-start; }
+/* Enunciado: pílula branca, texto roxo */
+.sort-pill { background: #fff; color: #48076a; border: 3px solid #48076a; border-radius: 26px; padding: 8px 22px; max-width: 640px; box-shadow: 0 4px 0 #48076a55; }
+.sort-pill h2 { font-size: 1.05rem; color: #48076a; }
+.sort-pill .sort-instructions { font-size: clamp(.85rem, 1.9vh, 1.05rem); font-weight: 800; color: #48076a; max-width: none; margin-top: 2px; }
+/* Bancada: painel sólido, tampo branco com azulejos */
+.lab-bench {
+    width: 100%; max-width: 860px; padding: 14px 12px 12px; border: 8px solid #2f6f8f; border-radius: 28px;
+    background-color: #ffffff;
+    background-image: linear-gradient(#d3e6ee 2px, transparent 2px), linear-gradient(90deg, #d3e6ee 2px, transparent 2px);
+    background-size: 44px 44px;
+    box-shadow: 0 8px 0 #1f4d66, inset 0 0 0 3px #ffffff;
+    display: flex; flex-direction: column; align-items: center; gap: 6px; overflow: hidden;
+}
+.lab-bench .potion-shelf { background: transparent; border-bottom: 0; padding: 10px 12px 4px; gap: 6px 14px; align-items: flex-end; }
+.lab-bench .sort-tube { color: #1e3a4c; display: flex; flex-direction: column; align-items: center; padding: 0 8px; }
+.sort-tube.selected { background: #22d3ee30; }
+.tube-rim { width: calc(100% - 4px); height: 9px; margin-bottom: -2px; border: 2px solid #5b93ad; border-radius: 6px; background: linear-gradient(#ffffff, #cfe6ef); position: relative; z-index: 1; }
+.lab-bench .tube-glass {
+    position: relative; width: 62px; height: clamp(110px, 21vh, 180px); padding-top: 6px;
+    border: 3px solid #6aa6c0; border-top: 0; border-radius: 0 0 31px 31px;
+    background: linear-gradient(90deg, #e8f6fb88, #ffffff55 40%, #cfe9f255);
+    box-shadow: inset 5px 0 0 #ffffffaa, inset -3px 0 0 #6aa6c022;
+}
+.lab-bench .tube-glass::after { content: ""; position: absolute; left: 7px; top: 8px; bottom: 26px; width: 6px; border-radius: 4px; background: #ffffffcc; pointer-events: none; }
+.lab-bench .sort-tube.selected .tube-glass { border-color: #0ea5c4; }
+.lab-bench .sort-tube.complete .tube-glass { border-color: #22a447; }
+/* Suporte de tubos: barra de madeira sob cada frasco, formando uma estante contínua */
+.tube-rest { height: 12px; width: calc(100% + 30px); margin: -1px -15px 0; background: linear-gradient(#c68a4c, #9a6330); border-bottom: 3px solid #6b4220; border-radius: 4px; position: relative; z-index: 2; }
+.lab-bench .tube-label { color: #1e3a4c; font-weight: 800; margin-top: 4px; }
+.lab-bench #sort-feedback { color: #1e3a4c; font-weight: 800; min-height: 38px; font-size: clamp(.85rem, 1.9vh, 1rem); display: flex; align-items: center; justify-content: center; }
+.lab-bench .sort-controls span { color: #1e3a4c; font-weight: 800; }
+.lab-bench .sort-controls button { background: #2f6f8f; border: 2px solid #1f4d66; color: #fff; font-weight: 800; box-shadow: 0 3px 0 #1f4d66; }
+@media (max-width: 480px) {
+    .sort-pill { padding: 6px 12px; }
+    .lab-bench { border-width: 6px; padding: 10px 4px 8px; }
+    .lab-bench .potion-shelf { gap: 4px 2px; padding: 6px 0 2px; }
+    .lab-bench .sort-tube { padding: 0 3px; }
+    .lab-bench .tube-glass { width: 50px; height: clamp(90px, 15vh, 130px); }
+    .tube-rest { width: calc(100% + 10px); margin: -1px -5px 0; }
+}
 @media (prefers-reduced-motion: reduce) {
     .sort-tube { transition: none; }
     .sparkle, .flask { animation: none !important; }
+}
+
+/* ===== Capa e selecao com o cenario do laboratorio (claro): textos em cartoes solidos ===== */
+#screen-home h1, #screen-home h2, #screen-home > p:not(#total-stars), #screen-levels > h2 {
+    background: #fff; color: #48076a !important; text-shadow: none !important;
+    border: 3px solid #48076a; border-radius: 22px; padding: 6px 22px; box-shadow: 0 4px 0 #48076a55;
+    max-width: 92%;
+}
+#screen-home h1 { font-size: clamp(1.9rem, 7vw, 3.2rem) !important; }
+#screen-home h2, #screen-home > p:not(#total-stars), #screen-levels > h2 { border-radius: 999px; }
+#screen-home #total-stars, #screen-levels .stat-badge:not(.hy-back-link) {
+    background: #fff; color: #48076a; border: 2px solid #48076a; border-radius: 999px; padding: 4px 16px; font-weight: 800;
 }

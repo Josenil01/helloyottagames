@@ -11,10 +11,13 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Grafico.png`; objetos da capa/trilhas: food-apple → HY-Maca.png; food-banana → HY-Banana.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/28-grafico-em-acao.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:631, jogos-pedagogia.md:583, telemetria.md:760
+- **Fontes desta ficha:** jogos-mecanicas.md:663, jogos-pedagogia.md:585, telemetria.md:760
 
 ## Mecânica e implementação
 
+**Ajuste de prancheta e pizza (15/12/2026):** desktop (>=900x500): coluna esquerda = "Elementos" + botão VERIFICAR logo abaixo (o `#verify-btn` agora fica em `.col-scene`; no mobile `.col-scene` vira `display:contents` e o VERIFICAR vai ao fim da pilha por `order`). Os cards "Por tipo"/"Por cor" esticam até a base da prancheta, com células, símbolos (`--track-icon` = 1,15 x célula), círculos de cor, pizza e legenda maiores (variáveis `--track-cell`, `--pie-size`, `--swatch`, limitadas por altura e por largura da prancheta, máx. 1700px). Figuras dos gráficos aparecem sozinhas, símbolo escuro, sem fundo colorido (legenda da pizza por tipo usa `.legend-swatch.plain`); legendas por cor mantêm o círculo. Pizza: o jogador escolhe a figura/cor na legenda (`selectedCat`, `handleSwatchClick`) e arrasta (pointer events, mouse e toque) sobre a pizza; as fatias da categoria enchem em sequência a partir do fim das categorias anteriores (`pieSegments`), a quantidade vem do ângulo do ponteiro (`pieCountFromPointer`), soltar fixa; clique simples na última fatia da categoria remove uma. `values[key]` continua sendo a fonte da verificação (`handleVerify` inalterado). Atribuição fatia a fatia (`handleWedgeClick`/`handleSwatchClickLegado`) foi desativada.
+
+**Layout e visual (15/12/2026):** desktop/laptop (>=900x500) em prancheta única (painel sólido creme #fffdf7, borda #5b6b8c 4px, clipe CSS, folha quadriculada sutil) sob o enunciado em pílula branca/roxa: coluna esquerda 40% com a área dos elementos (ícones até 96 px) e coluna direita 60% com os gráficos "Por tipo" e "Por cor" lado a lado e VERIFICAR abaixo, divididas por linha tracejada; sem rolagem. Celular (<900px): tudo empilhado, com rolagem na tela de jogo. Fundo: `../assets/image/Assets/HY-Cenario-Escritorio-Fundo.png` com o degradê azul->ciano como fallback. Células, pizza e linha usam cores de contraste sobre painel claro (#5b6b8c / #2b3a67). Tamanhos via variáveis CSS `--track-cell`, `--track-icon`, `--pie-size`, `--swatch`, `--scene-item`.
 **Pasta:** `Grafico em Acao/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Leitura e Construção de Gráficos

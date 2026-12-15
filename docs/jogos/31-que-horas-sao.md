@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-RelogioEstacao.png`; objetos da capa/trilhas: house → HY-Casa1.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/31-que-horas-sao.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:878, jogos-pedagogia.md:638, telemetria.md:824
+- **Fontes desta ficha:** jogos-mecanicas.md:916, jogos-pedagogia.md:640, telemetria.md:824
 
 ## Mecânica e implementação
 

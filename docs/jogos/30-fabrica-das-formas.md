@@ -11,11 +11,13 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-RoboBraco.png`; objetos da capa/trilhas: conveyor → HY-Esteira.png; robot-arm → HY-RoboBraco.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/30-fabrica-das-formas.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:800, jogos-pedagogia.md:620, telemetria.md:802
+- **Fontes desta ficha:** jogos-mecanicas.md:836, jogos-pedagogia.md:622, telemetria.md:802
 
 ## Mecânica e implementação
 
 > Atualização 14/12/2026: o avanço de 900 ms (`advanceTimer`) é cancelado ao sair do gameplay.
+
+> Layout/tema (14/12/2026): gameplay tematizado como fábrica. Fundo `HY-Cenario-Fabrica-Fundo.png` no body durante o jogo; a cadeia (formas, espaços tracejados e setas SVG roxas entre cada etapa) pousa sobre a esteira `HY-Cenario-Fabrica-Esteira-Tile.png` (repeat-x, topo da lona a 15% da altura; altura proporcional a `--k`); o painel cinza antigo foi removido. `fitChain()` escala tudo por `--k` (0,45 a 2,6, por largura e altura; em tela estreita aceita 2 linhas). Braço `HY-Fabrica-Braco-Robo.png` pende do alto, atrás das formas, com a garra no próximo espaço vazio (desce ao acertar; some se o espaço estiver em linha quebrada). Bandeja na faixa inferior (90% da largura, cards até 280 px; 3+2 no celular), com ícones PNG (fallback emoji/cor) e fundos por tipo: Aumentar/Diminuir roxo `#9b6bf2` com ícone em círculo branco e rótulo branco; cores em tom claro da própria cor. Instrução em pílula branca com texto roxo ("PARA OS"). Cadeia e bandeja ficam num único painel de chapa de metal opaco (CSS puro: gradiente escovado, rebites e borda listrada amarelo/preto de 12 px), que cobre os canos do fundo; a esteira ocupa a largura do painel e a garra para ~8 px acima do espaço (posição convertida por CSS zoom e recalculada após o layout assentar).
 
 **Pasta:** `Fabrica das Formas/`
 **Stack:** Vanilla JS

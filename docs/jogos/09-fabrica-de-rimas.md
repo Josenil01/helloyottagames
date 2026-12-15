@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/words.js` → `../utils/challenges.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Esteira.png`; objetos da capa/trilhas: conveyor → HY-Esteira.png; gear → HY-EngrenagemMaker.png; books → HY-Livro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/09-fabrica-de-rimas.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:201, jogos-pedagogia.md:232, telemetria.md:290
+- **Fontes desta ficha:** jogos-mecanicas.md:203, jogos-pedagogia.md:232, telemetria.md:290
 
 ## Mecânica e implementação
 
@@ -21,6 +21,10 @@
 **Estrutura ativa:** 12 trilhas × 5 desafios gerados
 
 #### Mecânica e comportamento atuais
+
+> Atualização 15/12/2026: o jogo deixou de usar `buildLevels` (mantido no `main.js` como `LEVELS_LEGACY`, fallback). O `main.js` tem gerador próprio (`construirNiveisRima`) com regra de rima por terminação a partir da vogal tônica (`RIMA.chave`). Cada trilha: 2 desafios "rima com a figura" (3 opções), 1 "ligar pares" (3 famílias de rima distintas, sem ambiguidade), 2 "rima com a figura" (4 opções). Enunciado fixo "QUAL PALAVRA RIMA COM A FIGURA?" (sem o nome); a caixa do nome mostra "?" e, só após o acerto, o nome é revelado (caixa e enunciado "GATO RIMA COM RATO", terminação destacada). Exatamente 1 opção rima com o nome; as demais não rimam (1º ano: final de 2 letras diferente do alvo e da resposta; demais anos: 3 letras). Figuras inequívocas (20): GATO, PATO, VACA, MACACO, BOLA, FACA, LATA, ESCOLA, VELA, COLA, GALINHA, LUVA, CHUVA, ESTRELA, MÃO, PÃO, BURACO, PENTE, MOLA, JANELA. Descartadas por ambiguidade: RATO, SAPATO, PANELA, LUA, CORAÇÃO, AVIÃO, PATA, CANELA. O modo "qual NÃO rima" (intruso) foi desativado: a figura era a da palavra sem rima e não tinha relação com o desafio. Limite de letras por trilha (alvo): 4,4,4,4,5,5,6,6,6,6,7,7 (respostas e distratores +1). Palavras pouco conhecidas ficam fora (DATO, NATO, FATO, PUA etc.). Validado em 300 gerações x 60 desafios sem falhas.
+> Correção 15/12/2026 (usuário): nome da figura visível desde o início nos desafios 1, 2 e 3 (enunciado "QUAL PALAVRA RIMA COM [NOME]?"); oculto ("?", enunciado "...COM A FIGURA?") só nos desafios 4 e 5, revelado após o acerto com a terminação destacada. `ChallengeMatch.js` ganhou a prop opcional `dropHint` (padrão "Arraste a letra aqui!" inalterado); a Fábrica de Rimas passa "Arraste a palavra aqui!". O texto das opções ganhou cor explícita (#0f172a) para garantir contraste sobre o botão laranja.
+> Pendências em arquivos compartilhados: `utils/words.js` lista como rimas MACACO~PALHAÇO, FOGO~DIÁLOGO, GALINHA/VIZINHA/COZINHA~RAINHA (não rimam); `buildLevels` gera distratores de match que podem rimar com o alvo.
 
 Usa `HY.challenges.buildLevels('rimas', HYWords, 12)` e componentes compartilhados. O gerador oferece escolhas, associação, intruso e completar frase, com fallbacks. Não exige produção livre de versos. Intrusos ainda são selecionados pela ausência do atributo no banco, sem comprovar diferença sonora em relação ao grupo.
 
@@ -35,6 +39,8 @@ Usa `HY.challenges.buildLevels('rimas', HYWords, 12)` e componentes compartilhad
 **Benefícios e avaliação:** explorar semelhanças sonoras finais e ampliar repertório de palavras. Com leitura em voz alta pode apoiar consciência de rimas; sem áudio de palavras, o jogo também exige leitura e pode ser resolvido por semelhança gráfica.
 
 **Progressão efetiva:** o banco de rimas é embaralhado pelo gerador compartilhado. As modalidades se repetem, sem gradação garantida de transparência sonora, frequência lexical ou extensão.
+
+> Atualização 15/12/2026: progressão por trilha com limite de extensão das palavras (alvo 4 letras nas trilhas 1–4, 5 a 6 nas 5–8, 6 a 7 nas 9–12) e distratores com final gráfico diferente (2 letras no 1º ano, 3 nos demais). O intruso "qual não rima" foi removido; o desafio central é "qual palavra rima com a figura", com o nome da figura revelado só após o acerto. Rima validada por regra de terminação a partir da vogal tônica; o limite crítico sobre intrusos deixa de se aplicar.
 
 **Indicadores individuais:**
 

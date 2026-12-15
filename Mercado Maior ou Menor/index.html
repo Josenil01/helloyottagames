@@ -33,10 +33,12 @@
             position: fixed;
             inset: 0;
             z-index: -1;
-            background: linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 100%);
+            /* antes: gradiente de céu (cozinha de gigante): linear-gradient(to bottom, #bae6fd 0%, #e0f2fe 100%); */
+            background: #f5e6c8 url('../assets/image/Assets/HY-Cenario-Mercado-Fundo.png') center / cover no-repeat;
         }
 
         .shelf {
+            display: none; /* prateleira CSS antiga desativada: o cenário de mercado já traz prateleiras */
             position: absolute;
             bottom: 150px;
             width: 120%;
@@ -50,7 +52,7 @@
 
         /* Container */
         .container {
-            max-width: 900px;
+            max-width: 1500px;
             margin: 0 auto;
             height: 100vh;
             display: flex;
@@ -88,7 +90,8 @@
             text-align: center;
             border: 4px solid var(--primary);
             box-shadow: 0 10px 25px rgba(0,0,0,0.1);
-            margin-bottom: 20px;
+            margin-bottom: clamp(10px, 2vh, 24px);
+            width: 100%;
             animation: bounce 2s infinite ease-in-out;
         }
 
@@ -98,21 +101,33 @@
         }
 
         .instruction-text {
-            font-size: 1.5rem;
+            font-size: clamp(1.4rem, min(8vh, 6.2vw), 5.5rem);
+            white-space: nowrap;
             margin: 0;
             color: var(--primary);
             font-weight: 800;
         }
 
         /* Área de Comparação */
+        /* Painel SÓLIDO de mercado (balcão de madeira) entre o fundo e a área de interação.
+           --k = px por unidade de tamanho do item (limitado por altura e largura da tela). */
         .market-area {
+            --m: 200; --s: 500;
+            --k: min(calc(44vh / var(--m)), calc(74vw / var(--s)));
             flex-grow: 1;
             display: flex;
             justify-content: center;
             align-items: flex-end;
-            gap: 40px;
-            padding-bottom: 80px; /* Acima da prateleira */
+            gap: clamp(14px, 3vw, 56px);
+            width: 100%;
+            min-height: 0;
+            padding: clamp(12px, 2vh, 28px) clamp(12px, 2.5vw, 40px);
+            background: #fff1cf;
+            border: 8px solid #8a5a2b;
+            border-radius: 28px;
+            box-shadow: 0 10px 0 #5c3a17, 0 18px 30px rgba(0,0,0,0.25);
         }
+        .market-area .item-visual img { display: block; width: 100%; height: 100%; object-fit: contain; }
 
         .item-box {
             display: flex;
@@ -121,13 +136,14 @@
             justify-content: flex-end;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-            padding: 20px;
-            background: rgba(255, 255, 255, 0.1);
+            padding: clamp(8px, 1.5vh, 18px);
+            background: #fffaf0;
+            border: 4px solid #e0b872;
             border-radius: 20px;
-            min-width: 150px;
+            min-width: 90px;
         }
 
-        .item-box:hover { transform: scale(1.1); background: rgba(255, 255, 255, 0.3); }
+        .item-box:hover { transform: scale(1.06); background: #ffffff; border-color: #f59e0b; }
 
         .item-visual {
             filter: drop-shadow(0 5px 10px rgba(0,0,0,0.2));
@@ -135,9 +151,17 @@
         }
 
         /* Telas */
-        .screen { display: none; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
+        .screen { display: none; height: 100%; width: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
         .screen.active { display: flex; }
 
+        /* Cartão sólido de mercado para legibilidade sobre o fundo (capa e trilhas) */
+        .panel-mercado {
+            background: #fff1cf;
+            border: 8px solid #8a5a2b;
+            border-radius: 28px;
+            box-shadow: 0 10px 0 #5c3a17, 0 18px 30px rgba(0,0,0,0.25);
+            padding: clamp(16px, 3vh, 36px) clamp(20px, 4vw, 64px);
+        }
         .btn-large {
             background: var(--primary);
             color: white;
@@ -216,11 +240,13 @@
         <!-- HOME -->
         <div id="screen-home" class="screen active">
         <a href="../index.html" class="hy-back-link btn-back" style="color:#334155">← Voltar</a>
-            <h1 style="font-size: 3rem; margin: 0; text-shadow: 2px 2px white;">🍎 Mercado</h1>
-            <h2 style="margin: 0; color: var(--primary); text-shadow: 1px 1px white;">dos Gigantes</h2>
-            <div style="margin: 30px 0; font-size: 5rem;">⚖️</div>
+            <div class="panel-mercado">
+            <h1 style="font-size: clamp(2.4rem, 8vh, 4.5rem); margin: 0;">🍎 Mercado</h1>
+            <h2 style="margin: 0; color: var(--primary); font-size: clamp(1.6rem, 5vh, 3rem);">dos Gigantes</h2>
+            <div style="margin: 20px 0;"><img src="../assets/image/Assets/HY-Mercado.png" alt="Mercado" style="height: clamp(120px, 28vh, 260px); width: auto;"></div>
             <button class="btn-large" onclick="changeScreen('levels')">AJUDAR!</button>
-            <p id="total-stars">⭐ 0/12</p>
+            <p id="total-stars" style="font-size:1.6rem;margin:12px 0 0;font-weight:800">⭐ 0/12</p>
+            </div>
         </div>
 
         <!-- NÍVEIS -->
@@ -229,8 +255,8 @@
                 <button aria-label="Voltar" title="Voltar" class="hy-back-link stat-badge" onclick="changeScreen('home')" style="cursor:pointer; border:none">← Voltar</button><span class="hy-back-spacer" aria-hidden="true"></span>
                 <div class="stat-badge" id="lvl-star-count">⭐ 0</div>
             </div>
-            <h2 style="margin: 20px 0;">Lista de Compras</h2>
-            <div class="level-grid" id="level-grid"></div>
+            <h2 class="panel-mercado" style="margin: 20px 0; padding-top:8px; padding-bottom:8px;">Lista de Compras</h2>
+            <div class="panel-mercado" style="width:100%; max-width:760px;"><div class="level-grid" id="level-grid" style="max-width:none"></div></div>
         </div>
 
         <!-- JOGO -->

@@ -96,7 +96,7 @@ Usa `HY.challenges.buildLevels('coletivo', HYWords, 12)` e os quatro componentes
 
 ### Mecânica e comportamento atuais
 
-O HTML carrega `riddles.js` e `sphinx.js` antes de `main.js`; o final de `main.js` monta `<window.SphinxApp />`. Cada enigma contém enunciado, resposta, dois distratores e explicação. As três alternativas são embaralhadas. Acerto deixa a esfinge feliz e libera avanço manual; erro desabilita a alternativa e anima a sucção do explorador por 1,7 s, permitindo nova tentativa. O código matemático antigo permanece preservado, mas seu componente `App` não é montado. Fluxo: capa → mapa → enigmas → conclusão. Estrelas usam a chave `enigmas-esfinge` inicializada em `main.js`.
+O HTML carrega `riddles.js` e `sphinx.js` antes de `main.js`; o final de `main.js` monta `<window.SphinxApp />`. Cada enigma contém enunciado, resposta, dois distratores e explicação. As três alternativas são embaralhadas. Acerto deixa a esfinge feliz e libera avanço manual; erro desabilita a alternativa e anima a sucção do explorador por 1,7 s, permitindo nova tentativa. O código matemático antigo permanece preservado, mas seu componente `App` não é montado. **Visual (15/12/2026):** fundo `HY-Cenario-Egito-Fundo.png` na capa, trilhas e gameplay; painel de papiro sólido (#f3dfb0) com borda em faixa azul/dourada em CSS. Expressões da esfinge por estado: padrão e capa = `HY-Esfinge-Brava.png`; erro = `HY-Esfinge-Brava-Boca-Aberta.png` durante a sucção (`.sphinx-mouth-anchor` em x=36%, y≈45,7%); acerto = `HY-Esfinge.png` (sorrindo); as 3 são pré-carregadas e voltam à brava no próximo enigma. O indicador "Trilha N · Enigma X/5" passou para o kicker do painel. Fluxo: capa → mapa → enigmas → conclusão. Estrelas usam a chave `enigmas-esfinge` inicializada em `main.js`.
 
 **Fontes locais:** `Canhões de ouro/riddles.js`, `sphinx.js`, `main.js`, `sphinx.css`.
 
@@ -209,6 +209,10 @@ Consome `window.HYGramatica` de `utils/gramatica.js`. A renderização já foi m
 
 ### Mecânica e comportamento atuais
 
+> Atualização 15/12/2026: o jogo deixou de usar `buildLevels` (mantido no `main.js` como `LEVELS_LEGACY`, fallback). O `main.js` tem gerador próprio (`construirNiveisRima`) com regra de rima por terminação a partir da vogal tônica (`RIMA.chave`). Cada trilha: 2 desafios "rima com a figura" (3 opções), 1 "ligar pares" (3 famílias de rima distintas, sem ambiguidade), 2 "rima com a figura" (4 opções). Enunciado fixo "QUAL PALAVRA RIMA COM A FIGURA?" (sem o nome); a caixa do nome mostra "?" e, só após o acerto, o nome é revelado (caixa e enunciado "GATO RIMA COM RATO", terminação destacada). Exatamente 1 opção rima com o nome; as demais não rimam (1º ano: final de 2 letras diferente do alvo e da resposta; demais anos: 3 letras). Figuras inequívocas (20): GATO, PATO, VACA, MACACO, BOLA, FACA, LATA, ESCOLA, VELA, COLA, GALINHA, LUVA, CHUVA, ESTRELA, MÃO, PÃO, BURACO, PENTE, MOLA, JANELA. Descartadas por ambiguidade: RATO, SAPATO, PANELA, LUA, CORAÇÃO, AVIÃO, PATA, CANELA. O modo "qual NÃO rima" (intruso) foi desativado: a figura era a da palavra sem rima e não tinha relação com o desafio. Limite de letras por trilha (alvo): 4,4,4,4,5,5,6,6,6,6,7,7 (respostas e distratores +1). Palavras pouco conhecidas ficam fora (DATO, NATO, FATO, PUA etc.). Validado em 300 gerações x 60 desafios sem falhas.
+> Correção 15/12/2026 (usuário): nome da figura visível desde o início nos desafios 1, 2 e 3 (enunciado "QUAL PALAVRA RIMA COM [NOME]?"); oculto ("?", enunciado "...COM A FIGURA?") só nos desafios 4 e 5, revelado após o acerto com a terminação destacada. `ChallengeMatch.js` ganhou a prop opcional `dropHint` (padrão "Arraste a letra aqui!" inalterado); a Fábrica de Rimas passa "Arraste a palavra aqui!". O texto das opções ganhou cor explícita (#0f172a) para garantir contraste sobre o botão laranja.
+> Pendências em arquivos compartilhados: `utils/words.js` lista como rimas MACACO~PALHAÇO, FOGO~DIÁLOGO, GALINHA/VIZINHA/COZINHA~RAINHA (não rimam); `buildLevels` gera distratores de match que podem rimar com o alvo.
+
 Usa `HY.challenges.buildLevels('rimas', HYWords, 12)` e componentes compartilhados. O gerador oferece escolhas, associação, intruso e completar frase, com fallbacks. Não exige produção livre de versos. Intrusos ainda são selecionados pela ausência do atributo no banco, sem comprovar diferença sonora em relação ao grupo.
 
 **Fontes locais:** `utils/words.js`, `utils/challenges.js`, `utils/challenges/`, `main.js`.
@@ -243,6 +247,10 @@ As fases já são derivadas de `HYWords` agrupado por `faseAcento`, não de um a
 
 A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`, sem o `main.js` aritmético antigo. Os três primeiros desafios pedem selecionar uma figura entre três opções e confirmar; cada voo exige coletar dez figuras-alvo. O repertório cresce de três até doze figuras. A partir da trilha 6, o alvo muda após 3 e 6 coletas; a partir da 9, opções do reconhecimento podem aparecer rotacionadas. Nave guiada por mouse, toque ou setas. Há pausa manual e por perda de foco/visibilidade; isso pausa a simulação, sem descontar genericamente o tempo usado pelas estrelas. Pontuação fixa: +100 por resposta/coleta correta e −50 por incorreta, piso zero; erros não removem coletas. Barra de progresso própria e `HY.stars` com chave `galaxia-geometrica`.
 
+**Escala do voo (15/12/2026):** nave e formas são proporcionais a `min(largura, altura)` da arena (`metrics()` em `geometry.js`): nave = 28% (proporção 4:3), forma = 19%, expostas como `--geo-ship-w/--geo-ship-h/--geo-shape` na `#geo-arena`. Antes eram 56x42 e 46 px fixos (cerca de 2,5x a nave e 2,1x as formas em desktop; 1,8x e 1,5x no celular). Hitbox = 72% x 70% da soma das meias-medidas nave+forma (proporção igual à antiga 37x31); limites da nave, surgimento e saída das formas usam as meias-medidas; velocidades continuam em função da largura (mesmo tempo de travessia) e o `ResizeObserver` recalcula tudo. Toque: deslocamento do dedo = meia altura da nave + 20 px.
+**Velocidade das formas por trilha (15/12/2026):** as formas cruzam a arena da direita para a esquerda a `largura x 0,10 x TRACK_SPEED[trilha]` px/s (tabela `TRACK_SPEED` em `geometry.js`, sem progressão interna dentro da trilha). Antes: `largura x (0,10 + trilha x 0,0035)` (1,0x a 1,39x). Tabela (trilhas 1 a 12): 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º). Travessia teórica da arena: 10,0 s na trilha 1, 7,9 s na 4, 6,1 s na 8 e 5,0 s na 12. O intervalo de surgimento (`1,15 - trilha x 0,035`, mín. 0,65 s) permanece.
+**Visual espaço:** fundo `assets/image/Assets/HY-Cenario-Espaco-Fundo.png` na página e na arena (véu escuro 40%, borda ciano), ativado só se o PNG carregar (classe `geo-bg-ok` em `<html>`; senão vale o fundo escuro pontilhado antigo, comentado como fallback). Painéis sólidos "vidro da cabine" (#101735, borda ciano) no HUD/instrução do voo (`.geo-cabin`), no reconhecimento, no resultado e na mensagem de feedback; pontuação e fase viram cápsulas sólidas.
+
 **Fontes locais:** `geometry.js`, `geometry-core.js`, `geometry-score.js`, `geometry.css`.
 
 ---
@@ -258,6 +266,8 @@ A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`, sem o
 
 Usa `HY.challenges.buildLevels('oposto', HYWords, 12)` e componentes compartilhados. Normalmente dois match, uma associação, um match adicional no lugar do intruso e uma frase, com fallbacks. A ordem embaralhada não garante progressão lexical entre trilhas.
 
+**Tematização (15/12/2026):** fundo `HY-Cenario-Espaco-Fundo-2.png` (cover) em capa, seleção de trilha, resultado e gameplay, via `.galaxy-bg` em `index.html` (gradiente antigo comentado). Gameplay: a área de interação fica num painel sólido `.opostos-panel` (#101735, borda ciano) criado por um `div` wrapper em `main.js`; o cabeçalho `x N ⭐` e os cartões da capa (`bg-white/10`) ficam sólidos por CSS; o título da seleção usa `.opostos-title`. O cabeçalho sólido foi removido: `.opostos-head` ficou sem fundo e `.opostos-count` está oculto (a contagem já aparece no HUD). O match mostra a dica "ARRASTE A PALAVRA AQUI!" na zona de soltar. A palavra-alvo e a resposta em `utils/challenges/ChallengeMatch.js` usam fonte responsiva (`clamp`) proporcional ao comprimento da palavra, sempre em `nowrap`, para caber na caixa (ex.: COMEÇAR, DESCER).
+
 **Fontes locais:** `utils/words.js`, `utils/challenges.js`, `utils/challenges/`, `main.js`.
 
 ---
@@ -272,6 +282,8 @@ Usa `HY.challenges.buildLevels('oposto', HYWords, 12)` e componentes compartilha
 ### Mecânica e comportamento atuais
 
 O HTML carrega `color-sort.js`; `main.js` mantém a aritmética anterior sem ser carregado. Cada frasco comporta quatro unidades. O jogador escolhe origem e destino por clique/toque; transfere o bloco contíguo do topo para frasco vazio ou com a mesma cor no topo, respeitando o espaço. Conclui quando todos estão vazios ou completos com uma única cor. Há contagem de movimentos, desfazer e reiniciar. Cores crescem de duas a seis a cada duas trilhas; o embaralhamento usa `12 + trilha*5 + desafio*3` passos (índices zero). Cores têm símbolos para identificação adicional. Movimento inválido toca feedback, mas não chama `HY.score.wrong()`; pontuação é concedida ao resolver o quebra-cabeça. Estrelas usam `laboratorio-pocoes`; o armazenamento antigo de aritmética não é usado pelo fluxo ativo.
+
+**Tematização (15/12/2026):** laboratório de ciências. No gameplay (`html.hy-playing`) o `.scenery` usa `HY-Cenario-Laboratorio-Fundo.png` (center/cover, gradiente claro de fallback); capa e seleção mantêm o fundo escuro anterior. Enunciado numa pílula branca com texto roxo (`.sort-pill`); atividade numa bancada sólida (`.lab-bench`: tampo branco com azulejos em CSS, borda azul-petróleo `#2f6f8f`) com os frascos como tubos de ensaio de vidro (aro `.tube-rim`, brilho, base arredondada) apoiados numa barra de madeira (`.tube-rest`, criados em `renderBoard`). Cores, símbolos e regras das poções inalterados. Gameplay sem rolagem (`body` com `overflow:hidden`, container `100dvh`; altura do tubo em `clamp` com `vh`).
 
 **Fontes locais:** `color-sort.js`, `color-sort.css`, `index.html`.
 
@@ -333,9 +345,11 @@ O nome ativo continua Mercado Alien; Duelo Alien é proposta futura. Compara val
 
 ### Mecânica e comportamento atuais
 
-Escolhe o maior ou menor entre objetos SVG de tamanhos diferentes. O gabarito usa os valores dos itens, não a comparação de preços. Mantém dados próprios em `localStorage` (`mercado_gigantes_v1`) e `HY.stars`.
+Escolhe o maior ou menor entre objetos de tamanhos diferentes, agora PNGs HY (15/12/2026): fruit = `HY-Maca.png`, bread = `HY-PaoPadaria.png`, bottle = `HY-Refrigerante.png`, ladder (comprimento) = `HY-Cenoura.png` (mapa `HY_PNG`; os SVGs antigos ficam em `TYPES_SVG_LEGADO`). O gabarito usa os valores dos itens, não a comparação de preços. Mantém dados próprios em `localStorage` (`mercado_gigantes_v1`) e `HY.stars`.
 
-**Fontes locais:** `main.js` (`TYPES`, `LEVELS`).
+**Visual:** fundo `HY-Cenario-Mercado-Fundo.png` nas três telas (capa, trilhas, gameplay); painel sólido de balcão (`.market-area`, `.panel-mercado`) sob os itens e sob capa/grade de trilhas. O tamanho de cada item é `val × --k`, com `--k` calculado por desafio (`setMarketScale`: o maior item ocupa ~44% da altura e a soma cabe em ~74% da largura), preservando as razões entre os itens.
+
+**Fontes locais:** `main.js` (`TYPES`, `LEVELS`, `setMarketScale`).
 
 ---
 
@@ -344,11 +358,17 @@ Escolhe o maior ou menor entre objetos SVG de tamanhos diferentes. O gabarito us
 **Pasta:** `Organiza Tudo/`
 **Stack:** React 18 + Babel
 **Categoria de conteúdo:** Lógica e linguagem — classificação
-**Estrutura ativa:** 6 conjuntos de 9 objetos; grade compartilhada de 12 trilhas
+**Estrutura ativa:** 12 trilhas (`LEVELS`), de 2 a 4 caixas e de 6 a 16 objetos; as 6 fases antigas ficam em `LEVELS_LEGADO` e são reaproveitadas por `reaproveita()`
 
 ### Mecânica e comportamento atuais
 
-Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. O banco contém seis conjuntos, não 12 trilhas de cinco palavras; não é um jogo de reorganizar letras. Cada objeto correto pontua. `stars.js` desenha sempre 12 cartões; `main.js` remove os cartões além das 6 fases (e `startLevel` ignora fase inexistente), então a 7ª não aparece. Timeouts (tremor 400 ms e vitória 800 ms) ficam em `timersRef` e são cancelados ao sair do gameplay, ao reiniciar fase e ao desmontar.
+Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. Cada objeto correto pontua; ao esvaziar a bagunça, `HY.stars.trackComplete` + `HY.result` (a trilha 12 mostra "Jogo concluído!"; "Continuar" volta à seleção). `unlockedLevels` vem de `HY.stars.getUnlocked()`. O corte da grade (cartões além de `LEVELS.length`) está comentado, pois `LEVELS` tem 12 fases. Timeouts (tremor 400 ms e vitória 800 ms) ficam em `timersRef` e são cancelados ao sair, ao reiniciar e ao desmontar.
+
+**Trilhas:** 1 Duas Cores (2 caixas, 6 itens); 2 Cores Divertidas (3, 9); 3 Mundo das Formas (3, 9); 4 Mistura Maluca animais/frutas/veículos (3, 9) — 1º ano. 5 Guarda-Roupa (3, 9); 6 Hora do Lanche (3, 9); 7 Natureza Mágica água/fogo/terra (3, 9); 8 Onde Eles Vivem? água/terra/ar (3, 12) — 2º ano. 9 Quatro Cores (4, 12); 10 Cada Coisa no Seu Lugar escola/cozinha/banheiro/quarto (4, 12); 11 Hora da Reciclagem papel/plástico/vidro/metal (4, 12); 12 Mestre da Organização animais/frutas/veículos/instrumentos (4, 16) — 3º ano.
+
+**Visual e layout (quarto de criança):** fundo `assets/image/Assets/HY-Cenario-Quarto-Fundo.png` (classe `.ot-bg`, com gradiente de fallback) na capa, seleção e gameplay; cartões, título e painel sólidos. No desktop (≥900 px) o gameplay é um painel de madeira em 2 colunas separadas por divisória: "Bagunça para arrumar" à esquerda (~35%) e as caixas altas lado a lado à direita, com enunciado no topo; a raiz tem altura de 100vh (sem rolagem) e objetos dimensionados por `vh`. No celular empilha bagunça e caixas. CSS em `<style>` do `index.html` (`.ot-*`); o layout antigo permanece como retorno inalcançável em `main.js`.
+
+**Objetos em PNG (15/12/2026):** cada item tem `img` (arquivo `HY-*.png` em `assets/image/Assets/`, base `ASSET_DIR`) e `emoji` como fallback; as caixas têm `iconImg` opcional (5º parâmetro de `Z()`). Renderizado com `<img class="ot-img">` (82% do cartão, `object-fit: contain`, `draggable=false`, sem capturar o ponteiro, então arrastar e toque-toque continuam no cartão). Pistas: trilhas por cor usam só ativos de cor clara (maçã, carro, morango, cereja, baleia, bola e balde azuis, banana, pintinho, abacaxi, sapo, brócolis, cacto); por forma, dado/presente/caixote (quadrado), bola de praia/donut/alvo (círculo), pizza/barraca/cone (triângulo). Alguns objetos foram trocados por outros da mesma categoria que têm arte. Sem arte (continuam em emoji): 🎩, 👑, 👗, 🦺 (Guarda-Roupa), 🧴 e 🥤 (plástico), 🎺 (instrumentos) e os ícones de caixa ⭕ ⏹️ 🔺 🧢 👕 👟 🔥 🛏️ (ver `assets/pedidos-de-assets.md`, seção Organiza Tudo).
 
 **Fontes locais:** `main.js` (`LEVELS`, `startLevel`, `handleAttempt`).
 
@@ -450,7 +470,7 @@ Captura teclas e avança letra a letra com cronômetro por palavra. Pontuação 
 
 ### Mecânica e comportamento atuais
 
-Deriva itens com `silabas` de `HYWords`, ordena por quantidade de sílabas e acessa `trilha*5 + desafio`. Monta a palavra com blocos de sílabas por clique/arrastar. Os primeiros 60 itens atuais têm oito palavras monossilábicas e 52 dissilábicas; o comentário de progressão para três/quatro sílabas não corresponde ao percurso ativo.
+Desde 15/12/2026 o percurso usa a tabela `SYLLABLES_BY_TRACK` em `main.js` (nº exato de sílabas por trilha): trilhas 1–4 (1º ano) 2 sílabas; 5–8 (2º ano) 3 sílabas; 9–10 (3º ano) 3 sílabas; 11–12 (3º ano) 4 sílabas. Cada `startTrack` sorteia 5 palavras distintas de `HYWords` com esse nº de sílabas (banco: 111 de 2, 79 de 3, 21 de 4; só entram palavras cujas sílabas concatenadas formam a palavra; monossílabos excluídos). Monta a palavra com blocos de sílabas por clique/arrastar. O derivador antigo (banco ordenado por sílabas, só mono e dissílabos nos 60 primeiros) ficou comentado em `main.js`.
 
 **Fontes locais:** `main.js` (`levels`, `startTrack`), `utils/words.js`.
 
@@ -583,6 +603,18 @@ function onKeyDown(e) {
 
 Jogo de reflexão espelhada usando um banco fixo de 27 poliminos (tetrominós, pentominós e hexa/heptominós, coloridos célula a célula). Nos desafios 1-3 ("Tipo 1"), o jogador vê uma figura original ao lado de um espelho e escolhe, entre 3 cards, qual é o reflexo correto. Nos desafios 4-5 ("Tipo 2"), o jogador clica numa célula vazia da figura espelhada e depois na cor certa da paleta, com uma porcentagem de dicas (células já preenchidas) que diminui conforme a trilha avança.
 
+**Composição (15/12/2026, revisada):** enunciado em pílula branca; abaixo, o painel de cristal com duas colunas separadas por divisória (desktop ≥900 px). Coluna esquerda: caixa RESPOSTA (tracejada) + espelho + caixa FIGURA; coluna direita: as 3 alternativas empilhadas (Tipo 1) ou a paleta empilhada (Tipo 2). No Tipo 2 a ESPELHADA (grade a completar) ocupa o lugar da RESPOSTA e a ORIGINAL o da FIGURA.
+
+**Lado do espelho por trilha (`sidesForTrack`):** trilha 1 = espelho à esquerda da figura (RESPOSTA|espelho|FIGURA), 2 = direita (FIGURA|espelho|RESPOSTA), 3 = em cima (RESPOSTA acima, espelho horizontal, FIGURA abaixo), 4 = embaixo (FIGURA acima, espelho, RESPOSTA abaixo), sempre nos 5 desafios. Trilhas 5–12: os 4 lados embaralhados nos 5 desafios (um repete), nunca o mesmo lado em desafios seguidos. Esquerda/direita = reflexo horizontal ('h'); em cima/embaixo = vertical ('v'); distratores do Tipo 1 = o outro eixo e o duplo. As figuras de cada desafio vêm de `pickShapesForTrack`: peças de 1 linha/coluna (I) ficam fora do Tipo 1 e, no Tipo 2, só entram nos lados em que o reflexo muda a figura (`validSidesFor`). Simulado: 300 sorteios × 12 trilhas, lado e eixo corretos, sem repetição consecutiva, 4 lados cobertos, ordem do layout correta.
+
+**Arrastar e soltar (`enableDrag`, pointer events, mouse e toque):** Tipo 1 — arrastar a alternativa até a RESPOSTA (caixa com realce laranja; soltar fora devolve ao lugar); Tipo 2 — arrastar a bolinha até o quadrado vazio (equivale a selecionar a célula e clicar na cor). O clique continua como atalho (o clique pós-arraste é suprimido). Respeita `currentChallenge.locked` e o exemplo aberto. Enunciados: "Arraste o reflexo correto até a resposta" / "Arraste a cor certa até o quadrado vazio".
+
+**Tamanho (desktop):** caixas `min(22vw, 32vh)` (laterais) ou `min(20vw, 24vh)` (em cima/embaixo); alternativas `min(13vw, 15vh)`; testado sem transbordar em 1830×736, 1366×768, 1920×900, 1505×861 e 390×844. `pickSide` segue comentado; o antigo `.figures-row` do Tipo 2 fica só como CSS.
+
+**Painel e fundo (15/12/2026):** enunciado em pílula branca com texto roxo acima do painel; o `.crystal-panel` (gelo #f2fbff→#e3f4fc, borda ciano 4px + contorno lilás, ✦ nos cantos) contém toda a atividade. Fundo: `../assets/image/Assets/HY-Cenario-Palacio-Cristal-Fundo.png` (center/cover) sobre o degradê roxo como fallback, em todas as telas; textos de capa e seleção de trilhas em #1a1026 com sombra clara.
+
+**Exemplo animado (15/12/2026):** peça própria (trominó em L), no lado do espelho da trilha. Tipo 1: figura aparece, 👆 vai à alternativa certa, segura e ARRASTA até a RESPOSTA (peça e dedo andam juntos), espelho brilha, ✔ e "O ESPELHO VIRA A FIGURA DE LADO!" (em cima/embaixo: "de cima para baixo"). Tipo 2: 👆 arrasta a cor certa até o quadrado vazio, "A COR FICA NO MESMO LUGAR, DO OUTRO LADO!". Botões ENTENDI! e VER DE NOVO. Abre sozinho só na 1ª trilha jogada da sessão (`sessionStorage` `espelho-magico-demo-visto`): exemplo do Tipo 1 e, ao ENTENDI!, o do Tipo 2, ambos antes do 1º desafio (não antes do desafio 4, para não gastar o tempo das estrelas, que `stars.js` mede desde `reset()`). Depois, só pelo botão "?" no canto do painel (reabre o exemplo do tipo atual; ignorado com o desafio travado). Ao fechar, `HY.score.reset()` (se aberto no início) e `HY.score.startChallenge()` reiniciam o relógio; o painel ⏱ ainda corre durante o exemplo, mas é zerado ao fechar. Sair da tela cancela os timers (`abortDemo`).
+
 ### Mecânicas
 
 #### Reflexão Geométrica Real por Coordenadas
@@ -632,6 +664,10 @@ function hintPercentForTrack(idx) {
 
 ## 28. Gráfico em Ação
 
+
+**Ajuste de prancheta e pizza (15/12/2026):** desktop (>=900x500): coluna esquerda = "Elementos" + botão VERIFICAR logo abaixo (o `#verify-btn` agora fica em `.col-scene`; no mobile `.col-scene` vira `display:contents` e o VERIFICAR vai ao fim da pilha por `order`). Os cards "Por tipo"/"Por cor" esticam até a base da prancheta, com células, símbolos (`--track-icon` = 1,15 x célula), círculos de cor, pizza e legenda maiores (variáveis `--track-cell`, `--pie-size`, `--swatch`, limitadas por altura e por largura da prancheta, máx. 1700px). Figuras dos gráficos aparecem sozinhas, símbolo escuro, sem fundo colorido (legenda da pizza por tipo usa `.legend-swatch.plain`); legendas por cor mantêm o círculo. Pizza: o jogador escolhe a figura/cor na legenda (`selectedCat`, `handleSwatchClick`) e arrasta (pointer events, mouse e toque) sobre a pizza; as fatias da categoria enchem em sequência a partir do fim das categorias anteriores (`pieSegments`), a quantidade vem do ângulo do ponteiro (`pieCountFromPointer`), soltar fixa; clique simples na última fatia da categoria remove uma. `values[key]` continua sendo a fonte da verificação (`handleVerify` inalterado). Atribuição fatia a fatia (`handleWedgeClick`/`handleSwatchClickLegado`) foi desativada.
+
+**Layout e visual (15/12/2026):** desktop/laptop (>=900x500) em prancheta única (painel sólido creme #fffdf7, borda #5b6b8c 4px, clipe CSS, folha quadriculada sutil) sob o enunciado em pílula branca/roxa: coluna esquerda 40% com a área dos elementos (ícones até 96 px) e coluna direita 60% com os gráficos "Por tipo" e "Por cor" lado a lado e VERIFICAR abaixo, divididas por linha tracejada; sem rolagem. Celular (<900px): tudo empilhado, com rolagem na tela de jogo. Fundo: `../assets/image/Assets/HY-Cenario-Escritorio-Fundo.png` com o degradê azul->ciano como fallback. Células, pizza e linha usam cores de contraste sobre painel claro (#5b6b8c / #2b3a67). Tamanhos via variáveis CSS `--track-cell`, `--track-icon`, `--pie-size`, `--swatch`, `--scene-item`.
 **Pasta:** `Grafico em Acao/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Leitura e Construção de Gráficos
@@ -891,6 +927,12 @@ function onPointerDragEnd(e) {
 
 Relógio analógico desenhado em SVG. Nos desafios 1-3 ("drag"), o jogo mostra um horário por extenso e o jogador arrasta os ponteiros de hora e minuto até a posição certa. Nos desafios 4-5 ("type"), o relógio já mostra as horas e o jogador digita o horário em campos numéricos. A granularidade dos minutos aceitos aumenta por trilha (só :00/:30 no fácil, até qualquer minuto no difícil).
 
+#### Tema e layout (15/12/2026)
+
+Tematizado como relojoaria antiga: fundo `HY-Cenario-Relojoaria-Fundo.png` (capa, trilhas e jogo). O mostrador SVG fica dentro do relógio de pêndulo `HY-Relogio-Pendulo.png`: o SVG (66% da largura da caixa, centro em 50% / 23,57%) fica atrás do PNG, cuja abertura transparente o enquadra. Desktop: pêndulo à esquerda (altura = viewport menos faixa do topo) e painel de resposta de madeira/creme à direita (instrução, dica, campos h:min, VERIFICAR). Celular (≤700 px): coluna, com recorte da cabeça do pêndulo para o mostrador ficar grande. Capa e trilhas em cartões sólidos.
+
+Correção: no tipo "drag" o mostrador aparecia sem ponteiros e sem botão (os ponteiros só nascem ao arrastar a partir do centro, sem explicação). Agora há dica passo a passo (`updateDragHint`), o ponto central pulsa em vermelho até os dois ponteiros serem colocados e o botão VERIFICAR fica visível (desativado) desde o início. Mecânica e validação inalteradas.
+
 ### Mecânicas
 
 #### Ângulo do Ponteiro a Partir da Posição do Ponteiro do Mouse/Toque
@@ -1027,6 +1069,10 @@ const GRID_BY_BLOCK = [
 ## 33. Sudoku Mágico
 
 > Atualização 14/12/2026: o avanço (`advanceTimer`) é cancelado ao sair do gameplay.
+>
+> Atualização 15/12/2026 (tema japonês e layout): fundo `HY-Cenario-Japones-Fundo.png` (fallback: palácio de cristal) em capa, trilhas e gameplay; painéis sólidos washi com treliça shoji e moldura vermelho-laca; grade sobre tabuleiro de madeira com células vazias claras (`#ecd29b`, borda tracejada vermelha) e divisores de região dourados. No desktop (≥900 px) a grade fica grande à esquerda e as peças de cor numa coluna vertical à direita (painel vermelho-laca), dimensionadas por `--n` (lado da grade, definido em `renderGrid()`) via `--cell-size` e `--sw`; no mobile, grade em cima e peças em linha embaixo. Sem rolagem; regras, ids e interações (clique/arrastar) inalterados. CSS novo em `<style id="tema-japones">` (sobrescreve o antigo, mantido como histórico).
+>
+> Atualização 15/12/2026 (redesign da grade): todas as casas têm a mesma caixa (borda fina sólida de 2 px nos 4 lados, cantos iguais, `box-sizing: border-box`) e ocupam exatamente a sua faixa do grid; as classes `box-right`/`box-bottom` não mudam mais a borda (eram a causa da cor deslocada/vazando). `renderGrid()` monta os eixos com `axisTracks()`: faixas das casas, uma faixa `--g-sep` entre quadrantes com filete dourado (`.region-sep`, só 4×4 e 6×6), a folga `--g-bp` e a faixa das setas `--g-arrow`; o tabuleiro de madeira é o elemento `.sudoku-board` atrás das casas. Casa vazia: papel em leve recesso com pontinho central (sem tracejado); preenchida pelo jogador: verde-chá claro; peça de cor preenche a casa inteira com o mesmo acabamento da peça da bandeja (`.sym-color`). Setas de linha/coluna viraram traço fino em SVG, centralizado em cada linha/coluna. Estados: `selected`/`drop-over` (laranja; o `drop-over` acompanha a casa sob a peça arrastada), `is-wrong` (vermelho durante o tremor) e `just-filled` (encaixe com escala). CSS em `<style id="grade-redesign">`.
 
 **Pasta:** `Sudoku Magico/`
 **Stack:** Vanilla JS
@@ -1190,6 +1236,8 @@ const FLAVOR_COUNT_BY_BLOCK = [2, 3, 4, 5];
 
 > Atualização 14/12/2026: `verifyMarket` e `verifyTroco` travam a resposta após o acerto (antes o clique duplo no troco pulava desafio); avanço cancelado ao sair.
 
+> Atualização 15/12/2026 (tema e layout): jogo tematizado como loja de conveniência (fundo `HY-Cenario-Conveniencia-Fundo.png` com gradiente verde/teal de fallback, em `body`; também na capa e nas trilhas, sempre com painéis sólidos). Caixa de 95% (telas fora do gameplay ficam em 95vw × 95dvh; o gameplay usa o padding de `elapsed.js`), sem rolagem. Layout do desafio "Mercado" no desktop (≥900px): enunciado em faixa no topo (toldo listrado); coluna esquerda de 40% = cartão "Prateleira de produtos" (`#product-tray`); divisória tracejada; coluna direita = grade de 4 colunas (linha 1: `.balance-panel` Saldo + zona `#zone-comprar`; linha 2: zona `#zone-naocomprar` + botão `#verify-market-btn`). As zonas são carrinhos de supermercado: trapézio via `clip-path` em `::before/::after` (borda + fundo sólido aramado), com alça e rodinhas; o conteúdo não é distorcido. Tabela de Troco no desktop: catálogo 40% à esquerda e tabela + VERIFICAR à direita. Mobile (<900px): empilhado (prateleira, saldo + verificar lado a lado, carrinhos). Ids e lógica preservados; o shake de erro agora é em `.game-layout`. CSS novo em `<style id="tema-conveniencia">` (o CSS antigo fica intacto acima, sobrescrito); markup antigo comentado no `index.html`.
+
 **Pasta:** `Mercado Matematico/`
 **Stack:** Vanilla JS
 **Categoria:** Matemática — Dinheiro, Orçamento e Troco
@@ -1253,6 +1301,8 @@ function formatCents(cents, decimalMode) {
 ---
 
 ## 36. O Caminho Mais Rápido
+
+> Atualização 15/12/2026 (tematização vila): pessoa e casa agora são PNGs (`HY-Menino/Menina1-3.png`, `HY-Casa1-3.png`, 76 px) sobre um aro da cor do personagem (a cor continua a pista nos desafios multi-personagem; abas mostram a pessoa com sublinhado colorido). Arestas desenhadas como ruas (3 camadas SVG: borda de terra, asfalto, faixa central tracejada) e nós como cruzamentos com a letra. Fundo `HY-Cenario-Vila-Fundo.png` (cover, gradiente de fallback); mapa em painel sólido de gramado com borda de cerca de madeira; capa e seleção em cartões sólidos; contêiner em 95% do viewport, sem rolagem (grade de trilhas em 3 colunas no celular). Regras, ids e verificação do caminho inalterados.
 
 > Atualização 14/12/2026: as duas verificações travam a resposta após o acerto (antes o clique duplo no multi-personagem pontuava duas vezes); avanço cancelado ao sair.
 

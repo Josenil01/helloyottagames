@@ -258,7 +258,7 @@ const { useState, useEffect } = React;
         return (
           <div className="min-h-screen galaxy-bg flex flex-col items-center p-6 pt-12">
             <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-purple-900/60 text-white px-4 py-2 rounded-full border-2 border-purple-400">← Voltar</button>
-            <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Galáxia</h2>
+            <h2 className="opostos-title text-4xl font-black text-white mb-8 uppercase font-game">Escolha a Galáxia</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>
         );
@@ -328,19 +328,21 @@ const { useState, useEffect } = React;
         <div className="min-h-screen w-full flex flex-col relative galaxy-bg text-white">
 
           {/* CABEÇALHO */}
-          <div className="w-full flex justify-end items-center p-6 z-10 bg-black/20 backdrop-blur-sm shadow-lg rounded-b-3xl border-b border-violet-500/30">
+          <div className="opostos-head w-full flex justify-end items-center p-6 z-10 bg-black/20 backdrop-blur-sm shadow-lg rounded-b-3xl border-b border-violet-500/30">
             <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
-            <div className="flex items-center text-3xl font-black text-yellow-300 drop-shadow-md">
+            <div className="opostos-count flex items-center text-3xl font-black text-yellow-300 drop-shadow-md">
               <span className="mr-2">x{stars}</span>
               <span>⭐</span>
             </div>
           </div>
 
-          <div className="flex-1 flex flex-col items-center justify-center p-4 z-10 w-full max-w-8xl mx-auto">
+          <div className="flex-1 flex flex-col items-center justify-center z-10 w-full">
+          <div className="opostos-panel flex flex-col items-center justify-center">
               <span className="text-2xl md:text-3xl font-black uppercase text-violet-200 drop-shadow-md mb-8">{level.instruction}</span>
             {level.type === 'match' && (
               <HYChallenges.Match
                 layout="split"
+                dropHint="ARRASTE A PALAVRA AQUI!"
                 tone="dark"
                 touchDrag
                 level={level}
@@ -391,6 +393,7 @@ const { useState, useEffect } = React;
               />
             )}
 
+          </div>
           </div>
         </div>
       );

@@ -7,9 +7,7 @@
     <title>Gráfico em Ação</title>
     <style>
         :root {
-            --panel-bg: rgba(255,255,255,0.14);
-            --track-cell: clamp(12px, 3.2vw, 16px);
-            --pie-size: clamp(110px, 30vw, 150px);
+            --panel-bg: rgba(255,255,255,0.14); /* legado, sem uso */
         }
 
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
@@ -18,13 +16,15 @@
             margin: 0;
             padding: 0;
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(to bottom, #0a40b5 0%, #01bebc 100%);
+            /* Cenario de escritorio; o degrade antigo fica por baixo como fallback se a imagem nao carregar */
+            background: url('../assets/image/Assets/HY-Cenario-Escritorio-Fundo.png') center / cover no-repeat,
+                        linear-gradient(to bottom, #0a40b5 0%, #01bebc 100%);
             color: #fff;
             overflow: hidden;
         }
 
         .container {
-            max-width: 900px;
+            max-width: none;
             margin: 0 auto;
             height: 100dvh;
             display: flex;
@@ -33,7 +33,8 @@
             position: relative;
         }
 
-        .screen { display: none; flex-direction: column; align-items: center; height: 100%; }
+        .screen { display: none; flex-direction: column; align-items: center; height: 100%; width: 100%; }
+        #screen-cover, #screen-tracks { max-width: 900px; margin: 0 auto; }
         .screen.active { display: flex; }
 
         h1.font-game { font-size: clamp(1.5rem, 6vw, 2.3rem); color: #fff; text-shadow: 2px 2px 0 rgba(0,0,0,0.2); margin: 10px 0 0; text-align: center; }
@@ -57,6 +58,25 @@
 
         #total-stars { font-size: 1.1rem; font-weight: 800; color: #fff; }
 
+        /* ---- Capa e trilhas: cenario de escritorio (body) + paineis solidos para legibilidade ---- */
+        .cover-wrap { flex-grow: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; }
+        .cover-card {
+            display: flex; flex-direction: column; align-items: center;
+            background: #fffdf7; border: 4px solid #5b6b8c; border-radius: 22px;
+            padding: 20px 36px 14px; max-width: 92%; box-shadow: 0 8px 0 rgba(43,58,103,0.35);
+        }
+        .cover-card h1.font-game { color: #48076a; text-shadow: none; }
+        .cover-card h2.font-game { color: #2b3a67; }
+        .cover-card #total-stars { color: #2b3a67; }
+        #screen-tracks h2.font-game {
+            background: #fff; color: #48076a; border: 3px solid #48076a; border-radius: 999px;
+            padding: 6px 26px; box-shadow: 0 4px 0 rgba(72,7,106,0.25);
+        }
+        #track-grid {
+            background: #fffdf7; border: 4px solid #5b6b8c; border-radius: 18px;
+            padding: 16px; box-shadow: 0 8px 0 rgba(43,58,103,0.35);
+        }
+
         /* ---- Tela de trilhas ---- */
         #screen-tracks { justify-content: flex-start; padding-top: 30px; overflow-y: auto; }
         .tracks-hud { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-bottom: 10px; }
@@ -64,7 +84,7 @@
             background: #fff; color: var(--hy-blue); border: 2px solid var(--hy-blue);
             padding: 6px 16px; border-radius: 999px; font-weight: 800; cursor: pointer;
         }
-        #track-grid { width: 100%; margin-top: 10px; padding-bottom: 20px; }
+        #track-grid { width: 100%; margin-top: 10px; }
 
         /* ---- Tela de jogo ---- */
         #screen-game { justify-content: flex-start; padding-top: clamp(50px, 8vh, 68px); overflow-y: auto; }
@@ -74,51 +94,94 @@
             width: 40px; height: 40px; border-radius: 50%; font-size: 1.1rem; cursor: pointer;
         }
 
+        /* Enunciado: pilula branca, texto roxo */
         .instruction {
+            background: #fff;
+            color: #48076a;
+            border: 3px solid #48076a;
+            border-radius: 999px;
+            padding: 8px 26px;
             font-weight: 800;
-            font-size: clamp(0.9rem, 3.2vw, 1.1rem);
+            font-size: clamp(0.9rem, 3.2vw, 1.15rem);
             text-align: center;
-            margin-bottom: 8px;
-            text-shadow: 1px 1px 0 rgba(0,0,0,0.15);
+            margin: 0 auto 12px;
+            box-shadow: 0 4px 0 rgba(72,7,106,0.25);
+            max-width: 100%;
+            flex: 0 0 auto;
         }
+
+        /* ---- Prancheta (painel solido de escritorio) ---- */
+        .board {
+            position: relative;
+            width: 100%;
+            max-width: 1700px;
+            margin: 14px auto 0;
+            background: #fffdf7;
+            border: 4px solid #5b6b8c;
+            border-radius: 18px;
+            padding: 30px 16px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            box-shadow: 0 8px 0 rgba(43,58,103,0.35);
+            /* folha quadriculada sutil */
+            background-image:
+                linear-gradient(rgba(91,107,140,0.10) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(91,107,140,0.10) 1px, transparent 1px);
+            background-size: 26px 26px;
+        }
+        /* clip da prancheta */
+        .board::before {
+            content: '';
+            position: absolute; top: -18px; left: 50%; transform: translateX(-50%);
+            width: 110px; height: 28px;
+            background: #5b6b8c;
+            border: 3px solid #2b3a67;
+            border-radius: 10px 10px 6px 6px;
+        }
+        .board::after {
+            content: '';
+            position: absolute; top: -8px; left: 50%; transform: translateX(-50%);
+            width: 46px; height: 10px;
+            background: #cfd6e6;
+            border-radius: 6px;
+        }
+        .col-scene { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+        .col-charts { display: flex; flex-direction: column; min-width: 0; min-height: 0; justify-content: center; }
+        .col-title { font-weight: 800; font-size: 0.85rem; color: #2b3a67; text-align: center; margin-bottom: 6px; }
 
         /* ---- Cena ---- */
         .scene-area {
             position: relative;
             width: 100%;
-            max-width: 620px;
-            height: clamp(100px, 18vh, 150px);
-            background: var(--panel-bg);
-            border-radius: 16px;
-            margin: 0 auto 12px;
+            height: clamp(160px, 26vh, 240px);
+            background: #eef1f8;
+            border: 3px solid #5b6b8c;
+            border-radius: 14px;
             overflow: hidden;
         }
         .scene-item {
             position: absolute;
-            width: clamp(26px, 6.5vw, 36px);
-            height: clamp(26px, 6.5vw, 36px);
-            border-radius: 8px;
+            width: var(--scene-item);
+            height: var(--scene-item);
+            border-radius: 10px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: clamp(0.9rem, 3.2vw, 1.2rem);
-            box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+            font-size: calc(var(--scene-item) * 0.62);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            border: 2px solid rgba(43,58,103,0.55);
             color: #1a1a1a;
             text-shadow: 0 1px 0 rgba(255,255,255,0.4);
         }
 
-        /* ---- Paineis ---- */
-        .game-layout {
-            width: 100%;
-            max-width: 780px;
-            margin: 0 auto;
-            padding-bottom: 16px;
-        }
+        /* ---- Graficos ---- */
+        .game-layout { width: 100%; }
         .panels-row {
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
-            gap: 22px;
+            gap: 14px;
             justify-content: center;
         }
         .chart-panel {
@@ -126,11 +189,14 @@
             flex-direction: column;
             align-items: center;
             gap: 8px;
-            background: var(--panel-bg);
-            border-radius: 16px;
+            background: #eef1f8;
+            border: 3px solid #5b6b8c;
+            border-radius: 14px;
             padding: 12px;
+            color: #2b3a67;
         }
-        .chart-panel-title { font-weight: 800; font-size: 0.8rem; text-align: center; }
+        .chart-panel-title { font-weight: 800; font-size: 0.95rem; text-align: center; color: #2b3a67; }
+        .verify-wrap { text-align: center; margin-top: 10px; }
 
         /* barra vertical / linha: colunas lado a lado */
         .track-row { display: flex; flex-direction: row; gap: 8px; align-items: flex-end; position: relative; }
@@ -138,7 +204,9 @@
         .track-col.correct { border-color: var(--hy-green); }
         .track-col.wrong { border-color: var(--hy-red); }
         .cells-vertical { display: flex; flex-direction: column-reverse; gap: 2px; }
-        .track-icon { font-size: clamp(0.85rem, 3vw, 1.1rem); }
+        .track-icon { font-size: var(--track-icon); color: #1a1a1a; line-height: 1.1; }
+        /* círculo da cor da coluna (substitui o pincel 🖌️); 1em = mesmo tamanho do ícone */
+        .color-dot { display: inline-block; width: 1em; height: 1em; border-radius: 50%; border: 2px solid #2b3a67; box-sizing: border-box; vertical-align: middle; }
 
         /* barra horizontal: linhas empilhadas */
         .track-rows-h { display: flex; flex-direction: column; gap: 6px; }
@@ -150,20 +218,20 @@
         .cell {
             width: var(--track-cell);
             height: var(--track-cell);
-            border: 1px solid rgba(255,255,255,0.55);
-            border-radius: 3px;
+            border: 2px solid #5b6b8c;
+            border-radius: 4px;
             cursor: pointer;
-            background: rgba(255,255,255,0.12);
+            background: #fff;
         }
-        .cell.tick { background: rgba(255,255,255,0.12); }
-        .cell.dot-active { background: transparent; border-color: transparent; position: relative; }
+        .cell.tick { background: #fff; }
+        .cell.dot-active { background: #fff; position: relative; }
         .cell.dot-active::after {
             content: '';
             position: absolute;
             inset: 2px;
             border-radius: 50%;
-            background: var(--dot-bg, #fff);
-            box-shadow: 0 0 0 2px rgba(255,255,255,0.7);
+            background: var(--dot-bg, #5b6b8c);
+            box-shadow: 0 0 0 2px #2b3a67;
         }
 
         /* linha: svg de conexao sobre os tracks */
@@ -172,14 +240,61 @@
         /* pizza */
         .pie-wrap { position: relative; width: var(--pie-size); height: var(--pie-size); }
         .pie-svg { width: 100%; height: 100%; }
-        .pie-wedge { cursor: pointer; stroke: rgba(255,255,255,0.5); stroke-width: 1; }
-        .pie-wedge.selected { stroke: #fff; stroke-width: 3; }
+        .pie-wedge { cursor: pointer; stroke: #5b6b8c; stroke-width: 1.5; }
+        .pie-wedge.selected { stroke: #48076a; stroke-width: 4; }
         .pie-legend { display: flex; flex-direction: row; flex-wrap: wrap; gap: 8px; justify-content: center; }
         .legend-item { display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 4px; border-radius: 8px; border: 3px solid transparent; cursor: pointer; }
         .legend-item.correct { border-color: var(--hy-green); }
         .legend-item.wrong { border-color: var(--hy-red); }
-        .legend-swatch { width: 24px; height: 24px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); display: flex; align-items: center; justify-content: center; font-size: 0.9rem; }
+        .legend-item.selected { border-color: #48076a; background: #f1e6f7; }
+        .pie-svg { touch-action: none; cursor: pointer; }
+        /* figura sozinha (sem fundo colorido) na legenda por tipo */
+        .legend-swatch.plain { background: none; border: none; color: #1a1a1a; }
+        .legend-swatch { width: var(--swatch); height: var(--swatch); border-radius: 50%; border: 2px solid #2b3a67; display: flex; align-items: center; justify-content: center; font-size: calc(var(--swatch) * 0.6); }
         .legend-icon { font-size: 0.9rem; }
+
+        /* ---- DESKTOP / LAPTOP: duas colunas 40% / 60% ---- */
+        @media (min-width: 900px) and (min-height: 500px) {
+            :root {
+                --track-cell: clamp(18px, min(5.6vh, calc(min(100vw, 1700px) * 0.027 - 7px)), 64px);
+                --track-icon: calc(var(--track-cell) * 1.15);
+                --pie-size: clamp(130px, min(40vh, calc(26vw - 50px)), 460px);
+                --swatch: clamp(34px, min(7.5vh, 5.2vw), 84px);
+                --scene-item: clamp(40px, min(8.5vh, 4vw), 96px);
+            }
+            #screen-game { overflow: hidden; }
+            .board {
+                flex: 1 1 auto; min-height: 0;
+                flex-direction: row; gap: 0; padding: 30px 0 14px;
+                margin-top: 16px;
+            }
+            .col-scene { flex: 0 0 40%; padding: 0 18px 0 18px; }
+            .col-charts { flex: 0 0 60%; padding: 0 18px; border-left: 4px dashed #5b6b8c; justify-content: flex-start; }
+            .scene-area { flex: 1 1 auto; height: auto; min-height: 0; }
+            .verify-wrap { flex: 0 0 auto; margin-top: 8px; }
+            .verify-wrap .btn-large { margin: 0; }
+            .game-layout { flex: 1 1 auto; display: flex; flex-direction: column; min-height: 0; }
+            .panels-row { flex: 1 1 auto; flex-wrap: nowrap; gap: 16px; align-items: stretch; min-height: 0; }
+            .chart-panel-title, .col-title { font-size: clamp(0.95rem, 2.4vh, 1.3rem); }
+            .chart-panel { flex: 1 1 0; min-width: 0; padding: 14px 8px; justify-content: flex-start; }
+            .chart-panel > div[id^="panel-"] { flex: 1 1 auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; width: 100%; min-height: 0; }
+            .track-row { gap: clamp(6px, 0.8vw, 14px); }
+            .track-rows-h { gap: clamp(6px, 2vh, 22px); }
+            .cells-horizontal { gap: 3px; }
+        }
+        @media (max-width: 899px), (max-height: 499px) {
+            :root {
+                --track-cell: clamp(12px, 3.2vw, 16px);
+                --track-icon: clamp(0.95rem, 3.4vw, 1.2rem);
+                --pie-size: clamp(110px, 30vw, 150px);
+                --swatch: 26px;
+                --scene-item: clamp(28px, 7vw, 38px);
+            }
+            /* colunas "dissolvem" para o VERIFICAR (dentro de .col-scene) ir ao fim da pilha */
+            .col-scene { display: contents; }
+            .col-charts { order: 1; }
+            .verify-wrap { order: 2; }
+        }
 
         /* ---- Modal ---- */
         .modal {
@@ -205,13 +320,13 @@
         <!-- TELA INICIAL -->
         <div id="screen-cover" class="screen active">
             <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
-            <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
+            <div class="cover-wrap"><div class="cover-card">
                 <div style="font-size:4rem;">📊</div>
                 <h1 class="font-game">Gráfico em Ação</h1>
                 <h2 class="font-game">Conte, compare e monte gráficos!</h2>
                 <button class="btn-large" onclick="changeScreen('tracks')">COMEÇAR</button>
                 <p id="total-stars">⭐ 0/36</p>
-            </div>
+            </div></div>
         </div>
 
         <!-- TELA DE TRILHAS -->
@@ -230,21 +345,28 @@
 
             <div class="instruction hy-instruction" id="instruction">Conte os itens e monte o gráfico!</div>
 
-            <div class="scene-area" id="scene-area"></div>
-
-            <div class="game-layout">
-                <div class="panels-row">
-                    <div class="chart-panel">
-                        <div class="chart-panel-title">Por tipo</div>
-                        <div id="panel-type"></div>
-                    </div>
-                    <div class="chart-panel">
-                        <div class="chart-panel-title">Por cor</div>
-                        <div id="panel-color"></div>
+            <div class="board">
+                <div class="col-scene">
+                    <div class="col-title">Elementos</div>
+                    <div class="scene-area" id="scene-area"></div>
+                    <div class="verify-wrap">
+                        <button class="btn-large" id="verify-btn" onclick="handleVerify()">VERIFICAR</button>
                     </div>
                 </div>
-                <div style="text-align:center; margin-top:16px;">
-                    <button class="btn-large" id="verify-btn" onclick="handleVerify()">VERIFICAR</button>
+                <div class="col-charts">
+                    <div class="game-layout">
+                        <div class="panels-row">
+                            <div class="chart-panel">
+                                <div class="chart-panel-title">Por tipo</div>
+                                <div id="panel-type"></div>
+                            </div>
+                            <div class="chart-panel">
+                                <div class="chart-panel-title">Por cor</div>
+                                <div id="panel-color"></div>
+                            </div>
+                        </div>
+                        <!-- VERIFICAR movido para a coluna esquerda (abaixo de Elementos) -->
+                    </div>
                 </div>
             </div>
         </div>

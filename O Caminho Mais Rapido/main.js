@@ -34,6 +34,23 @@ const CHARACTERS_META = [
 
 const SINGLE_CHALLENGE_COLOR = '#ffa800';
 
+// Assets PNG da nova identidade visual (pessoa e casa). A cor do personagem
+// continua sendo a pista: aparece num aro sob a pessoa e sob a casa.
+const ASSET_BASE = '../assets/image/Assets/';
+const PERSON_IMGS = ['HY-Menino.png', 'HY-Menina1.png', 'HY-Menina2.png', 'HY-Menina3.png'];
+const HOUSE_IMGS = ['HY-Casa2.png', 'HY-Casa1.png', 'HY-Casa3.png', 'HY-Casa2.png'];
+const SINGLE_PERSON_IMG = PERSON_IMGS[0];
+const SINGLE_HOUSE_IMG = HOUSE_IMGS[0];
+const MARKER_SIZE = 76;
+
+function pngMarkerSvg(x, y, file, ringColor) {
+    const h = MARKER_SIZE / 2;
+    return `<g class="marker-icon" transform="translate(${x},${y})">
+        <ellipse cx="0" cy="${h - 4}" rx="${h * 0.8}" ry="7" fill="${ringColor}" stroke="#fff" stroke-width="2"></ellipse>
+        <image href="${ASSET_BASE}${file}" x="${-h}" y="${-h}" width="${MARKER_SIZE}" height="${MARKER_SIZE}"></image>
+    </g>`;
+}
+
 function personIconSvg(x, y, shirtColor, scale) {
     scale = scale || 1.35;
     return `<g class="marker-icon" transform="translate(${x},${y}) scale(${scale})">
@@ -55,11 +72,12 @@ function houseIconSvg(x, y, roofColor, scale) {
 
 // Extensao (ja escalada) de cada icone a partir do seu ponto de ancoragem —
 // usado pra garantir que o icone nunca ultrapasse a borda do grafo.
-const PERSON_MARKER = { halfW: 9 * 1.35, topH: 23 * 1.35, botH: 22 * 1.35 };
-const HOUSE_MARKER = { halfW: 17 * 1.65, topH: 19 * 1.65, botH: 16 * 1.65 };
+// (versao SVG antiga: { halfW: 9*1.35, topH: 23*1.35, botH: 22*1.35 } / casa 17*1.65...) agora os PNGs medem MARKER_SIZE
+const PERSON_MARKER = { halfW: 38, topH: 38, botH: 40 };
+const HOUSE_MARKER = { halfW: 38, topH: 38, botH: 40 };
 // Precisa ser maior que o alcance do icone (~31) + raio do no (15) + folga,
 // senao a ponta do icone (cabeca/telhado) fica dentro do circulo do no.
-const MARKER_GAP = 54;
+const MARKER_GAP = 60;
 
 // Tenta ancorar o icone acima do no; se nao couber no topo do grafo, tenta
 // embaixo; em ultimo caso, clampa dentro da area visivel.
@@ -468,7 +486,24 @@ function svgEdgesHtml(nodes, adjacency, extraClass) {
         adjacency[i].forEach(j => {
             if (j > i) {
                 const n2 = nodes[j];
-                html += `<line x1="${node.x}" y1="${node.y}" x2="${n2.x}" y2="${n2.y}" class="graph-edge ${extraClass || ''}"/>`;
+                // (linha fina antiga: class="graph-edge") agora a aresta eh uma rua em 3 camadas
+                html += `<line x1="${node.x}" y1="${node.y}" x2="${n2.x}" y2="${n2.y}" class="graph-edge road-border ${extraClass || ''}"/>`;
+            }
+        });
+    });
+    nodes.forEach((node, i) => {
+        adjacency[i].forEach(j => {
+            if (j > i) {
+                const n2 = nodes[j];
+                html += `<line x1="${node.x}" y1="${node.y}" x2="${n2.x}" y2="${n2.y}" class="graph-edge road-fill"/>`;
+            }
+        });
+    });
+    nodes.forEach((node, i) => {
+        adjacency[i].forEach(j => {
+            if (j > i) {
+                const n2 = nodes[j];
+                html += `<line x1="${node.x}" y1="${node.y}" x2="${n2.x}" y2="${n2.y}" class="graph-edge road-dash"/>`;
             }
         });
     });
@@ -506,8 +541,8 @@ function renderSingleGraph() {
     const housePos = graph.nodes[houseNode];
     const personAnchor = clampMarkerAnchor(startPos, PERSON_MARKER, singleViewSize.width, singleViewSize.height);
     const houseAnchor = clampMarkerAnchor(housePos, HOUSE_MARKER, singleViewSize.width, singleViewSize.height);
-    html += personIconSvg(personAnchor.x, personAnchor.y, SINGLE_CHALLENGE_COLOR);
-    html += houseIconSvg(houseAnchor.x, houseAnchor.y, SINGLE_CHALLENGE_COLOR);
+    html += pngMarkerSvg(personAnchor.x, personAnchor.y, SINGLE_PERSON_IMG, SINGLE_CHALLENGE_COLOR);
+    html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, SINGLE_HOUSE_IMG, SINGLE_CHALLENGE_COLOR);
 
     svg.innerHTML = html;
 }
@@ -699,6 +734,12 @@ function loadMultiChallenge() {
     updateMultiHud();
 }
 
+function tabImgHtml(i) {
+    const c = CHARACTERS_META[i].color;
+    return `<img src="${ASSET_BASE}${PERSON_IMGS[i]}" alt="" style="border-bottom:5px solid ${c}">`;
+}
+
+// (versao antiga: boneco SVG recolorido; mantida sem uso)
 function tabIconSvg(color) {
     return `<svg width="28" height="28" viewBox="-16 -20 32 36">
         <circle cx="0" cy="-16" r="7" fill="#f4c9a0"></circle>
@@ -710,14 +751,14 @@ function tabIconSvg(color) {
 
 function renderCharacterTabsPlaceholder(count) {
     const box = document.getElementById('character-tabs');
-    box.innerHTML = CHARACTERS_META.slice(0, count).map(meta => `<button class="character-tab">${tabIconSvg(meta.color)}</button>`).join('');
+    box.innerHTML = CHARACTERS_META.slice(0, count).map((meta, i) => `<button class="character-tab">${tabImgHtml(i)}</button>`).join('');
 }
 
 function renderCharacterTabs() {
     const box = document.getElementById('character-tabs');
     box.innerHTML = characters.map((ch, i) => {
         const meta = CHARACTERS_META[i];
-        return `<button class="character-tab${i === activeCharacterIdx ? ' active' : ''}" onclick="selectCharacter(${i})">${tabIconSvg(meta.color)}</button>`;
+        return `<button class="character-tab${i === activeCharacterIdx ? ' active' : ''}" onclick="selectCharacter(${i})">${tabImgHtml(i)}</button>`;
     }).join('');
 }
 
@@ -768,8 +809,8 @@ function renderMultiGraph() {
         const housePos = multiGraph.nodes[ch.house];
         const personAnchor = clampMarkerAnchor(startPos, PERSON_MARKER, multiViewSize.width, multiViewSize.height);
         const houseAnchor = clampMarkerAnchor(housePos, HOUSE_MARKER, multiViewSize.width, multiViewSize.height);
-        html += personIconSvg(personAnchor.x, personAnchor.y, meta.color);
-        html += houseIconSvg(houseAnchor.x, houseAnchor.y, meta.color);
+        html += pngMarkerSvg(personAnchor.x, personAnchor.y, PERSON_IMGS[i], meta.color);
+        html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, HOUSE_IMGS[i], meta.color);
     });
 
     svg.innerHTML = html;

@@ -11,18 +11,22 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-CaixaPapelao.png`; objetos da capa/trilhas: crate → HY-Caixote.png; food-apple → HY-Maca.png; car → HY-Carro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/18-organiza-tudo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:340, jogos-pedagogia.md:398, telemetria.md:533
+- **Fontes desta ficha:** jogos-mecanicas.md:356, jogos-pedagogia.md:400, telemetria.md:533
 
 ## Mecânica e implementação
 
 **Pasta:** `Organiza Tudo/`
 **Stack:** React 18 + Babel
 **Categoria de conteúdo:** Lógica e linguagem — classificação
-**Estrutura ativa:** 6 conjuntos de 9 objetos; grade compartilhada de 12 trilhas
+**Estrutura ativa:** 12 trilhas (`LEVELS`), de 2 a 4 caixas e de 6 a 16 objetos; as 6 fases antigas ficam em `LEVELS_LEGADO` e são reaproveitadas por `reaproveita()`
 
 #### Mecânica e comportamento atuais
 
-Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. O banco contém seis conjuntos, não 12 trilhas de cinco palavras; não é um jogo de reorganizar letras. Cada objeto correto pontua. `stars.js` desenha sempre 12 cartões; `main.js` remove os cartões além das 6 fases (e `startLevel` ignora fase inexistente), então a 7ª não aparece. Timeouts (tremor 400 ms e vitória 800 ms) ficam em `timersRef` e são cancelados ao sair do gameplay, ao reiniciar fase e ao desmontar.
+Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar ou selecionar item e caixa. Cada objeto correto pontua; ao esvaziar a bagunça, `HY.stars.trackComplete` + `HY.result` (a trilha 12 mostra "Jogo concluído!"; "Continuar" volta à seleção). `unlockedLevels` vem de `HY.stars.getUnlocked()`. O corte da grade (cartões além de `LEVELS.length`) está comentado, pois `LEVELS` tem 12 fases. Timeouts (tremor 400 ms e vitória 800 ms) ficam em `timersRef` e são cancelados ao sair, ao reiniciar e ao desmontar.
+
+**Trilhas:** 1 Duas Cores (2 caixas, 6 itens); 2 Cores Divertidas (3, 9); 3 Mundo das Formas (3, 9); 4 Mistura Maluca animais/frutas/veículos (3, 9) — 1º ano. 5 Guarda-Roupa (3, 9); 6 Hora do Lanche (3, 9); 7 Natureza Mágica água/fogo/terra (3, 9); 8 Onde Eles Vivem? água/terra/ar (3, 12) — 2º ano. 9 Quatro Cores (4, 12); 10 Cada Coisa no Seu Lugar escola/cozinha/banheiro/quarto (4, 12); 11 Hora da Reciclagem papel/plástico/vidro/metal (4, 12); 12 Mestre da Organização animais/frutas/veículos/instrumentos (4, 16) — 3º ano.
+
+**Visual e layout (quarto de criança):** fundo `assets/image/Assets/HY-Cenario-Quarto-Fundo.png` (classe `.ot-bg`, com gradiente de fallback) na capa, seleção e gameplay; cartões, título e painel sólidos. No desktop (≥900 px) o gameplay é um painel de madeira em 2 colunas separadas por divisória: "Bagunça para arrumar" à esquerda (~35%) e as caixas altas lado a lado à direita, com enunciado no topo; a raiz tem altura de 100vh (sem rolagem) e objetos dimensionados por `vh`. No celular empilha bagunça e caixas. CSS em `<style>` do `index.html` (`.ot-*`); o layout antigo permanece como retorno inalcançável em `main.js`.
 
 **Fontes locais:** `main.js` (`LEVELS`, `startLevel`, `handleAttempt`).
 
@@ -34,7 +38,7 @@ Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar 
 
 **Benefícios e avaliação:** classificar objetos por um critério e justificar pertencimento. Permite observar reconhecimento de cor, forma, função e categoria semântica.
 
-**Progressão efetiva:** o banco ativo tem seis conjuntos temáticos, com nove itens cada: cores, formas, categorias gerais, natureza, vestuário e alimentos. A troca é de critério, não de dificuldade graduada. A grade compartilhada de 12 trilhas não corresponde a 12 conjuntos implementados.
+**Progressão efetiva:** 12 trilhas. 1º ano (1–4): 2 cores com 6 objetos, 3 cores, 3 formas e animais/frutas/veículos, com 9 objetos e 3 caixas. 2º ano (5–8): classificação por função/uso e categoria (roupas por parte do corpo, doces/salgados/bebidas, água/fogo/terra) e habitat (água/terra/ar, 12 objetos). 3º ano (9–12): 4 caixas e 12 objetos (4 cores, lugares da casa, reciclagem por material), fechando com 4 categorias e 16 objetos. A dificuldade cresce em nº de caixas, nº de objetos e abstração do critério.
 
 **Indicadores individuais:**
 

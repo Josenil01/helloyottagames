@@ -3,98 +3,186 @@
 const { useState, useEffect } = React;
 
     // --- DADOS DO JOGO: gerados dinamicamente de utils/words.js ---
-    const LEVELS = (function() {
+    // LEGADO (desativado em 15/12/2026): gerador compartilhado. O desafio "intruso" (QUAL NÃO RIMA COM AS
+    // OUTRAS?) usava o emoji da palavra sem rima como figura (ex.: papagaio com a opção PÁSSARO) e não tinha
+    // relação com a figura; e os distratores de "match" podiam rimar com o alvo. Mantido só como fallback.
+    const LEVELS_LEGACY = (function() {
       var banco = window.HYWords || [];
       return window.HY && window.HY.challenges
         ? window.HY.challenges.buildLevels('rimas', banco, 12)
         : [];
     })();
-    // Dados originais preservados (não utilizados na execução):
-    const _oldLevels = [
-      // TRILHA 1 (Rimas em -ATO)
-      { id: 1, type: 'match', target: 'GATO', answer: 'RATO', options: ['RATO', 'MALA', 'FOGO'], emoji: '🐱', instruction: 'Encontre a palavra que RIMA!' },
-      { id: 2, type: 'match', target: 'PATO', answer: 'DATO', options: ['DATO', 'BOLA', 'CASA'], emoji: '🦆', instruction: 'O que rima com PATO?' },
-      { id: 3, type: 'connect', leftWords: ['GATO', 'PATO', 'FATO'], rightWords: ['MATO', 'RATO', 'NATO'], matches: { 'GATO': 'MATO', 'PATO': 'RATO', 'FATO': 'NATO' }, emoji: '🔗', instruction: 'Ligue os pares de rimas!' },
-      { id: 4, type: 'intruder', words: ['GATO', 'PATO', 'RATO', 'BOLA'], answer: 'BOLA', emoji: '⚽', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 5, type: 'sentence', preText: 'O ', boldText: 'SAPATO', postText: ' do pirata é de ', answer: 'BARATO', options: ['BARATO', 'CARO', 'BONITO'], emoji: '👟', instruction: 'Complete com a palavra que rima com SAPATO!' },
 
-      // TRILHA 2 (Rimas em -OLA)
-      { id: 6, type: 'match', target: 'BOLA', answer: 'COLA', options: ['COLA', 'DADO', 'MESA'], emoji: '⚽', instruction: 'O que rima com BOLA?' },
-      { id: 7, type: 'match', target: 'MOLA', answer: 'ESCOLA', options: ['ESCOLA', 'CASA', 'LIVRO'], emoji: '⚙️', instruction: 'Encontre a rima de MOLA!' },
-      { id: 8, type: 'connect', leftWords: ['BOLA', 'MOLA', 'COLA'], rightWords: ['GOLA', 'ESCOLA', 'PISTOLA'], matches: { 'BOLA': 'GOLA', 'MOLA': 'ESCOLA', 'COLA': 'PISTOLA' }, emoji: '🔗', instruction: 'Ligue os pares de rimas!' },
-      { id: 9, type: 'intruder', words: ['BOLA', 'COLA', 'MOLA', 'PATO'], answer: 'PATO', emoji: '🦆', instruction: 'Qual palavra NÃO rima?' },
-      { id: 10, type: 'sentence', preText: 'A criança joga a ', boldText: 'BOLA', postText: ' com a ', answer: 'COLA', options: ['COLA', 'FACA', 'PORTA'], emoji: '🧴', instruction: 'Escolha a rima para completar o verso!' },
+    // --- NOVO GERADOR (15/12/2026): rima de verdade, figura = nome escrito ---
+    // Mecânica: figura + NOME dela escrito (maiúsculas) e a pergunta "QUAL PALAVRA RIMA COM [NOME]?".
+    // Exatamente 1 opção rima com o nome (mesma terminação a partir da vogal tônica); as demais não rimam.
+    const RIMA = (function() {
+      var VOG = 'aeiouáéíóúâêôãõà';
+      function ehV(c) { return VOG.indexOf(c) >= 0; }
+      // Chave de rima: terminação sonora a partir da vogal tônica. null = não tratada (fica fora do jogo).
+      function chave(palavra) {
+        var w = String(palavra).toLowerCase();
+        if (/(ão|ões|ãos)$/.test(w)) return 'ao';
+        var ac = w.search(/[áéíóúâêôà]/);
+        if (ac >= 0) return w.slice(ac);
+        if (/[ms]$/.test(w) || /x$/.test(w)) return null;       // tonicidade ambígua
+        var fim = w.length - 1;
+        if (!ehV(w[fim])) {                                      // oxítona em consoante (amor, falar, feliz)
+          var k0 = fim; while (k0 >= 0 && !ehV(w[k0])) k0--;
+          if (k0 < 0) return null;
+          var k1 = k0; while (k1 >= 0 && ehV(w[k1])) k1--;
+          return w.slice(k1 + 1);
+        }
+        var i = fim; while (i >= 0 && ehV(w[i])) i--;
+        var iniFinal = i + 1;
+        if (w.slice(iniFinal) === 'ua') return 'ua';              // lua, rua
+        if (w.length - iniFinal === 1 && /[iu]/.test(w[fim])) return null;
+        var j = iniFinal - 1; while (j >= 0 && !ehV(w[j])) j--;
+        if (j < 0) return null;
+        var k = j; while (k >= 0 && ehV(w[k])) k--;
+        return w.slice(k + 1);
+      }
+      // Fora do jogo: pouco conhecidas para o 1º-3º ano
+      var OBSCURAS = { 'DATO': 1, 'NATO': 1, 'FATO': 1, 'PUA': 1, 'AFOGO': 1, 'DIÁLOGO': 1, 'GOLA': 1, 'RATA': 1,
+        'BARRACO': 1, 'TRAIÇÃO': 1, 'SOLUÇÃO': 1, 'PISTOLA': 1, 'EMOÇÃO': 1, 'PAIXÃO': 1, 'FUNÇÃO': 1, 'PORÇÃO': 1,
+        'VULCÃO': 1, 'BICICLETA': 1, 'ESPECÍFICO': 1, 'CIENTÍFICO': 1 };
+      // Figuras claras (PNG bate com o nome). Os conflitos são palavras que dividem o mesmo emoji/PNG
+      // (a camada visual escolheria a figura pela palavra vizinha) e por isso nunca entram como opção.
+      // Figuras inequívocas: um único nome óbvio para a criança. Descartadas por ambiguidade (15/12/2026):
+      // RATO (camundongo), SAPATO (tênis), PANELA (cozinha), LUA (noite), CORAÇÃO (amor), AVIÃO (viajar),
+      // PATA (pegada), CANELA (pote), além de aves genéricas (papagaio/pássaro/arara).
+      var FIGURAS = {
+        'GATO': [], 'PATO': [], 'VACA': [], 'MACACO': [], 'BOLA': ['PÊNALTI'], 'FACA': [],
+        'LATA': [], 'ESCOLA': [], 'VELA': [], 'COLA': [], 'GALINHA': [], 'LUVA': [], 'CHUVA': [],
+        'ESTRELA': [], 'MÃO': [], 'PÃO': [], 'BURACO': [], 'PENTE': [], 'MOLA': [], 'JANELA': []
+      };
+      // Limite de letras por trilha (0-based): 1º ano 4-5, 2º ano 5-6, 3º ano 6-7 (alvo); respostas/distratores +1.
+      var CAP = [4, 4, 4, 4, 5, 5, 6, 6, 6, 6, 7, 7];
+      function embaralhar(a) {
+        var b = a.slice();
+        for (var i = b.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)); var t = b[i]; b[i] = b[j]; b[j] = t; }
+        return b;
+      }
+      function fim(p, n) { return p.toLowerCase().slice(-n); }
+      return { chave: chave, OBSCURAS: OBSCURAS, FIGURAS: FIGURAS, CAP: CAP, embaralhar: embaralhar, fim: fim };
+    })();
 
-      // TRILHA 3 (Rimas em -ÃO)
-      { id: 11, type: 'match', target: 'MÃO', answer: 'PÃO', options: ['PÃO', 'MESA', 'GATO'], emoji: '🖐️', instruction: 'O que rima com MÃO?' },
-      { id: 12, type: 'match', target: 'AVIÃO', answer: 'CAMINHÃO', options: ['CAMINHÃO', 'BOLA', 'CASA'], emoji: '✈️', instruction: 'Encontre a rima de AVIÃO!' },
-      { id: 13, type: 'connect', leftWords: ['MÃO', 'PÃO', 'AVIÃO'], rightWords: ['CAMINHÃO', 'BALÃO', 'FEIJÃO'], matches: { 'MÃO': 'FEIJÃO', 'PÃO': 'BALÃO', 'AVIÃO': 'CAMINHÃO' }, emoji: '🎈', instruction: 'Ligue os pares de rimas em -ÃO!' },
-      { id: 14, type: 'intruder', words: ['MÃO', 'PÃO', 'AVIÃO', 'CARRO'], answer: 'CARRO', emoji: '🚗', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 15, type: 'sentence', preText: 'O menino come o ', boldText: 'FEIJÃO', postText: ' com ', answer: 'PÃO', options: ['PÃO', 'FACA', 'ÁGUA'], emoji: '🍞', instruction: 'Complete o verso com a rima certa!' },
+    function construirNiveisRima(banco, trilhas) {
+      var R = RIMA;
+      var porPalavra = {};
+      banco.forEach(function(w) { porPalavra[w.palavra] = w; });
+      // pool de palavras utilizáveis (texto simples, com chave de rima, fora das obscuras)
+      var pool = banco.filter(function(w) {
+        return R.chave(w.palavra) && !R.OBSCURAS[w.palavra] && w.palavra.indexOf(' ') < 0;
+      }).map(function(w) { return { p: w.palavra, k: R.chave(w.palavra), e: w.emoji, n: w.palavra.length }; });
+      var alvosFigura = Object.keys(R.FIGURAS).filter(function(p) { return porPalavra[p] && R.chave(p); });
+      var usados = {};
 
-      // TRILHA 4 (Rimas em -EGA)
-      { id: 16, type: 'match', target: 'VELA', answer: 'JANELA', options: ['JANELA', 'PATO', 'DADO'], emoji: '🕯️', instruction: 'O que rima com VELA?' },
-      { id: 17, type: 'match', target: 'PANELA', answer: 'JANELA', options: ['JANELA', 'BOLA', 'LIVRO'], emoji: '🍳', instruction: 'Encontre a rima de PANELA!' },
-      { id: 18, type: 'connect', leftWords: ['VELA', 'PANELA', 'BELA'], rightWords: ['JANELA', 'CANELA', 'ESTRELA'], matches: { 'VELA': 'ESTRELA', 'PANELA': 'JANELA', 'BELA': 'CANELA' }, emoji: '🔗', instruction: 'Ligue os pares de rimas em -ELA!' },
-      { id: 19, type: 'intruder', words: ['VELA', 'PANELA', 'JANELA', 'GATO'], answer: 'GATO', emoji: '🐱', instruction: 'Qual palavra NÃO rima?' },
-      { id: 20, type: 'sentence', preText: 'A ', boldText: 'VELA', postText: ' ilumina a ', answer: 'JANELA', options: ['JANELA', 'PORTA', 'MESA'], emoji: '🕯️', instruction: 'Complete com a palavra que rima com VELA!' },
+      function candidatosResposta(alvo, t) {
+        var cap = R.CAP[t];
+        var k = R.chave(alvo);
+        var conf = R.FIGURAS[alvo] || [];
+        return pool.filter(function(o) {
+          return o.p !== alvo && o.k === k && o.n <= cap + 1 && o.n >= 3 && conf.indexOf(o.p) < 0 && o.e !== porPalavra[alvo].emoji;
+        });
+      }
+      function distratores(alvo, resposta, qtd, t) {
+        var cap = R.CAP[t];
+        var k = R.chave(alvo);
+        var conf = R.FIGURAS[alvo] || [];
+        var primeiroAno = t < 4;
+        var cand = R.embaralhar(pool.filter(function(o) {
+          if (o.k === k || o.p === alvo || o.p === resposta) return false;
+          if (o.n > cap + 1 || o.n < 3) return false;
+          if (conf.indexOf(o.p) >= 0 || o.e === porPalavra[alvo].emoji) return false;
+          // terminação visualmente diferente do alvo e da resposta (1º ano: 2 letras; demais: 3 letras)
+          var n = primeiroAno ? 2 : 3;
+          if (t >= 8 && o.n > n) n = 2; // 3º ano: aceita distratores com final parecido, mas de som diferente
+          if (R.fim(o.p, n) === R.fim(alvo, n) || R.fim(o.p, n) === R.fim(resposta, n)) return false;
+          return true;
+        }));
+        var out = [], ks = {};
+        cand.forEach(function(o) {
+          if (out.length >= qtd || ks[o.k]) return;
+          ks[o.k] = true; out.push(o.p);
+        });
+        return out.length === qtd ? out : null;
+      }
+      function figura(alvo, t, nOpcoes, oculto) {
+        var rs = R.embaralhar(candidatosResposta(alvo, t));
+        for (var i = 0; i < rs.length; i++) {
+          var d = distratores(alvo, rs[i].p, nOpcoes - 1, t);
+          if (d) {
+            return {
+              type: 'match', target: alvo, answer: rs[i].p,
+              options: R.embaralhar([rs[i].p].concat(d)),
+              emoji: porPalavra[alvo].emoji,
+              figura: true, ocultar: !!oculto,
+              instruction: 'Qual palavra RIMA com ' + alvo + '?'
+            };
+          }
+        }
+        return null;
+      }
+      function ligar(t, ja) {
+        var cap = R.CAP[t] + 1;
+        var fam = {};
+        pool.forEach(function(o) { if (o.n <= cap && o.n >= 3) (fam[o.k] = fam[o.k] || []).push(o); });
+        var chaves = R.embaralhar(Object.keys(fam).filter(function(k) { return fam[k].length >= 2; }));
+        var esc = [], fins = {};
+        chaves.forEach(function(k) {
+          if (esc.length >= 3) return;
+          var par = R.embaralhar(fam[k]).filter(function(o) { return !ja[o.p]; });
+          if (par.length < 2) return;
+          var f2 = R.fim(par[0].p, 2);
+          if (fins[f2] || fins[R.fim(par[1].p, 2)]) return; // famílias de final bem distinto
+          fins[f2] = fins[R.fim(par[1].p, 2)] = true;
+          esc.push([par[0].p, par[1].p]);
+        });
+        if (esc.length < 3) return null;
+        var matches = {}, esq = [], dir = [];
+        esc.forEach(function(par) { matches[par[0]] = par[1]; esq.push(par[0]); dir.push(par[1]); ja[par[0]] = ja[par[1]] = true; });
+        return {
+          type: 'connect', leftWords: esq, rightWords: R.embaralhar(dir), matches: matches,
+          emoji: '🏭', instruction: 'Ligue os pares que rimam!'
+        };
+      }
 
-      // TRILHA 5 (Rimas em -EDO)
-      { id: 21, type: 'match', target: 'DEDO', answer: 'MEDO', options: ['MEDO', 'BOLA', 'CASA'], emoji: '🤚', instruction: 'O que rima com DEDO?' },
-      { id: 22, type: 'match', target: 'PENTE', answer: 'DENTE', options: ['DENTE', 'BOLA', 'CASA'], emoji: '🪮', instruction: 'O que rima com PENTE?' },
-      { id: 23, type: 'connect', leftWords: ['DEDO', 'MEDO', 'CEDO'], rightWords: ['SEGREDO', 'BREDO', 'REDO'], matches: { 'DEDO': 'SEGREDO', 'MEDO': 'BREDO', 'CEDO': 'REDO' }, emoji: '🔗', instruction: 'Ligue os pares de rimas!' },
-      { id: 24, type: 'intruder', words: ['DEDO', 'MEDO', 'CEDO', 'BOLA'], answer: 'BOLA', emoji: '⚽', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 25, type: 'sentence', preText: 'Ela tem muito ', boldText: 'MEDO', postText: ' do ', answer: 'DEDO', options: ['DEDO', 'BRAÇO', 'PÉ'], emoji: '😨', instruction: 'Complete o verso com a rima de MEDO!' },
+      var niveis = [];
+      for (var t = 0; t < trilhas; t++) {
+        var cap = R.CAP[t];
+        var elegiveis = alvosFigura.filter(function(p) { return p.length <= cap && candidatosResposta(p, t).length; });
+        var novos = R.embaralhar(elegiveis.filter(function(p) { return !usados[p]; }));
+        var velhos = R.embaralhar(elegiveis.filter(function(p) { return usados[p]; }));
+        var alvos = novos.concat(velhos);
+        var ja = {}, trilha = [];
+        var ordem = [3, 3, 'c', 4, 4];
+        for (var s = 0; s < ordem.length; s++) {
+          if (ordem[s] === 'c') { trilha.push(ligar(t, ja)); continue; }
+          var nv = null;
+          while (alvos.length && !nv) {
+            var a = alvos.shift();
+            nv = figura(a, t, ordem[s], s >= 3); // 4º e 5º desafios escondem o nome até o acerto
+            if (nv && s >= 3) nv.instruction = 'Qual palavra RIMA com a figura?';
+            if (nv) usados[a] = true;
+          }
+          trilha.push(nv);
+        }
+        if (trilha.some(function(x) { return !x; })) return null;
+        trilha.forEach(function(x) { niveis.push(x); });
+      }
+      return niveis.map(function(l, i) { return Object.assign({}, l, { id: i + 1 }); });
+    }
 
-      // TRILHA 6 (Rimas em -OGO)
-      { id: 26, type: 'match', target: 'FOGO', answer: 'JOGO', options: ['JOGO', 'BOLA', 'CASA'], emoji: '🔥', instruction: 'O que rima com FOGO?' },
-      { id: 27, type: 'match', target: 'LOGO', answer: 'JOGO', options: ['JOGO', 'BOLA', 'GATO'], emoji: '⏱️', instruction: 'O que rima com LOGO?' },
-      { id: 28, type: 'connect', leftWords: ['FOGO', 'JOGO', 'LOGO'], rightWords: ['AFOGO', 'RELÓGIO', 'DIÁLOGO'], matches: { 'FOGO': 'AFOGO', 'JOGO': 'RELÓGIO', 'LOGO': 'DIÁLOGO' }, emoji: '🎮', instruction: 'Ligue os pares de rimas em -OGO!' },
-      { id: 29, type: 'intruder', words: ['FOGO', 'JOGO', 'LOGO', 'PATO'], answer: 'PATO', emoji: '🦆', instruction: 'Qual palavra NÃO rima?' },
-      { id: 30, type: 'sentence', preText: 'O menino brinca no ', boldText: 'JOGO', postText: ' perto do ', answer: 'FOGO', options: ['FOGO', 'LIVRO', 'PARQUE'], emoji: '🔥', instruction: 'Complete o verso com a rima de JOGO!' },
+    const LEVELS = (function() {
+      var novo = null;
+      try { novo = construirNiveisRima(window.HYWords || [], 12); } catch (e) { novo = null; }
+      return novo && novo.length === 60 ? novo : LEVELS_LEGACY;
+    })();
+    window.HY_RIMA_LEVELS = LEVELS; // inspeção/teste
+    window.HY_RIMA_BUILD = function() { return construirNiveisRima(window.HYWords || [], 12); };
+    window.HY_RIMA_CHAVE = RIMA.chave;
 
-      // TRILHA 7 (Rimas em -UAL)
-      { id: 31, type: 'match', target: 'LUA', answer: 'RUA', options: ['RUA', 'BOLA', 'CASA'], emoji: '🌙', instruction: 'O que rima com LUA?' },
-      { id: 32, type: 'match', target: 'FADA', answer: 'ESPADA', options: ['ESPADA', 'BOLA', 'LIVRO'], emoji: '🧚', instruction: 'O que rima com FADA?' },
-      { id: 33, type: 'connect', leftWords: ['LUA', 'RUA', 'PUA'], rightWords: ['PEDRUA', 'ALELUIA', 'ESTATUA'], matches: { 'LUA': 'ALELUIA', 'RUA': 'ESTATUA', 'PUA': 'PEDRUA' }, emoji: '🌙', instruction: 'Ligue os pares de rimas!' },
-      { id: 34, type: 'intruder', words: ['LUA', 'RUA', 'PUA', 'GATO'], answer: 'GATO', emoji: '🐱', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 35, type: 'sentence', preText: 'A ', boldText: 'LUA', postText: ' brilha na ', answer: 'RUA', options: ['RUA', 'CASA', 'ESCOLA'], emoji: '🌙', instruction: 'Complete o verso com a rima de LUA!' },
-
-      // TRILHA 8 (Rimas em -INHA)
-      { id: 36, type: 'match', target: 'GALINHA', answer: 'VIZINHA', options: ['VIZINHA', 'BOLA', 'DADO'], emoji: '🐔', instruction: 'O que rima com GALINHA?' },
-      { id: 37, type: 'match', target: 'RAINHA', answer: 'VIZINHA', options: ['VIZINHA', 'BOLA', 'GATO'], emoji: '👑', instruction: 'O que rima com RAINHA?' },
-      { id: 38, type: 'connect', leftWords: ['GALINHA', 'RAINHA', 'VIZINHA'], rightWords: ['COZINHA', 'FARINHA', 'LINHA'], matches: { 'GALINHA': 'FARINHA', 'RAINHA': 'LINHA', 'VIZINHA': 'COZINHA' }, emoji: '🔗', instruction: 'Ligue os pares de rimas em -INHA!' },
-      { id: 39, type: 'intruder', words: ['GALINHA', 'VIZINHA', 'RAINHA', 'PATO'], answer: 'PATO', emoji: '🦆', instruction: 'Qual palavra NÃO rima?' },
-      { id: 40, type: 'sentence', preText: 'A ', boldText: 'GALINHA', postText: ' vive na ', answer: 'COZINHA', options: ['COZINHA', 'SALA', 'GARAGEM'], emoji: '🐔', instruction: 'Complete o verso com a rima de GALINHA!' },
-
-      // TRILHA 9 (Rimas em -AÇÃO)
-      { id: 41, type: 'match', target: 'CANÇÃO', answer: 'CORAÇÃO', options: ['CORAÇÃO', 'BOLA', 'GATO'], emoji: '🎵', instruction: 'O que rima com CANÇÃO?' },
-      { id: 42, type: 'match', target: 'EMOÇÃO', answer: 'CORAÇÃO', options: ['CORAÇÃO', 'JANELA', 'MESA'], emoji: '💖', instruction: 'O que rima com EMOÇÃO?' },
-      { id: 43, type: 'connect', leftWords: ['CANÇÃO', 'EMOÇÃO', 'PAIXÃO'], rightWords: ['CORAÇÃO', 'TRAIÇÃO', 'SOLUÇÃO'], matches: { 'CANÇÃO': 'SOLUÇÃO', 'EMOÇÃO': 'CORAÇÃO', 'PAIXÃO': 'TRAIÇÃO' }, emoji: '🎶', instruction: 'Ligue os pares de rimas em -ÃO!' },
-      { id: 44, type: 'intruder', words: ['CANÇÃO', 'CORAÇÃO', 'EMOÇÃO', 'BOLA'], answer: 'BOLA', emoji: '⚽', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 45, type: 'sentence', preText: 'Ela canta a ', boldText: 'CANÇÃO', postText: ' com o ', answer: 'CORAÇÃO', options: ['CORAÇÃO', 'BRAÇO', 'PÉ'], emoji: '🎵', instruction: 'Complete com a rima de CANÇÃO!' },
-
-      // TRILHA 10 (Rimas em -EIRO)
-      { id: 46, type: 'match', target: 'JANEIRO', answer: 'JANEIRO', options: ['FEVEREIRO', 'BOLA', 'DADO'], emoji: '📅', instruction: 'O que rima com JANEIRO?' },
-      { id: 47, type: 'match', target: 'CARNEIRO', answer: 'FEVEREIRO', options: ['FEVEREIRO', 'GATO', 'CASA'], emoji: '🐑', instruction: 'O que rima com CARNEIRO?' },
-      { id: 48, type: 'connect', leftWords: ['CARNEIRO', 'CAVALEIRO', 'GUERREIRO'], rightWords: ['FEVEREIRO', 'MADEIREIRO', 'FERREIRO'], matches: { 'CARNEIRO': 'FERREIRO', 'CAVALEIRO': 'MADEIREIRO', 'GUERREIRO': 'FEVEREIRO' }, emoji: '⚔️', instruction: 'Ligue os pares de rimas em -EIRO!' },
-      { id: 49, type: 'intruder', words: ['CARNEIRO', 'CAVALEIRO', 'GUERREIRO', 'BOLA'], answer: 'BOLA', emoji: '⚽', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 50, type: 'sentence', preText: 'O corajoso ', boldText: 'CAVALEIRO', postText: ' luta como um ', answer: 'GUERREIRO', options: ['GUERREIRO', 'PRÍNCIPE', 'REI'], emoji: '⚔️', instruction: 'Complete o verso com a rima de CAVALEIRO!' },
-
-      // TRILHA 11 (Rimas em -UCHO)
-      { id: 51, type: 'match', target: 'MACACO', answer: 'PALHAÇO', options: ['PALHAÇO', 'BOLA', 'GATO'], emoji: '🐒', instruction: 'O que rima com MACACO?' },
-      { id: 52, type: 'match', target: 'BURACO', answer: 'PALHAÇO', options: ['PALHAÇO', 'LIVRO', 'CASA'], emoji: '🕳️', instruction: 'O que rima com BURACO?' },
-      { id: 53, type: 'connect', leftWords: ['MACACO', 'BURACO', 'BARRACO'], rightWords: ['PALHAÇO', 'CARACOL', 'ESPANTALHO'], matches: { 'MACACO': 'BARRACO', 'BURACO': 'ESPANTALHO', 'BARRACO': 'PALHAÇO' }, emoji: '🎪', instruction: 'Ligue os pares de rimas!' },
-      { id: 54, type: 'intruder', words: ['MACACO', 'BURACO', 'BARRACO', 'GATO'], answer: 'GATO', emoji: '🐱', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 55, type: 'sentence', preText: 'O ', boldText: 'MACACO', postText: ' caiu no ', answer: 'BURACO', options: ['BURACO', 'GALHO', 'RIO'], emoji: '🐒', instruction: 'Complete o verso com a rima de MACACO!' },
-
-      // TRILHA 12 (Rimas em -UVA)
-      { id: 56, type: 'match', target: 'UVAUMA', answer: 'CHUVA', options: ['CHUVA', 'BOLA', 'DADO'], emoji: '🍇', instruction: 'O que rima com UVA?' },
-      { id: 57, type: 'match', target: 'LUVA', answer: 'CHUVA', options: ['CHUVA', 'GATO', 'CASA'], emoji: '🧤', instruction: 'O que rima com LUVA?' },
-      { id: 58, type: 'connect', leftWords: ['UVA', 'LUVA', 'CHUVA'], rightWords: ['BRUTA', 'LARVA', 'LUTA'], matches: { 'UVA': 'BRUTA', 'LUVA': 'LUTA', 'CHUVA': 'LARVA' }, emoji: '🌧️', instruction: 'Ligue os pares de rimas!' },
-      { id: 59, type: 'intruder', words: ['UVA', 'LUVA', 'CHUVA', 'PATO'], answer: 'PATO', emoji: '🦆', instruction: 'Qual NÃO rima com as outras?' },
-      { id: 60, type: 'sentence', preText: 'Fui à feira comprar ', boldText: 'UVA', postText: ' e tomei ', answer: 'CHUVA', options: ['CHUVA', 'SOL', 'VENTO'], emoji: '🍇', instruction: 'Complete o verso com a rima de UVA!' },
-    ];
 
     function App() {
       // Estados globais
@@ -323,13 +411,29 @@ const { useState, useEffect } = React;
           </div>
 
           <div className="flex-1 flex flex-col items-center justify-center p-4 z-10 w-full max-w-8xl mx-auto">
-            <span className="text-2xl md:text-3xl font-black uppercase text-violet-200 drop-shadow-md mb-8">{level.instruction}</span>
+            {level.ocultar && isSuccess ? (
+              // Revela o nome da figura só depois do acerto, destacando a terminação que rima.
+              <span className="hy-instruction pop-anim text-2xl md:text-3xl font-black uppercase text-violet-200 drop-shadow-md mb-8">
+                {[level.target, level.answer].map((pal, ix) => {
+                  const k = (window.HY_RIMA_CHAVE(pal) || '').length;
+                  return (
+                    <span key={ix}>
+                      {ix === 1 ? ' RIMA COM ' : ''}
+                      {k ? pal.slice(0, pal.length - k) : pal}<span className="text-amber-400 underline">{k ? pal.slice(pal.length - k) : ''}</span>
+                    </span>
+                  );
+                })}
+              </span>
+            ) : (
+              <span className="hy-instruction text-2xl md:text-3xl font-black uppercase text-violet-200 drop-shadow-md mb-8">{level.instruction}</span>
+            )}
             {level.type === 'match' && (
               <HYChallenges.Match
                 layout="split"
                 tone="dark"
                 touchDrag
-                level={level}
+                dropHint={<>Arraste a<br/>palavra aqui!</>}
+                level={level.ocultar && !isSuccess ? Object.assign({}, level, { target: '?' }) : level}
                 isSuccess={isSuccess}
                 shakeWrong={shakeWrong}
                 wrongAnswers={wrongAnswers}

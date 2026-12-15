@@ -208,7 +208,31 @@ function finishHandDrag() {
     updateVerifyButtonVisibility();
 }
 
+/* Dica passo a passo do tipo "arrastar" (antes o mostrador aparecia vazio, sem explicar que
+   os ponteiros nascem ao tocar/arrastar a partir do centro do relogio). */
+function updateDragHint() {
+    const hint = document.getElementById('clock-hint');
+    const dot = document.getElementById('center-dot');
+    if (!hint) return;
+    if (!currentChallenge || currentChallenge.type !== 'drag') {
+        hint.textContent = 'Leia o relógio e escreva as horas e os minutos.';
+        if (dot) dot.classList.remove('pulse');
+        return;
+    }
+    if (!clockState.hourPlaced) {
+        hint.textContent = '1) Toque no centro do relógio e arraste para o número das HORAS (ponteiro curto).';
+        if (dot) dot.classList.add('pulse');
+    } else if (!clockState.minutePlaced) {
+        hint.textContent = '2) Agora toque no centro e arraste para os MINUTOS (ponteiro longo).';
+        if (dot) dot.classList.add('pulse');
+    } else {
+        hint.textContent = 'Pronto! Você pode arrastar os ponteiros para ajustar. Depois toque em VERIFICAR.';
+        if (dot) dot.classList.remove('pulse');
+    }
+}
+
 function updateVerifyButtonVisibility() {
+    updateDragHint();
     const btn = document.getElementById('verify-btn');
     if (clockState.hourPlaced && clockState.minutePlaced) {
         btn.classList.remove('hidden');
@@ -237,7 +261,8 @@ function loadChallenge() {
     if (currentChallenge.type === 'drag') {
         document.getElementById('instruction').textContent = `Agora são ${currentChallenge.hour}:${String(currentChallenge.minute).padStart(2, '0')}`;
         timeInputs.style.display = 'none';
-        verifyBtn.classList.add('hidden');
+        // botao visivel porem desativado ate os dois ponteiros serem colocados (antes ficava oculto)
+        verifyBtn.classList.remove('hidden');
         verifyBtn.disabled = true;
 
         centerDot.style.display = 'block';
@@ -269,6 +294,7 @@ function loadChallenge() {
         setHandVisual('minute', clockState.minuteAngle, 'neutral');
     }
 
+    updateDragHint();
     HY.score.startChallenge();
 }
 

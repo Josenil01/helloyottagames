@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
+<defs>
+<radialGradient id="glow" cx=".5" cy=".45" r=".45"><stop offset="0" stop-color="#fff4d6" stop-opacity=".7"/><stop offset="1" stop-color="#fff4d6" stop-opacity="0"/></radialGradient>
+<pattern id="wp" width="80" height="80" patternUnits="userSpaceOnUse"><rect width="80" height="80" fill="#e9d3b0"/><path d="M40 18l8 22-8 22-8-22z" fill="#dcc196"/></pattern>
+<g id="face"><circle r="1" fill="#fff8e7"/></g>
+</defs>
+<g stroke="#4a2c1a" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+<!-- parede -->
+<rect width="1920" height="760" fill="url(#wp)" stroke="none"/>
+<rect y="560" width="1920" height="200" fill="#8a4b2a" stroke="none"/>
+<path d="M0 600H1920M0 700H1920" stroke="#6e3a20" stroke-width="4" fill="none"/>
+<rect x="-10" y="548" width="1940" height="22" fill="#c98b4f" stroke-width="5"/>
+<ellipse cx="960" cy="470" rx="780" ry="440" fill="url(#glow)" stroke="none"/>
+<!-- piso -->
+<rect x="-10" y="760" width="1940" height="330" fill="#b8763f"/>
+<g stroke="#8f5a2c" stroke-width="4" fill="none"><path d="M0 840H1920M0 930H1920M0 1020H1920M260 760V840M700 760V840M1180 760V840M1640 760V840M480 840V930M940 840V930M1420 840V930M200 930V1020M650 930V1020M1100 930V1020M1560 930V1020"/></g>
+<rect x="-10" y="745" width="1940" height="22" fill="#6e3a20" stroke-width="5"/>
+<!-- luminárias -->
+<path d="M560 -10V60M1360 -10V60" fill="none" stroke-width="5"/>
+<path d="M510 110Q510 60 560 58Q610 60 610 110ZM1310 110Q1310 60 1360 58Q1410 60 1410 110Z" fill="#e9b949"/>
+<ellipse cx="560" cy="114" rx="16" ry="9" fill="#fff6c8" stroke-width="4"/><ellipse cx="1360" cy="114" rx="16" ry="9" fill="#fff6c8" stroke-width="4"/>
+<!-- ESQUERDA: relógio cuco -->
+<path d="M110 170L230 80L350 170Z" fill="#7a3f22"/>
+<rect x="130" y="165" width="200" height="200" rx="12" fill="#a0582f"/>
+<rect x="210" y="100" width="40" height="40" rx="8" fill="#ffe9a8" stroke-width="4"/>
+<path d="M216 128q14-14 28 0" fill="#e57b5a" stroke-width="3"/>
+<circle cx="230" cy="265" r="70" fill="#fff8e7"/>
+<g stroke-width="4"><path d="M230 205v10M230 315v10M170 265h10M280 265h10"/><path d="M230 265V225M230 265l28 16" stroke-width="6"/></g>
+<circle cx="230" cy="265" r="7" fill="#4a2c1a"/>
+<path d="M190 365v120M270 365v90" fill="none" stroke-width="4"/>
+<path d="M176 485h28l-4 40h-20zM256 455h28l-4 40h-20z" fill="#e9b949"/>
+<!-- relógio redondo azul -->
+<circle cx="140" cy="430" r="0" fill="none"/>
+<circle cx="480" cy="230" r="86" fill="#7cc3d6"/>
+<circle cx="480" cy="230" r="64" fill="#fff8e7"/>
+<g stroke-width="4"><path d="M480 176v10M480 274v10M426 230h10M524 230h10"/><path d="M480 230V192M480 230h28" stroke-width="6"/></g>
+<circle cx="480" cy="230" r="6" fill="#4a2c1a"/>
+<!-- prateleira esquerda com relógios pequenos -->
+<rect x="60" y="420" width="480" height="22" rx="6" fill="#c98b4f"/>
+<rect x="390" y="330" width="110" height="90" rx="18" fill="#f2a7b8"/><circle cx="445" cy="375" r="30" fill="#fff8e7"/><path d="M445 375V356M445 375h16" stroke-width="5"/>
+<circle cx="380" cy="340" r="0"/>
+<!-- despertador -->
+<circle cx="330" cy="370" r="44" fill="#ff8a7a"/><circle cx="330" cy="370" r="30" fill="#fff8e7"/>
+<circle cx="296" cy="322" r="14" fill="#e9b949"/><circle cx="364" cy="322" r="14" fill="#e9b949"/>
+<path d="M330 370V350M330 370h14" stroke-width="5"/>
+<path d="M300 410l-10 12M360 410l10 12" stroke-width="5"/>
+<!-- DIREITA: relógio sol dourado -->
+<g transform="translate(1720 230)">
+<path d="M0-118l18 40 40-18-12 42 42 10-36 26 30 32-44 4 8 44-40-20-6 44-24-38-24 38-6-44-40 20 8-44-44-4 30-32-36-26 42-10-12-42 40 18z" fill="#f6cf5a"/>
+<circle r="66" fill="#fff8e7"/>
+<g stroke-width="4"><path d="M0-56v10M0 46v10M-56 0h10M46 0h10"/><path d="M0 0V-38M0 0l-26 14" stroke-width="6"/></g>
+<circle r="6" fill="#4a2c1a"/></g>
+<!-- relógio quadrado verde -->
+<rect x="1390" y="160" width="160" height="160" rx="26" fill="#9fd8a8"/>
+<circle cx="1470" cy="240" r="56" fill="#fff8e7"/>
+<g stroke-width="4"><path d="M1470 192v8M1470 280v8M1422 240h8M1510 240h8"/><path d="M1470 240v-34M1470 240l20 20" stroke-width="6"/></g>
+<circle cx="1470" cy="240" r="6" fill="#4a2c1a"/>
+<!-- prateleira direita com relógio de mesa e engrenagens -->
+<rect x="1380" y="420" width="500" height="22" rx="6" fill="#c98b4f"/>
+<path d="M1420 420v-70q0-50 60-50t60 50v70z" fill="#a0582f"/><circle cx="1480" cy="355" r="38" fill="#fff8e7"/><path d="M1480 355v-24M1480 355h18" stroke-width="5"/>
+<g fill="#e9b949"><circle cx="1640" cy="380" r="38"/><circle cx="1720" cy="395" r="24"/></g>
+<g fill="#c98b4f" stroke-width="4"><circle cx="1640" cy="380" r="12"/><circle cx="1720" cy="395" r="8"/></g>
+<path d="M1640 334v-8M1640 434v-8M1594 380h-8M1694 380h-8M1608 348l-6-6M1672 412l6 6M1672 348l6-6M1608 412l-6 6" stroke-width="10"/>
+<rect x="1780" y="350" width="70" height="70" rx="10" fill="#c9c3ea"/><circle cx="1815" cy="385" r="22" fill="#fff8e7"/><path d="M1815 385v-14M1815 385h10" stroke-width="4"/>
+<!-- BALCÃO / vitrine (base) -->
+<rect x="-10" y="800" width="1940" height="40" rx="8" fill="#c98b4f"/>
+<rect x="-10" y="838" width="1940" height="260" fill="#8a4b2a"/>
+<rect x="40" y="870" width="520" height="170" rx="16" fill="#cfeaf2"/>
+<rect x="1360" y="870" width="520" height="170" rx="16" fill="#cfeaf2"/>
+<path d="M70 900l60-20M1390 900l60-20" stroke="#ffffff" stroke-width="8" fill="none"/>
+<g stroke-width="4"><circle cx="160" cy="980" r="34" fill="#e9b949"/><circle cx="160" cy="980" r="22" fill="#fff8e7"/><path d="M160 946v-14" stroke-width="6"/>
+<circle cx="300" cy="985" r="34" fill="#c0c7d0"/><circle cx="300" cy="985" r="22" fill="#fff8e7"/><path d="M300 951v-14" stroke-width="6"/>
+<circle cx="440" cy="980" r="34" fill="#f2a7b8"/><circle cx="440" cy="980" r="22" fill="#fff8e7"/><path d="M440 946v-14" stroke-width="6"/>
+<circle cx="1480" cy="980" r="34" fill="#9fd8a8"/><circle cx="1480" cy="980" r="22" fill="#fff8e7"/><path d="M1480 946v-14" stroke-width="6"/>
+<circle cx="1620" cy="985" r="34" fill="#e9b949"/><circle cx="1620" cy="985" r="22" fill="#fff8e7"/><path d="M1620 951v-14" stroke-width="6"/>
+<circle cx="1760" cy="980" r="34" fill="#7cc3d6"/><circle cx="1760" cy="980" r="22" fill="#fff8e7"/><path d="M1760 946v-14" stroke-width="6"/></g>
+<rect x="640" y="880" width="640" height="150" rx="14" fill="#a0582f"/>
+<circle cx="960" cy="955" r="14" fill="#e9b949"/>
+<!-- ferramentas sobre o balcão: lupa, chave, pinça -->
+<circle cx="250" cy="760" r="40" fill="#cfeaf2" stroke-width="8"/><path d="M280 790l50 30" stroke-width="16"/>
+<path d="M228 748q10-16 26-14" stroke="#ffffff" stroke-width="6" fill="none"/>
+<path d="M420 795l110-30M430 805l110-30" stroke="#c0c7d0" stroke-width="8"/>
+<rect x="1560" y="770" width="140" height="30" rx="8" fill="#c0c7d0"/>
+<rect x="1690" y="774" width="70" height="22" rx="8" fill="#e57b5a"/>
+<path d="M1420 795l60-50 60 50" fill="none" stroke-width="7"/>
+</g>
+</svg>

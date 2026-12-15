@@ -263,7 +263,8 @@ function verifyMarket() {
     } else {
         HY.playLose();
         HY.score.wrong();
-        const panel = document.querySelector('.market-main');
+        // (original) const panel = document.querySelector('.market-main'); -- layout novo usa .game-layout
+        const panel = document.querySelector('.game-layout');
         panel.classList.remove('shake-anim');
         void panel.offsetWidth;
         panel.classList.add('shake-anim');

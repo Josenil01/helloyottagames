@@ -1,6 +1,13 @@
 ﻿HY.stars.init('mercado-maior-menor');
 
-const TYPES = {
+// Itens agora são PNGs da identidade HY (antes SVGs desenhados à mão, preservados abaixo como TYPES_SVG_LEGADO).
+// O tamanho do item = val * --k (CSS) na altura e largura: a comparação continua puramente visual.
+const HY_PNG = { fruit: 'HY-Maca.png', bread: 'HY-PaoPadaria.png', bottle: 'HY-Refrigerante.png', ladder: 'HY-Cenoura.png' };
+const TYPES = {};
+Object.keys(HY_PNG).forEach(t => {
+    TYPES[t] = (size) => `<img src="../assets/image/Assets/${HY_PNG[t]}" data-hy-file="${HY_PNG[t]}" alt="" draggable="false" style="width:calc(var(--k) * ${size});height:calc(var(--k) * ${size})">`;
+});
+const TYPES_SVG_LEGADO = {
             fruit: (size) => `<svg class="svg-icon" width="${size}" height="${size}" viewBox="0 0 100 100"><circle cx="50" cy="55" r="40" fill="#ef4444"/><path d="M50 15 L50 25 M45 15 L55 15" stroke="#78350f" stroke-width="4"/><path d="M52 20 Q65 10 60 25 Z" fill="#22c55e"/></svg>`,
             bread: (size) => `<svg class="svg-icon" width="${size}" height="${size}" viewBox="0 0 100 100"><path d="M10 60 Q50 30 90 60 Q90 80 50 80 Q10 80 10 60" fill="#fcd34d" stroke="#b45309" stroke-width="2"/><path d="M30 55 L40 50 M50 55 L60 50 M70 55 L80 50" stroke="#b45309" stroke-width="2"/></svg>`,
             bottle: (size) => `<svg class="svg-icon" width="${size}" height="${size}" viewBox="0 0 100 100"><rect x="35" y="10" width="30" height="20" rx="2" fill="#94a3b8"/><rect x="25" y="30" width="50" height="60" rx="5" fill="#3b82f6"/><rect x="30" y="45" width="40" height="20" fill="white" opacity="0.3"/></svg>`,
@@ -82,6 +89,14 @@ const TYPES = {
             { id:60, type:'bread', task:'maior', items:[{val:35,label:'Mini'},{val:175,label:'Médio'},{val:245,label:'Enorme'}] },
         ];
 
+        // Escala do desafio: o maior item ocupa a altura disponível e a soma cabe na largura.
+        // As razões entre os itens (a pista pedagógica) são mantidas.
+        function setMarketScale(area, lvl) {
+            const vals = lvl.items.map(i => i.val);
+            area.style.setProperty('--m', Math.max(...vals));
+            area.style.setProperty('--s', vals.reduce((x, y) => x + y, 0) * 1.15);
+        }
+
         let unlocked = 1;
         let stars = Array(12).fill(0);
         let currentLevelIdx = 0;
@@ -161,6 +176,7 @@ const TYPES = {
 
             const area = document.getElementById('market-area');
             area.innerHTML = '';
+            setMarketScale(area, lvl);
 
             // Determinar o valor correto
             const targetVal = lvl.task === 'maior'
@@ -242,6 +258,7 @@ const TYPES = {
             document.getElementById('instruction').textContent = `Escolha o ${lvl.task.toUpperCase()}!`;
             const area = document.getElementById('market-area');
             area.innerHTML = '';
+            setMarketScale(area, lvl);
             const targetVal = lvl.task === 'maior'
                 ? Math.max(...lvl.items.map(i => i.val))
                 : Math.min(...lvl.items.map(i => i.val));

@@ -96,9 +96,18 @@
         #screen-game .action-card .icon { font-size: clamp(1.8rem, 7vmin, 4rem); }
 
         /* ---- Tema fabrica: fundo, esteira e braco robotico ---- */
-        body:has(#screen-game.active) {
+        /* antes: body:has(#screen-game.active) { ... } (fundo so no gameplay); agora tambem na capa e na selecao */
+        body {
             background: #2a2f45 url('../assets/image/Assets/HY-Cenario-Fabrica-Fundo.png') center / cover no-repeat;
         }
+        /* capa e selecao: titulos e selos em cartoes solidos (texto branco sumia sobre o cenario claro) */
+        #screen-cover h1.font-game, #screen-cover h2.font-game, #screen-tracks > h2.font-game {
+            background: #fff; color: #48076a; text-shadow: none;
+            border: 3px solid #48076a; border-radius: 22px;
+            padding: 6px 20px; box-shadow: 0 3px 0 rgba(0,0,0,0.25);
+        }
+        #screen-cover h2.font-game, #screen-tracks > h2.font-game { border-radius: 999px; }
+        #screen-cover #total-stars { background: #fff; color: #48076a; border: 2px solid #48076a; padding: 4px 16px; border-radius: 999px; }
         #screen-game .instruction {
             background: #fff; color: #48076a; text-shadow: none;
             padding: 6px 18px; border-radius: 999px; border: 3px solid #48076a;

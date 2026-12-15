@@ -33,6 +33,58 @@
       -ms-overflow-style: none;
       scrollbar-width: none;
     }
+
+    /* ===== Tema QUARTO DE CRIANÇA (Organiza Tudo) ===== */
+    .ot-bg {
+      /* imagem do quarto por cima; gradiente de parede+piso como fallback enquanto o PNG nao existir */
+      background-color: #f6d9a8;
+      background-image: url("../assets/image/Assets/HY-Cenario-Quarto-Fundo.png"),
+        linear-gradient(180deg, #bfe3f5 0%, #bfe3f5 62%, #d9a05b 62%, #c88a45 100%);
+      background-size: cover, cover;
+      background-position: center, center;
+      background-repeat: no-repeat;
+    }
+    .ot-plate { background: #fff3dc; color: #7a4a1d; border: 4px solid #b9824a; border-radius: 1.25rem; padding: .35rem 1.5rem; box-shadow: 0 5px 0 #8a5a2b; }
+    .ot-root { display: flex; flex-direction: column; align-items: center; min-height: 100vh; box-sizing: border-box; padding: 8px 12px 12px; gap: 8px; }
+    .ot-head { flex: none; text-align: center; background: #fff3dc; border: 4px solid #b9824a; border-radius: 1.25rem; padding: .35rem 1.25rem .5rem; max-width: 96%; box-shadow: 0 4px 0 #8a5a2b; }
+    .ot-title { font-size: clamp(1.15rem, 2.6vh, 1.75rem); font-weight: 800; color: #7a4a1d; line-height: 1.15; }
+    .ot-instr { font-size: clamp(.8rem, 1.9vh, 1.1rem); font-weight: 800; color: #b45309; }
+    /* painel de madeira clara atras de toda a area de interacao */
+    .ot-board { flex: 1; min-height: 0; width: 100%; max-width: 1500px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 12px;
+      background: repeating-linear-gradient(90deg, #ecc88f 0 46px, #e6bf84 46px 48px); border: 6px solid #b9824a; border-radius: 1.75rem; box-shadow: 0 8px 0 #8a5a2b, 0 14px 24px rgba(0,0,0,.25); }
+    .ot-mess { background: #fff3dc; border: 4px solid #d9a05b; border-radius: 1.25rem; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0; }
+    .ot-mess-title { text-align: center; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; color: #8a5a2b; margin-bottom: 6px; }
+    .ot-mess-items { --it: 46px; display: flex; flex-wrap: wrap; justify-content: center; align-content: flex-start; gap: 6px; flex: 1; }
+    .ot-item { width: var(--it); height: var(--it); font-size: calc(var(--it) * .62); background: #fff; border-radius: 14px; border-bottom: 4px solid #e5d5b8; box-shadow: 0 2px 4px rgba(0,0,0,.15); display: flex; align-items: center; justify-content: center; cursor: grab; transition: transform .15s; user-select: none; }
+    .ot-item:hover { transform: translateY(-3px) scale(1.06); }
+    .ot-item-sel { box-shadow: 0 0 0 4px #818cf8; transform: translateY(-3px) scale(1.1); }
+    .ot-done { width: 100%; text-align: center; font-weight: 800; color: #8a5a2b; padding: 1rem 0; }
+    .ot-divider { flex: none; height: 6px; border-radius: 4px; background: #b9824a; }
+    .ot-boxes { flex: 1; min-height: 0; min-width: 0; display: flex; flex-direction: row; gap: 8px; }
+    .ot-box { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; }
+    .ot-box-label { display: flex; align-items: center; justify-content: space-between; gap: 2px; background: #fff; border: 2px solid #f3e7d0; border-radius: 12px 12px 0 0; padding: 2px 6px; font-weight: 800; color: #4b5563; font-size: clamp(.6rem, 2.4vw, 1rem); margin-bottom: -6px; z-index: 2; white-space: nowrap; }
+    .ot-box-name { overflow: hidden; }
+    .ot-box-count { font-size: .7rem; padding: 0 6px; border-radius: 999px; font-weight: 900; }
+    .ot-box-body { --ib: 30px; flex: 1; min-height: 130px; border-radius: 1rem; display: flex; flex-wrap: wrap; align-content: flex-start; justify-content: center; gap: 3px; padding: 6px; overflow: hidden; }
+    .ot-img { width: 82%; height: 82%; object-fit: contain; pointer-events: none; -webkit-user-drag: none; user-select: none; }
+    .ot-img[src$="HY-Trompete.png"] { transform: scale(1.2); } /* arte fina: compensa o tamanho aparente */
+    .ot-zone-img { display: inline-block; width: 1.5em; height: 1.5em; object-fit: contain; vertical-align: middle; margin-right: 2px; }
+    .ot-item-in { width: var(--ib); height: var(--ib); font-size: calc(var(--ib) * .66); background: rgba(255,255,255,.3); border-radius: 8px; display: flex; align-items: center; justify-content: center; }
+    @media (max-width: 899px) {
+      .ot-box-label { flex-direction: column; padding: 2px 2px; font-size: .58rem; line-height: 1.15; }
+      .ot-box-name { overflow: visible; }
+    }
+    @media (min-width: 900px) {
+      .ot-root { height: 100vh; min-height: 0; padding: 8px 14px 12px; }
+      .ot-board { flex-direction: row; gap: 14px; padding: 16px; }
+      .ot-mess { width: 35%; flex: none; padding: 12px; }
+      .ot-mess-title { font-size: clamp(.8rem, 1.8vh, 1rem); margin-bottom: 10px; }
+      .ot-mess-items { --it: clamp(58px, 11vh, 104px); gap: clamp(8px, 1.6vh, 16px); align-content: center; }
+      .ot-divider { width: 6px; height: auto; }
+      .ot-boxes { gap: 12px; }
+      .ot-box-label { padding: 4px 10px; font-size: clamp(.8rem, 1.1vw, 1.1rem); }
+      .ot-box-body { --ib: clamp(36px, 7.5vh, 64px); gap: 6px; padding: 10px; }
+    }
   </style>
 
   <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->

@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Calculadora.png`; objetos da capa/trilhas: keyboard → HY-Teclado.png; food-apple → HY-Maca.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/06-digite-o-resultado.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:152, jogos-pedagogia.md:178, telemetria.md:209
+- **Fontes desta ficha:** jogos-mecanicas.md:154, jogos-pedagogia.md:178, telemetria.md:209
 
 ## Mecânica e implementação
 

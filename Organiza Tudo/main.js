@@ -3,7 +3,9 @@
 const { useState, useEffect } = React;
 
     // --- DADOS DO JOGO ---
-    const LEVELS = [
+    // LEGADO (mantido, nao apagar): as 6 fases originais (ids 1-6). Hoje servem de fonte para a lista
+    // LEVELS de 12 trilhas abaixo, via reaproveita(); a numeracao/ordem antiga nao vale mais.
+    const LEVELS_LEGADO = [
       {
         id: 1,
         title: "Cores Divertidas",
@@ -15,15 +17,15 @@ const { useState, useEffect } = React;
           { id: 'yellow', label: 'Amarelo', color: 'bg-yellow-400', border: 'border-yellow-500', shadow: 'shadow-yellow-200' }
         ],
         items: [
-          { id: 'r1', emoji: '🍎', category: 'red' },
-          { id: 'r2', emoji: '🚗', category: 'red' },
-          { id: 'r3', emoji: '🎈', category: 'red' },
-          { id: 'b1', emoji: '🐳', category: 'blue' },
-          { id: 'b2', emoji: '👖', category: 'blue' },
-          { id: 'b3', emoji: '🧢', category: 'blue' },
-          { id: 'y1', emoji: '⭐', category: 'yellow' },
-          { id: 'y2', emoji: '🍌', category: 'yellow' },
-          { id: 'y3', emoji: '🌻', category: 'yellow' },
+          { id: 'r1', emoji: '🍎', category: 'red', img: 'HY-Maca.png' },
+          { id: 'r2', emoji: '🚗', category: 'red', img: 'HY-Carro.png' },
+          { id: 'r3', emoji: '🍒', category: 'red', img: 'HY-Cereja.png' },
+          { id: 'b1', emoji: '🐳', category: 'blue', img: 'HY-Baleia.png' },
+          { id: 'b2', emoji: '🔵', category: 'blue', img: 'HY-BolaAzul.png' },
+          { id: 'b3', emoji: '🪣', category: 'blue', img: 'HY-Balde-Tinta-Azul.png' },
+          { id: 'y1', emoji: '🐥', category: 'yellow', img: 'HY-Pintinho.png' },
+          { id: 'y2', emoji: '🍌', category: 'yellow', img: 'HY-Banana.png' },
+          { id: 'y3', emoji: '🪣', category: 'yellow', img: 'HY-Balde-Tinta-Amarela.png' },
         ]
       },
       {
@@ -32,20 +34,20 @@ const { useState, useEffect } = React;
         instruction: "Separe os objetos pela sua forma geométrica!",
         type: "shape",
         zones: [
-          { id: 'circle', label: 'Círculos', icon: '⭕', color: 'bg-pink-400', border: 'border-pink-500', shadow: 'shadow-pink-200' },
-          { id: 'square', label: 'Quadrados', icon: '⏹️', color: 'bg-emerald-400', border: 'border-emerald-500', shadow: 'shadow-emerald-200' },
-          { id: 'triangle', label: 'Triângulos', icon: '🔺', color: 'bg-purple-400', border: 'border-purple-500', shadow: 'shadow-purple-200' }
+          { id: 'circle', label: 'Círculos', icon: '⭕', iconImg: 'HY-Icone-Circulo.png', color: 'bg-pink-400', border: 'border-pink-500', shadow: 'shadow-pink-200' },
+          { id: 'square', label: 'Quadrados', icon: '⏹️', iconImg: 'HY-Icone-Quadrado.png', color: 'bg-emerald-400', border: 'border-emerald-500', shadow: 'shadow-emerald-200' },
+          { id: 'triangle', label: 'Triângulos', icon: '🔺', iconImg: 'HY-Icone-Triangulo.png', color: 'bg-purple-400', border: 'border-purple-500', shadow: 'shadow-purple-200' }
         ],
         items: [
-          { id: 'c1', emoji: '⚽', category: 'circle' },
-          { id: 'c2', emoji: '🍩', category: 'circle' },
-          { id: 'c3', emoji: '🪙', category: 'circle' },
-          { id: 's1', emoji: '📦', category: 'square' },
-          { id: 's2', emoji: '🖼️', category: 'square' },
-          { id: 's3', emoji: '🎁', category: 'square' },
-          { id: 't1', emoji: '🍕', category: 'triangle' },
-          { id: 't2', emoji: '⛺', category: 'triangle' },
-          { id: 't3', emoji: '📐', category: 'triangle' },
+          { id: 'c1', emoji: '⚽', category: 'circle', img: 'HY-BolaPraia.png' },
+          { id: 'c2', emoji: '🍩', category: 'circle', img: 'HY-Donut.png' },
+          { id: 'c3', emoji: '🎯', category: 'circle', img: 'HY-Alvo.png' },
+          { id: 's1', emoji: '🎲', category: 'square', img: 'HY-Dado.png' },
+          { id: 's2', emoji: '📦', category: 'square', img: 'HY-Caixote.png' },
+          { id: 's3', emoji: '🎁', category: 'square', img: 'HY-Presente.png' },
+          { id: 't1', emoji: '🍕', category: 'triangle', img: 'HY-Pizza.png' },
+          { id: 't2', emoji: '⛺', category: 'triangle', img: 'HY-BarracaAcampamento.png' },
+          { id: 't3', emoji: '🚧', category: 'triangle', img: 'HY-ConeObras.png' },
         ]
       },
       {
@@ -54,20 +56,20 @@ const { useState, useEffect } = React;
         instruction: "Guarde cada coisa na sua caixa correta!",
         type: "theme",
         zones: [
-          { id: 'animal', label: 'Animais', icon: '🐶', color: 'bg-orange-400', border: 'border-orange-500', shadow: 'shadow-orange-200' },
-          { id: 'fruit', label: 'Frutas', icon: '🍉', color: 'bg-lime-400', border: 'border-lime-500', shadow: 'shadow-lime-200' },
-          { id: 'vehicle', label: 'Veículos', icon: '🚗', color: 'bg-cyan-400', border: 'border-cyan-500', shadow: 'shadow-cyan-200' }
+          { id: 'animal', label: 'Animais', icon: '🐶', iconImg: 'HY-Cachorro.png', color: 'bg-orange-400', border: 'border-orange-500', shadow: 'shadow-orange-200' },
+          { id: 'fruit', label: 'Frutas', icon: '🍉', iconImg: 'HY-Melancia.png', color: 'bg-lime-400', border: 'border-lime-500', shadow: 'shadow-lime-200' },
+          { id: 'vehicle', label: 'Veículos', icon: '🚗', iconImg: 'HY-Carro.png', color: 'bg-cyan-400', border: 'border-cyan-500', shadow: 'shadow-cyan-200' }
         ],
         items: [
-          { id: 'a1', emoji: '🐱', category: 'animal' },
-          { id: 'a2', emoji: '🐘', category: 'animal' },
-          { id: 'a3', emoji: '🐢', category: 'animal' },
-          { id: 'f1', emoji: '🍇', category: 'fruit' },
-          { id: 'f2', emoji: '🍓', category: 'fruit' },
-          { id: 'f3', emoji: '🍍', category: 'fruit' },
-          { id: 'v1', emoji: '🚓', category: 'vehicle' },
-          { id: 'v2', emoji: '🚀', category: 'vehicle' },
-          { id: 'v3', emoji: '🚁', category: 'vehicle' },
+          { id: 'a1', emoji: '🐱', category: 'animal', img: 'HY-Gato.png' },
+          { id: 'a2', emoji: '🐘', category: 'animal', img: 'HY-Afrika-Elefante.png' },
+          { id: 'a3', emoji: '🐢', category: 'animal', img: 'HY-Tartaruga.png' },
+          { id: 'f1', emoji: '🍐', category: 'fruit', img: 'HY-Pera.png' },
+          { id: 'f2', emoji: '🍓', category: 'fruit', img: 'HY-Morango.png' },
+          { id: 'f3', emoji: '🍍', category: 'fruit', img: 'HY-Abacaxi.png' },
+          { id: 'v1', emoji: '🚓', category: 'vehicle', img: 'HY-CarroDePolicia.png' },
+          { id: 'v2', emoji: '🚀', category: 'vehicle', img: 'HY-Foguete.png' },
+          { id: 'v3', emoji: '🚌', category: 'vehicle', img: 'HY-Onibus.png' },
         ]
       },
       {
@@ -76,14 +78,14 @@ const { useState, useEffect } = React;
         instruction: "Separe os elementos da natureza!",
         type: "nature",
         zones: [
-          { id: 'water', label: 'Água', icon: '💧', color: 'bg-blue-400', border: 'border-blue-500', shadow: 'shadow-blue-200' },
-          { id: 'fire', label: 'Fogo', icon: '🔥', color: 'bg-red-500', border: 'border-red-600', shadow: 'shadow-red-200' },
-          { id: 'earth', label: 'Terra', icon: '🌱', color: 'bg-amber-600', border: 'border-amber-700', shadow: 'shadow-amber-200' }
+          { id: 'water', label: 'Água', icon: '💧', iconImg: 'HY-GotasAgua.png', color: 'bg-blue-400', border: 'border-blue-500', shadow: 'shadow-blue-200' },
+          { id: 'fire', label: 'Fogo', icon: '🔥', iconImg: 'HY-Icone-Chama.png', color: 'bg-red-500', border: 'border-red-600', shadow: 'shadow-red-200' },
+          { id: 'earth', label: 'Terra', icon: '🌱', iconImg: 'HY-Broto.png', color: 'bg-amber-600', border: 'border-amber-700', shadow: 'shadow-amber-200' }
         ],
         items: [
-          { id: 'w1', emoji: '🧊', category: 'water' }, { id: 'w2', emoji: '🌊', category: 'water' }, { id: 'w3', emoji: '🌧️', category: 'water' },
-          { id: 'f1', emoji: '🌋', category: 'fire' }, { id: 'f2', emoji: '🧨', category: 'fire' }, { id: 'f3', emoji: '🎇', category: 'fire' },
-          { id: 'e1', emoji: '🪨', category: 'earth' }, { id: 'e2', emoji: '🪴', category: 'earth' }, { id: 'e3', emoji: '🌲', category: 'earth' },
+          { id: 'w1', emoji: '🚰', category: 'water', img: 'HY-Torneira.png' }, { id: 'w2', emoji: '🌊', category: 'water', img: 'HY-Oceano.png' }, { id: 'w3', emoji: '🌧️', category: 'water', img: 'HY-NuvemDeChuva.png' },
+          { id: 'f1', emoji: '🌋', category: 'fire', img: 'HY-Vulcao.png' }, { id: 'f2', emoji: '🕯️', category: 'fire', img: 'HY-Vela.png' }, { id: 'f3', emoji: '🔥', category: 'fire', img: 'HY-Fogueira.png' },
+          { id: 'e1', emoji: '🪨', category: 'earth', img: 'HY-PedraRio.png' }, { id: 'e2', emoji: '🪴', category: 'earth', img: 'HY-Planta.png' }, { id: 'e3', emoji: '🌲', category: 'earth', img: 'HY-Tree.png' },
         ]
       },
       {
@@ -92,14 +94,14 @@ const { useState, useEffect } = React;
         instruction: "Onde usamos cada peça de roupa?",
         type: "clothing",
         zones: [
-          { id: 'head', label: 'Cabeça', icon: '🧢', color: 'bg-indigo-400', border: 'border-indigo-500', shadow: 'shadow-indigo-200' },
-          { id: 'body', label: 'Corpo', icon: '👕', color: 'bg-teal-400', border: 'border-teal-500', shadow: 'shadow-teal-200' },
-          { id: 'feet', label: 'Pés', icon: '👟', color: 'bg-rose-400', border: 'border-rose-500', shadow: 'shadow-rose-200' }
+          { id: 'head', label: 'Cabeça', icon: '🧢', iconImg: 'HY-Icone-Cabeca.png', color: 'bg-indigo-400', border: 'border-indigo-500', shadow: 'shadow-indigo-200' },
+          { id: 'body', label: 'Corpo', icon: '👕', iconImg: 'HY-Icone-Corpo.png', color: 'bg-teal-400', border: 'border-teal-500', shadow: 'shadow-teal-200' },
+          { id: 'feet', label: 'Pés', icon: '👟', iconImg: 'HY-Icone-Pes.png', color: 'bg-rose-400', border: 'border-rose-500', shadow: 'shadow-rose-200' }
         ],
         items: [
-          { id: 'h1', emoji: '🎩', category: 'head' }, { id: 'h2', emoji: '👑', category: 'head' }, { id: 'h3', emoji: '🪖', category: 'head' },
-          { id: 'b1', emoji: '👗', category: 'body' }, { id: 'b2', emoji: '🧥', category: 'body' }, { id: 'b3', emoji: '🦺', category: 'body' },
-          { id: 'ft1', emoji: '👢', category: 'feet' }, { id: 'ft2', emoji: '🧦', category: 'feet' }, { id: 'ft3', emoji: '🩴', category: 'feet' },
+          { id: 'h1', emoji: '🎩', category: 'head', img: 'HY-Cartola.png' }, { id: 'h2', emoji: '👑', category: 'head', img: 'HY-Coroa.png' }, { id: 'h3', emoji: '⛑️', category: 'head', img: 'HY-CapaceteBombeiro.png' },
+          { id: 'b1', emoji: '👗', category: 'body', img: 'HY-Vestido.png' }, { id: 'b2', emoji: '👕', category: 'body', img: 'HY-Camiseta.png' }, { id: 'b3', emoji: '🦺', category: 'body', img: 'HY-Colete.png' },
+          { id: 'ft1', emoji: '👢', category: 'feet', img: 'HY-Bota.png' }, { id: 'ft2', emoji: '🧦', category: 'feet', img: 'HY-Meia.png' }, { id: 'ft3', emoji: '👟', category: 'feet', img: 'HY-Tenis.png' },
         ]
       },
       {
@@ -108,16 +110,100 @@ const { useState, useEffect } = React;
         instruction: "Separe as comidas e bebidas!",
         type: "food",
         zones: [
-          { id: 'sweet', label: 'Doces', icon: '🍩', color: 'bg-fuchsia-400', border: 'border-fuchsia-500', shadow: 'shadow-fuchsia-200' },
-          { id: 'salty', label: 'Salgados', icon: '🍕', color: 'bg-orange-500', border: 'border-orange-600', shadow: 'shadow-orange-200' },
-          { id: 'drink', label: 'Bebidas', icon: '🥤', color: 'bg-cyan-300', border: 'border-cyan-400', shadow: 'shadow-cyan-100' }
+          { id: 'sweet', label: 'Doces', icon: '🍩', iconImg: 'HY-Donut.png', color: 'bg-fuchsia-400', border: 'border-fuchsia-500', shadow: 'shadow-fuchsia-200' },
+          { id: 'salty', label: 'Salgados', icon: '🍕', iconImg: 'HY-Pizza.png', color: 'bg-orange-500', border: 'border-orange-600', shadow: 'shadow-orange-200' },
+          { id: 'drink', label: 'Bebidas', icon: '🥤', iconImg: 'HY-Refrigerante.png', color: 'bg-cyan-300', border: 'border-cyan-400', shadow: 'shadow-cyan-100' }
         ],
         items: [
-          { id: 'sw1', emoji: '🍫', category: 'sweet' }, { id: 'sw2', emoji: '🍬', category: 'sweet' }, { id: 'sw3', emoji: '🍪', category: 'sweet' },
-          { id: 'sl1', emoji: '🍔', category: 'salty' }, { id: 'sl2', emoji: '🍟', category: 'salty' }, { id: 'sl3', emoji: '🌭', category: 'salty' },
-          { id: 'd1', emoji: '🧃', category: 'drink' }, { id: 'd2', emoji: '☕', category: 'drink' }, { id: 'd3', emoji: '🥛', category: 'drink' },
+          { id: 'sw1', emoji: '🍫', category: 'sweet', img: 'HY-Chocolate.png' }, { id: 'sw2', emoji: '🍭', category: 'sweet', img: 'HY-Pirulito.png' }, { id: 'sw3', emoji: '🍪', category: 'sweet', img: 'HY-Biscoito.png' },
+          { id: 'sl1', emoji: '🍔', category: 'salty', img: 'HY-Hamburguer.png' }, { id: 'sl2', emoji: '🍟', category: 'salty', img: 'HY-BatataFrita.png' }, { id: 'sl3', emoji: '🌭', category: 'salty', img: 'HY-CachorroQuente.png' },
+          { id: 'd1', emoji: '🥤', category: 'drink', img: 'HY-Copo.png' }, { id: 'd2', emoji: '☕', category: 'drink', img: 'HY-Cafe.png' }, { id: 'd3', emoji: '🥛', category: 'drink', img: 'HY-Ing-Leite.png' },
         ]
       }
+    ];
+
+    // --- 12 TRILHAS (1-4 = 1o ano, 5-8 = 2o ano, 9-12 = 3o ano) ---
+    // Reaproveita uma fase legada com novo id (a trilha e o indice+1). Ids de itens ficam como estao.
+    const reaproveita = (idLegado, novoId, extra) => {
+      const base = LEVELS_LEGADO.find(l => l.id === idLegado);
+      return Object.assign({}, base, { id: novoId }, extra || {});
+    };
+    // 5o parametro opcional: arquivo PNG do icone da caixa (icon continua como fallback emoji)
+    const Z = (id, label, icon, c, iconImg) => ({ id, label, icon, iconImg, color: `bg-${c}-400`, border: `border-${c}-500`, shadow: `shadow-${c}-200` });
+
+    // Pasta dos PNGs da identidade visual; cada objeto tem `img` (arquivo) e `emoji` como fallback
+    const ASSET_DIR = '../assets/image/Assets/';
+
+    const LEVELS = [
+      // 1o ANO: 2 caixas / 6 itens -> 3 caixas / 9 itens; cor, forma, tema concreto
+      { // Trilha 1 (nova): 2 cores, 6 itens
+        id: 1, title: "Duas Cores", instruction: "Guarde os objetos na caixa da mesma cor!", type: "color",
+        zones: [
+          { id: 'red', label: 'Vermelho', color: 'bg-red-400', border: 'border-red-500', shadow: 'shadow-red-200' },
+          { id: 'blue', label: 'Azul', color: 'bg-blue-400', border: 'border-blue-500', shadow: 'shadow-blue-200' }
+        ],
+        items: [
+          { id: 'r1', emoji: '🍎', category: 'red', img: 'HY-Maca.png' }, { id: 'r2', emoji: '🚗', category: 'red', img: 'HY-Carro.png' }, { id: 'r3', emoji: '🍓', category: 'red', img: 'HY-Morango.png' },
+          { id: 'b1', emoji: '🐳', category: 'blue', img: 'HY-Baleia.png' }, { id: 'b2', emoji: '🔵', category: 'blue', img: 'HY-BolaAzul.png' }, { id: 'b3', emoji: '🪣', category: 'blue', img: 'HY-Balde-Tinta-Azul.png' },
+        ]
+      },
+      reaproveita(1, 2),                                  // Trilha 2: 3 cores, 9 itens
+      reaproveita(2, 3),                                  // Trilha 3: 3 formas, 9 itens
+      reaproveita(3, 4),                                  // Trilha 4: animais/frutas/veiculos, 9 itens
+      // 2o ANO: categorias por funcao/uso; 9 itens e depois 12 itens
+      reaproveita(5, 5),                                  // Trilha 5: partes do corpo (roupas)
+      reaproveita(6, 6),                                  // Trilha 6: doces/salgados/bebidas
+      reaproveita(4, 7),                                  // Trilha 7: agua/fogo/terra
+      { // Trilha 8 (nova): 3 caixas, 12 itens (4 por caixa)
+        id: 8, title: "Onde Eles Vivem?", instruction: "Onde cada bicho vive: na água, na terra ou no ar?", type: "habitat",
+        zones: [Z('water', 'Água', '🌊', 'blue', 'HY-Oceano.png'), Z('land', 'Terra', '🌳', 'green', 'HY-Tree.png'), Z('air', 'Ar', '☁️', 'sky', 'HY-Nuvem.png')],
+        items: [
+          { id: 'w1', emoji: '🐟', category: 'water', img: 'HY-Peixe-2.png' }, { id: 'w2', emoji: '🐙', category: 'water', img: 'HY-Polvo.png' }, { id: 'w3', emoji: '🐬', category: 'water', img: 'HY-Peixe-Golfinho.png' }, { id: 'w4', emoji: '🦀', category: 'water', img: 'HY-Caramgueijo.png' },
+          { id: 'l1', emoji: '🐄', category: 'land', img: 'HY-Vaca.png' }, { id: 'l2', emoji: '🐘', category: 'land', img: 'HY-Afrika-Elefante.png' }, { id: 'l3', emoji: '🐇', category: 'land', img: 'HY-Coelho.png' }, { id: 'l4', emoji: '🐢', category: 'land', img: 'HY-Tartaruga.png' },
+          { id: 'a1', emoji: '🐦', category: 'air', img: 'HY-Passaro.png' }, { id: 'a2', emoji: '🦋', category: 'air', img: 'HY-Borboleta.png' }, { id: 'a3', emoji: '🐝', category: 'air', img: 'HY-Abelha.png' }, { id: 'a4', emoji: '🦉', category: 'air', img: 'HY-Passaro-Coruja.png' },
+        ]
+      },
+      // 3o ANO: 4 caixas, 12 itens (3 por caixa) e, na ultima, 16 itens
+      { // Trilha 9 (nova): 4 cores
+        id: 9, title: "Quatro Cores", instruction: "Guarde cada objeto na caixa da sua cor!", type: "color",
+        zones: [Z('red', 'Vermelho', null, 'red'), Z('blue', 'Azul', null, 'blue'), Z('yellow', 'Amarelo', null, 'yellow'), Z('green', 'Verde', null, 'green')],
+        items: [
+          { id: 'r1', emoji: '🍓', category: 'red', img: 'HY-Morango.png' }, { id: 'r2', emoji: '🚒', category: 'red', img: 'HY-CaminhaoBombeiros.png' }, { id: 'r3', emoji: '🍒', category: 'red', img: 'HY-Cereja.png' },
+          { id: 'b1', emoji: '🐋', category: 'blue', img: 'HY-Baleia.png' }, { id: 'b2', emoji: '🔵', category: 'blue', img: 'HY-BolaAzul.png' }, { id: 'b3', emoji: '🪣', category: 'blue', img: 'HY-Balde-Tinta-Azul.png' },
+          { id: 'y1', emoji: '🐥', category: 'yellow', img: 'HY-Pintinho.png' }, { id: 'y2', emoji: '🍌', category: 'yellow', img: 'HY-Banana.png' }, { id: 'y3', emoji: '🍍', category: 'yellow', img: 'HY-Abacaxi.png' },
+          { id: 'g1', emoji: '🐸', category: 'green', img: 'HY-Sapo.png' }, { id: 'g2', emoji: '🥦', category: 'green', img: 'HY-Brocolis.png' }, { id: 'g3', emoji: '🌵', category: 'green', img: 'HY-Cacto.png' },
+        ]
+      },
+      { // Trilha 10 (nova): lugares da casa/escola
+        id: 10, title: "Cada Coisa no Seu Lugar", instruction: "Onde cada coisa fica guardada?", type: "place",
+        zones: [Z('school', 'Escola', '🏫', 'indigo', 'HY-Escola.png'), Z('kitchen', 'Cozinha', '🍳', 'orange', 'HY-Panela.png'), Z('bath', 'Banheiro', '🛁', 'cyan', 'HY-Torneira.png'), Z('bed', 'Quarto', '🛏️', 'purple', 'HY-Cama.png')],
+        items: [
+          { id: 's1', emoji: '📚', category: 'school', img: 'HY-Livro.png' }, { id: 's2', emoji: '✏️', category: 'school', img: 'HY-Lapis.png' }, { id: 's3', emoji: '🎒', category: 'school', img: 'HY-MochilaTrilha.png' },
+          { id: 'k1', emoji: '🍴', category: 'kitchen', img: 'HY-Garfo.png' }, { id: 'k2', emoji: '🥄', category: 'kitchen', img: 'HY-Colher.png' }, { id: 'k3', emoji: '🍳', category: 'kitchen', img: 'HY-Frigideira.png' },
+          { id: 'h1', emoji: '🪥', category: 'bath', img: 'HY-EscovaDentes.png' }, { id: 'h2', emoji: '🧼', category: 'bath', img: 'HY-Sabonete.png' }, { id: 'h3', emoji: '🚿', category: 'bath', img: 'HY-Chuveiro.png' },
+          { id: 'q1', emoji: '🪆', category: 'bed', img: 'HY-Boneca.png' }, { id: 'q2', emoji: '💡', category: 'bed', img: 'HY-Luminaria.png' }, { id: 'q3', emoji: '🛏️', category: 'bed', img: 'HY-Cama.png' },
+        ]
+      },
+      { // Trilha 11 (nova): material (reciclagem)
+        id: 11, title: "Hora da Reciclagem", instruction: "Separe o lixo na lixeira do material certo!", type: "material",
+        zones: [Z('paper', 'Papel', '📰', 'blue', 'HY-LixeiraAzul.png'), Z('plastic', 'Plástico', '🧴', 'red', 'HY-LixeiraVermelha.png'), Z('glass', 'Vidro', '🍾', 'green', 'HY-LixeiraVerde.png'), Z('metal', 'Metal', '🥫', 'yellow', 'HY-LixeiraAmarela.png')],
+        items: [
+          { id: 'p1', emoji: '📰', category: 'paper', img: 'HY-Lixo-5-papel.png' }, { id: 'p2', emoji: '📚', category: 'paper', img: 'HY-Livro.png' }, { id: 'p3', emoji: '📄', category: 'paper', img: 'HY-Documento.png' },
+          { id: 'pl1', emoji: '🧴', category: 'plastic', img: 'HY-Garrafa-Plastico.png' }, { id: 'pl2', emoji: '🛍️', category: 'plastic', img: 'HY-Lixo-3-sacola-plastica.png' }, { id: 'pl3', emoji: '🥤', category: 'plastic', img: 'HY-Copo-Plastico.png' },
+          { id: 'g1', emoji: '🍾', category: 'glass', img: 'HY-Lixo-4-garra-de-vidro.png' }, { id: 'g2', emoji: '🥛', category: 'glass', img: 'HY-Ing-Leite.png' }, { id: 'g3', emoji: '🥃', category: 'glass', img: 'HY-Copo.png' },
+          { id: 'm1', emoji: '🥫', category: 'metal', img: 'HY-Lixo-2-lata-refrigerante.png' }, { id: 'm2', emoji: '🔧', category: 'metal', img: 'HY-ChaveInglesa.png' }, { id: 'm3', emoji: '🔑', category: 'metal', img: 'HY-Chave.png' },
+        ]
+      },
+      { // Trilha 12 (nova): mistura final, 4 caixas e 16 itens (4 por caixa)
+        id: 12, title: "Mestre da Organização", instruction: "Guarde todas as coisas na caixa do seu grupo!", type: "theme",
+        zones: [Z('animal', 'Animais', '🐶', 'orange', 'HY-Cachorro.png'), Z('fruit', 'Frutas', '🍉', 'lime', 'HY-Melancia.png'), Z('vehicle', 'Veículos', '🚗', 'cyan', 'HY-Carro.png'), Z('music', 'Instrumentos', '🎵', 'pink', 'HY-Emote-NotaMusical.png')],
+        items: [
+          { id: 'a1', emoji: '🐱', category: 'animal', img: 'HY-Gato.png' }, { id: 'a2', emoji: '🐘', category: 'animal', img: 'HY-Afrika-Elefante.png' }, { id: 'a3', emoji: '🐢', category: 'animal', img: 'HY-Tartaruga.png' }, { id: 'a4', emoji: '🦁', category: 'animal', img: 'HY-Afrika-Leao.png' },
+          { id: 'f1', emoji: '🍐', category: 'fruit', img: 'HY-Pera.png' }, { id: 'f2', emoji: '🍓', category: 'fruit', img: 'HY-Morango.png' }, { id: 'f3', emoji: '🍍', category: 'fruit', img: 'HY-Abacaxi.png' }, { id: 'f4', emoji: '🍌', category: 'fruit', img: 'HY-Banana.png' },
+          { id: 'v1', emoji: '🚓', category: 'vehicle', img: 'HY-CarroDePolicia.png' }, { id: 'v2', emoji: '🚀', category: 'vehicle', img: 'HY-Foguete.png' }, { id: 'v3', emoji: '✈️', category: 'vehicle', img: 'HY-Aviao1.png' }, { id: 'v4', emoji: '🚌', category: 'vehicle', img: 'HY-Onibus.png' },
+          { id: 'm1', emoji: '🎸', category: 'music', img: 'HY-Violao.png' }, { id: 'm2', emoji: '🥁', category: 'music', img: 'HY-TamborMusical.png' }, { id: 'm3', emoji: '🎺', category: 'music', img: 'HY-Trompete.png' }, { id: 'm4', emoji: '🎹', category: 'music', img: 'HY-TecladoMusical.png' },
+        ]
+      },
     ];
 
     function App() {
@@ -283,9 +369,10 @@ const { useState, useEffect } = React;
       useEffect(() => {
         if (gameState === 'levelSelect' && window.HY && window.HY.stars) {
           HY.stars.renderGrid('hy-track-grid', { onPlay: (i) => startLevel(i + 1), accentColor: '#10b981' });
+          // DESATIVADO: o jogo agora tem 12 trilhas (LEVELS.length === 12), igual aos 12 cartões do stars.js.
           // stars.js sempre desenha 12 cartões; o jogo tem só LEVELS.length fases: remove os cartões inexistentes
-          const grid = document.getElementById('hy-track-grid');
-          if (grid) Array.from(grid.children).slice(LEVELS.length).forEach(c => c.remove());
+          // const grid = document.getElementById('hy-track-grid');
+          // if (grid) Array.from(grid.children).slice(LEVELS.length).forEach(c => c.remove());
         }
       }, [gameState]);
 
@@ -294,7 +381,7 @@ const { useState, useEffect } = React;
       // ------------------------------------------------------------------------
       if (gameState === 'cover') {
         return (
-          <div className="min-h-screen bg-sky-400 flex flex-col items-center justify-center p-4 relative overflow-hidden">
+          <div className="ot-bg min-h-screen flex flex-col items-center justify-center p-4 relative overflow-hidden">
             <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-sky-900 hover:text-sky-700 font-bold bg-sky-200/80 hover:bg-sky-300 px-4 py-2 rounded-full transition-colors z-20 border-2 border-sky-400">◀ Voltar</a>
             <div className="absolute top-10 left-10 text-6xl opacity-30 float-anim">🍎</div>
             <div className="absolute top-32 right-16 text-6xl opacity-30 float-anim" style={{animationDelay: '1s'}}>⚽</div>
@@ -324,9 +411,9 @@ const { useState, useEffect } = React;
       // ------------------------------------------------------------------------
       if (gameState === 'levelSelect') {
         return (
-          <div key="levelSelect" className="min-h-screen bg-emerald-600 flex flex-col items-center p-6 pt-12">
-            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-emerald-900/60 text-white px-4 py-2 rounded-full border-2 border-emerald-300">← Voltar</button>
-            <h2 className="text-4xl font-black text-white mb-8 uppercase font-game">Escolhe a Fase</h2>
+          <div key="levelSelect" className="ot-bg min-h-screen flex flex-col items-center p-6 pt-12">
+            <button onClick={() => setGameState('cover')} className="hy-back-link self-start mb-6 font-bold bg-amber-900/70 text-white px-4 py-2 rounded-full border-2 border-amber-300">← Voltar</button>
+            <h2 className="ot-plate text-4xl font-black mb-8 uppercase font-game">Escolhe a Fase</h2>
             <div id="hy-track-grid" style={{width:'100%',maxWidth:'720px'}}></div>
           </div>
         );
@@ -366,8 +453,101 @@ const { useState, useEffect } = React;
         );
       }
 
+
       // ------------------------------------------------------------------------
-      // TELA 4: JOGABILIDADE
+      // TELA 4: JOGABILIDADE (layout "quarto de criança": bagunça à esquerda, caixas à direita no desktop)
+      // ------------------------------------------------------------------------
+      return (
+        <div key="playing" className="ot-bg ot-root font-sans">
+
+          <button
+            aria-label="Voltar"
+            title="Voltar"
+            onClick={() => setGameState('levelSelect')}
+            className="hy-back-btn"
+          >
+            ← Voltar
+          </button>
+
+          <div className="ot-head">
+            <h2 className="ot-title">{currentLevel.title}</h2>
+            <div className="ot-instr hy-instruction">{currentLevel.instruction}</div>
+          </div>
+
+          <div className="ot-board">
+            {/* COLUNA ESQUERDA: BAGUNÇA PARA ARRUMAR */}
+            <div className="ot-mess">
+              <h3 className="ot-mess-title">Bagunça para arrumar</h3>
+              <div className="ot-mess-items no-scrollbar">
+                {pendingItems.map((item) => {
+                  const isSelected = selectedItem && selectedItem.id === item.id;
+                  return (
+                    <div
+                      key={item.id}
+                      draggable="true"
+                      onDragStart={(e) => onDragStart(e, item)}
+                      onClick={() => handleItemClick(item)}
+                      className={`ot-item ${isSelected ? 'ot-item-sel' : ''}`}
+                    >
+                      {item.img ? <img className="ot-img" src={ASSET_DIR + item.img} alt="" draggable="false" /> : item.emoji}
+                    </div>
+                  );
+                })}
+                {pendingItems.length === 0 && (
+                  <div className="ot-done">Tudo arrumado! 🎉</div>
+                )}
+              </div>
+            </div>
+
+            <div className="ot-divider" aria-hidden="true"></div>
+
+            {/* COLUNA DIREITA: CAIXAS */}
+            <div className="ot-boxes">
+              {currentLevel.zones.map((zone) => {
+                const itemsInZone = sortedItems[zone.id] || [];
+                const isHovered = dragOverZone === zone.id;
+                const isShaking = shakeZone === zone.id;
+                const canClickDrop = selectedItem !== null;
+                const totalInZone = currentLevel.items.filter(i => i.category === zone.id).length;
+                const isFull = itemsInZone.length === totalInZone;
+
+                return (
+                  <div
+                    key={zone.id}
+                    className={`ot-box transition-transform ${isShaking ? 'shake-anim' : ''} ${isHovered || canClickDrop ? 'scale-[1.02]' : ''}`}
+                    onDragOver={(e) => onDragOver(e, zone.id)}
+                    onDragLeave={onDragLeave}
+                    onDrop={(e) => onDrop(e, zone.id)}
+                    onClick={() => handleZoneClick(zone.id)}
+                  >
+                    <div className="ot-box-label pointer-events-none">
+                      <span className="ot-box-name">{zone.iconImg ? <img className="ot-zone-img" src={ASSET_DIR + zone.iconImg} alt="" draggable="false" /> : (zone.icon && <span>{zone.icon} </span>)}{zone.label}</span>
+                      <span className={`ot-box-count ${isFull ? 'bg-green-100 text-green-600' : 'bg-gray-100 text-gray-400'}`}>
+                        {itemsInZone.length}/{totalInZone}
+                      </span>
+                    </div>
+                    <div className={`ot-box-body relative border-4 transition-all duration-300 ${zone.color} ${zone.border} ${zone.shadow} shadow-inner ${isHovered ? 'brightness-110 border-dashed' : 'border-solid'} ${canClickDrop && !isHovered ? 'ring-4 ring-white/60 cursor-pointer' : ''}`}>
+                      {itemsInZone.map((item, idx) => (
+                        <div key={idx} className="ot-item-in pointer-events-none pop-anim">{item.img ? <img className="ot-img" src={ASSET_DIR + item.img} alt="" draggable="false" /> : item.emoji}</div>
+                      ))}
+                      {itemsInZone.length === 0 && !isHovered && (
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center opacity-40 text-white font-bold text-xl">Vazio</div>
+                      )}
+                      {isHovered && (
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center bg-white/20 text-5xl rounded-2xl z-10">📥</div>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+
+        </div>
+      );
+
+      // ------------------------------------------------------------------------
+      // LEGADO (inalcançável, mantido): jogabilidade do layout antigo (caixas em cima, bagunça embaixo)
       // ------------------------------------------------------------------------
       return (
         <div key="playing" className="min-h-screen bg-indigo-50 flex flex-col items-center p-4 pt-20 pb-20 md:pb-4 font-sans relative">

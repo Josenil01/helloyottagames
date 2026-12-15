@@ -11,9 +11,11 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-PinoDeMapa.png`; objetos da capa/trilhas: house → HY-Casa1.png; road → HY-Estrada.png; car → HY-Carro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/36-o-caminho-mais-rapido.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1251, jogos-pedagogia.md:741, telemetria.md:943
+- **Fontes desta ficha:** jogos-mecanicas.md:1291, jogos-pedagogia.md:743, telemetria.md:943
 
 ## Mecânica e implementação
+
+> Atualização 15/12/2026 (tematização vila): pessoa e casa agora são PNGs (`HY-Menino/Menina1-3.png`, `HY-Casa1-3.png`, 76 px) sobre um aro da cor do personagem (a cor continua a pista nos desafios multi-personagem; abas mostram a pessoa com sublinhado colorido). Arestas desenhadas como ruas (3 camadas SVG: borda de terra, asfalto, faixa central tracejada) e nós como cruzamentos com a letra. Fundo `HY-Cenario-Vila-Fundo.png` (cover, gradiente de fallback); mapa em painel sólido de gramado com borda de cerca de madeira; capa e seleção em cartões sólidos; contêiner em 95% do viewport, sem rolagem (grade de trilhas em 3 colunas no celular). Regras, ids e verificação do caminho inalterados.
 
 > Atualização 14/12/2026: as duas verificações travam a resposta após o acerto (antes o clique duplo no multi-personagem pontuava duas vezes); avanço cancelado ao sair.
 

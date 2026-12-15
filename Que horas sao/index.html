@@ -134,6 +134,105 @@
         .modal-content h2 { font-family: 'Luckiest Guy', cursive; color: #0a40b5; font-size: 1.3rem; }
     </style>
 
+
+    <style>
+        /* ===== Tematizacao: relojoaria antiga (sobrescreve o CSS acima) ===== */
+        body {
+            background: #8a4a22 url('../assets/image/Assets/HY-Cenario-Relojoaria-Fundo.png') center / cover no-repeat fixed;
+            color: #3a2410;
+        }
+        .container { max-width: none; width: 100%; padding: 2.5dvh 2.5vw; }
+        .screen { width: 100%; }
+
+        /* Capa e trilhas: cartoes solidos */
+        #screen-cover > div:nth-child(2) {
+            background: #fff6e0; border: 6px solid #5b3418; border-radius: 28px;
+            box-shadow: 0 8px 0 #3a2410; padding: 28px 40px; flex-grow: 0 !important;
+            margin: auto; color: #3a2410;
+        }
+        #screen-cover h1.font-game, #screen-cover h2.font-game { color: #5b3418; text-shadow: none; }
+        #screen-cover h1.font-game { font-size: clamp(2rem, 6vw, 3.4rem); }
+        #screen-cover h2.font-game { font-size: clamp(1.2rem, 3.4vw, 1.9rem); }
+        #total-stars { color: #5b3418; font-size: 1.4rem; }
+        #screen-tracks { max-width: 1000px; margin: 0 auto; padding-top: clamp(56px, 9dvh, 80px); }
+        #screen-tracks h2.font-game {
+            background: #fff6e0; border: 4px solid #5b3418; border-radius: 18px;
+            color: #5b3418; padding: 6px 24px; box-shadow: 0 5px 0 #3a2410;
+            font-size: clamp(1.3rem, 3.6vw, 2rem);
+        }
+        #track-grid {
+            background: #fff6e0; border: 5px solid #5b3418; border-radius: 24px;
+            padding: 16px; box-shadow: 0 7px 0 #3a2410; width: 100%;
+        }
+
+        /* Gameplay */
+        #screen-game { overflow: hidden; padding-top: 0; }
+        .game-layout {
+            max-width: none; width: 100%; padding: 0; margin: 0 auto;
+            flex-direction: row; justify-content: center; align-items: center; gap: clamp(20px, 4vw, 64px);
+            flex: 1; min-height: 0;
+            /* painel unico e solido atras do pendulo e do cartao de resposta (cobre os relogios decorativos) */
+            background: #e6c796; border: 6px solid #5b3418; border-radius: 30px; box-shadow: 0 8px 0 #3a2410;
+            background-image: repeating-linear-gradient(90deg, rgba(91,52,24,.10) 0 3px, transparent 3px 18px);
+            padding: 14px clamp(16px, 3vw, 48px);
+        }
+        .pendulum {
+            position: relative; flex: 0 0 auto;
+            height: calc(100dvh - var(--hy-band, 106px) - 6dvh - 52px);
+            aspect-ratio: 600 / 780; overflow: hidden; /* recorte: cabeca + inicio da caixa; mostrador ~46% da altura */
+        }
+        .pendulum-img { position: absolute; left: 0; top: 0; width: 100%; height: auto; pointer-events: none; user-select: none; }
+        /* centro da abertura: 50% / 23,57%; diametro da abertura = 60% da largura.
+           A face (r=92 de 200) fica um pouco maior que a abertura; a caixa cobre o excesso. */
+        #clock-svg {
+            position: absolute; left: 50%; top: 42.3%;
+            width: 66%; height: auto; aspect-ratio: 1 / 1;
+            transform: translate(-50%, -50%); z-index: 1;
+        }
+        .clock-face { fill: #fdf5e6; stroke: none; }
+        .clock-number { font-size: 15px; }
+
+        .answer-panel {
+            flex: 0 1 600px; min-width: 0;
+            background: #fff6e0; border: 6px solid #5b3418; border-radius: 28px;
+            box-shadow: 0 8px 0 #3a2410; padding: clamp(18px, 3dvh, 34px) clamp(18px, 2.5vw, 36px);
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px;
+            background-image: repeating-linear-gradient(90deg, rgba(139,90,43,.07) 0 3px, transparent 3px 14px);
+        }
+        .instruction {
+            color: #5b3418; text-shadow: none; margin: 0;
+            font-size: clamp(1.5rem, 3.4vw, 2.6rem); font-family: 'Luckiest Guy', cursive; font-weight: 400;
+        }
+        .clock-hint {
+            color: #3a2410; font-weight: 800; text-align: center; background: #ffe9a8; border: 3px solid #d9b98a;
+            border-radius: 16px; padding: 10px 16px; font-size: clamp(1rem, 1.9vw, 1.45rem); min-height: 3.2em;
+            display: flex; align-items: center; justify-content: center; width: 100%;
+        }
+        .clock-hint:empty { display: none; }
+        #center-dot { fill: #3a2a10; cursor: grab; }
+        #center-dot.pulse { animation: qhPulse 1s ease-in-out infinite; transform-origin: 100px 100px; fill: #ff3041; }
+        @keyframes qhPulse { 50% { transform: scale(1.5); } }
+        .time-inputs { margin-top: 4px; gap: 14px; }
+        .time-inputs input { width: clamp(90px, 10vw, 130px); font-size: clamp(2.2rem, 4vw, 3rem); border-color: #8b5a2b; background: #fff; }
+        .time-sep { font-size: 3rem; color: #5b3418; }
+        .btn-large { font-size: clamp(1.5rem, 2.6vw, 2.1rem); padding: 14px 44px; }
+
+        /* Celular: coluna; mostra so a cabeca da caixa (recorte) para o mostrador ficar grande */
+        @media (max-width: 700px) {
+            .game-layout { flex-direction: column; gap: 10px; justify-content: flex-start; }
+            .pendulum {
+                height: auto; width: min(86vw, 40dvh); aspect-ratio: 600 / 700; overflow: hidden; flex: 0 0 auto;
+            }
+            .pendulum-img { height: auto; width: 100%; }
+            #clock-svg { top: 47.14%; }
+            .answer-panel { flex: 1 1 auto; width: 100%; min-height: 0; padding: 12px 14px; gap: 8px; }
+            .instruction { font-size: clamp(1.3rem, 6vw, 1.8rem); }
+            .clock-hint { font-size: .95rem; padding: 6px 10px; min-height: 0; }
+            #screen-tracks { padding-top: 56px; }
+            #screen-cover > div:nth-child(2) { padding: 20px 18px; }
+        }
+    </style>
+
   <!-- Visual library: high-resolution CC0 assets; original game logic preserved. -->
   <link rel="stylesheet" href="../styles/visual-assets.css">
   <script defer src="../utils/visual-manifest.js"></script>
@@ -169,29 +268,37 @@
         <div id="screen-game" class="screen">
             <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
-            <div class="instruction hy-instruction" id="instruction">Agora são 3:00</div>
-
             <div class="game-layout">
-                <svg id="clock-svg" viewBox="0 0 200 200">
-                    <circle class="clock-face" cx="100" cy="100" r="92"></circle>
-                    <g id="clock-ticks"></g>
-                    <g id="clock-numbers"></g>
+                <!-- Relogio de pendulo: o mostrador SVG fica ATRAS da caixa (PNG com abertura transparente) -->
+                <div class="pendulum" id="pendulum">
+                    <svg id="clock-svg" viewBox="0 0 200 200">
+                        <circle class="clock-face" cx="100" cy="100" r="92"></circle>
+                        <g id="clock-ticks"></g>
+                        <g id="clock-numbers"></g>
 
-                    <line id="hour-hand-hit" class="hand-hit" x1="100" y1="100" x2="100" y2="55" stroke-width="18"></line>
-                    <line id="minute-hand-hit" class="hand-hit" x1="100" y1="100" x2="100" y2="28" stroke-width="18"></line>
-                    <line id="hour-hand" class="clock-hand state-neutral" x1="100" y1="100" x2="100" y2="55" stroke-width="5" style="display:none"></line>
-                    <line id="minute-hand" class="clock-hand state-neutral" x1="100" y1="100" x2="100" y2="28" stroke-width="3.5" style="display:none"></line>
+                        <line id="hour-hand-hit" class="hand-hit" x1="100" y1="100" x2="100" y2="55" stroke-width="18"></line>
+                        <line id="minute-hand-hit" class="hand-hit" x1="100" y1="100" x2="100" y2="28" stroke-width="18"></line>
+                        <line id="hour-hand" class="clock-hand state-neutral" x1="100" y1="100" x2="100" y2="55" stroke-width="5" style="display:none"></line>
+                        <line id="minute-hand" class="clock-hand state-neutral" x1="100" y1="100" x2="100" y2="28" stroke-width="3.5" style="display:none"></line>
 
-                    <circle id="center-dot" cx="100" cy="100" r="8"></circle>
-                </svg>
-
-                <div class="time-inputs" id="time-inputs" style="display:none;">
-                    <input type="number" id="input-hour" min="1" max="12" placeholder="h" inputmode="numeric">
-                    <span class="time-sep">:</span>
-                    <input type="number" id="input-minute" min="0" max="59" placeholder="min" inputmode="numeric">
+                        <circle id="center-dot" cx="100" cy="100" r="8"></circle>
+                    </svg>
+                    <img class="pendulum-img" src="../assets/image/Assets/HY-Relogio-Pendulo.png" alt="" draggable="false">
                 </div>
 
-                <button class="btn-large hidden" id="verify-btn" onclick="handleVerify()">VERIFICAR</button>
+                <!-- Painel de resposta (balcao de madeira) -->
+                <div class="answer-panel">
+                    <div class="instruction hy-instruction" id="instruction">Agora são 3:00</div>
+                    <div class="clock-hint" id="clock-hint"></div>
+
+                    <div class="time-inputs" id="time-inputs" style="display:none;">
+                        <input type="number" id="input-hour" min="1" max="12" placeholder="h" inputmode="numeric">
+                        <span class="time-sep">:</span>
+                        <input type="number" id="input-minute" min="0" max="59" placeholder="min" inputmode="numeric">
+                    </div>
+
+                    <button class="btn-large hidden" id="verify-btn" onclick="handleVerify()">VERIFICAR</button>
+                </div>
             </div>
         </div>
     </div>

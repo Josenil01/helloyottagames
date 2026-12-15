@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/words.js` → `../utils/challenges.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Astronauta.png`; objetos da capa/trilhas: astronaut → HY-Astronauta.png; spaceship → HY-Foguete.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/12-galaxia-dos-opostos.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:248, jogos-pedagogia.md:288, telemetria.md:384
+- **Fontes desta ficha:** jogos-mecanicas.md:258, jogos-pedagogia.md:290, telemetria.md:384
 
 ## Mecânica e implementação
 
@@ -23,6 +23,8 @@
 #### Mecânica e comportamento atuais
 
 Usa `HY.challenges.buildLevels('oposto', HYWords, 12)` e componentes compartilhados. Normalmente dois match, uma associação, um match adicional no lugar do intruso e uma frase, com fallbacks. A ordem embaralhada não garante progressão lexical entre trilhas.
+
+**Tematização (15/12/2026):** fundo `HY-Cenario-Espaco-Fundo-2.png` (cover) em capa, seleção de trilha, resultado e gameplay, via `.galaxy-bg` em `index.html` (gradiente antigo comentado). Gameplay: a área de interação fica num painel sólido `.opostos-panel` (#101735, borda ciano) criado por um `div` wrapper em `main.js`; o cabeçalho `x N ⭐` e os cartões da capa (`bg-white/10`) ficam sólidos por CSS; o título da seleção usa `.opostos-title`. O cabeçalho sólido foi removido: `.opostos-head` ficou sem fundo e `.opostos-count` está oculto (a contagem já aparece no HUD). O match mostra a dica "ARRASTE A PALAVRA AQUI!" na zona de soltar. A palavra-alvo e a resposta em `utils/challenges/ChallengeMatch.js` usam fonte responsiva (`clamp`) proporcional ao comprimento da palavra, sempre em `nowrap`, para caber na caixa (ex.: COMEÇAR, DESCER).
 
 **Fontes locais:** `utils/words.js`, `utils/challenges.js`, `utils/challenges/`, `main.js`.
 

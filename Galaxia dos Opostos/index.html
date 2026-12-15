@@ -44,8 +44,25 @@
 
     /* Fundo Espacial */
     .galaxy-bg {
-      background: linear-gradient(180deg, #1e1b4b 0%, #4c1d95 100%);
+      /* Fundo antigo (substituido pelo cenario espacial 2): linear-gradient(180deg, #1e1b4b 0%, #4c1d95 100%) */
+      background: #101735 url('../assets/image/Assets/HY-Cenario-Espaco-Fundo-2.png') center / cover no-repeat;
       position: relative;
+    }
+    /* Cartoes da capa: solidos para legibilidade sobre o fundo */
+    .galaxy-bg .bg-white\/10 { background-color: #101735 !important; backdrop-filter: none !important; }
+    /* Barra larga do cabecalho removida (era solida #101735): .galaxy-bg .bg-black\/20 { background-color: #101735 !important; } */
+    /* Cabecalho sem caixa (o .hy-back-btn fixo vive dentro dele, entao nao usar display:none) e contador x N duplicado do HUD oculto */
+    .opostos-head { background:none !important; border:0 !important; box-shadow:none !important; backdrop-filter:none !important; padding:0 !important; min-height:0 !important; height:0; }
+    /* Dica da zona de soltar ("ARRASTE A PALAVRA AQUI!") quebra em linhas para caber no alvo */
+    .opostos-panel .animate-pulse { white-space: normal !important; text-align:center; line-height:1.15; }
+    .opostos-count { display:none !important; }
+    /* Painel de selecao: titulo sobre cartao solido */
+    .opostos-title { background:#101735; border:3px solid #22d3ee; border-radius:1.5rem; padding:.5rem 1.5rem; }
+    /* Painel solido da area de interacao (vidro de cabine) */
+    .opostos-panel {
+      background:#101735; border:4px solid #22d3ee; border-radius:2rem;
+      box-shadow:0 0 28px rgba(34,211,238,.35);
+      width:min(96%,1200px); margin:0 auto; padding:1rem;
     }
   </style>
 

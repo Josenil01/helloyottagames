@@ -52,6 +52,7 @@ let panels = null; // { type: [{icon,label,color,correct}], color: [...] }
 let values = { type: [0, 0, 0, 0], color: [0, 0, 0, 0] };
 let pieAssign = { type: [], color: [] };
 let selectedWedge = { type: null, color: null };
+let selectedCat = { type: null, color: null }; // categoria da legenda da pizza escolhida para arrastar
 let currentChallengeState = { type: ['', '', '', ''], color: ['', '', '', ''] };
 
 function init() {
@@ -150,8 +151,10 @@ function buildPanels(sceneData) {
     const typeCats = sceneData.theme.types.map((t, i) => ({
         icon: t.icon, label: t.label, color: COLORS[i].hex, correct: sceneData.typeCounts[i]
     }));
+    // Antes: icon: '🖌️' (pincel igual para todas as cores). Agora: círculo com a cor da coluna.
     const colorCats = COLORS.map((c, i) => ({
-        icon: '🖌️', label: c.name, color: c.hex, correct: sceneData.colorCounts[i]
+        icon: `<span class="color-dot" style="background:${c.hex}" role="img" aria-label="${c.name}" title="${c.name}"></span>`,
+        label: c.name, color: c.hex, correct: sceneData.colorCounts[i]
     }));
     return { type: typeCats, color: colorCats };
 }
@@ -180,7 +183,7 @@ function renderScene() {
         const pos = positions[i];
         const icon = scene.theme.types[item.type].icon;
         const color = COLORS[item.color].hex;
-        html += `<div class="scene-item" style="left:${pos.leftPct}%;top:${pos.topPct}%;background:${color};transform:translate(-50%,-50%) rotate(${pos.rot}deg);">${icon}</div>`;
+        html += `<div class="scene-item" style="left:${6 + pos.leftPct * 0.88}%;top:${6 + pos.topPct * 0.88}%;background:${color};transform:translate(-50%,-50%) rotate(${pos.rot}deg);">${icon}</div>`;
     });
     area.innerHTML = html;
 }
@@ -194,11 +197,12 @@ function loadChallenge() {
     values = { type: [0, 0, 0, 0], color: [0, 0, 0, 0] };
     pieAssign = { type: new Array(scene.totalItems).fill(null), color: new Array(scene.totalItems).fill(null) };
     selectedWedge = { type: null, color: null };
+    selectedCat = { type: null, color: null };
 
     const labels = {
         vbar: 'Clique nas colunas para montar a barra certa!',
         hbar: 'Clique para preencher a barra até o número certo!',
-        pie: 'Clique numa fatia e depois na cor certa!',
+        pie: 'Escolha uma figura ou cor e arraste sobre a pizza até a quantidade certa!',
         line: 'Clique na altura certa para marcar cada ponto!'
     };
     document.getElementById('instruction').textContent = labels[chartType];
@@ -283,7 +287,7 @@ function drawLineOverlay(container, key) {
             line.setAttribute('y1', points[i].y);
             line.setAttribute('x2', points[i + 1].x);
             line.setAttribute('y2', points[i + 1].y);
-            line.setAttribute('stroke', '#fff');
+            line.setAttribute('stroke', '#5b6b8c'); // contraste no painel claro (antes #fff)
             line.setAttribute('stroke-width', '3');
             svg.appendChild(line);
         }
@@ -294,7 +298,7 @@ function drawLineOverlay(container, key) {
         circle.setAttribute('cy', p.y);
         circle.setAttribute('r', 6);
         circle.setAttribute('fill', p.color);
-        circle.setAttribute('stroke', '#fff');
+        circle.setAttribute('stroke', '#2b3a67'); // antes #fff
         circle.setAttribute('stroke-width', '2');
         svg.appendChild(circle);
     });
@@ -328,29 +332,106 @@ function wedgePath(cx, cy, r, startAngle, endAngle) {
     return `M ${cx} ${cy} L ${start.x} ${start.y} A ${r} ${r} 0 ${largeArc} 0 ${end.x} ${end.y} Z`;
 }
 
+// Fatias da pizza preenchidas em sequência por categoria (cat 0 primeiro, depois cat 1...).
+function pieSegments(key) {
+    const seg = [];
+    values[key].forEach((v, c) => { for (let k = 0; k < v; k++) seg.push(c); });
+    return seg;
+}
+
 function renderPie(container, key) {
     const n = scene.totalItems;
     const cx = 75, cy = 75, r = 70;
-    const svgNs = 'http://www.w3.org/2000/svg';
+    const seg = pieSegments(key);
     let svgInner = '';
     for (let i = 0; i < n; i++) {
         const a1 = (360 / n) * i, a2 = (360 / n) * (i + 1);
-        const assigned = pieAssign[key][i];
-        const fill = assigned !== null ? panels[key][assigned].color : 'rgba(255,255,255,0.2)';
-        const sel = selectedWedge[key] === i ? ' selected' : '';
-        svgInner += `<path class="pie-wedge${sel}" d="${wedgePath(cx, cy, r, a1, a2)}" fill="${fill}" data-key="${key}" data-wedge="${i}" onclick="handleWedgeClick('${key}',${i})"></path>`;
+        const assigned = seg[i] !== undefined ? seg[i] : null;
+        pieAssign[key][i] = assigned;
+        const fill = assigned !== null ? panels[key][assigned].color : '#e3e8f2';
+        // Antes: onclick="handleWedgeClick(...)" por fatia; agora o arraste é por pointer events no <svg>.
+        svgInner += `<path class="pie-wedge" d="${wedgePath(cx, cy, r, a1, a2)}" fill="${fill}" data-key="${key}" data-wedge="${i}"></path>`;
     }
 
     let legendHtml = '<div class="pie-legend">';
     panels[key].forEach((cat, i) => {
         const state = currentChallengeState[key] ? currentChallengeState[key][i] : '';
-        legendHtml += `<div class="legend-item ${state}" onclick="handleSwatchClick('${key}',${i})">`;
-        legendHtml += `<div class="legend-swatch" style="background:${cat.color}">${cat.icon}</div>`;
+        const sel = selectedCat[key] === i ? ' selected' : '';
+        legendHtml += `<div class="legend-item ${state}${sel}" onclick="handleSwatchClick('${key}',${i})">`;
+        if (key === 'color') {
+            legendHtml += `<div class="legend-swatch" style="background:${cat.color}" role="img" aria-label="${cat.label}" title="${cat.label}"></div>`;
+        } else {
+            // figura sozinha, sem fundo colorido
+            legendHtml += `<div class="legend-swatch plain" role="img" aria-label="${cat.label}" title="${cat.label}">${cat.icon}</div>`;
+        }
         legendHtml += `</div>`;
     });
     legendHtml += '</div>';
 
-    container.innerHTML = `<div class="pie-wrap"><svg class="pie-svg" viewBox="0 0 150 150">${svgInner}</svg></div>${legendHtml}`;
+    container.innerHTML = `<div class="pie-wrap"><svg class="pie-svg" viewBox="0 0 150 150" data-key="${key}">${svgInner}</svg></div>${legendHtml}`;
+    attachPieDrag(container.querySelector('.pie-svg'), key);
+}
+
+// Quantidade de fatias da categoria 'cat' implicada pela posição do ponteiro.
+function pieCountFromPointer(key, cat, svg, ev) {
+    const n = scene.totalItems;
+    const rect = svg.getBoundingClientRect();
+    const dx = ev.clientX - (rect.left + rect.width / 2);
+    const dy = ev.clientY - (rect.top + rect.height / 2);
+    let ang = Math.atan2(dx, -dy) * 180 / Math.PI; // 0 no topo, horário
+    if (ang < 0) ang += 360;
+    const w = Math.min(n - 1, Math.floor(ang / (360 / n)));
+    let start = 0, others = 0;
+    values[key].forEach((v, c) => { if (c < cat) start += v; if (c !== cat) others += v; });
+    const avail = n - others;
+    const k = (((w - start) % n) + n) % n;
+    if (k < avail) return k + 1;
+    // ponteiro na área das outras categorias: vai para o extremo mais próximo
+    return (k - avail + 1 <= n - k) ? avail : 0;
+}
+
+function pieApplyCount(key, cat, count, svg) {
+    values[key][cat] = count;
+    clearCatState(key, cat);
+    const seg = pieSegments(key);
+    svg.querySelectorAll('.pie-wedge').forEach((p, i) => {
+        const a = seg[i] !== undefined ? seg[i] : null;
+        pieAssign[key][i] = a;
+        p.setAttribute('fill', a !== null ? panels[key][a].color : '#e3e8f2');
+    });
+}
+
+function attachPieDrag(svg, key) {
+    let dragging = false, cat = null, prevVal = 0, toggle = false, pid = null;
+    svg.addEventListener('pointerdown', ev => {
+        cat = selectedCat[key];
+        if (cat === null || cat === undefined) return;
+        ev.preventDefault();
+        dragging = true; pid = ev.pointerId;
+        try { svg.setPointerCapture(pid); } catch (e) {}
+        prevVal = values[key][cat];
+        const c = pieCountFromPointer(key, cat, svg, ev);
+        // clique simples na última fatia da própria categoria remove uma fatia
+        toggle = (c === prevVal && prevVal > 0);
+        if (!toggle) pieApplyCount(key, cat, c, svg);
+    });
+    svg.addEventListener('pointermove', ev => {
+        if (!dragging) return;
+        const c = pieCountFromPointer(key, cat, svg, ev);
+        if (toggle && c === prevVal) return;
+        toggle = false;
+        if (c !== values[key][cat]) pieApplyCount(key, cat, c, svg);
+    });
+    const end = ev => {
+        if (!dragging) return;
+        dragging = false;
+        try { svg.releasePointerCapture(pid); } catch (e) {}
+        if (toggle) pieApplyCount(key, cat, Math.max(0, prevVal - 1), svg);
+        toggle = false;
+        renderPanels();
+    };
+    svg.addEventListener('pointerup', end);
+    svg.addEventListener('pointercancel', end);
 }
 
 /* ---------------------------------------------------------
@@ -372,6 +453,13 @@ function handleWedgeClick(key, wedgeIdx) {
 }
 
 function handleSwatchClick(key, catIdx) {
+    // Antes: atribuía a fatia selecionada à cor. Agora: escolhe a categoria que será arrastada sobre a pizza.
+    selectedCat[key] = selectedCat[key] === catIdx ? null : catIdx;
+    renderPanels();
+}
+
+/* handleSwatchClick antigo (fatia -> cor), desativado:
+function handleSwatchClickLegado(key, catIdx) {
     const wedge = selectedWedge[key];
     if (wedge === null || wedge === undefined) return;
     pieAssign[key][wedge] = catIdx;
@@ -379,6 +467,7 @@ function handleSwatchClick(key, catIdx) {
     recomputeValuesFromPie(key);
     renderPanels();
 }
+*/
 
 function recomputeValuesFromPie(key) {
     const counts = [0, 0, 0, 0];

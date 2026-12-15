@@ -11,11 +11,13 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-CaixaRegistradora.png`; objetos da capa/trilhas: cart → HY-Carrinho.png; cash-register → HY-CaixaRegistradora.png; food-apple → HY-Maca.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/35-mercado-matemagico.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1185, jogos-pedagogia.md:722, telemetria.md:912
+- **Fontes desta ficha:** jogos-mecanicas.md:1223, jogos-pedagogia.md:724, telemetria.md:912
 
 ## Mecânica e implementação
 
 > Atualização 14/12/2026: `verifyMarket` e `verifyTroco` travam a resposta após o acerto (antes o clique duplo no troco pulava desafio); avanço cancelado ao sair.
+
+> Atualização 15/12/2026 (tema e layout): jogo tematizado como loja de conveniência (fundo `HY-Cenario-Conveniencia-Fundo.png` com gradiente verde/teal de fallback, em `body`; também na capa e nas trilhas, sempre com painéis sólidos). Caixa de 95% (telas fora do gameplay ficam em 95vw × 95dvh; o gameplay usa o padding de `elapsed.js`), sem rolagem. Layout do desafio "Mercado" no desktop (≥900px): enunciado em faixa no topo (toldo listrado); coluna esquerda de 40% = cartão "Prateleira de produtos" (`#product-tray`); divisória tracejada; coluna direita = grade de 4 colunas (linha 1: `.balance-panel` Saldo + zona `#zone-comprar`; linha 2: zona `#zone-naocomprar` + botão `#verify-market-btn`). As zonas são carrinhos de supermercado: trapézio via `clip-path` em `::before/::after` (borda + fundo sólido aramado), com alça e rodinhas; o conteúdo não é distorcido. Tabela de Troco no desktop: catálogo 40% à esquerda e tabela + VERIFICAR à direita. Mobile (<900px): empilhado (prateleira, saldo + verificar lado a lado, carrinhos). Ids e lógica preservados; o shake de erro agora é em `.game-layout`. CSS novo em `<style id="tema-conveniencia">` (o CSS antigo fica intacto acima, sobrescrito); markup antigo comentado no `index.html`.
 
 **Pasta:** `Mercado Matematico/`
 **Stack:** Vanilla JS

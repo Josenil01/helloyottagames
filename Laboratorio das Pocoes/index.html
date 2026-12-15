@@ -304,8 +304,12 @@
             </div>
 
             <div class="lab-area sort-lab">
-                <h2 id="game-info"></h2>
-                <p class="sort-instructions hy-instruction">Toque em um frasco e depois em outro. Transfira a cor do topo para uma cor igual ou um frasco vazio.</p>
+                <!-- Tematização laboratório: enunciado em pílula + bancada (painel sólido) -->
+                <div class="sort-pill">
+                    <h2 id="game-info"></h2>
+                    <p class="sort-instructions hy-instruction">Toque em um frasco e depois em outro. Transfira a cor do topo para uma cor igual ou um frasco vazio.</p>
+                </div>
+                <div class="lab-bench">
                 <div class="potion-shelf" id="active-shelf">
                     <!-- Gerado via JS: Flasks -->
                 </div>
@@ -315,6 +319,7 @@
                     <span id="move-count">0 movimentos</span>
                     <button id="undo-btn" onclick="undoMove()">↶ Desfazer</button>
                     <button onclick="restartPuzzle()">↻ Reiniciar</button>
+                </div>
                 </div>
             </div>
         </div>

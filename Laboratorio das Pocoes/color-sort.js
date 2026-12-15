@@ -122,10 +122,17 @@ function renderBoard(focusIndex) {
             layer.textContent = COLORS[color].symbol;
             glass.appendChild(layer);
         });
+        // Vidraria: aro na boca do tubo e barra do suporte sob ele (só visual).
+        const rim = document.createElement('span');
+        rim.className = 'tube-rim';
+        rim.setAttribute('aria-hidden', 'true');
+        const rest = document.createElement('span');
+        rest.className = 'tube-rest';
+        rest.setAttribute('aria-hidden', 'true');
         const label = document.createElement('span');
         label.className = 'tube-label';
         label.textContent = `${index + 1}${isCompleteTube(tube) ? ' ✓' : ''}`;
-        button.append(glass, label);
+        button.append(rim, glass, rest, label);
         button.onclick = () => selectTube(index);
         shelf.appendChild(button);
     });
