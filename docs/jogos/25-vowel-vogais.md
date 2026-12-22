@@ -9,9 +9,9 @@
 - **Stack:** Vanilla JS
 - **Arquivos do jogo:** `main.js`, `vowel.html`
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/animations.js` → `../utils/words.js` → `main.js`
-- **Arte (utils/visual-manifest.js):** capa `HY-Teclado.png`; objetos da capa/trilhas: books → HY-Livro.png; keyboard → HY-Teclado.png
+- **Arte (utils/visual-manifest.js):** capa `HY-Blocos-Vogais.png`; objetos da capa/trilhas: books → HY-Livro.png; keyboard → HY-Teclado.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/25-vowel-vogais.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:522, jogos-pedagogia.md:558, telemetria.md:687
+- **Fontes desta ficha:** jogos-mecanicas.md:524, jogos-pedagogia.md:558, telemetria.md:687
 
 ## Mecânica e implementação
 

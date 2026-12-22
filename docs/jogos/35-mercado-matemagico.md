@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-CaixaRegistradora.png`; objetos da capa/trilhas: cart → HY-Carrinho.png; cash-register → HY-CaixaRegistradora.png; food-apple → HY-Maca.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/35-mercado-matemagico.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1280, jogos-pedagogia.md:752, telemetria.md:912
+- **Fontes desta ficha:** jogos-mecanicas.md:1304, jogos-pedagogia.md:754, telemetria.md:912
 
 ## Mecânica e implementação
 

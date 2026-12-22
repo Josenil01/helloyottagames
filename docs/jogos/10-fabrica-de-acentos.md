@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/words.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/acentos.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Fabrica.png`; objetos da capa/trilhas: factory → HY-Fabrica.png; books → HY-Livro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/10-fabrica-de-acentos.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:222, jogos-pedagogia.md:252, telemetria.md:334
+- **Fontes desta ficha:** jogos-mecanicas.md:224, jogos-pedagogia.md:252, telemetria.md:334
 
 ## Mecânica e implementação
 

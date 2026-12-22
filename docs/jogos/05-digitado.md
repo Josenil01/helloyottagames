@@ -24,6 +24,8 @@
 
 Sorteia cinco entradas de `HY.rand.PALAVRAS` por dificuldade: fácil nas trilhas 1–4, médio nas 5–8 e difícil nas 9–12. Captura `keydown` global durante a partida, sem campo de texto. Mostra emoji e palavra com letras progressivamente preenchidas. Modo infantil usa maiúsculas; fundamental usa inicial maiúscula e demais minúsculas. Valida letra a letra sem remover acentos. Pontua ao completar a palavra; cada tecla incorreta registrada penaliza. Não há boletim por palavra nem pausa por perda de foco nesta implementação.
 
+**Layout (21/12/2026):** a área de interação é um painel sólido (teal escuro) de ~82% da largura (94% em telas estreitas) e altura até a margem inferior, abaixo da faixa do topo; cartão da figura, casas das letras (tamanho calculado pelo número de letras, sempre numa linha) e instrução usam `vmin`/`dvh`.
+
 **Fontes locais:** `main.js`, `utils/rand.js`, `utils/words.js`.
 
 ---

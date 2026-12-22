@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-PataPegada.png`; objetos da capa/trilhas: horse → HY-Cavalo.png; cow → HY-Vaca.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/39-contando-as-patas.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1583, jogos-pedagogia.md:826, telemetria.md:1011
+- **Fontes desta ficha:** jogos-mecanicas.md:1614, jogos-pedagogia.md:828, telemetria.md:1011
 
 ## Mecânica e implementação
 

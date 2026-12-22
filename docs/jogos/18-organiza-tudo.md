@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-CaixaPapelao.png`; objetos da capa/trilhas: crate → HY-Caixote.png; food-apple → HY-Maca.png; car → HY-Carro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/18-organiza-tudo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:395, jogos-pedagogia.md:426, telemetria.md:533
+- **Fontes desta ficha:** jogos-mecanicas.md:397, jogos-pedagogia.md:426, telemetria.md:533
 
 ## Mecânica e implementação
 

@@ -43,9 +43,10 @@ const SINGLE_PERSON_IMG = PERSON_IMGS[0];
 const SINGLE_HOUSE_IMG = HOUSE_IMGS[0];
 const MARKER_SIZE = 76;
 
-function pngMarkerSvg(x, y, file, ringColor, sc) {
+function pngMarkerSvg(x, y, file, ringColor, sc, attrs) {
     const h = MARKER_SIZE / 2;
-    return `<g class="marker-icon" transform="translate(${x},${y}) scale(${sc || 1})">
+    // attrs: data-role/data-char usados pela animacao de chegada em casa
+    return `<g class="marker-icon" ${attrs || ''} transform="translate(${x},${y}) scale(${sc || 1})">
         <ellipse cx="0" cy="${h - 4}" rx="${h * 0.8}" ry="7" fill="${ringColor}" stroke="#fff" stroke-width="2"></ellipse>
         <image href="${ASSET_BASE}${file}" x="${-h}" y="${-h}" width="${MARKER_SIZE}" height="${MARKER_SIZE}"></image>
     </g>`;
@@ -102,7 +103,7 @@ function clampMarkerAnchor(node, dims, width, height) {
 --------------------------------------------------------------- */
 const ROAD_HALF = 12;        // metade da largura total da estrada (road-border 24)
 const SPRITE_R = 32;         // raio de colisao do sprite (PNG 76 + aro)
-const SPRITE_MARGIN = 3;
+const SPRITE_MARGIN = 6;     // (era 3) folga minima ate estradas/sprites, reforcada apos bug da casa sobre o no D
 const NODE_R = 15;
 
 function distPointSegment(px, py, ax, ay, bx, by) {
@@ -115,13 +116,18 @@ function distPointSegment(px, py, ax, ay, bx, by) {
 
 // Folga do ponto (x,y) como centro de sprite: menor (distancia - raio exigido).
 // >= 0 significa livre.
-function markerClearance(x, y, nodes, adjacency, placed, width, height, sc) {
+// stopBelow (opcional): para cedo quando a folga ja e <= esse valor (o chamador
+// so precisa saber se supera o melhor candidato) — deixa o layout bem mais rapido.
+function markerClearance(x, y, nodes, adjacency, placed, width, height, sc, crossings, stopBelow) {
     sc = sc || 1;
     const R = SPRITE_R * sc;
+    const stop = stopBelow === undefined ? -Infinity : stopBelow;
     let worst = Infinity;
     // painel: caixa do PNG (38 em volta, aro ate 41 embaixo) dentro do grafo
     worst = Math.min(worst, x - 40 * sc, width - 40 * sc - x, y - 40 * sc, height - 42 * sc - y);
+    if (worst <= stop) return worst;
     for (let i = 0; i < nodes.length; i++) {
+        if (worst <= stop) return worst;
         worst = Math.min(worst, Math.hypot(x - nodes[i].x, y - nodes[i].y) - (NODE_R + R));
         adjacency[i].forEach(j => {
             if (j > i) {
@@ -132,6 +138,10 @@ function markerClearance(x, y, nodes, adjacency, placed, width, height, sc) {
     placed.forEach(p => {
         worst = Math.min(worst, Math.hypot(x - p.x, y - p.y) - (R * 2 + SPRITE_MARGIN));
     });
+    // viadutos sao mais largos que a estrada: sprite tambem fica longe deles
+    (crossings || []).forEach(c => {
+        worst = Math.min(worst, Math.hypot(x - c.x, y - c.y) - (VIADUCT_REACH + R + SPRITE_MARGIN));
+    });
     return worst;
 }
 
@@ -141,6 +151,7 @@ function layoutMarkersOnGrass(nodes, adjacency, items, width, height) {
     const angles = [];
     for (let a = 0; a <= 180; a += 6) { angles.push(90 + a); if (a && a < 180) angles.push(90 - a); }
     let fallback = null;
+    const crossings = findCrossings(nodes, adjacency);
     for (const sc of [1, 0.85, 0.7, 0.58, 0.48]) {
         const placed = [];
         let ok = true;
@@ -154,7 +165,7 @@ function layoutMarkersOnGrass(nodes, adjacency, items, width, height) {
                     const rad = a * Math.PI / 180;
                     const x = node.x + Math.cos(rad) * d;
                     const y = node.y + Math.sin(rad) * d;
-                    const c = markerClearance(x, y, nodes, adjacency, placed, width, height, sc);
+                    const c = markerClearance(x, y, nodes, adjacency, placed, width, height, sc, crossings, bestClear);
                     if (c >= 0) { best = { x, y, s: sc }; found = true; break outer; }
                     if (c > bestClear) { bestClear = c; best = { x, y, s: sc }; }
                 }
@@ -191,6 +202,7 @@ let houseNode = 0;
 let shortestDistance = 0;
 let currentPath = [];
 let singleViewSize = { width: SVG_WIDTH, height: SVG_HEIGHT };
+let singleAnchors = null; // [pessoa, casa] do ultimo render (animacao de chegada)
 
 // ---- Estado do desafio multi-personagem ----
 let multiGraph = null;
@@ -199,6 +211,7 @@ let characters = [];
 let characterPaths = [];
 let activeCharacterIdx = 0;
 let multiViewSize = { width: SVG_WIDTH, height: SVG_HEIGHT };
+let multiAnchorsCur = null;
 
 function init() {
     HY.stars.init('caminho-mais-rapido');
@@ -216,18 +229,19 @@ function updateGlobalStats() {
 // Trava de resposta e timer de avanço (cancelado ao sair do gameplay)
 let answerLocked = false;
 let advanceTimer = null;
-function scheduleAdvance() {
+function scheduleAdvance(delay) {
     answerLocked = true;
     advanceTimer = setTimeout(() => {
         advanceTimer = null;
         if (challengeIdx >= CHALLENGES_PER_TRACK - 1) finishTrack();
         else nextChallenge();
-    }, 900);
+    }, delay === undefined ? 900 : delay);
 }
 
 function changeScreen(id) {
     if (window.HY && HY.result) HY.result.hide();
     if (advanceTimer) { clearTimeout(advanceTimer); advanceTimer = null; }
+    cancelArrivalAnimation();
     answerLocked = false;
     const hud = document.getElementById('hy-hud');
     if (hud) hud.style.display = id === 'game' ? 'flex' : 'none';
@@ -291,7 +305,11 @@ function generateNodePositions(n, width, height) {
         if (positions.every(p => Math.hypot(p.x - x, p.y - y) >= minDist)) {
             positions.push({ x, y });
         }
-        if (guard % 1500 === 0) minDist *= 0.85;
+        // (antes: encolhia sem piso ate ~30 px) piso = distancia minima do tabuleiro
+        if (guard % 1500 === 0) {
+            if (minDist <= BOARD_NODE_MIN_DIST + 1) break; // ja no piso e nao coube: desiste (validateBoard manda sortear de novo)
+            minDist = Math.max(BOARD_NODE_MIN_DIST + 1, minDist * 0.85);
+        }
     }
     while (positions.length < n) {
         positions.push({ x: margin + Math.random() * usableW, y: margin + Math.random() * usableH });
@@ -321,7 +339,10 @@ function violatesAngle(nodes, adjacency, nodeIdx, candidateIdx, minAngleDeg) {
 }
 
 function edgeIsValid(nodes, adjacency, a, b, minAngleDeg) {
-    return !violatesAngle(nodes, adjacency, a, b, minAngleDeg) && !violatesAngle(nodes, adjacency, b, a, minAngleDeg);
+    // (antes: so o angulo minimo) agora tambem exige a geometria do tabuleiro
+    // (estrada longe de nos alheios e cruzamentos com espaco para viaduto)
+    return !violatesAngle(nodes, adjacency, a, b, minAngleDeg) && !violatesAngle(nodes, adjacency, b, a, minAngleDeg)
+        && edgeGeometryOk(nodes, adjacency, a, b);
 }
 
 // Menor angulo que a aresta nodeIdx->candidateIdx faria com as arestas ja
@@ -436,17 +457,19 @@ function graphMinAngularGap(nodes, adjacency) {
 }
 
 function generateGraph(n, width, height) {
-    const attempts = n <= 14 ? 15 : 8;
-    let best = null, bestGap = -1;
+    // (antes: 15 tentativas, aceitava o melhor angulo) agora so aceita tabuleiro
+    // que passa em validateBoard; fallback = o de menos violacoes
+    const attempts = 60;
+    let best = null, bestBad = Infinity;
 
     for (let attempt = 0; attempt < attempts; attempt++) {
         const positions = generateNodePositions(n, width, height);
         const nodes = positions.map((pos, i) => ({ id: i, letter: LETTERS[i], x: pos.x, y: pos.y }));
         const adjacency = generateEdges(nodes, MIN_EDGE_ANGLE_DEG);
-        const gap = graphMinAngularGap(nodes, adjacency);
+        const bad = validateBoard(nodes, adjacency, width, height).length;
 
-        if (gap > bestGap) { bestGap = gap; best = { nodes, adjacency }; }
-        if (gap >= MIN_EDGE_ANGLE_DEG) return best;
+        if (bad < bestBad) { bestBad = bad; best = { nodes, adjacency }; }
+        if (bad === 0) return best;
     }
     return best;
 }
@@ -465,14 +488,16 @@ function generateGraphWithHub(n, width, height, hub, characterCount) {
         const adjacency = Array.from({ length: n }, () => new Set());
         connectHubFirst(nodes, adjacency, hub, minHubDegree, MIN_EDGE_ANGLE_DEG);
         generateEdges(nodes, MIN_EDGE_ANGLE_DEG, adjacency);
-        const gap = graphMinAngularGap(nodes, adjacency);
-        const hubDegree = adjacency[hub].size;
+        // (antes: desempate pelo angulo minimo) agora pelo numero de violacoes de validateBoard
+        const hubDegree = Math.min(adjacency[hub].size, minHubDegree);
+        if (hubDegree < bestHubDegree) continue; // nem precisa validar
+        const gap = -validateBoard(nodes, adjacency, width, height).length;
 
         // prioriza atingir o grau minimo do hub; entre os que atingem (ou nao),
-        // desempata pelo angulo minimo do grafo inteiro
+        // desempata pelo tabuleiro valido
         const better = hubDegree > bestHubDegree || (hubDegree === bestHubDegree && gap > bestGap);
         if (better) { bestHubDegree = hubDegree; bestGap = gap; best = { nodes, adjacency }; }
-        if (gap >= MIN_EDGE_ANGLE_DEG && hubDegree >= minHubDegree) return best;
+        if (gap === 0 && hubDegree >= minHubDegree) return best;
     }
     return best;
 }
@@ -533,8 +558,19 @@ function loadSingleChallenge() {
     const size = measureGraphContainer('single-graph-wrap');
     singleViewSize = size;
     document.getElementById('graph-svg').setAttribute('viewBox', `0 0 ${size.width} ${size.height}`);
-    graph = generateGraph(n, size.width, size.height);
-    const pick = pickStartHouse(graph.adjacency, n);
+    // (antes: um sorteio so) sorteia ate o tabuleiro inteiro, sprites incluidos, passar em validateBoard
+    let bestBoard = null;
+    for (let attempt = 0; attempt < 12; attempt++) {
+        const g = generateGraph(n, size.width, size.height);
+        const pk = pickStartHouse(g.adjacency, n);
+        const anchors = layoutMarkersOnGrass(g.nodes, g.adjacency, [pk.start, pk.house], size.width, size.height);
+        const viol = validateBoard(g.nodes, g.adjacency, size.width, size.height, anchors);
+        if (!bestBoard || viol.length < bestBoard.viol.length) bestBoard = { g, pk, viol };
+        if (!viol.length) break;
+    }
+    reportBoard('caminho unico', bestBoard.viol);
+    graph = bestBoard.g;
+    const pick = bestBoard.pk;
     startNode = pick.start;
     houseNode = pick.house;
     shortestDistance = pick.shortest;
@@ -545,6 +581,7 @@ function loadSingleChallenge() {
 }
 
 function handleSingleNodeClick(nodeIdx) {
+    if (answerLocked) return; // travado durante a animacao de chegada
     const last = currentPath[currentPath.length - 1];
     if (nodeIdx === last && currentPath.length > 1) {
         currentPath.pop();
@@ -562,6 +599,7 @@ function updateSingleHud() {
 }
 
 function restartSinglePath() {
+    if (answerLocked) return;
     currentPath = [startNode];
     renderSingleGraph();
     updateSingleHud();
@@ -597,6 +635,228 @@ function svgEdgesHtml(nodes, adjacency, extraClass) {
     return html;
 }
 
+/* ---------------------------------------------------------
+   VIADUTOS (21/12/2026): onde duas estradas se cruzam fora de um no,
+   a estrada de cima (a de maior indice na lista ordenada de arestas,
+   escolha deterministica) ganha uma pontezinha: pista um pouco mais larga,
+   muretas bege com contorno marrom-escuro e sombra sobre a estrada de baixo.
+   Puramente decorativo (pointer-events:none) e desenhado ANTES dos nos,
+   entao nunca cobre um no clicavel.
+--------------------------------------------------------- */
+const VIADUCT_HALF_LEN = 27;   // comprimento 54 = 2,25 larguras de pista (24)
+const VIADUCT_MIN_HALF = 9;
+const VIADUCT_HALF_W = 17;     // meia-largura total (pista 30 + muretas)
+
+function sortedEdgeList(adjacency) {
+    const edges = [];
+    adjacency.forEach((set, i) => {
+        Array.from(set).filter(j => j > i).sort((a, b) => a - b).forEach(j => edges.push([i, j]));
+    });
+    return edges; // ordem: i crescente, depois j crescente
+}
+
+// Intersecao propria de dois segmentos (fora das pontas). null se nao cruzam.
+function segmentCrossing(a, b, c, d) {
+    const rx = b.x - a.x, ry = b.y - a.y, sx = d.x - c.x, sy = d.y - c.y;
+    const den = rx * sy - ry * sx;
+    if (Math.abs(den) < 1e-9) return null;
+    const qx = c.x - a.x, qy = c.y - a.y;
+    const t = (qx * sy - qy * sx) / den;
+    const u = (qx * ry - qy * rx) / den;
+    if (t <= 1e-6 || t >= 1 - 1e-6 || u <= 1e-6 || u >= 1 - 1e-6) return null;
+    return { x: a.x + t * rx, y: a.y + t * ry, t, u };
+}
+
+// Meia-comprimento maximo do viaduto sobre a aresta `edge` no ponto `hit`
+// sem que pista, muretas ou postes (ate half+5 no eixo, 20 de lado) cubram um no.
+function viaductFit(nodes, edge, hit) {
+    const p = nodes[edge[0]], q = nodes[edge[1]];
+    const len = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+    const ux = (q.x - p.x) / len, uy = (q.y - p.y) / len;
+    let room = Infinity;
+    nodes.forEach(nd => {
+        const vx = nd.x - hit.x, vy = nd.y - hit.y;
+        const along = Math.abs(vx * ux + vy * uy);
+        const perp = Math.abs(vx * uy - vy * ux);
+        if (perp < 20 + NODE_R + 1) room = Math.min(room, along - NODE_R - 7);
+    });
+    return { room, angle: Math.atan2(uy, ux) * 180 / Math.PI };
+}
+
+/* ---------------------------------------------------------
+   VALIDACAO DO TABULEIRO (21/12/2026). Causa do bug (viaduto colado no no D
+   e casa sobre o no): o gerador aceitava, no fallback, arestas quase colineares
+   no mesmo no e estradas passando rente a nos alheios; o cruzamento era
+   detectado sem margem em pixels e o viaduto era encolhido ate 9 px em vez de
+   descartado; e layoutMarkersOnGrass devolvia o "menos pior" mesmo sem grama
+   livre. Agora: regras geometricas na geracao (edgeGeometryOk), validateBoard
+   em toda geracao com novo sorteio (limite de tentativas, fica com o tabuleiro
+   de menos violacoes) e viaduto so quando cabe inteiro.
+--------------------------------------------------------- */
+const BOARD_NODE_MIN_DIST = 56;                      // entre centros de nos
+const BOARD_NODE_EDGE_MIN = NODE_R + ROAD_HALF + 14; // no ate estrada que nao e dele (41)
+const VIADUCT_REACH = 38;                            // raio que cobre o viaduto inteiro (postes incluidos)
+const BOARD_CROSS_NODE_MIN = VIADUCT_REACH + NODE_R + 4; // cruzamento ate qualquer no (57 px = 2,4 pistas)
+const BOARD_CROSS_ANGLE_MIN = 30;                    // estradas que se cruzam quase paralelas viram borrao
+const BOARD_CROSS_CROSS_MIN = VIADUCT_REACH * 2 + 4; // entre dois viadutos (80)
+const HY_DEBUG = /[?&]debug\b/.test(location.search);
+
+function crossingAngleDeg(nodes, e1, e2) {
+    let d = Math.abs(angleDeg(nodes[e1[0]], nodes[e1[1]]) - angleDeg(nodes[e2[0]], nodes[e2[1]])) % 180;
+    return Math.min(d, 180 - d);
+}
+
+function crossingPoints(nodes, edges) {
+    const pts = [];
+    for (let e1 = 0; e1 < edges.length; e1++) {
+        const [a, b] = edges[e1];
+        for (let e2 = e1 + 1; e2 < edges.length; e2++) {
+            const [c, d] = edges[e2];
+            if (a === c || a === d || b === c || b === d) continue;
+            const hit = segmentCrossing(nodes[a], nodes[b], nodes[c], nodes[d]);
+            if (hit) pts.push(hit);
+        }
+    }
+    return pts;
+}
+
+// A aresta a-b candidata respeita o tabuleiro? (os angulos no no sao checados a parte)
+function edgeGeometryOk(nodes, adjacency, a, b) {
+    const A = nodes[a], B = nodes[b];
+    for (let k = 0; k < nodes.length; k++) {
+        if (k === a || k === b) continue;
+        if (distPointSegment(nodes[k].x, nodes[k].y, A.x, A.y, B.x, B.y) < BOARD_NODE_EDGE_MIN) return false;
+    }
+    const edges = sortedEdgeList(adjacency);
+    const newHits = [];
+    for (const [c, d] of edges) {
+        if (c === a || c === b || d === a || d === b) continue;
+        const hit = segmentCrossing(A, B, nodes[c], nodes[d]);
+        if (!hit) continue;
+        if (nodes.some(nd => Math.hypot(nd.x - hit.x, nd.y - hit.y) < BOARD_CROSS_NODE_MIN)) return false;
+        if (crossingAngleDeg(nodes, [a, b], [c, d]) < BOARD_CROSS_ANGLE_MIN) return false;
+        if (Math.max(viaductFit(nodes, [a, b], hit).room, viaductFit(nodes, [c, d], hit).room) < VIADUCT_HALF_LEN) return false;
+        newHits.push(hit);
+    }
+    if (newHits.length) {
+        const old = crossingPoints(nodes, edges); // (versao leve de findCrossings, so as posicoes)
+        for (let i = 0; i < newHits.length; i++) {
+            const h = newHits[i];
+            if (old.some(o => Math.hypot(o.x - h.x, o.y - h.y) < BOARD_CROSS_CROSS_MIN)) return false;
+            for (let j = i + 1; j < newHits.length; j++) {
+                if (Math.hypot(newHits[j].x - h.x, newHits[j].y - h.y) < BOARD_CROSS_CROSS_MIN) return false;
+            }
+        }
+    }
+    return true;
+}
+
+// Confere o tabuleiro inteiro. anchors (opcional): sprites [{x,y,s}].
+// Devolve a lista de violacoes (vazia = tabuleiro valido).
+function validateBoard(nodes, adjacency, width, height, anchors) {
+    const v = [];
+    const n = nodes.length;
+    for (let i = 0; i < n; i++) {
+        for (let j = i + 1; j < n; j++) {
+            if (Math.hypot(nodes[i].x - nodes[j].x, nodes[i].y - nodes[j].y) < BOARD_NODE_MIN_DIST) v.push(`nos ${nodes[i].letter}-${nodes[j].letter} perto demais`);
+        }
+        const nb = Array.from(adjacency[i]);
+        for (let p = 0; p < nb.length; p++) for (let q = p + 1; q < nb.length; q++) {
+            let d = Math.abs(angleDeg(nodes[i], nodes[nb[p]]) - angleDeg(nodes[i], nodes[nb[q]]));
+            if (d > 180) d = 360 - d;
+            if (d < MIN_EDGE_ANGLE_DEG) v.push(`angulo de ${Math.round(d)} graus no no ${nodes[i].letter}`);
+        }
+    }
+    const edges = sortedEdgeList(adjacency);
+    edges.forEach(([a, b]) => {
+        for (let k = 0; k < n; k++) {
+            if (k === a || k === b) continue;
+            if (distPointSegment(nodes[k].x, nodes[k].y, nodes[a].x, nodes[a].y, nodes[b].x, nodes[b].y) < BOARD_NODE_EDGE_MIN) v.push(`estrada ${nodes[a].letter}-${nodes[b].letter} rente ao no ${nodes[k].letter}`);
+        }
+    });
+    const crossings = findCrossings(nodes, adjacency);
+    crossings.forEach(c => {
+        if (nodes.some(nd => Math.hypot(nd.x - c.x, nd.y - c.y) < BOARD_CROSS_NODE_MIN)) v.push('cruzamento perto de no');
+        if (!c.fits) v.push('cruzamento sem espaco para viaduto');
+    });
+    (anchors || []).forEach((a, i) => {
+        if (!a) return;
+        const others = anchors.filter((o, j) => o && j !== i);
+        if (markerClearance(a.x, a.y, nodes, adjacency, others, width, height, a.s, crossings) < -0.01) v.push(`sprite ${i} sobre no/estrada/viaduto`);
+    });
+    return v;
+}
+
+function reportBoard(label, violations) {
+    window.__lastBoardViolations = violations;
+    if (HY_DEBUG && violations.length) console.warn(`[Caminho] ${label}: tabuleiro com ${violations.length} violacao(oes)`, violations);
+}
+
+// Lista de cruzamentos: { x, y, top:[i,j], bottom:[k,l], angle, half }
+function findCrossings(nodes, adjacency) {
+    const edges = sortedEdgeList(adjacency);
+    const out = [];
+    for (let e1 = 0; e1 < edges.length; e1++) {
+        for (let e2 = e1 + 1; e2 < edges.length; e2++) {
+            const [a, b] = edges[e1], [c, d] = edges[e2];
+            if (a === c || a === d || b === c || b === d) continue; // compartilham no
+            const hit = segmentCrossing(nodes[a], nodes[b], nodes[c], nodes[d]);
+            if (!hit) continue;
+            // a de maior indice passa por cima; so troca se ela nao tiver espaco
+            // (no muito perto) e a outra tiver mais — continua deterministico
+            let top = edges[e2], bottom = edges[e1];
+            let fit = viaductFit(nodes, top, hit);
+            if (fit.room < VIADUCT_HALF_LEN) { // (era VIADUCT_MIN_HALF)
+                const alt = viaductFit(nodes, bottom, hit);
+                if (alt.room > fit.room) { fit = alt; const tmp = top; top = bottom; bottom = tmp; }
+            }
+            const half = Math.max(VIADUCT_MIN_HALF, Math.min(VIADUCT_HALF_LEN, fit.room));
+            const angleBetween = crossingAngleDeg(nodes, edges[e1], edges[e2]);
+            out.push({ x: hit.x, y: hit.y, top, bottom, angle: fit.angle, half,
+                room: fit.room, angleBetween,
+                fits: fit.room >= VIADUCT_HALF_LEN && angleBetween >= BOARD_CROSS_ANGLE_MIN });
+        }
+    }
+    // viadutos nao podem encostar uns nos outros
+    out.forEach((c, i) => out.forEach((o, j) => {
+        if (i !== j && Math.hypot(c.x - o.x, c.y - o.y) < BOARD_CROSS_CROSS_MIN) c.fits = false;
+    }));
+    return out;
+}
+
+// paths: [{ path:[nos], color }] — a linha colorida do caminho segue por cima do viaduto
+function svgViaductsHtml(nodes, adjacency, paths) {
+    const crossings = findCrossings(nodes, adjacency);
+    window.__lastCrossings = crossings; // usado nos testes headless
+    const edgeColors = {};
+    (paths || []).forEach(p => pathToEdgeSet(p.path).forEach(e => { edgeColors[e] = p.color; }));
+    let html = '';
+    crossings.forEach(cr => {
+        if (!cr.fits) return; // nunca desenha viaduto espremido perto de no/outro viaduto
+        const L = cr.half.toFixed(1), L2 = (cr.half * 2).toFixed(1);
+        const rot = cr.angle.toFixed(2);
+        const key = `${cr.top[0]}-${cr.top[1]}`;
+        const pathColor = edgeColors[key];
+        html += `<g class="viaduct" style="pointer-events:none">
+            <g transform="translate(${(cr.x + 5).toFixed(1)},${(cr.y + 9).toFixed(1)}) rotate(${rot})">
+                <rect x="-${L}" y="-19" width="${L2}" height="38" rx="8" fill="rgba(45,28,12,0.42)"></rect>
+            </g>
+            <g transform="translate(${cr.x.toFixed(1)},${cr.y.toFixed(1)}) rotate(${rot})">
+                <rect x="-${L}" y="-15" width="${L2}" height="30" fill="#9b9ea5"></rect>
+                <line x1="-${L}" y1="0" x2="${L}" y2="0" stroke="#fff1a8" stroke-width="2.5" stroke-dasharray="7 7"></line>
+                ${pathColor ? `<line x1="-${L}" y1="0" x2="${L}" y2="0" stroke="${pathColor}" stroke-width="7" opacity="0.9"></line>` : ''}
+                <rect x="-${(cr.half + 2).toFixed(1)}" y="-18" width="${(cr.half * 2 + 4).toFixed(1)}" height="6" rx="2.5" fill="#efe3c4" stroke="#4a2e14" stroke-width="2.5"></rect>
+                <rect x="-${(cr.half + 2).toFixed(1)}" y="12" width="${(cr.half * 2 + 4).toFixed(1)}" height="6" rx="2.5" fill="#efe3c4" stroke="#4a2e14" stroke-width="2.5"></rect>
+                <rect x="-${(cr.half + 5).toFixed(1)}" y="-20" width="7" height="10" rx="2" fill="#d4d4d4" stroke="#4a2e14" stroke-width="2.5"></rect>
+                <rect x="-${(cr.half + 5).toFixed(1)}" y="10" width="7" height="10" rx="2" fill="#d4d4d4" stroke="#4a2e14" stroke-width="2.5"></rect>
+                <rect x="${(cr.half - 2).toFixed(1)}" y="-20" width="7" height="10" rx="2" fill="#d4d4d4" stroke="#4a2e14" stroke-width="2.5"></rect>
+                <rect x="${(cr.half - 2).toFixed(1)}" y="10" width="7" height="10" rx="2" fill="#d4d4d4" stroke="#4a2e14" stroke-width="2.5"></rect>
+            </g>
+        </g>`;
+    });
+    return html;
+}
+
 function svgPathLineHtml(nodes, path, color) {
     let html = '';
     for (let i = 1; i < path.length; i++) {
@@ -622,6 +882,7 @@ function renderSingleGraph() {
     const svg = document.getElementById('graph-svg');
     let html = svgEdgesHtml(graph.nodes, graph.adjacency);
     html += svgPathLineHtml(graph.nodes, currentPath, 'var(--hy-orange)');
+    html += svgViaductsHtml(graph.nodes, graph.adjacency, [{ path: currentPath, color: 'var(--hy-orange)' }]);
     html += svgNodesHtml(graph.nodes, currentPath, 'handleSingleNodeClick');
 
     const startPos = graph.nodes[startNode];
@@ -629,10 +890,11 @@ function renderSingleGraph() {
     // (antes: clampMarkerAnchor colocava o sprite sempre abaixo do no, em cima de estradas)
     const [personAnchor, houseAnchor] = layoutMarkersOnGrass(graph.nodes, graph.adjacency, [startNode, houseNode], singleViewSize.width, singleViewSize.height);
     window.__lastAnchors = { nodes: graph.nodes, adj: graph.adjacency, anchors: [personAnchor, houseAnchor], w: singleViewSize.width, h: singleViewSize.height };
+    singleAnchors = [personAnchor, houseAnchor];
     html += markerPinSvg(startPos, personAnchor, SINGLE_CHALLENGE_COLOR);
     html += markerPinSvg(housePos, houseAnchor, SINGLE_CHALLENGE_COLOR);
-    html += pngMarkerSvg(personAnchor.x, personAnchor.y, SINGLE_PERSON_IMG, SINGLE_CHALLENGE_COLOR, personAnchor.s);
-    html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, SINGLE_HOUSE_IMG, SINGLE_CHALLENGE_COLOR, houseAnchor.s);
+    html += pngMarkerSvg(personAnchor.x, personAnchor.y, SINGLE_PERSON_IMG, SINGLE_CHALLENGE_COLOR, personAnchor.s, 'data-role="person" data-char="0"');
+    html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, SINGLE_HOUSE_IMG, SINGLE_CHALLENGE_COLOR, houseAnchor.s, 'data-role="house" data-char="0"');
 
     svg.innerHTML = html;
 }
@@ -649,7 +911,9 @@ function verifySinglePath() {
         HY.playWin();
         HY.score.correct();
         document.getElementById('verify-single-btn').disabled = true;
-        scheduleAdvance();
+        // (antes: scheduleAdvance() direto) agora o personagem anda ate a casa e entra nela
+        answerLocked = true;
+        playArrivalAnimation('graph-svg', graph.nodes, [{ path: currentPath.slice(), person: singleAnchors[0], house: singleAnchors[1] }], () => scheduleAdvance(250));
     } else {
         HY.playLose();
         HY.score.wrong();
@@ -808,7 +1072,19 @@ function loadMultiChallenge() {
     const size = measureGraphContainer('multi-graph-wrap');
     multiViewSize = size;
     document.getElementById('multi-graph-svg').setAttribute('viewBox', `0 0 ${size.width} ${size.height}`);
-    const result = generateMultiChallenge(characterCount, size.width, size.height);
+    // sorteia ate o tabuleiro inteiro (sprites incluidos) passar em validateBoard
+    let result = null, resultViol = null;
+    for (let attempt = 0; attempt < 8; attempt++) {
+        const r = generateMultiChallenge(characterCount, size.width, size.height);
+        const items = [];
+        r.chars.forEach(ch => { items.push(ch.start, ch.house); });
+        const anchors = layoutMarkersOnGrass(r.graph.nodes, r.graph.adjacency, items, size.width, size.height);
+        const viol = validateBoard(r.graph.nodes, r.graph.adjacency, size.width, size.height, anchors);
+        // prefere mais personagens; entre iguais, menos violacoes
+        if (!result || r.chars.length > result.chars.length || (r.chars.length === result.chars.length && viol.length < resultViol.length)) { result = r; resultViol = viol; }
+        if (!viol.length && r.chars.length === characterCount) break;
+    }
+    reportBoard('multi-personagem', resultViol);
 
     multiGraph = result.graph;
     hubNode = result.hub;
@@ -853,6 +1129,7 @@ function renderCharacterTabs() {
 }
 
 function selectCharacter(idx) {
+    if (answerLocked) return;
     activeCharacterIdx = idx;
     renderCharacterTabs();
     renderMultiGraph();
@@ -860,6 +1137,7 @@ function selectCharacter(idx) {
 }
 
 function handleMultiNodeClick(nodeIdx) {
+    if (answerLocked) return;
     const path = characterPaths[activeCharacterIdx];
     const last = path[path.length - 1];
     if (nodeIdx === last && path.length > 1) {
@@ -877,6 +1155,7 @@ function updateMultiHud() {
 }
 
 function restartMultiPath() {
+    if (answerLocked) return;
     characterPaths[activeCharacterIdx] = [characters[activeCharacterIdx].start];
     renderMultiGraph();
     updateMultiHud();
@@ -890,6 +1169,8 @@ function renderMultiGraph() {
         html += svgPathLineHtml(multiGraph.nodes, characterPaths[i], CHARACTERS_META[i].color);
     });
 
+    html += svgViaductsHtml(multiGraph.nodes, multiGraph.adjacency, characters.map((ch, i) => ({ path: characterPaths[i], color: CHARACTERS_META[i].color })));
+
     const activePath = characterPaths[activeCharacterIdx];
     html += svgNodesHtml(multiGraph.nodes, activePath, 'handleMultiNodeClick');
 
@@ -898,6 +1179,7 @@ function renderMultiGraph() {
     characters.forEach(ch => { multiItems.push(ch.start, ch.house); });
     const multiAnchors = layoutMarkersOnGrass(multiGraph.nodes, multiGraph.adjacency, multiItems, multiViewSize.width, multiViewSize.height);
     window.__lastAnchors = { nodes: multiGraph.nodes, adj: multiGraph.adjacency, anchors: multiAnchors, w: multiViewSize.width, h: multiViewSize.height };
+    multiAnchorsCur = multiAnchors;
     characters.forEach((ch, i) => {
         html += markerPinSvg(multiGraph.nodes[ch.start], multiAnchors[i * 2], CHARACTERS_META[i].color);
         html += markerPinSvg(multiGraph.nodes[ch.house], multiAnchors[i * 2 + 1], CHARACTERS_META[i].color);
@@ -906,8 +1188,8 @@ function renderMultiGraph() {
         const meta = CHARACTERS_META[i];
         const personAnchor = multiAnchors[i * 2];
         const houseAnchor = multiAnchors[i * 2 + 1];
-        html += pngMarkerSvg(personAnchor.x, personAnchor.y, PERSON_IMGS[i], meta.color, personAnchor.s);
-        html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, HOUSE_IMGS[i], meta.color, houseAnchor.s);
+        html += pngMarkerSvg(personAnchor.x, personAnchor.y, PERSON_IMGS[i], meta.color, personAnchor.s, `data-role="person" data-char="${i}"`);
+        html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, HOUSE_IMGS[i], meta.color, houseAnchor.s, `data-role="house" data-char="${i}"`);
     });
 
     svg.innerHTML = html;
@@ -932,7 +1214,10 @@ function verifyMultiPath() {
     if (isCorrect) {
         HY.playWin();
         HY.score.correct();
-        scheduleAdvance();
+        // (antes: scheduleAdvance() direto) todos os personagens andam ate suas casas ao mesmo tempo
+        answerLocked = true;
+        document.getElementById('crossing-input').blur();
+        playArrivalAnimation('multi-graph-svg', multiGraph.nodes, characters.map((ch, i) => ({ path: characterPaths[i].slice(), person: multiAnchorsCur[i * 2], house: multiAnchorsCur[i * 2 + 1] })), () => scheduleAdvance(250));
     } else {
         HY.playLose();
         HY.score.wrong();
@@ -945,9 +1230,112 @@ function verifyMultiPath() {
 }
 
 /* ---------------------------------------------------------
+   ANIMACAO DE CHEGADA (21/12/2026): apos o acerto, cada personagem percorre
+   o caminho tracado (no a no, velocidade constante, 1,5 a 2,5 s no total);
+   na casa, ela achata, estica e sobe um pouco ("engole" o personagem), o
+   personagem encolhe e some, e a casa volta ao normal. So depois segue o
+   fluxo (scheduleAdvance). Cancelada ao sair (changeScreen) ou ao carregar
+   outro desafio. Cliques ficam travados por answerLocked.
+--------------------------------------------------------- */
+const WALK_SPEED = 420;          // px/s no espaco do viewBox
+const WALK_MIN_MS = 1500, WALK_MAX_MS = 2500;
+const SWALLOW_MS = 750;
+const MARKER_HALF = MARKER_SIZE / 2;
+let arrivalRaf = null;
+let arrivalToken = 0;
+
+function cancelArrivalAnimation() {
+    arrivalToken++;
+    if (arrivalRaf) { cancelAnimationFrame(arrivalRaf); arrivalRaf = null; }
+}
+
+// Transformacao com pivo na base do sprite (pes/porta): escala sx/sy e sobe `lift`.
+function markerTransform(x, y, s, sx, sy, lift) {
+    const b = MARKER_HALF * s;
+    return `translate(${x.toFixed(1)},${(y + b - (lift || 0)).toFixed(1)}) scale(${(s * sx).toFixed(3)},${(s * sy).toFixed(3)}) translate(0,${-MARKER_HALF})`;
+}
+
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeInOut(t) { return 0.5 - 0.5 * Math.cos(Math.PI * t); }
+
+// Quadros-chave da casa durante a "engolida" (t de 0 a 1)
+function houseSquash(t) {
+    if (t < 0.25) { const k = easeInOut(t / 0.25); return { sx: lerp(1, 1.18, k), sy: lerp(1, 0.84, k), lift: 0 }; }
+    if (t < 0.55) { const k = easeInOut((t - 0.25) / 0.3); return { sx: lerp(1.18, 0.9, k), sy: lerp(0.84, 1.24, k), lift: lerp(0, 10, k) }; }
+    const k = easeInOut((t - 0.55) / 0.45);
+    return { sx: lerp(0.9, 1, k), sy: lerp(1.24, 1, k), lift: lerp(10, 0, k) };
+}
+
+// actors: [{ path:[nos], person:{x,y,s}, house:{x,y,s} }]
+function playArrivalAnimation(svgId, nodes, actors, onDone) {
+    cancelArrivalAnimation();
+    const token = arrivalToken;
+    const svg = document.getElementById(svgId);
+    if (!svg || !actors.length || actors.some(a => !a.person || !a.house)) { onDone(); return; }
+
+    const list = actors.map((a, i) => {
+        const personEl = svg.querySelector(`[data-role="person"][data-char="${i}"]`);
+        const houseEl = svg.querySelector(`[data-role="house"][data-char="${i}"]`);
+        const ps = a.person.s || 1, hs = a.house.s || 1;
+        // pontos da rota (centro do sprite): sai da grama, pes em cada no, termina na porta da casa
+        const pts = [{ x: a.person.x, y: a.person.y }];
+        a.path.forEach(idx => pts.push({ x: nodes[idx].x, y: nodes[idx].y - (MARKER_HALF - 6) * ps }));
+        pts.push({ x: a.house.x, y: a.house.y + 8 * hs - (MARKER_HALF - 6) * ps * 0.4 });
+        const cum = [0];
+        for (let k = 1; k < pts.length; k++) cum.push(cum[k - 1] + Math.hypot(pts[k].x - pts[k - 1].x, pts[k].y - pts[k - 1].y));
+        const total = cum[cum.length - 1] || 1;
+        const walkMs = Math.max(WALK_MIN_MS, Math.min(WALK_MAX_MS, total / WALK_SPEED * 1000));
+        if (personEl) svg.appendChild(personEl); // anda por cima de tudo
+        return { personEl, houseEl, ps, hs, a, pts, cum, total, walkMs, inside: false };
+    });
+
+    const t0 = performance.now();
+    const step = now => {
+        if (token !== arrivalToken) return; // cancelada (Voltar / novo desafio)
+        const el = now - t0;
+        let allDone = true;
+        list.forEach(act => {
+            const { personEl, houseEl, ps, hs, a, pts, cum, total, walkMs } = act;
+            if (el < walkMs) {
+                allDone = false;
+                const d = easeInOut(el / walkMs) * total;
+                let k = 1;
+                while (k < cum.length - 1 && cum[k] < d) k++;
+                const segLen = (cum[k] - cum[k - 1]) || 1;
+                const f = Math.max(0, Math.min(1, (d - cum[k - 1]) / segLen));
+                const x = lerp(pts[k - 1].x, pts[k].x, f), y = lerp(pts[k - 1].y, pts[k].y, f);
+                const hop = Math.abs(Math.sin(d / 16)) * 5;
+                if (personEl) personEl.setAttribute('transform', markerTransform(x, y, ps, 1, 1, hop));
+                return;
+            }
+            const st = Math.min(1, (el - walkMs) / SWALLOW_MS);
+            if (st < 1) allDone = false;
+            if (!act.inside && personEl && houseEl) { svg.insertBefore(personEl, houseEl); act.inside = true; } // entra atras da casa
+            const end = pts[pts.length - 1];
+            const shrink = Math.max(0, 1 - easeInOut(Math.min(1, st / 0.5)));
+            if (personEl) {
+                personEl.setAttribute('transform', markerTransform(end.x, end.y, ps, shrink, shrink, 0));
+                personEl.style.opacity = shrink > 0.02 ? String(Math.min(1, shrink * 1.4)) : '0';
+            }
+            const hk = houseSquash(st);
+            if (houseEl) houseEl.setAttribute('transform', markerTransform(a.house.x, a.house.y, hs, hk.sx, hk.sy, hk.lift));
+        });
+        if (allDone) {
+            arrivalRaf = null;
+            list.forEach(act => { if (act.houseEl) act.houseEl.setAttribute('transform', markerTransform(act.a.house.x, act.a.house.y, act.hs, 1, 1, 0)); });
+            onDone();
+            return;
+        }
+        arrivalRaf = requestAnimationFrame(step);
+    };
+    arrivalRaf = requestAnimationFrame(step);
+}
+
+/* ---------------------------------------------------------
    Fluxo geral
 --------------------------------------------------------- */
 function loadChallenge() {
+    cancelArrivalAnimation();
     answerLocked = false; // destrava dentro do fn de HY.transition.next
     if (isMultiChallenge(challengeIdx)) {
         loadMultiChallenge();

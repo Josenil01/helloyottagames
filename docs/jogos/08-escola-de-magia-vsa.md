@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/gramatica.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Mago.png`; objetos da capa/trilhas: potion → HY-Pocao.png; books → HY-Livro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/08-escola-de-magia-vsa.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:186, jogos-pedagogia.md:214, telemetria.md:243
+- **Fontes desta ficha:** jogos-mecanicas.md:188, jogos-pedagogia.md:214, telemetria.md:243
 
 ## Mecânica e implementação
 

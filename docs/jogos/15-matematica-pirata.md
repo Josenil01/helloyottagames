@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `../vendor/babel@7.26.10.min.js` → `pirate-assets.js` → `cannon-feedback.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-NavioPirata.png`; objetos da capa/trilhas: ship → HY-Navio.png; treasure → HY-BauTesouro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/15-matematica-pirata.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:308, jogos-pedagogia.md:346, telemetria.md:471
+- **Fontes desta ficha:** jogos-mecanicas.md:310, jogos-pedagogia.md:346, telemetria.md:471
 
 ## Mecânica e implementação
 
@@ -22,7 +22,7 @@
 
 #### Mecânica e comportamento atuais
 
-Sorteia de `HY.rand.NUMEROS` pelos critérios de cada trilha. O gabarito ativo é `level[level.unknown || 'answer']`; permite resultado ou termo oculto conforme o filtro. Acerto inclui `PirateCannonFeedback`, com navio, disparo parabólico e explosão do barril; o código está separado em `cannon-feedback.js/css`. Alternativas podem ser selecionadas/arrastadas; erros são desabilitados. As alternativas de cada desafio são embaralhadas em `startTrack` (`HY.shuffle`, com Fisher-Yates local de reserva), então a correta não fica fixa no meio; a checagem é pelo valor. Transição pendente é descartada se a criança sair da trilha (`trackRunId`). O antigo array `_LEVELS_LEGADO` não define os itens da partida.
+Sorteia de `HY.rand.NUMEROS` pelos critérios de cada trilha. O gabarito ativo é `level[level.unknown || 'answer']`; permite resultado ou termo oculto conforme o filtro. Acerto inclui `PirateCannonFeedback` (código em `cannon-feedback.js/css`): o navio do jogador (`HY-NavioPirata`, ~25% maior, quadro quadrado de até 250 px/30vh) tem o canhão (`HY-Canhao`, 32% do navio) no alto do convés, à direita, sobre a borda do castelo de proa, apontando para a direita, e uma criança (`HY-Menina1`) de meio corpo atrás da borda, perto do canhão (camadas: navio, criança, cópia do casco recortada com `clip-path`, canhão). A bala sai da boca do canhão em trajetória parabólica de 900 ms e acerta o navio inimigo, que substituiu o barril: `HY-NavioPirata` espelhado (`scaleX(-1)`) com três orcs (`HY-Orc`, os mesmos da Defesa do Castelo) da cintura para cima atrás da borda. No impacto aparece uma explosão no casco, o navio balança, os orcs saltam e caem para dentro do casco e a criança comemora. Os barris continuam como unidade de contagem nas caixas e na tabela "Quanto vale?". Erro: sem tiro, só tremor da caixa e alternativa desabilitada (inalterado). Referências novas registradas em `pirate-assets.js` (`enemy-ship`, `orc`, `kid`). Alternativas podem ser selecionadas/arrastadas; erros são desabilitados. As alternativas de cada desafio são embaralhadas em `startTrack` (`HY.shuffle`, com Fisher-Yates local de reserva), então a correta não fica fixa no meio; a checagem é pelo valor. Transição pendente é descartada se a criança sair da trilha (`trackRunId`). O antigo array `_LEVELS_LEGADO` não define os itens da partida.
 
 **Fontes locais:** `main.js`, `cannon-feedback.js`, `cannon-feedback.css`, `utils/rand.js`.
 

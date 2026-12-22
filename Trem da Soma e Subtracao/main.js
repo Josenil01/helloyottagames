@@ -464,7 +464,9 @@
             const hw = u.len * 0.35;
             const p1 = pointAt(poly, c - hw), p2 = pointAt(poly, c + hw);
             const ang = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]) * 180 / Math.PI;
-            u.g.setAttribute('transform', `translate(${((p1[0] + p2[0]) / 2).toFixed(2)} ${((p1[1] + p2[1]) / 2).toFixed(2)}) rotate(${ang.toFixed(2)})`);
+            const cx = (p1[0] + p2[0]) / 2, cy = (p1[1] + p2[1]) / 2;
+            if (i === 0) scene.locoPos = [cx, cy, ang];
+            u.g.setAttribute('transform', `translate(${cx.toFixed(2)} ${cy.toFixed(2)}) rotate(${ang.toFixed(2)})`);
             d -= u.len;
           });
           return d; // distancia da traseira do ultimo vagao
@@ -539,6 +541,53 @@
             }
           }
           if (run.phase !== 'done') trainRaf = requestAnimationFrame(trainStep);
+        }
+
+        // Erro acelera o trem (21/12/2026, pedido do usuario): cada erro no desafio multiplica a velocidade
+        // por HURRY_FACTOR (cumulativo), de modo que o tempo ate o desvio cai na mesma proporcao, mas nunca
+        // para menos de HURRY_MIN_SECONDS depois do erro. A velocidade volta ao normal no proximo desafio
+        // (startTrainRun recalcula). Feedback: tranco, fumaca forte e linhas de velocidade.
+        const HURRY_FACTOR = 1.5;
+        const HURRY_MIN_SECONDS = 3.5;
+        function trainHurry() {
+          const run = trainRun;
+          if (!run || run.phase !== 'approach' || run.token !== runToken) return;
+          const remaining = Math.max(0, LAY.FRONT_SWITCH - run.front);
+          const capped = remaining / HURRY_MIN_SECONDS;               // velocidade maxima permitida agora
+          const next = Math.min(run.speed * HURRY_FACTOR, Math.max(run.speed, capped));
+          run.speed = next;
+          run.hurries = (run.hurries || 0) + 1;
+          trainHurryFx();
+        }
+        function trainHurryFx() {
+          if (!scene || !scene.units.length) return;
+          const S = SCN.S;
+          // tranco
+          scene.train.classList.remove('jolt');
+          void scene.train.getBoundingClientRect();
+          scene.train.classList.add('jolt');
+          // linhas de velocidade atras do ultimo vagao (andam junto com o trem)
+          const rear = scene.units[scene.units.length - 1];
+          const lines = svgEl('g', { class: 'speed-lines', 'aria-hidden': 'true' }, rear.g);
+          [[-0.62, -0.55, 70], [-0.62, -0.32, 95], [-0.62, -0.1, 60]].forEach(([fx, fy, len]) => {
+            const x0 = -rear.len / 2 - 8;
+            svgEl('line', { x1: x0, y1: fy * 220 * S, x2: x0 - len, y2: fy * 220 * S }, lines);
+          });
+          trainLater(() => lines.remove(), 900);
+          // fumaca forte saindo da chamine (fica no ar, o trem segue)
+          if (scene.locoPos) {
+            const [cx, cy, ang] = scene.locoPos;
+            const a = ang * Math.PI / 180;
+            const lx = (265 - 180) * S, ly = (20 - 226) * S + 8;      // chamine no PNG da locomotiva
+            const px = cx + lx * Math.cos(a) - ly * Math.sin(a);
+            const py = cy + lx * Math.sin(a) + ly * Math.cos(a);
+            const puffs = svgEl('g', { class: 'hurry-smoke', 'aria-hidden': 'true' }, scene.svg);
+            [0, 1, 2, 3].forEach(k => {
+              const c = svgEl('circle', { cx: px - k * 10, cy: py - k * 4, r: 9 + k * 4, style: `animation-delay:${k * 0.08}s` }, puffs);
+              c.classList.add('puff');
+            });
+            trainLater(() => puffs.remove(), 1200);
+          }
         }
 
         // Alavanca vira (Esq -> Dir) e o desvio passa para o reto.
@@ -875,6 +924,7 @@
                 SFX.wrong();
                 HY.playLose();
                 HY.score.wrong();
+                trainHurry(); // erro acelera o trem (21/12/2026): senso de urgencia
 
                 const randomX = (Math.random() - 0.5) * 1000;
                 const randomRot = (Math.random() - 0.5) * 1000;

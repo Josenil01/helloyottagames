@@ -345,6 +345,11 @@ Os demais objetos já usam `HY-*.png`. Faltam (mesmo estilo, fundo transparente,
 
 ## Concluídos
 
+- [x] **Hub — ícones de Aprendendo a Digitar e Complete com Vogais (fim dos 3 teclados repetidos)** (21/12/2026, hy-arte/Opus, estado de exceção; composição em PIL, fundo transparente, contorno #3b2416). Digitado mantém `HY-Teclado.png`.
+  - `HY-Crianca-Teclado.png` (512x512), refeito em 21/12/2026: a `HY-Menina1.png` (ruiva com tiara de flores) atrás do `HY-Teclado.png`, que cobre a parte de baixo do corpo; sem braços desenhados. A versão 1 (menino com braços) está em `_substituidas/HY-Crianca-Teclado-v1.png`.
+  - `HY-Blocos-Vogais.png` (512x512): 5 bloquinhos 3D A (vermelho), E (laranja), I (verde), O (turquesa), U (rosa), letra branca com contorno marrom, legíveis a 48 px. `Bloquinhos_QuibitJR/` só tem blocos de programação, sem letras.
+  - Aplicado em `scripts/blockie-to-png-map.json` (`games.vowel` e `games["monster_typer I"]`) + `node scripts/apply-png-assets.cjs`.
+
 - [x] **Trem da Soma e Subtração — passarinho voando de asas abertas** (21/12/2026, hy-arte/Opus, estado de exceção; SVG à mão renderizado no Edge headless, fundo transparente, contorno #3b2414). Nenhum pássaro em voo de asas abertas existia na biblioteca (HY-Passaro, Arara, Tucano e Coruja estão pousados).
   - `HY-Passaro-Voando.png` (512x384), refeito em 21/12/2026 no molde do `HY-Passaro.png`: pisco marrom com rosto laranja, barriga creme, bico cinza, olho grande e bochecha rosa, contorno marrom-escuro, sombra e brilho. Está de lado, virado para a DIREITA, com o corpo na horizontal e as duas asas abertas para cima, em leque de penas. Caixa útil (alfa): 43,10 → 460,279. A versão azul antiga está em `assets/image/Assets/_substituidas/HY-Passaro-Voando-svg-antigo.png`. Atenção: o `-2` abaixo ainda é o pássaro azul antigo e não combina com este. Não alternar os dois.
   - `HY-Passaro-Voando-2.png` (512x384): mesmo pássaro, mesma posição de corpo, asas abaixadas (quadro 2 do bater de asas; alternar os dois). Caixa útil 47,128 → 483,375.

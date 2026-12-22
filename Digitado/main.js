@@ -181,7 +181,7 @@ function App() {
   // Playing screen
   const letters = currentWord.split('');
   return (
-    <div className="min-h-screen flex flex-col items-center justify-center p-6 bg-gradient-to-b from-teal-500 to-teal-700" onClick={() => inputRef.current && inputRef.current.focus()}>
+    <div className="min-h-screen flex flex-col items-center justify-center bg-gradient-to-b from-teal-500 to-teal-700" onClick={() => inputRef.current && inputRef.current.focus()}>
       <input
         ref={inputRef}
         type="text"
@@ -194,24 +194,44 @@ function App() {
         onBlur={handleHiddenInputBlur}
         style={{ position: 'absolute', top: 0, left: 0, width: 1, height: 1, opacity: 0, border: 'none', padding: 0 }}
       />
-      <div className="w-full max-w-lg">
-        <div className="flex justify-between items-center mb-6">
-          <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
-        </div>
+      {/* Painel sólido grande (aumento da área de interação). Versão antiga: <div className="w-full max-w-lg"> sem painel, ~380x265 px. */}
+      <div style={{
+        '--pw': 'max(82vw, min(94vw, 620px))',
+        width: 'min(var(--pw), 1100px)',
+        height: 'calc(100dvh - var(--hy-band, 106px) - 9vh)',
+        minHeight: 0,
+        background: '#0f766e',
+        border: '0.6vmin solid #5eead4',
+        borderRadius: '3vmin',
+        boxShadow: '0 1vmin 0 #115e59',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'space-evenly',
+        padding: '2vmin 2.5vw',
+        boxSizing: 'border-box',
+        overflow: 'hidden'
+      }}>
+        <button aria-label="Voltar" title="Voltar" onClick={() => setGameState('trackSelect')} className="hy-back-btn">← Voltar</button>
 
-        <div className="text-center mb-8">
-          <div className="text-8xl mb-4">{currentEmoji}</div>
-          <div className="flex justify-center gap-2 flex-wrap">
-            {letters.map((letter, i) => (
-              <span key={i} className={`text-4xl font-black font-game px-3 py-2 rounded-2xl border-4 transition-all ${i < typedCount ? 'bg-green-400 border-green-300 text-white' : i === typedCount ? 'bg-white border-teal-300 text-teal-700 animate-pulse' : 'bg-white/20 border-white/30 text-white/50'} ${wrongFlash && i === typedCount ? 'bg-red-400 border-red-300' : ''}`}>
+        <div style={{
+          width: 'min(34vmin, 30dvh, 100%)', height: 'min(34vmin, 30dvh)', background: '#fff',
+          border: '0.8vmin solid #99f6e4', borderRadius: '3vmin',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
+          fontSize: 'min(22vmin, 19dvh)', lineHeight: 1, flex: '0 0 auto'
+        }}>{currentEmoji}</div>
+
+        <div style={{ display: 'flex', justifyContent: 'center', flexWrap: 'nowrap', gap: '1vmin', width: '100%' }}>
+          {letters.map((letter, i) => {
+            const cw = `min(13vmin, calc((min(var(--pw), 1100px) - 5vw - ${letters.length} * 1vmin) / ${letters.length}), 15dvh)`;
+            return (
+              <span key={i} style={{ width: cw, height: `calc(${cw} * 1.15)`, fontSize: `calc(${cw} * 0.68)`, display: 'flex', alignItems: 'center', justifyContent: 'center', flex: '0 0 auto', boxSizing: 'border-box', lineHeight: 1 }}
+                className={`font-black font-game rounded-2xl border-4 transition-all ${i < typedCount ? 'bg-green-400 border-green-300 text-white' : i === typedCount ? 'bg-white border-teal-300 text-teal-700 animate-pulse' : 'bg-teal-900 border-teal-400 text-teal-100'} ${wrongFlash && i === typedCount ? 'bg-red-400 border-red-300' : ''}`}>
                 {letter}
               </span>
-            ))}
-          </div>
-          {isSuccess && <div className="text-green-300 text-2xl font-black mt-4 animate-bounce">✓ Correto!</div>}
+            );
+          })}
         </div>
+        <div style={{ minHeight: '4dvh', fontSize: 'min(4.5vmin, 4dvh)', color: '#bbf7d0' }} className="font-black text-center">{isSuccess ? '✓ Correto!' : ''}</div>
 
-        <div className="text-center text-teal-100 text-sm hy-instruction">Use o teclado para digitar a palavra</div>
+        <div style={{ fontSize: 'min(4vmin, 3.6dvh)', color: '#ccfbf1', whiteSpace: 'nowrap' }} className="text-center font-bold hy-instruction">Use o teclado para digitar a palavra</div>
       </div>
     </div>
   );

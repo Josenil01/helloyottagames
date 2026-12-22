@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Nave-Alien.png`; objetos da capa/trilhas: alien → HY-Alienigena.png; spaceship → HY-Foguete.png; asteroid → sem PNG
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/16-mercado-alien.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:323, jogos-pedagogia.md:364, telemetria.md:491
+- **Fontes desta ficha:** jogos-mecanicas.md:325, jogos-pedagogia.md:364, telemetria.md:491
 
 ## Mecânica e implementação
 

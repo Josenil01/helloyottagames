@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Prisma.png`; objetos da capa/trilhas: cube → HY-Cubo.png; cylinder → HY-Cilindro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/29-qual-e-o-proximo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:810, jogos-pedagogia.md:632, telemetria.md:783
+- **Fontes desta ficha:** jogos-mecanicas.md:821, jogos-pedagogia.md:632, telemetria.md:783
 
 ## Mecânica e implementação
 

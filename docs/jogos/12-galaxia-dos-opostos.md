@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/words.js` → `../utils/challenges.js` → `../vendor/babel@7.26.10.min.js` → `../utils/challenges/ChallengeMatch.js` → `../utils/challenges/ChallengeConnect.js` → `../utils/challenges/ChallengeIntruder.js` → `../utils/challenges/ChallengeSentence.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Astronauta.png`; objetos da capa/trilhas: astronaut → HY-Astronauta.png; spaceship → HY-Foguete.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/12-galaxia-dos-opostos.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:259, jogos-pedagogia.md:290, telemetria.md:384
+- **Fontes desta ficha:** jogos-mecanicas.md:261, jogos-pedagogia.md:290, telemetria.md:384
 
 ## Mecânica e implementação
 

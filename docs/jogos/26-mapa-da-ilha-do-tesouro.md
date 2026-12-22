@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-MapaTesouro.png`; objetos da capa/trilhas: island → HY-MapaTesouro.png; treasure → HY-BauTesouro.png; palm → HY-Palmeira.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/26-mapa-da-ilha-do-tesouro.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:537, jogos-pedagogia.md:576, telemetria.md:707
+- **Fontes desta ficha:** jogos-mecanicas.md:539, jogos-pedagogia.md:576, telemetria.md:707
 
 ## Mecânica e implementação
 
@@ -110,6 +110,15 @@ function onKeyDown(e) {
 #### Fluxo de telas
 
 `screen-cover` → `screen-tracks` (grid de 12 trilhas) → `screen-game`, que alterna internamente entre `.game-layout` (mapa 6x6 + coordenada, desafios 1-3) e `#route-challenge` (grid 8x8 + barra de passos + 3 respostas, desafios 4-5) → modal de resultado com estrelas → volta para `screen-tracks`.
+
+#### Layout e tema (21/12/2026)
+
+- **Área de interação ampliada:** a grade (6x6 nos desafios 1-3 e 8x8 na Rota do Pirata) ocupa quase toda a altura útil abaixo da faixa do topo. O lado da grade é a variável CSS `--grid`, definida em `#screen-game` como o menor valor entre a altura livre (`100dvh − --hy-band − 3,5% − folga`), a largura livre (95% − coluna lateral) e 820 px. Células, ícones (PNG com 9% de respiro e emojis sem arte em `--grid × 0,105`), rótulos A–F/1–6, X de célula encontrada e cartão do alvo derivam de `--grid` ou da largura da coluna lateral (`--side`), por isso crescem juntos. As colunas usam `minmax(0,1fr)` para um emoji grande não deformar a grade. Medidas de referência: em 1920×916, grade de 720 px e painel de 455→1465 × 108→882; em 1366×768, grade de 587 px; em 390×844, grade de 339 px.
+- **Desktop (largura > 760 px):** grade à esquerda e coluna lateral à direita com o cartão "Encontre no mapa:" (ícone grande), o painel da coordenada e um pino de mapa decorativo. Na rota, a coluna lateral tem o enunciado, os cards de passo e as 3 respostas.
+- **Celular (≤ 760 px):** o cartão do alvo e o painel da coordenada ficam lado a lado acima da grade; na rota, o enunciado fica acima da grade e os passos e as respostas, abaixo.
+- **Tema praia/ilha do tesouro:** o fundo degradê foi desativado (comentado). O cenário fixo `.island-scene`, que aparece atrás da capa, da seleção de trilhas e do gameplay, tem céu, mar com ondas, espuma da arrebentação e areia texturizada (CSS/SVG inline). Os enfeites ficam nas laterais: navio pirata, ilha do tesouro, palmeiras, barril, âncora, caranguejo, concha, coco, tartaruga, baú, moedas e garrafa de moedas (PNGs de `assets/image/Assets/` via `data-hy-file`). No celular, só os dos cantos aparecem.
+- **Painel sólido:** a grade fica sobre `.treasure-map`, um pergaminho com moldura de madeira, contorno tracejado e sombra. As células são de areia com borda marrom, e o cartão do alvo é branco com borda laranja. A capa usa `.cover-card` e a seleção de trilhas usa `.tracks-board`, ambos em pergaminho sólido. No celular, a seleção mostra 3 colunas para caber sem rolagem.
+- O X da célula encontrada passou de `::after` para `::before`, porque o `::after` é usado pela arte PNG da camada visual e escondia o X nas células com imagem.
 
 ---
 

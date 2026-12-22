@@ -174,7 +174,11 @@
     const TRACK_SPEED = [1.00, 1.09, 1.18, 1.27, 1.36, 1.45, 1.55, 1.64, 1.73, 1.82, 1.91, 2.00];
     // 21/12/2026: o voo não tem cronômetro (termina ao coletar 10); o "tempo" é a janela de reação e a duração da fase.
     // As formas ficam 3x mais tempo na tela e surgem 3x mais espaçadas (o jogador tem 3x mais tempo para completar).
-    const FLIGHT_TIME_FACTOR = 3;
+    // 22/12/2026: fatores separados. FLIGHT_SPEED_FACTOR divide a velocidade (1,2 = 2,5x a velocidade de 21/12, que era /3).
+    // FLIGHT_SPAWN_FACTOR multiplica o intervalo de surgimento (1,2 = formas na tela o tempo todo, sem buracos).
+    // Antes (21/12/2026): const FLIGHT_TIME_FACTOR = 3; (velocidade /3 e intervalo x3)
+    const FLIGHT_SPEED_FACTOR = 1.2;
+    const FLIGHT_SPAWN_FACTOR = 1.2;
     function startFlight() {
         $('geo-objects').replaceChildren();
         const w = arena.clientWidth, h = arena.clientHeight;
@@ -245,8 +249,12 @@
             $('geo-flight-feedback').textContent = `−50 pontos. Procure ${currentTarget().name}. Coletas mantidas: ${flight.collected}/10.`;
         }
     }
-    function drawShip() { $('geo-ship').style.transform = `translate(${flight.ship.x - flight.m.sw / 2}px, ${flight.ship.y - flight.m.sh / 2}px)`; }
-    const bx = () => flight.m.sw / 2, by = () => flight.m.sh / 2;
+    // Foguete (HY-Foguete.png) desenhado apontando para cima; girado 90° no sentido horário para apontar para a direita (direção do voo).
+    // Antes: translate(x - sw/2px, y - sh/2px);  (sem rotate)
+    function drawShip() { $('geo-ship').style.transform = `translate(${flight.ship.x - flight.m.sw / 2}px, ${flight.ship.y - flight.m.sh / 2}px) rotate(90deg)`; }
+    // Girado 90°: a largura visual passa a ser sh e a altura sw, então as meias-medidas da hitbox trocam.
+    // Antes: const bx = () => flight.m.sw / 2, by = () => flight.m.sh / 2;
+    const bx = () => flight.m.sh / 2, by = () => flight.m.sw / 2;
     function tick(time) {
         if (!flight || completed) return;
         const dt = lastTime ? Math.min((time - lastTime) / 1000, .05) : 0;
@@ -266,12 +274,14 @@
             drawShip();
             flight.spawnIn -= dt;
             // Antes: flight.spawnIn = Math.max(.65, 1.15 - track * .035);
-            // Agora: intervalo x FLIGHT_TIME_FACTOR (3), acompanhando a velocidade 3x menor (mesmo espaçamento entre formas).
-            if (flight.spawnIn <= 0) { spawnShape(); flight.spawnIn = Math.max(.65, 1.15 - track * .035) * FLIGHT_TIME_FACTOR; }
+            // Agora (22/12/2026): intervalo x FLIGHT_SPAWN_FACTOR (1,2), para não haver buracos na tela.
+            // Antes (21/12/2026): ... * FLIGHT_TIME_FACTOR (3). Agora: fator próprio FLIGHT_SPAWN_FACTOR (1,2).
+            if (flight.spawnIn <= 0) { spawnShape(); flight.spawnIn = Math.max(.65, 1.15 - track * .035) * FLIGHT_SPAWN_FACTOR; }
             // Antes: flight.width * (.10 + track * .0035) (1,0x a 1,39x ao longo das 12 trilhas).
             // Agora: velocidade-base (10% da largura/s) x multiplicador explícito por trilha.
             // Antes (21/12/2026): flight.width * .10 * (TRACK_SPEED[track] || 1);  -> agora dividido por FLIGHT_TIME_FACTOR (3x mais tempo).
-            const objectSpeed = flight.width * .10 * (TRACK_SPEED[track] || 1) / FLIGHT_TIME_FACTOR;
+            // Antes (21/12/2026): ... / FLIGHT_TIME_FACTOR (3). Agora: / FLIGHT_SPEED_FACTOR (1,2) = 2,5x a velocidade anterior.
+            const objectSpeed = flight.width * .10 * (TRACK_SPEED[track] || 1) / FLIGHT_SPEED_FACTOR;
             for (const item of [...flight.objects]) {
                 item.x -= objectSpeed * dt;
                 const half = flight.m.shape / 2;

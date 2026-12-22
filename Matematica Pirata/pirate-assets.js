@@ -8,7 +8,10 @@ window.PirateAssets = {
     'boat-row-small': 'HY-Barco', 'cannon': 'HY-Canhao', 'cannon-ball': 'HY-BalaDeCanhao',
     // Antes: 'HY-Navio' (cruzeiro moderno). Agora o galeão pirata HY-NavioPirata.
     'ship-pirate-small': 'HY-NavioPirata', 'ship-pirate-medium': 'HY-NavioPirata', 'ship-pirate-large': 'HY-NavioPirata',
-    'tower-complete-small': 'HY-Torre', 'chest': 'HY-BauTesouro', 'flag-pirate': 'HY-BandeiraPirata'
+    'tower-complete-small': 'HY-Torre', 'chest': 'HY-BauTesouro', 'flag-pirate': 'HY-BandeiraPirata',
+    // Feedback do canhão (21/12/2026): alvo deixou de ser o barril e virou o navio dos orcs (HY-NavioPirata espelhado);
+    // os orcs são os mesmos da Defesa do Castelo e a criança fica no convés do navio do jogador.
+    'enemy-ship': 'HY-NavioPirata', 'orc': 'HY-Orc', 'kid': 'HY-Menina1'
   },
   // Emblemas das 12 trilhas (um PNG diferente por trilha).
   tracks: ['HY-Palmeira', 'HY-Ancora', 'HY-Bussola', 'HY-LunetaPirata', 'HY-Caixote', 'HY-Barril',

@@ -22,7 +22,9 @@
         padding: 0;
         font-family: "Nunito", sans-serif;
         /* antes: background: linear-gradient(160deg, #ffa800 0%, #ff3041 100%); */
-        background: #ffe9f1 url("../assets/image/Assets/HY-Cenario-Sorveteria-Fundo.svg") center / cover no-repeat;
+        /* antes: background: #ffe9f1 url("../assets/image/Assets/HY-Cenario-Sorveteria-Fundo.svg") center / cover no-repeat;
+           (21/12/2026) copia local com prateleiras mais altas e o quadro de sabores menor a esquerda; lado direito livre p/ o cliente */
+        background: #ffe9f1 url("sorveteria-fundo.svg") center / cover no-repeat;
         color: #fff;
         overflow: hidden;
       }
@@ -356,6 +358,132 @@
       .cone-shape { width: calc(var(--scoop-size) * 0.85); height: calc(var(--scoop-size) * 1.1);
         background: linear-gradient(160deg, #e8b96a 0%, #c9924a 100%); clip-path: polygon(50% 100%, 0% 0%, 100% 0%); margin-top: 2px; } */
 
+      /* ---- Cliente com balao de pedido (21/12/2026) ----
+         Fica fora do .container, em position:fixed com z-index -1: atras do balcao (.container::after, z 0)
+         e da tela de jogo (z 1). Posicoes e tamanhos calculados em layoutCustomer() (main.js):
+         - desktop (.cust-desktop): lado direito, cabeca na altura do antigo quadro, torso saindo de tras do balcao;
+         - compacto (.cust-compact, celular em pe): faixa #customer-spacer acima do painel de cones. */
+      #customer-stage {
+        position: fixed;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        display: none;
+        overflow: hidden;
+      }
+      body.in-game #customer-stage {
+        display: block;
+      }
+      #customer-stage.off {
+        display: none !important;
+      }
+      #customer-actor {
+        position: absolute;
+        inset: 0;
+      }
+      #customer-actor.cust-enter {
+        animation: custEnter 0.5s ease-out both;
+      }
+      #customer-actor.cust-leave {
+        animation: custLeave 0.45s ease-in both;
+      }
+      @keyframes custEnter {
+        from { transform: translateX(45vw); opacity: 0; }
+        to { transform: translateX(0); opacity: 1; }
+      }
+      @keyframes custLeave {
+        from { transform: translateX(0); opacity: 1; }
+        to { transform: translateX(45vw); opacity: 0; }
+      }
+      #customer-figure {
+        position: absolute;
+        overflow: hidden;
+      }
+      #customer-figure img {
+        position: absolute;
+        left: 0;
+        display: block;
+      }
+      /* feliz: pulinho */
+      #customer-figure.cust-happy img {
+        animation: custHop 0.5s ease-out;
+      }
+      @keyframes custHop {
+        0%, 100% { transform: translateY(0); }
+        40% { transform: translateY(-9%); }
+      }
+      /* erro: balanca a cabeca (rotacao em torno do pescoco) */
+      #customer-figure.cust-no img {
+        animation: custNo 0.5s ease-in-out;
+      }
+      @keyframes custNo {
+        0%, 100% { transform: rotate(0); }
+        20% { transform: rotate(-6deg); }
+        45% { transform: rotate(6deg); }
+        70% { transform: rotate(-4deg); }
+      }
+      #customer-bubble {
+        position: absolute;
+        left: 0;
+        top: 0;
+        overflow: visible;
+      }
+      #customer-bubble path {
+        fill: #fff;
+        stroke: var(--hy-purple, #48076a);
+        stroke-width: 3;
+        stroke-linejoin: round;
+        filter: drop-shadow(0 3px 0 rgba(72, 7, 106, 0.18));
+      }
+      #customer-order {
+        position: absolute;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+      #customer-order .order-cone {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .cust-spark {
+        position: absolute;
+        color: var(--hy-orange, #ffa800);
+        text-shadow: 0 0 6px #fff, 0 0 2px #fff;
+        font-weight: 900;
+        line-height: 1;
+        transform: translate(-50%, -50%) scale(0);
+        animation: custSpark 0.75s ease-out forwards;
+      }
+      @keyframes custSpark {
+        0% { transform: translate(-50%, -50%) scale(0) rotate(0); opacity: 1; }
+        55% { transform: translate(-50%, -50%) scale(1.25) rotate(40deg); opacity: 1; }
+        100% { transform: translate(-50%, -50%) scale(0.8) rotate(80deg); opacity: 0; }
+      }
+      /* faixa reservada ao cliente no modo compacto (dentro do fluxo, acima do painel) */
+      #customer-spacer {
+        display: none;
+        flex: 0 0 auto;
+        height: clamp(92px, 16vh, 150px);
+      }
+      body.cust-compact #customer-spacer {
+        display: block;
+      }
+      /* desktop: o miolo (instrucao + painel + sabores) fica entre o lado esquerdo (prateleiras/quadro)
+         e o cliente a direita; a largura vem de layoutCustomer() */
+      body.in-game.cust-desktop .container {
+        max-width: var(--cust-center-max, 1500px);
+      }
+      /* proximo cone (o do pedido do cliente) em destaque; os demais vazios ficam esmaecidos */
+      .cone-card.active-cone {
+        border-color: var(--hy-orange, #ffa800);
+        background: rgba(255, 168, 0, 0.12);
+      }
+      .cone-card.waiting-cone {
+        opacity: 0.5;
+      }
+
       /* ---- Modal ---- */
       .modal {
         position: fixed;
@@ -446,13 +574,25 @@
         </button>
 
         <div class="instruction hy-instruction" id="instruction">
-          Monte cada cone com 2 bolas de sorvete. Pode repetir os mesmos sabores
+          <!-- Texto antigo (até 21/12/2026): Monte cada cone com 2 bolas de sorvete. Pode repetir os mesmos sabores -->
+          Monte o sorvete que o cliente pediu! Cada cliente quer 2 bolas.
         </div>
 
         <div class="game-layout">
+          <!-- espaco do cliente no celular em pe (ver #customer-stage) -->
+          <div id="customer-spacer" aria-hidden="true"></div>
           <div id="cones-row"></div>
           <div id="flavor-box"></div>
         </div>
+      </div>
+    </div>
+
+    <!-- CLIENTE DA SORVETERIA: pede o proximo cone no balao (montado por main.js) -->
+    <div id="customer-stage">
+      <div id="customer-actor">
+        <svg id="customer-bubble" aria-hidden="true"><path d=""></path></svg>
+        <div id="customer-order" role="img" aria-label="Pedido do cliente"></div>
+        <div id="customer-figure"><img alt="" draggable="false" /></div>
       </div>
     </div>
 

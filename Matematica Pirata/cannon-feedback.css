@@ -1,12 +1,43 @@
 .pirate-cannon-feedback { position: absolute; inset: 0; z-index: 30; pointer-events: none; overflow: hidden; background: linear-gradient(#4299e1f5, #2b6cb0fa); }
 .pirate-hit-label { position: absolute; top: 12px; left: 0; right: 0; text-align: center; color: #fff9b0; font-size: clamp(18px, 3vw, 30px); text-shadow: 0 2px #164e63; }
-.pirate-feedback-ship { position: absolute; width: clamp(110px, 20vw, 200px); left: 8%; bottom: 12%; animation: pirate-recoil .3s ease-in-out; }
+/* Antes: .pirate-feedback-ship { width: clamp(110px, 20vw, 200px); } — navio do jogador ~25% maior e quadrado (mesma proporção do PNG) para posicionar canhão e criança em %. */
+.pirate-feedback-ship { position: absolute; width: min(clamp(138px, 25vw, 250px), 30vh); aspect-ratio: 1 / 1; left: 8%; bottom: 12%; animation: pirate-recoil .3s ease-in-out; }
 .pirate-feedback-ship svg { display: block; width: 100%; }
-.pirate-feedback-cannon { position: absolute; top: 68%; right: -5%; width: 26%; height: 14%; border: 2px solid #18181b; background: #27272a; border-radius: 0 20px 20px 0; }
-.pirate-feedback-cannon span { position: absolute; right: -24px; top: -12px; font-size: 30px; }
+/* Antes: canhão encostado no casco, na proa, na altura da linha d'água:
+.pirate-feedback-cannon { position: absolute; top: 68%; right: -5%; width: 26%; height: 14%; border: 2px solid #18181b; background: #27272a; border-radius: 0 20px 20px 0; } */
+/* Agora: no alto do convés, à direita, com as rodas sobre a borda do castelo de proa (y≈298/512 do PNG); 32% do navio (~25% maior que antes). */
+.pirate-feedback-cannon { position: absolute; z-index: 3; left: 70.9%; bottom: 38.1%; width: 32%; height: 32%; }
+/* Antes: .pirate-feedback-cannon span { right: -24px; top: -12px; font-size: 30px; } */
+.pirate-feedback-cannon span { position: absolute; right: -38%; top: -14%; font-size: clamp(22px, 3vw, 34px); }
 .pirate-feedback-barrel { position: absolute; right: 10%; bottom: 16%; font-size: clamp(46px, 8vw, 80px); }
-.pirate-feedback-ball { position: absolute; top: 0; left: 0; width: 18px; height: 18px; background: radial-gradient(circle at 30% 30%, #4b5563, #000); border-radius: 50%; }
+/* Antes: bala de 18px; agora 22px (acompanha o canhão maior). */
+.pirate-feedback-ball { position: absolute; z-index: 4; top: 0; left: 0; width: 22px; height: 22px; background: radial-gradient(circle at 30% 30%, #4b5563, #000); border-radius: 50%; }
 .pirate-barrel-explode { animation: pirate-barrel-explode .5s ease-out forwards; }
 @keyframes pirate-recoil { 0%,100% { transform: translateX(0); } 50% { transform: translateX(-20px); } }
 @keyframes pirate-barrel-explode { 0% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.5) rotate(20deg); opacity: .8; } 100% { transform: scale(0); opacity: 0; } }
-@media (prefers-reduced-motion: reduce) { .pirate-feedback-ship, .pirate-barrel-explode { animation: none; } .pirate-feedback-ball { display: none; } }
+/* Criança no convés do navio do jogador: meio corpo atrás da borda (borda do convés em y≈335/512 do PNG). */
+.pirate-feedback-ship .pirate-deck-kid { position: absolute; z-index: 1; width: 40%; height: 40%; left: 40.6%; bottom: 17.9%; }
+/* Cópia do navio recortada da borda do convés para baixo: cobre a cintura da criança. */
+.pirate-feedback-ship .pirate-ship-hull-front { position: absolute; z-index: 2; inset: 0; width: 100%; height: 100%; clip-path: inset(65.2% 0 0 0); }
+.pirate-kid-cheer { animation: pirate-kid-cheer .45s ease-in-out 2; }
+/* Navio inimigo (substitui o barril): HY-NavioPirata espelhado com três orcs no convés. */
+.pirate-feedback-enemy { position: absolute; right: 8%; bottom: 12%; width: min(clamp(120px, 22vw, 220px), 26vh); aspect-ratio: 1 / 1; transform-origin: 50% 85%; }
+.pirate-feedback-enemy .pirate-enemy-ship-art { position: absolute; inset: 0; width: 100%; height: 100%; transform: scaleX(-1); }
+.pirate-feedback-enemy .pirate-enemy-hull-front { z-index: 2; clip-path: inset(65.4% 0 0 0); }
+.pirate-feedback-enemy .pirate-enemy-orc { position: absolute; z-index: 1; width: 26.4%; height: 26.4%; bottom: 26.2%; animation: pirate-orc-bob 1.4s ease-in-out infinite; }
+.pirate-enemy-orc-0 { left: 20%; }
+.pirate-enemy-orc-1 { left: 36.6%; animation-delay: -.45s !important; }
+.pirate-enemy-orc-2 { left: 53.2%; animation-delay: -.9s !important; }
+.pirate-enemy-boom { position: absolute; z-index: 3; left: 50%; top: 62%; font-size: clamp(40px, 7vw, 84px); line-height: 1; transform: translate(-50%, -50%); animation: pirate-boom .9s ease-out forwards; /* explosão no casco do navio dos orcs */ }
+.pirate-enemy-hit { animation: pirate-enemy-rock .9s ease-in-out; }
+.pirate-enemy-hit .pirate-enemy-orc { animation: pirate-orc-fall .9s ease-in forwards; }
+.pirate-enemy-hit .pirate-enemy-orc-0 { --orc-dx: -40%; --orc-r: -160deg; }
+.pirate-enemy-hit .pirate-enemy-orc-1 { --orc-dx: 10%; --orc-r: 120deg; animation-delay: .08s !important; }
+.pirate-enemy-hit .pirate-enemy-orc-2 { --orc-dx: 45%; --orc-r: 200deg; animation-delay: .15s !important; }
+@keyframes pirate-orc-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-5%); } }
+@keyframes pirate-orc-fall { 0% { transform: translate(0, 0) rotate(0); opacity: 1; } 35% { transform: translate(var(--orc-dx, 0), -70%) rotate(calc(var(--orc-r, 90deg) / 2)); opacity: 1; } 100% { transform: translate(calc(var(--orc-dx, 0) * 2), 85%) rotate(var(--orc-r, 90deg)); opacity: 0; } }
+@keyframes pirate-enemy-rock { 0%,100% { transform: rotate(0); } 20% { transform: rotate(9deg) translateX(6%); } 45% { transform: rotate(-6deg); } 70% { transform: rotate(3deg); } }
+@keyframes pirate-boom { 0% { transform: translate(-50%, -50%) scale(.3); opacity: 1; } 60% { transform: translate(-50%, -50%) scale(1.3); opacity: 1; } 100% { transform: translate(-50%, -50%) scale(1.5); opacity: 0; } }
+@keyframes pirate-kid-cheer { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10%); } }
+/* Antes: @media (prefers-reduced-motion: reduce) { .pirate-feedback-ship, .pirate-barrel-explode { animation: none; } .pirate-feedback-ball { display: none; } } */
+@media (prefers-reduced-motion: reduce) { .pirate-feedback-ship, .pirate-barrel-explode, .pirate-feedback-enemy, .pirate-enemy-orc, .pirate-kid-cheer, .pirate-enemy-boom { animation: none !important; } .pirate-enemy-hit .pirate-enemy-orc { opacity: 0; } .pirate-feedback-ball { display: none; } }

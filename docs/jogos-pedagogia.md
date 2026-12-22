@@ -273,7 +273,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** reconhecer figuras planas e manter um critério de seleção durante a pilotagem. Separar reconhecimento conceitual de coordenação motora e atenção na coleta.
 
-**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha, por tabela explícita de multiplicador da velocidade das formas: 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º), sobre a velocidade-base de 10% da largura da arena por segundo. Desde 21/12/2026 a velocidade efetiva e o ritmo de surgimento são divididos por 3 (`FLIGHT_TIME_FACTOR`), dando ao aluno cerca de 3x mais tempo para reagir e completar as dez coletas; a progressão relativa entre trilhas é mantida.
+**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha, por tabela explícita de multiplicador da velocidade das formas: 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º), sobre a velocidade-base de 10% da largura da arena por segundo. Desde 22/12/2026 a velocidade efetiva é dividida por 1,2 (`FLIGHT_SPEED_FACTOR`), 2,5x mais rápida que a versão de 21/12, e o ritmo de surgimento é multiplicado por 1,2 (`FLIGHT_SPAWN_FACTOR`), para que haja formas na tela o tempo todo; a travessia passa a durar 12 s (trilha 1) a 6 s (trilha 12). A progressão relativa entre trilhas é mantida.
 
 **Indicadores individuais propostos:**
 
@@ -485,7 +485,7 @@ Tabela completa dos parâmetros em `docs/jogos-mecanicas.md` (seção 16).
 
 **Progressão efetiva (14/12/2026):** o jogo gera as contas por trilha (`FAIXAS` em `main.js`), sempre 5 contas distintas. 1º ano: T1 soma até 5, T2 de 5 a 8, T3 de 8 a 10, T4 de 10 a 15. 2º ano: T5 subtração até 10, T6 de 10 a 15, T7 de 15 a 20, T8 soma de 15 a 21. 3º ano: T9 soma de 20 a 25, T10 subtração de 20 a 28, T11 soma de 25 a 40, T12 mistura acima de 30. Faixas do 2º e 3º ano ainda sem validação pedagógica.
 
-**Tempo e erro (21/12/2026):** o prazo é o trem andando até o desvio, 30 s por conta em todas as trilhas, como na barra antiga. A criança pode errar e tentar de novo enquanto o trem anda (cada erro conta em `HY.score.wrong`). Se o tempo acaba, o monstro engole o trem, a resposta certa aparece no vagão da conta, o caso conta como erro e o jogo passa à conta seguinte: a trilha não recomeça mais. Assim, as estrelas da trilha refletem erros e expirações. A telemetria futura deve separar a expiração (trem engolido) da resposta errada.
+**Tempo e erro (21/12/2026):** o prazo é o trem andando até o desvio, 30 s por conta em todas as trilhas, como na barra antiga. A criança pode errar e tentar de novo enquanto o trem anda (cada erro conta em `HY.score.wrong`). Se o tempo acaba, o monstro engole o trem, a resposta certa aparece no vagão da conta, o caso conta como erro e o jogo passa à conta seguinte: a trilha não recomeça mais. Assim, as estrelas da trilha refletem erros e expirações. A telemetria futura deve separar a expiração (trem engolido) da resposta errada. Desde 21/12/2026, cada erro deixa o trem 1,5× mais rápido (cumulativo), mas sempre sobram ao menos 3,5 s até o desvio depois do erro. Isso desestimula o chute e dá senso de urgência. Ainda falta validar com a equipe pedagógica se essa pressão é adequada ao 1º ano.
 
 **Indicadores individuais:**
 
@@ -746,6 +746,8 @@ As trilhas 1–4 seguem a calibragem do 1º ano definida pela equipe pedagógica
 - **[M] Estratégia de enumeração**, por exemplo, fixar um sabor e variar o segundo, com explicação de como sabe que terminou.
 
 **Limite:** a quantidade de casquinhas já revela quantas combinações faltam. Concluir o preenchimento não demonstra previsão independente do total.
+
+**Mudança de 21/12/2026 (clientes com pedido):** cada cliente mostra no balão a combinação do próximo cone, e o jogo gera a lista completa sem repetição. A criança passa a reproduzir pares ditados, sem precisar organizar sozinha a enumeração nem evitar duplicatas. A progressão de sabores não mudou, mas os indicadores de duplicação e de estratégia de enumeração deixam de ser observáveis. O que continua sendo trabalhado é a leitura do par e a noção de que a ordem das bolas não importa, já que o pedido aceita qualquer ordem.
 
 **Base local:** `Combinando Sorvete/main.js`.
 

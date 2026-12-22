@@ -21,7 +21,10 @@
             margin: 0;
             padding: 0;
             font-family: 'Nunito', sans-serif;
-            background: linear-gradient(to bottom, var(--water) 0%, var(--sand-light) 45%);
+            /* (desativado em 21/12/2026: o usuario pediu para trocar o degrade por um cenario de praia/ilha;
+               o cenario fica em .island-scene, logo abaixo do <body>)
+            background: linear-gradient(to bottom, var(--water) 0%, var(--sand-light) 45%); */
+            background: #f0d49a;
             color: #4a2c0f;
             overflow: hidden;
         }
@@ -141,6 +144,8 @@
             user-select: none;
         }
         .map-cell:active { transform: scale(0.93); }
+        /* (desativado em 21/12/2026: o ::after e usado pela arte PNG da camada visual (.hy-art-icon) e
+           escondia o X nas celulas com imagem; o X agora vem do ::before, na folha de tema abaixo)
         .map-cell.found::after {
             content: '✕';
             position: absolute;
@@ -151,6 +156,7 @@
             font-weight: 900;
             text-shadow: 1px 1px 0 rgba(0,0,0,0.25);
         }
+        */
 
         /* ---- Desafio "Rota do Pirata" (penultimo/ultimo de cada trilha) ---- */
         .route-challenge {
@@ -270,8 +276,292 @@
   <link rel="stylesheet" href="../styles/visual-assets.css">
   <script defer src="../utils/visual-manifest.js"></script>
   <script defer src="../utils/visual-assets.js"></script>
+  <!-- Tema praia/ilha do tesouro + area de interacao ampliada (21/12/2026).
+       Vem depois de visual-assets.css para ajustar a arte das celulas. -->
+  <style>
+    /* ================= CENARIO (fundo de todas as telas) ================= */
+    .island-scene { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .container { z-index: 1; }
+    .scene-sky {
+      position: absolute; left: 0; right: 0; top: 0; height: 15%;
+      background: linear-gradient(#8ed8f2, #c4effb);
+    }
+    .scene-sea {
+      position: absolute; left: 0; right: 0; top: 15%; height: 30%;
+      background-color: #22a7cc;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='40' viewBox='0 0 120 40'%3E%3Cpath d='M4 12 q8 -6 16 0 t16 0' fill='none' stroke='%23ffffff' stroke-opacity='0.55' stroke-width='2.6' stroke-linecap='round'/%3E%3Cpath d='M64 30 q8 -6 16 0 t16 0' fill='none' stroke='%23ffffff' stroke-opacity='0.4' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E"),
+        linear-gradient(#3cc3e3 0%, #1c9fc6 55%, #23b3cf 100%);
+      background-size: 120px 40px, 100% 100%;
+    }
+    /* espuma da arrebentacao: borda ondulada entre o mar e a areia */
+    .scene-shore {
+      position: absolute; left: 0; right: 0; top: calc(45% - 14px); height: 30px;
+      background:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='30' viewBox='0 0 80 30'%3E%3Cpath d='M0 14 Q10 2 20 14 T40 14 T60 14 T80 14 V30 H0Z' fill='%23ffffff'/%3E%3Cpath d='M0 20 Q10 10 20 20 T40 20 T60 20 T80 20 V30 H0Z' fill='%23bfe9ef'/%3E%3C/svg%3E") repeat-x;
+      background-size: 80px 30px;
+    }
+    .scene-sand {
+      position: absolute; left: 0; right: 0; top: calc(45% + 14px); bottom: 0;
+      background-color: #f0d49a;
+      background-image:
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' viewBox='0 0 90 90'%3E%3Cg fill='%23b98a4a' fill-opacity='0.35'%3E%3Ccircle cx='12' cy='14' r='1.6'/%3E%3Ccircle cx='58' cy='8' r='1.2'/%3E%3Ccircle cx='34' cy='40' r='1.8'/%3E%3Ccircle cx='76' cy='52' r='1.4'/%3E%3Ccircle cx='18' cy='70' r='1.2'/%3E%3Ccircle cx='62' cy='80' r='1.7'/%3E%3C/g%3E%3Cg fill='%23ffffff' fill-opacity='0.45'%3E%3Ccircle cx='44' cy='22' r='1.2'/%3E%3Ccircle cx='8' cy='46' r='1'/%3E%3Ccircle cx='84' cy='28' r='1'/%3E%3Ccircle cx='40' cy='66' r='1.1'/%3E%3C/g%3E%3C/svg%3E"),
+        linear-gradient(#e2c088 0, #f3dba8 9%, #f0d49a 40%, #e8c584 100%);
+      background-size: 90px 90px, 100% 100%;
+    }
+    .scene-deco { position: absolute; aspect-ratio: 1; filter: drop-shadow(0 8px 5px rgba(90,55,15,0.28)); }
+    /* posicoes nas faixas laterais (o centro fica para os paineis) */
+    .deco-cloud-l  { left: 7%;   top: 1.5%; width: min(9vw, 150px); opacity: .9; filter: none; }
+    .deco-cloud-r  { right: 8%;  top: 3%;   width: min(7vw, 120px); opacity: .85; filter: none; }
+    .deco-ship     { left: 2%;   top: 14%;  width: min(15vw, 260px); animation: hyShipBob 5s ease-in-out infinite; }
+    .deco-island   { right: 1.5%; top: 16%; width: min(14vw, 240px); }
+    .deco-palm-l   { left: -3%;  bottom: 20%; width: min(19vw, 330px); transform: rotate(-6deg); }
+    .deco-palm-r   { right: -3%; bottom: 26%; width: min(16vw, 290px); transform: scaleX(-1) rotate(-6deg); }
+    .deco-barrel   { left: 13%;  bottom: 22%; width: min(5vw, 90px); }
+    .deco-anchor   { left: 15%;  top: 52%;  width: min(4.5vw, 80px); transform: rotate(-18deg); }
+    .deco-crab     { left: 9%;   bottom: 4%; width: min(7.5vw, 130px); }
+    .deco-shell    { left: 2%;   bottom: 3%; width: min(4.5vw, 80px); transform: rotate(-14deg); }
+    .deco-coconut  { left: 17%;  bottom: 8%; width: min(3.8vw, 66px); transform: rotate(16deg); }
+    .deco-turtle   { right: 14%; top: 54%;  width: min(6vw, 105px); transform: rotate(-8deg); }
+    .deco-chest    { right: 6%;  bottom: 4%; width: min(12vw, 210px); }
+    .deco-coins    { right: 2%;  bottom: 2%; width: min(5vw, 90px); }
+    .deco-bottle   { right: 17%; bottom: 6%; width: min(4.2vw, 74px); transform: rotate(-12deg); }
+    @keyframes hyShipBob { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(6px) rotate(2deg); } }
+    @media (prefers-reduced-motion: reduce) { .deco-ship { animation: none; } }
+    /* telas estreitas (celular em pe): mar menor e so os enfeites que cabem nos cantos */
+    @media (max-width: 760px) {
+      .scene-sky { height: 9%; }
+      .scene-sea { top: 9%; height: 19%; }
+      .scene-shore { top: calc(28% - 14px); }
+      .scene-sand { top: calc(28% + 14px); }
+      .deco-cloud-l, .deco-cloud-r, .deco-barrel, .deco-anchor, .deco-turtle, .deco-coconut, .deco-bottle { display: none; }
+      .deco-ship   { left: 3%; top: 10%; width: 30vw; }
+      .deco-island { right: 2%; top: 12%; width: 26vw; }
+      .deco-palm-l { left: -8%; bottom: 14%; width: 34vw; }
+      .deco-palm-r { right: -8%; bottom: 20%; width: 30vw; }
+      .deco-crab   { left: 4%; bottom: 2%; width: 18vw; }
+      .deco-shell  { left: 26%; bottom: 2%; width: 10vw; }
+      .deco-chest  { right: 4%; bottom: 2%; width: 26vw; }
+      .deco-coins  { right: 32%; bottom: 2%; width: 12vw; }
+    }
+
+    /* ================= CAPA E TRILHAS (cartoes solidos) ================= */
+    /* a arte de canto generica da capa (.hy-art-scene) repetiria palmeira/bau do cenario */
+    #screen-cover.hy-art-scene::before { display: none; }
+    .cover-card, .tracks-board {
+      background:
+        radial-gradient(ellipse at center, transparent 58%, rgba(150,95,40,0.22) 100%),
+        #f8ead0;
+      border: 6px solid #8a5a2b;
+      border-radius: 26px;
+      box-shadow: 0 8px 0 #5e3a17, 0 16px 28px rgba(50,25,0,0.30), inset 0 0 0 3px #d4a866;
+    }
+    .cover-card {
+      display: flex; flex-direction: column; align-items: center;
+      padding: clamp(16px, 3vh, 30px) clamp(18px, 4vw, 48px);
+      max-width: min(92vw, 640px);
+    }
+    .cover-card h1.font-game { text-shadow: 2px 2px 0 #fff; }
+    #total-stars { margin: 4px 0 0; }
+    .tracks-board {
+      width: 100%; max-width: 760px;
+      padding: clamp(10px, 2vh, 20px) clamp(12px, 2.5vw, 26px);
+    }
+    .tracks-board h2.font-game { margin: 0 0 6px; }
+    .tracks-board #track-grid { margin-top: 4px; padding-bottom: 4px; }
+    #screen-tracks { padding-top: 20px; }
+    /* celular: painel abaixo do botao voltar fixo e 3 colunas de trilhas para caber sem rolagem */
+    @media (max-width: 479px) {
+      .tracks-board { margin-top: 40px; padding: 10px; }
+      #track-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px !important; }
+      #track-grid .hy-track-card { padding: 10px 4px 8px; border-radius: 18px; }
+    }
+
+    /* ================= GAMEPLAY: area de interacao ampliada =================
+       --grid = lado da grade (quadrada). Todos os tamanhos (celulas, icones, rotulos, cartao do alvo)
+       derivam dela, entao tudo cresce junto e fica proporcional em qualquer tela.
+       Altura util = tela - faixa do topo (--hy-band, utils/elapsed.js) - margem inferior de 3,5%. */
+    .container:has(#screen-game.active) { max-width: none; padding: 0; }
+    #screen-game {
+      justify-content: center;
+      --avail-h: calc(100dvh - var(--hy-band, 106px) - max(3.5dvh, 12px) - 22px);
+      --pad: clamp(10px, 2vmin, 22px);
+      --frame: clamp(6px, 1vmin, 11px);
+      --side: clamp(160px, 11vw, 220px);
+      --gap: clamp(12px, 1.4vw, 24px);
+      --grid: min(calc(var(--avail-h) - 2 * var(--pad) - 2 * var(--frame)),
+                  calc(95vw - var(--side) - var(--gap) - 2 * var(--pad) - 2 * var(--frame) - 12px),
+                  820px);
+    }
+    .treasure-map {
+      position: relative;
+      display: flex; align-items: center; justify-content: center;
+      padding: var(--pad);
+      border: var(--frame) solid #8a5a2b;
+      border-radius: clamp(14px, 2.2vmin, 26px);
+      background:
+        radial-gradient(ellipse at center, transparent 55%, rgba(150,95,40,0.30) 100%),
+        url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140' viewBox='0 0 140 140'%3E%3Cg fill='%23a0702f' fill-opacity='0.10'%3E%3Ccircle cx='20' cy='30' r='9'/%3E%3Ccircle cx='100' cy='18' r='6'/%3E%3Ccircle cx='70' cy='90' r='12'/%3E%3Ccircle cx='124' cy='110' r='7'/%3E%3Ccircle cx='28' cy='118' r='5'/%3E%3C/g%3E%3C/svg%3E"),
+        #f6e5bf;
+      background-size: 100% 100%, 140px 140px, auto;
+      box-shadow: 0 8px 0 #5e3a17, 0 18px 30px rgba(40,20,0,0.35), inset 0 0 0 3px #d4a866, inset 0 0 44px rgba(150,95,40,0.28);
+    }
+    /* contorno tracejado de mapa do tesouro */
+    .treasure-map::before {
+      content: ''; position: absolute; inset: calc(var(--pad) * 0.35);
+      border: 2px dashed rgba(122,74,31,0.45); border-radius: 12px; pointer-events: none;
+    }
+    .game-layout {
+      max-width: none; width: auto; margin: 0; padding: 0;
+      flex-wrap: nowrap; align-items: stretch; gap: var(--gap);
+      position: relative; z-index: 1;
+    }
+    .map-grid {
+      flex: 0 0 auto;
+      width: var(--grid); height: var(--grid); max-width: none;
+      gap: max(3px, calc(var(--grid) * 0.007));
+      /* minmax(0,1fr): o emoji grande nao alarga a coluna (a grade fica sempre quadrada em --grid) */
+      grid-template-columns: 11% repeat(6, minmax(0, 1fr));
+      grid-template-rows: 11% repeat(6, minmax(0, 1fr));
+    }
+    .map-cell, .route-cell { min-width: 0; min-height: 0; overflow: hidden; }
+    .map-label { font-size: calc(var(--grid) * 0.052); color: #5b2a86; text-shadow: 1px 1px 0 #fff; }
+    .map-cell {
+      font-size: calc(var(--grid) * 0.105); line-height: 1; /* emojis sem arte PNG (coroa, vara de pesca...) quase do tamanho da celula */
+      background: #f3dcae;
+      border: max(2px, calc(var(--grid) * 0.004)) solid #b98a4f;
+      border-radius: calc(var(--grid) * 0.016);
+      box-shadow: inset 0 -3px 0 rgba(150,105,50,0.25);
+    }
+    .map-cell:hover { background: #fbeacb; }
+    /* arte PNG da celula com respiro da borda */
+    .map-cell.hy-art-icon::after { inset: 9%; }
+    .map-cell.found { background: #fff6d6; border-color: var(--hy-red); }
+    .map-cell.found::before {
+      content: '✕'; position: absolute; inset: 0; z-index: 2;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--hy-red); font-weight: 900; font-size: calc(var(--grid) * 0.13);
+      text-shadow: 1px 1px 0 rgba(0,0,0,0.25);
+    }
+    .game-side {
+      flex: 0 0 var(--side); width: var(--side); min-width: 0;
+      justify-content: flex-start; gap: calc(var(--grid) * 0.025);
+      padding-top: calc(var(--grid) * 0.11);
+    }
+    .target-card {
+      background: #fff; border: 4px solid var(--hy-orange); border-radius: 18px;
+      padding: 10px 10px 12px;
+      box-shadow: 0 5px 0 #c98400;
+    }
+    .target-label { font-size: clamp(0.85rem, calc(var(--side) * 0.08), 1.2rem); line-height: 1.2; }
+    .target-icon {
+      width: calc(var(--side) * 0.62); height: calc(var(--side) * 0.62); margin: 6px auto 0;
+      display: flex; align-items: center; justify-content: center;
+      font-size: calc(var(--side) * 0.42); line-height: 1;
+    }
+    .coord-panel { background: #fff; border-color: #b98a4f; padding: 12px 10px; }
+    .coord-hint { font-size: clamp(0.8rem, calc(var(--side) * 0.07), 1.05rem); }
+    .coord-box {
+      width: calc(var(--side) * 0.34); height: calc(var(--side) * 0.34);
+      font-size: calc(var(--side) * 0.19);
+    }
+    .map-compass { width: calc(var(--side) * 0.55); aspect-ratio: 1; margin-top: auto; opacity: .9; }
+
+    /* ---- Rota do Pirata: mesma grade grande, coluna lateral com passos e respostas ---- */
+    .route-challenge {
+      flex-direction: row; align-items: stretch; gap: var(--gap);
+      max-width: none; width: auto; margin: 0; padding: 0; position: relative; z-index: 1;
+    }
+    .route-grid {
+      flex: 0 0 auto; width: var(--grid); height: var(--grid); max-width: none;
+      gap: max(2px, calc(var(--grid) * 0.005));
+      grid-template-columns: 9% repeat(8, minmax(0, 1fr));
+      grid-template-rows: 9% repeat(8, minmax(0, 1fr));
+    }
+    .route-label { font-size: calc(var(--grid) * 0.04); color: #5b2a86; text-shadow: 1px 1px 0 #fff; }
+    .route-cell {
+      font-size: calc(var(--grid) * 0.078); line-height: 1;
+      background: #f3dcae; border-color: #b98a4f; border-radius: calc(var(--grid) * 0.012);
+    }
+    .route-cell.hy-art-icon::after { inset: 8%; }
+    .route-cell.pirate-cell { background: #7fd6e8; border-color: #1f8fa6; }
+    .route-side {
+      flex: 0 0 var(--side); width: var(--side);
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: calc(var(--grid) * 0.035);
+    }
+    .route-hint { font-size: clamp(0.85rem, calc(var(--side) * 0.075), 1.15rem); line-height: 1.25; }
+    .route-steps-bar { gap: 8px; }
+    .step-card { background: #fff; padding: 6px 10px; min-width: calc(var(--side) * 0.26); }
+    .step-count { font-size: clamp(1.1rem, calc(var(--side) * 0.12), 1.7rem); }
+    .step-arrow { font-size: clamp(1.2rem, calc(var(--side) * 0.13), 1.9rem); }
+    .route-answers { gap: calc(var(--side) * 0.05); }
+    .route-answer-btn {
+      width: calc(var(--side) * 0.29); height: calc(var(--side) * 0.29);
+      font-size: calc(var(--side) * 0.16); position: relative;
+      border-color: #b98a4f; box-shadow: 0 4px 0 #b98a4f;
+    }
+    .route-answer-btn.hy-art-icon::after { inset: 10%; }
+
+    /* ---- Celular / telas estreitas: cartao do alvo ACIMA da grade ---- */
+    @media (max-width: 760px) {
+      #screen-game {
+        justify-content: center;
+        --pad: 8px; --frame: 6px; --side: 0px; --gap: 10px;
+        --top-h: 128px;
+        --grid: min(calc(95vw - 2 * var(--pad) - 2 * var(--frame) - 4px),
+                    calc(var(--avail-h) - 2 * var(--pad) - 2 * var(--frame) - var(--top-h) - var(--gap)),
+                    560px);
+      }
+      .treasure-map::before { display: none; }
+      .game-layout, .route-challenge { flex-direction: column; align-items: center; }
+      .game-side {
+        order: -1; flex: 0 0 auto; width: var(--grid); height: var(--top-h);
+        flex-direction: row; align-items: stretch; padding-top: 0; gap: 8px;
+      }
+      .target-card { flex: 1 1 0; min-width: 0; padding: 6px; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+      .target-label { font-size: 0.85rem; }
+      .target-icon { width: 70px; height: 70px; font-size: 3rem; margin-top: 4px; }
+      .coord-panel { flex: 1.25 1 0; min-width: 0; padding: 6px; justify-content: center; }
+      .coord-hint { font-size: 0.78rem; }
+      .coord-box { width: 54px; height: 54px; font-size: 1.7rem; }
+      .map-compass { display: none; }
+      /* rota: enunciado acima da grade, passos e respostas abaixo */
+      .route-side { display: contents; }
+      .route-hint { order: -1; font-size: 0.85rem; max-width: var(--grid); }
+      .route-challenge { gap: 8px; }
+      .step-card { min-width: 44px; padding: 4px 10px; }
+      .step-count { font-size: 1.15rem; }
+      .step-arrow { font-size: 1.25rem; }
+      .route-answer-btn { width: 64px; height: 64px; font-size: 2.2rem; }
+    }
+  </style>
 </head>
 <body>
+
+    <!-- Cenario da praia/ilha (so visual, atras de todas as telas). Arte PNG pintada pela camada
+         compartilhada (utils/visual-assets.js, atributo data-hy-file). -->
+    <div class="island-scene" aria-hidden="true">
+        <div class="scene-sky"></div>
+        <div class="scene-sea"></div>
+        <div class="scene-shore"></div>
+        <div class="scene-sand"></div>
+        <div class="scene-deco deco-cloud-l" data-hy-file="HY-Nuvem.png"></div>
+        <div class="scene-deco deco-cloud-r" data-hy-file="HY-Nuvem.png"></div>
+        <div class="scene-deco deco-ship" data-hy-file="HY-NavioPirata.png"></div>
+        <div class="scene-deco deco-island" data-hy-file="HY-TesouroPirata.png"></div>
+        <div class="scene-deco deco-palm-l" data-hy-file="HY-Palmeira.png"></div>
+        <div class="scene-deco deco-palm-r" data-hy-file="HY-Palmeira.png"></div>
+        <div class="scene-deco deco-barrel" data-hy-file="HY-Barril.png"></div>
+        <div class="scene-deco deco-anchor" data-hy-file="HY-Ancora.png"></div>
+        <div class="scene-deco deco-crab" data-hy-file="HY-Caramgueijo.png"></div>
+        <div class="scene-deco deco-shell" data-hy-file="HY-Concha.png"></div>
+        <div class="scene-deco deco-coconut" data-hy-file="HY-Coco.png"></div>
+        <div class="scene-deco deco-turtle" data-hy-file="HY-Tartaruga-Marinha.png"></div>
+        <div class="scene-deco deco-chest" data-hy-file="HY-BauTesouro.png"></div>
+        <div class="scene-deco deco-coins" data-hy-file="HY-Moeda.png"></div>
+        <div class="scene-deco deco-bottle" data-hy-file="HY-GarradaDeMoedas.png"></div>
+    </div>
 
     <div class="container">
 
@@ -279,11 +569,14 @@
         <div id="screen-cover" class="screen active">
             <button onclick="window.location.href='../index.html'" class="hy-back-link btn-back">← Voltar</button>
             <div style="flex-grow:1; display:flex; flex-direction:column; align-items:center; justify-content:center;">
-                <div style="font-size:4rem;">🗺️</div>
-                <h1 class="font-game">Mapa da Ilha do Tesouro</h1>
-                <h2 class="font-game" style="color:var(--water-dark);">Decifre as coordenadas!</h2>
-                <button class="btn-large" onclick="changeScreen('tracks')">COMEÇAR</button>
-                <p id="total-stars">⭐ 0/36</p>
+                <!-- cartao solido de pergaminho sobre o cenario da praia -->
+                <div class="cover-card">
+                    <div style="font-size:4rem;">🗺️</div>
+                    <h1 class="font-game">Mapa da Ilha do Tesouro</h1>
+                    <h2 class="font-game" style="color:var(--water-dark);">Decifre as coordenadas!</h2>
+                    <button class="btn-large" onclick="changeScreen('tracks')">COMEÇAR</button>
+                    <p id="total-stars">⭐ 0/36</p>
+                </div>
             </div>
         </div>
 
@@ -293,20 +586,25 @@
                 <button aria-label="Voltar" title="Voltar" class="hy-back-link stat-badge" onclick="changeScreen('cover')">← Voltar</button><span class="hy-back-spacer" aria-hidden="true"></span>
                 <div class="stat-badge" id="tracks-star-count">⭐ 0</div>
             </div>
-            <h2 class="font-game">Escolha sua trilha</h2>
-            <div id="track-grid"></div>
+            <!-- painel solido de pergaminho com os cards das trilhas -->
+            <div class="tracks-board">
+                <h2 class="font-game">Escolha sua trilha</h2>
+                <div id="track-grid"></div>
+            </div>
         </div>
 
         <!-- TELA DE JOGO -->
         <div id="screen-game" class="screen">
             <button aria-label="Voltar" title="Voltar" class="hy-back-btn" onclick="changeScreen('tracks')">←</button>
 
+            <!-- Painel solido de mapa do tesouro (pergaminho com moldura de madeira) entre o cenario e a interacao -->
+            <div class="treasure-map">
             <div class="game-layout">
                 <div class="map-grid" id="map-grid"></div>
 
                 <div class="game-side">
                     <div class="target-card" id="target-card">
-                        <div class="target-label">Encontre no mapa:</div>
+                        <div class="target-label hy-instruction">Encontre no mapa:</div>
                         <div class="target-icon" id="target-icon">💰</div>
                     </div>
 
@@ -317,14 +615,22 @@
                             <div class="coord-box" id="coord-number-box">1</div>
                         </div>
                     </div>
+
+                    <!-- enfeite (so visual) no espaco livre da coluna lateral: pino de mapa, que nao faz parte
+                         dos icones do desafio (a bussola foi trocada porque 🧭 pode ser o alvo) -->
+                    <div class="map-compass" aria-hidden="true" data-hy-file="HY-PinoDeMapa.png"></div>
                 </div>
             </div>
 
             <div class="route-challenge" id="route-challenge">
-                <div class="route-hint hy-instruction">Siga os passos do pirata e descubra o que ele encontra!</div>
                 <div class="route-grid" id="route-grid"></div>
-                <div class="route-steps-bar" id="route-steps"></div>
-                <div class="route-answers" id="route-answers"></div>
+                <!-- coluna lateral da rota: enunciado, passos e respostas (ao lado da grade no desktop) -->
+                <div class="route-side">
+                    <div class="route-hint hy-instruction">Siga os passos do pirata e descubra o que ele encontra!</div>
+                    <div class="route-steps-bar" id="route-steps"></div>
+                    <div class="route-answers" id="route-answers"></div>
+                </div>
+            </div>
             </div>
         </div>
     </div>

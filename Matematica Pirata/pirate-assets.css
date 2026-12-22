@@ -41,12 +41,14 @@
 .pirate-counter-art { width: 64px; height: 64px; }
 .pirate-game .pirate-equation { min-height: 0; margin-top: 0; }
 .pirate-game .pirate-sea { flex-shrink: 0; }
-.pirate-feedback-ship .pirate-ship-art { width: 100%; height: 180px; }
+/* Antes: .pirate-feedback-ship .pirate-ship-art { width: 100%; height: 180px; } — agora ocupa o quadro quadrado do navio. */
+.pirate-feedback-ship .pirate-ship-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 .pirate-feedback-barrel .pirate-barrel-art { width: 88px; height: 88px; }
-.pirate-feedback-ball .pirate-ball-art { width: 18px; height: 18px; }
+.pirate-feedback-ball .pirate-ball-art { width: 22px; height: 22px; } /* antes 18px */
 .pirate-feedback-ship .pirate-original-ship { width: 100%; height: 180px; }
 .pirate-cannon-feedback { background: linear-gradient(#33adbbf5, #176b94fa); }
-.pirate-feedback-cannon .pirate-cannon-art { position: absolute; width: 64px; height: 64px; right: -8px; top: -26px; }
+/* Antes: .pirate-feedback-cannon .pirate-cannon-art { position: absolute; width: 64px; height: 64px; right: -8px; top: -26px; } */
+.pirate-feedback-cannon .pirate-cannon-art { position: absolute; inset: 0; width: 100%; height: 100%; }
 @keyframes pirate-sail { 0%, 100% { transform: translateY(0) rotate(-3deg); } 50% { transform: translateY(-9px) rotate(2deg); } }
 @media (max-width: 1000px) {
   .pirate-game .pirate-workspace { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(0, 1fr) auto; gap: 8px; padding: 0 12px 12px; }
@@ -78,7 +80,8 @@
   .pirate-game .pirate-option { width: 26vw; max-width: 112px; height: 92px; border-radius: 22px; }
   .pirate-game .pirate-option > span { font-size: 52px; }
   .pirate-game .pirate-sea { height: 35%; min-height: 135px; }
-  .pirate-feedback-ship .pirate-ship-art { height: 112px; }
+  /* Antes: .pirate-feedback-ship .pirate-ship-art { height: 112px; } — o tamanho vem do quadro do navio (cannon-feedback.css). */
+  .pirate-feedback-ship .pirate-ship-art { height: 100%; }
   .pirate-feedback-barrel .pirate-barrel-art { width: 64px; height: 64px; }
   .pirate-map { padding-top: 22px; padding-bottom: 16px; }
   .pirate-map-heading { font-size: 28px; margin-bottom: 12px; }
