@@ -11,11 +11,15 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Cubo.png`; objetos da capa/trilhas: cube → HY-Cubo.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/33-sudoku-magico.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1061, jogos-pedagogia.md:688, telemetria.md:867
+- **Fontes desta ficha:** jogos-mecanicas.md:1114, jogos-pedagogia.md:716, telemetria.md:867
 
 ## Mecânica e implementação
 
 > Atualização 14/12/2026: o avanço (`advanceTimer`) é cancelado ao sair do gameplay.
+>
+> Atualização 15/12/2026 (tema japonês e layout): fundo `HY-Cenario-Japones-Fundo.png` (fallback: palácio de cristal) em capa, trilhas e gameplay; painéis sólidos washi com treliça shoji e moldura vermelho-laca; grade sobre tabuleiro de madeira com células vazias claras (`#ecd29b`, borda tracejada vermelha) e divisores de região dourados. No desktop (≥900 px) a grade fica grande à esquerda e as peças de cor numa coluna vertical à direita (painel vermelho-laca), dimensionadas por `--n` (lado da grade, definido em `renderGrid()`) via `--cell-size` e `--sw`; no mobile, grade em cima e peças em linha embaixo. Sem rolagem; regras, ids e interações (clique/arrastar) inalterados. CSS novo em `<style id="tema-japones">` (sobrescreve o antigo, mantido como histórico).
+>
+> Atualização 15/12/2026 (redesign da grade): todas as casas têm a mesma caixa (borda fina sólida de 2 px nos 4 lados, cantos iguais, `box-sizing: border-box`) e ocupam exatamente a sua faixa do grid; as classes `box-right`/`box-bottom` não mudam mais a borda (eram a causa da cor deslocada/vazando). `renderGrid()` monta os eixos com `axisTracks()`: faixas das casas, uma faixa `--g-sep` entre quadrantes com filete dourado (`.region-sep`, só 4×4 e 6×6), a folga `--g-bp` e a faixa das setas `--g-arrow`; o tabuleiro de madeira é o elemento `.sudoku-board` atrás das casas. Casa vazia: papel em leve recesso com pontinho central (sem tracejado); preenchida pelo jogador: verde-chá claro; peça de cor preenche a casa inteira com o mesmo acabamento da peça da bandeja (`.sym-color`). Setas de linha/coluna viraram traço fino em SVG, centralizado em cada linha/coluna. Estados: `selected`/`drop-over` (laranja; o `drop-over` acompanha a casa sob a peça arrastada), `is-wrong` (vermelho durante o tremor) e `just-filled` (encaixe com escala). CSS em `<style id="grade-redesign">`.
 
 **Pasta:** `Sudoku Magico/`
 **Stack:** Vanilla JS

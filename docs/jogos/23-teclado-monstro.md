@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-MonstroTecla.png`; objetos da capa/trilhas: alien → HY-Alienigena.png; keyboard → HY-Teclado.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/23-teclado-monstro.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:445, jogos-pedagogia.md:492, telemetria.md:642
+- **Fontes desta ficha:** jogos-mecanicas.md:490, jogos-pedagogia.md:520, telemetria.md:642
 
 ## Mecânica e implementação
 

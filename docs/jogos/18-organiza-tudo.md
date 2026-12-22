@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-CaixaPapelao.png`; objetos da capa/trilhas: crate → HY-Caixote.png; food-apple → HY-Maca.png; car → HY-Carro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/18-organiza-tudo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:356, jogos-pedagogia.md:400, telemetria.md:533
+- **Fontes desta ficha:** jogos-mecanicas.md:395, jogos-pedagogia.md:426, telemetria.md:533
 
 ## Mecânica e implementação
 
@@ -27,6 +27,8 @@ Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar 
 **Trilhas:** 1 Duas Cores (2 caixas, 6 itens); 2 Cores Divertidas (3, 9); 3 Mundo das Formas (3, 9); 4 Mistura Maluca animais/frutas/veículos (3, 9) — 1º ano. 5 Guarda-Roupa (3, 9); 6 Hora do Lanche (3, 9); 7 Natureza Mágica água/fogo/terra (3, 9); 8 Onde Eles Vivem? água/terra/ar (3, 12) — 2º ano. 9 Quatro Cores (4, 12); 10 Cada Coisa no Seu Lugar escola/cozinha/banheiro/quarto (4, 12); 11 Hora da Reciclagem papel/plástico/vidro/metal (4, 12); 12 Mestre da Organização animais/frutas/veículos/instrumentos (4, 16) — 3º ano.
 
 **Visual e layout (quarto de criança):** fundo `assets/image/Assets/HY-Cenario-Quarto-Fundo.png` (classe `.ot-bg`, com gradiente de fallback) na capa, seleção e gameplay; cartões, título e painel sólidos. No desktop (≥900 px) o gameplay é um painel de madeira em 2 colunas separadas por divisória: "Bagunça para arrumar" à esquerda (~35%) e as caixas altas lado a lado à direita, com enunciado no topo; a raiz tem altura de 100vh (sem rolagem) e objetos dimensionados por `vh`. No celular empilha bagunça e caixas. CSS em `<style>` do `index.html` (`.ot-*`); o layout antigo permanece como retorno inalcançável em `main.js`.
+
+**Objetos em PNG (15/12/2026):** cada item tem `img` (arquivo `HY-*.png` em `assets/image/Assets/`, base `ASSET_DIR`) e `emoji` como fallback; as caixas têm `iconImg` opcional (5º parâmetro de `Z()`). Renderizado com `<img class="ot-img">` (82% do cartão, `object-fit: contain`, `draggable=false`, sem capturar o ponteiro, então arrastar e toque-toque continuam no cartão). Pistas: trilhas por cor usam só ativos de cor clara (maçã, carro, morango, cereja, baleia, bola e balde azuis, banana, pintinho, abacaxi, sapo, brócolis, cacto); por forma, dado/presente/caixote (quadrado), bola de praia/donut/alvo (círculo), pizza/barraca/cone (triângulo). Alguns objetos foram trocados por outros da mesma categoria que têm arte. Sem arte (continuam em emoji): 🎩, 👑, 👗, 🦺 (Guarda-Roupa), 🧴 e 🥤 (plástico), 🎺 (instrumentos) e os ícones de caixa ⭕ ⏹️ 🔺 🧢 👕 👟 🔥 🛏️ (ver `assets/pedidos-de-assets.md`, seção Organiza Tudo).
 
 **Fontes locais:** `main.js` (`LEVELS`, `startLevel`, `handleAttempt`).
 

@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Grafico.png`; objetos da capa/trilhas: food-apple → HY-Maca.png; food-banana → HY-Banana.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/28-grafico-em-acao.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:663, jogos-pedagogia.md:585, telemetria.md:760
+- **Fontes desta ficha:** jogos-mecanicas.md:708, jogos-pedagogia.md:613, telemetria.md:760
 
 ## Mecânica e implementação
 

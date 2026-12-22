@@ -6,12 +6,13 @@ window.PirateAssets = {
     'patch-sand': null, 'patch-grass': null, 'patch-sand-foliage': null, 'rocks-sand-a': 'HY-PedraRio',
     'palm-bend': 'HY-Palmeira', 'palm-straight': 'HY-Palmeira', 'crate': 'HY-Caixote', 'barrel': 'HY-Barril',
     'boat-row-small': 'HY-Barco', 'cannon': 'HY-Canhao', 'cannon-ball': 'HY-BalaDeCanhao',
-    'ship-pirate-small': 'HY-Navio', 'ship-pirate-medium': 'HY-Navio', 'ship-pirate-large': 'HY-Navio',
+    // Antes: 'HY-Navio' (cruzeiro moderno). Agora o galeão pirata HY-NavioPirata.
+    'ship-pirate-small': 'HY-NavioPirata', 'ship-pirate-medium': 'HY-NavioPirata', 'ship-pirate-large': 'HY-NavioPirata',
     'tower-complete-small': 'HY-Torre', 'chest': 'HY-BauTesouro', 'flag-pirate': 'HY-BandeiraPirata'
   },
   // Emblemas das 12 trilhas (um PNG diferente por trilha).
   tracks: ['HY-Palmeira', 'HY-Ancora', 'HY-Bussola', 'HY-LunetaPirata', 'HY-Caixote', 'HY-Barril',
-    'HY-Barco', 'HY-Canhao', 'HY-PapagaioPirata', 'HY-Torre', 'HY-Navio', 'HY-BauTesouro'],
+    'HY-Barco', 'HY-Canhao', 'HY-PapagaioPirata', 'HY-Torre', 'HY-NavioPirata' /* antes: 'HY-Navio' */, 'HY-BauTesouro'],
   src(name) {
     const file = name in this.files ? this.files[name] : name;
     return file ? this.base + file + '.png' : null;

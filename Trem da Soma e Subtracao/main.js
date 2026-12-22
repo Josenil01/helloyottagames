@@ -84,8 +84,545 @@
         function stopGameTimers() {
           if (timerInterval) { clearInterval(timerInterval); timerInterval = null; }
           if (pendingTimeout) { clearTimeout(pendingTimeout); pendingTimeout = null; }
+          stopTrainRun(); // cancela o requestAnimationFrame e os timeouts da corrida do trem
           runToken++;
           document.querySelectorAll('.flying-num').forEach(n => n.remove());
+        }
+
+        /* ================================================================
+         * Nova dinamica (21/12/2026): o trem anda da esquerda para a direita
+         * ate o desvio durante o tempo do desafio (CHALLENGE_SECONDS, o mesmo
+         * prazo da antiga barra de tempo). Por padrao o desvio manda o trem
+         * pelo ramo curvo para a boca do monstro. Acertar a conta antes de o
+         * trem chegar ao desvio vira a alavanca: o trem segue reto e sai pela
+         * direita (acerto). Errar conta HY.score.wrong e a crianca tenta de
+         * novo enquanto o trem anda. Se o trem chega ao desvio sem acerto, o
+         * monstro engole o trem (erro/tempo esgotado) e vem a proxima conta.
+         * ================================================================ */
+        const CHALLENGE_SECONDS = 30;           // mesmo prazo da barra antiga (timeLeft = 30), igual em todas as trilhas
+        const ART = '../assets/image/Assets/';
+        const SVGNS = 'http://www.w3.org/2000/svg';
+        // Cena aberta (21/12/2026, 2a versao): ocupa toda a faixa abaixo do painel da conta, sem quadro.
+        // O viewBox acompanha o tamanho da area (sem distorcer). Medidas dos PNGs em px:
+        // tile 256x48 (topo do trilho y=3), desvio 512x220 (topo do trilho reto y=17,
+        // ramo sai em x~120 e chega a y~179 na borda direita), alavanca 200x220 (pivo 100,150),
+        // locomotiva 360x240 (rodas y=226), vagoes 300x220 (rodas y=199), monstro 600x560.
+        const SCN = {
+          K: 1.3,         // escala horizontal do tile e do desvio (paisagem)
+          KY: 1.6,        // escala vertical do tile e do desvio: ramo mais fundo, monstro abaixo do trilho reto
+          S: 0.36,        // escala do trem
+          M: 0.48,        // escala do monstro
+          LS: 0.55,       // escala da alavanca
+          GAP: 5,         // folga entre locomotiva e vagoes
+          MIN_W: 1393,    // largura minima do viewBox: encruzilhada no meio da largura (ver computeLayout)
+          MIN_H: 470      // altura minima do viewBox: bloco do trilho/monstro (380) + horizonte
+        };
+        // Topo do trilho do ramo curvo, em px do PNG do desvio (x, y), medido no asset.
+        const BRANCH_PX = [[120,17],[140,20],[154,25],[170,32],[186,38],[202,45],[218,53],[234,62],[250,71.5],
+          [266,81.5],[282,91.5],[298,102.5],[314,112.5],[330,122.5],[346,131.5],[362,140],[378,148],[394,155],
+          [410,161],[426,166.5],[442,171],[458,174],[474,176.5],[490,178],[506,179],[512,179.5]];
+        const UNIT = {
+          loco: { file: 'HY-Trem.png', w: 360, h: 240, wheel: 226, len: 324 },
+          car:  { w: 300, h: 220, wheel: 199, len: 290 }
+        };
+        const CAR_FILES = ['HY-Trem-Vagao-Azul.png', 'HY-Trem-Vagao-Amarelo.png', 'HY-Trem-Vagao-Verde.png'];
+        const ROUTE_START_X = -700;
+        const FRONT_START = -ROUTE_START_X + 40;     // nariz da locomotiva comeca em x=40
+
+        // Layout em unidades do viewBox, recalculado pelo tamanho da area da cena.
+        // A largura minima MIN_W poe a encruzilhada (JX) no meio: JX = vbW - 187 - 392*K = vbW/2.
+        function computeLayout(pxW, pxH) {
+          const K = SCN.K, KY = SCN.KY, M = SCN.M;
+          // Celular em pe: o desvio e comprimido na horizontal (KX) e a encruzilhada fica em 45%,
+          // senao a cena inteira ficaria pequena demais em 390 px de largura.
+          const portrait = pxW / pxH < 1.2;
+          const KX = portrait ? 0.8 : K;
+          const jf = portrait ? 0.45 : 0.5;                   // fracao da largura onde fica a encruzilhada
+          // Monstro avancado 50 unidades para fora da borda direita (costas cortadas, pedido do usuario):
+          // fim do ramo = vbW - 132; encruzilhada = vbW - 132 - 392*KX = jf * vbW.
+          const minW = (132 + 392 * KX) / (1 - jf);
+          const u = Math.min(pxH / SCN.MIN_H, pxW / minW);    // px por unidade
+          const w = pxW / u, h = pxH / u;
+          const L = { w, h, u, KX, KY };
+          L.R = h - 400 + 95;                         // topo do trilho reto (bloco trilho+monstro no pe da area)
+          L.MX = w - 600 * M + 50;                    // monstro no canto inferior direito, costas para fora da tela
+          // centro da boca (50% x 64%) na altura do corpo do vagao no fim do ramo (topo do trilho R+162.5*KY, corpo 27 acima).
+          // Com KY=1.6 os chifres (y=26 do PNG) ficam abaixo dos dormentes do trilho reto (R+41*KY).
+          L.MY = L.R + 162.5 * KY - 27 - 358 * M;
+          L.DX = L.MX + 106 - 512 * KX;               // fim do ramo entra na boca
+          L.JX = L.DX + 120 * KX;                     // encruzilhada (ramo sai do reto)
+          L.CUTX = L.MX + 0.28 * 600 * M + 17;        // borda da boca: o trem e cortado a partir daqui
+          L.LX = L.JX - 150; L.LY = L.R + 52;         // alavanca logo antes da encruzilhada, abaixo do trilho
+          L.HZ = L.R - 30;                            // horizonte: topo do gramado
+          L.FRONT_SWITCH = -ROUTE_START_X + L.JX - 4; // nariz chega a encruzilhada
+          const straight = makePolyline([[ROUTE_START_X, L.R], [L.JX, L.R], [w + 4000, L.R]]); // o trilho reto segue alem da tela
+          const bpts = [[ROUTE_START_X, L.R]];
+          BRANCH_PX.forEach(([x, y]) => bpts.push([L.DX + x * KX, L.R + (y - 17) * KY]));
+          const last = bpts[bpts.length - 1];
+          bpts.push([last[0] + 600, last[1]]); // segue reto para dentro da boca (cortado pelo clip)
+          L.routes = { straight, branch: makePolyline(bpts) };
+          return L;
+        }
+
+        function makePolyline(pts) {
+          const cum = [0];
+          for (let i = 1; i < pts.length; i++) {
+            cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]));
+          }
+          return { pts, cum, total: cum[cum.length - 1] };
+        }
+        function pointAt(poly, d) {
+          const { pts, cum } = poly;
+          let i = 1;
+          if (d <= 0) i = 1;
+          else if (d >= poly.total) i = pts.length - 1;
+          else while (i < pts.length - 1 && cum[i] < d) i++;
+          const a = pts[i - 1], b = pts[i];
+          const seg = cum[i] - cum[i - 1] || 1;
+          const t = (d - cum[i - 1]) / seg; // extrapola alem das pontas
+          return [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+        }
+        function distAtX(poly, x) { // distancia ao longo da rota em que ela passa por x (rotas sempre avancam em x)
+          let lo = 0, hi = poly.total + 2000;
+          for (let k = 0; k < 40; k++) { const mid = (lo + hi) / 2; if (pointAt(poly, mid)[0] < x) lo = mid; else hi = mid; }
+          return (lo + hi) / 2;
+        }
+
+        let LAY = null;      // layout atual
+        let scene = null;    // referencias aos elementos do SVG
+        let trainRun = null; // estado da corrida atual
+        let trainRaf = null;
+        let trainTimeouts = [];
+        let sceneRO = null;
+
+        function svgEl(tag, attrs, parent) {
+          const e = document.createElementNS(SVGNS, tag);
+          Object.keys(attrs || {}).forEach(k => e.setAttribute(k, attrs[k]));
+          if (parent) parent.appendChild(e);
+          return e;
+        }
+        function setHref(e, file) {
+          e.setAttribute('href', ART + file);
+          e.setAttributeNS('http://www.w3.org/1999/xlink', 'xlink:href', ART + file);
+        }
+        function svgImg(file, x, y, w, h, parent, extra) {
+          const e = svgEl('image', Object.assign({ x, y, width: w, height: h, preserveAspectRatio: 'none' }, extra || {}), parent);
+          setHref(e, file);
+          return e;
+        }
+        function hlPath(points) { return 'M' + points.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L'); }
+
+        // Decoracao do chao (decorativa, aria-hidden): longe do trilho, da alavanca e da boca do monstro.
+        // [arquivo, x (fracao da faixa a esquerda da alavanca), altura em unidades, base (unidades abaixo de R), opacidade]
+        const GROUND_DECOR = [
+          ['HY-Celeiro.png', 0.10, 120, 175, 1],
+          ['HY-CercaFazenda.png', 0.33, 46, 150, 1, 640 / 155],
+          ['HY-Vaca.png', 0.30, 70, 230, 1],
+          ['HY-Tree.png', 0.58, 120, 165, 1],
+          ['HY-Ovelha.png', 0.72, 58, 252, 1],
+          ['HY-Flor.png', 0.50, 34, 262, 1],
+          ['HY-Flor.png', 0.88, 30, 205, 1],
+          ['HY-Cogumelo.png', 0.02, 36, 262, 1]
+        ];
+        // Horizonte (ao longe, menores e mais claros): [arquivo, x (fracao da largura), altura, opacidade]
+        const HORIZON_DECOR = [
+          ['HY-Moinho.png', 0.06, 74, 0.8], ['HY-Tree.png', 0.13, 52, 0.75], ['HY-Casa1.png', 0.22, 48, 0.75],
+          ['HY-Tree.png', 0.36, 44, 0.7], ['HY-Casa2.png', 0.47, 46, 0.75], ['HY-Tree.png', 0.58, 50, 0.75],
+          ['HY-Tree.png', 0.66, 40, 0.7], ['HY-Casa1.png', 0.74, 42, 0.7]
+        ];
+
+        // Curral (21/12/2026, pedido do usuario): cerca da borda esquerda da TELA ate antes da alavanca,
+        // com canto e descida ate a borda de baixo da tela. Celeiro, arvore, vaca, ovelha e cogumelo dentro.
+        // Flores na grama livre entre a curva do ramo e a cabeca do monstro. Tudo decorativo (aria-hidden),
+        // longe do trilho, da alavanca e do trem. Adapta-se ao layout (celular em pe: bichos menores).
+        function buildFarm(L, deco) {
+          const { w, h, R, LX, LY, KY } = L;
+          const host = document.getElementById('track-scene');
+          const rr = host ? host.getBoundingClientRect() : null;
+          const sc = rr && rr.width ? (w / rr.width) : 1;                  // unidades por px de tela
+          const offL = (rr ? Math.max(0, rr.left) * sc : 0) + 600;  // folga: a janela corta o excesso           // ate a borda esquerda da tela
+          const offB = (rr ? Math.max(0, window.innerHeight - rr.bottom) * sc : 0) + 600; // ate a borda de baixo (com folga)
+          const tiesB = R + 41 * KY + 6;                                    // abaixo dos dormentes do trilho reto
+          const FH = 40, FW = FH * 640 / 155, STEP = FW * 0.885;            // cerca horizontal (HY-CercaFazenda.png)
+          const VW = 40, VH = VW * 640 / 155, VSTEP = VH * 0.885;           // cerca vertical (HY-CercaFazendaV.png)
+          const yF = tiesB + Math.max(60, (h - tiesB) * 0.34);              // base da cerca horizontal
+          const xV = Math.max(160, LX - 36);                                // canto: depois da ovelha, antes da alavanca
+          const fence = svgEl('g', { class: 'scene-deco-fence', 'aria-hidden': 'true' }, deco);
+          // Versao anterior (mourao duplicado no canto, desalinhado):
+          // for (let x = xV - FW; x > -offL - FW; x -= STEP) svgImg('HY-CercaFazenda.png', x, yF - FH, FW, FH, fence);
+          // for (let y = yF - FH; y < h + offB; y += VSTEP) svgImg('HY-CercaFazendaV.png', xV - VW / 2 - 8, y, VW, VH, fence);
+          // Canto com um mourao so (21/12/2026): o eixo da cerca vertical passa pelo centro do ultimo mourao
+          // da horizontal (centro a 42/640 da borda direita do PNG); a tampa de cima da vertical e cortada
+          // (clipPath a partir da base do mourao) e a horizontal e desenhada por cima, cobrindo a juncao.
+          const postCx = xV - FW * 42 / 640;
+          const railCx = VW * 68.5 / 155;                                   // eixo das travessas no PNG vertical
+          const svgRoot = deco.ownerSVGElement;
+          const defsEl = svgRoot && svgRoot.querySelector('defs');
+          if (defsEl) {
+            const cp = svgEl('clipPath', { id: 'trem-cerca-v-clip', clipPathUnits: 'userSpaceOnUse' }, defsEl);
+            svgEl('rect', { x: -10000, y: yF + 1, width: 20000, height: 20000 }, cp); // abaixo da tampa (ate yF+1)
+          }
+          const vFence = svgEl('g', defsEl ? { 'clip-path': 'url(#trem-cerca-v-clip)' } : {}, fence);
+          for (let y = yF - 21; y < h + offB; y += VSTEP) svgImg('HY-CercaFazendaV.png', postCx - railCx, y, VW, VH, vFence);
+          for (let x = xV - FW; x > -offL - FW; x -= STEP) svgImg('HY-CercaFazenda.png', x, yF - FH, FW, FH, fence);
+
+          // Dentro do curral: [arquivo, x (fracao), altura, base (fracao da altura interna)]
+          const inL = 12, inR = xV - VW / 2 - 18, inT = yF + 8, inB = h - 6;
+          const inW = inR - inL, inH = inB - inT;
+          const narrow = inW < 260;                                         // celular em pe: curral estreito
+          const k = Math.max(0.5, Math.min(1, inW / (narrow ? 230 : 560), inH / 125));
+          const items = narrow ? [
+            ['HY-Celeiro.png', 0.00, 96, 0.97],
+            ['HY-Vaca.png',    0.55, 62, 0.80],
+            ['HY-Ovelha.png',  0.95, 50, 0.99]
+          ] : [
+            ['HY-Celeiro.png', 0.02, 128, 0.97],
+            ['HY-Tree.png',    0.30, 132, 0.95],
+            ['HY-Cogumelo.png', 0.22, 34, 0.99],
+            ['HY-Vaca.png',    0.58, 80, 0.88],
+            ['HY-Ovelha.png',  0.86, 64, 0.99]
+          ];
+          items.forEach(([f, fx, hh, fb]) => {
+            const ih = Math.min(hh * k, inH * 0.92);
+            const x = inL + fx * Math.max(0, inW - ih);
+            const yb = inT + fb * inH;
+            if (x + ih > inR || yb - ih < inT - 2) return;
+            svgImg(f, x, yb - ih, ih, ih, deco);
+          });
+
+          // Flores fora do curral, abaixo da alavanca (entre a cerca e o ramo)
+          const leverB = LY + 220 * SCN.LS;
+          [[xV + 24, h - 40], [xV + 64, h - 14]].forEach(([x, yb]) => {
+            const hh = 26 * Math.max(0.7, k);
+            if (x + hh < L.JX - 10 && yb - hh > leverB + 8) svgImg('HY-Flor.png', x, yb - hh, hh, hh, deco);
+          });
+          // Flores entre a curva do ramo e a cabeca do monstro (a esquerda do chifre, abaixo do trilho reto)
+          const branchY = x => pointAt(L.routes.branch, distAtX(L.routes.branch, x))[1];
+          [[-110, 24, 40], [-62, 28, 58], [-16, 22, 36]].forEach(([dx, hh, by]) => {
+            const x = L.MX + dx;
+            const yb = tiesB + by;
+            const bY = branchY(x + hh / 2);
+            if (yb < bY - 18 && x > L.JX + 40) svgImg('HY-Flor.png', x, yb - hh, hh, hh, deco);
+          });
+        }
+
+        function buildTrackScene(carFiles) {
+          const host = document.getElementById('track-scene');
+          if (!host) return null;
+          const pw = host.clientWidth, ph = host.clientHeight;
+          if (!pw || !ph) return null;
+          const L = LAY = computeLayout(pw, ph);
+          const { M, LS } = SCN;
+          const { w, h, R, MX, MY, DX, LX, LY, KX, KY } = L;
+          host.innerHTML = '';
+          const svg = svgEl('svg', { viewBox: `0 0 ${w.toFixed(1)} ${h.toFixed(1)}`, preserveAspectRatio: 'xMidYMax meet',
+            role: 'img', 'aria-label': 'Trem andando para o desvio do monstro' }, host);
+          const defs = svgEl('defs', {}, svg);
+          const pat = svgEl('pattern', { id: 'trem-tile', patternUnits: 'userSpaceOnUse', x: 0, y: R - 3 * KY, width: 256 * KX, height: 48 * KY }, defs);
+          svgImg('HY-Trilho-Tile.png', 0, 0, 256 * KX, 48 * KY, pat);
+          const clip = svgEl('clipPath', { id: 'trem-boca-clip', clipPathUnits: 'userSpaceOnUse' }, defs);
+          svgEl('rect', { x: -2000, y: -2000, width: 2000 + L.CUTX, height: 6000 }, clip);
+
+          // Camada decorativa (atras de tudo): horizonte e chao
+          const deco = svgEl('g', { class: 'scene-deco', 'aria-hidden': 'true' }, svg);
+          HORIZON_DECOR.forEach(([f, fx, hh, op]) => {
+            const x = fx * w;
+            if (x + hh > L.MX - 40 && x < L.MX + 300) return; // nada atras dos chifres do monstro
+            svgImg(f, x, L.HZ - hh + 10, hh, hh, deco, { opacity: op });
+          });
+          // Versao anterior (cerca curta solta e flores entre os dormentes do ramo), desativada em 21/12/2026:
+          // const leftW = Math.max(200, LX - 40);
+          // GROUND_DECOR.forEach(([f, fx, hh, base, op, ar]) => {
+          // const ww = hh * (ar || 1);
+          // const x = 20 + fx * (leftW - ww - 20);
+          // if (x + ww > LX - 10) return;
+          // if (R + base > h - 4) return;
+          // svgImg(f, x, R + base - hh, ww, hh, deco, { opacity: op });
+          // });
+          // // Flores entre o trilho reto e o ramo curvo (a direita da encruzilhada), longe da boca
+          // [[0.42, 26, 84], [0.58, 22, 80]].forEach(([fx, hh, base]) => {
+          // const x = L.JX + fx * (L.MX - L.JX) * 0.9;
+          // if (x + hh < L.MX - 20) svgImg('HY-Flor.png', x, R + base - hh, hh, hh, deco);
+          // });
+
+          buildFarm(L, deco);
+
+          // Monstro (atras dos trilhos: os chifres ficam atras do trilho reto)
+          const monster = svgEl('g', { class: 'monster-g' }, svg);
+          svgImg('HY-Monstro-Boca.png', MX, MY, 600 * M, 560 * M, monster);
+
+          // Trilho reto (tile repetido em x) antes e depois do desvio
+          // O trilho reto vai de borda a borda da TELA (o SVG tem overflow visivel; a sobra e cortada
+          // pela propria janela), como se continuasse alem dela. Decorativo para o encaixe de 95%.
+          svgEl('rect', { x: -4000, y: R - 3 * KY, width: 4000 + DX + 10, height: 48 * KY, fill: 'url(#trem-tile)', class: 'scene-rail', 'aria-hidden': 'true' }, svg);
+          svgEl('rect', { x: DX + 512 * KX - 12, y: R - 3 * KY, width: w - (DX + 512 * KX) + 4012, height: 48 * KY, fill: 'url(#trem-tile)', class: 'scene-rail', 'aria-hidden': 'true' }, svg);
+          // Desvio: o reto do PNG esta 14 px mais baixo que o do tile, por isso y = R - 17*KY
+          svgImg('HY-Trilho-Desvio.png', DX, R - 17 * KY, 512 * KX, 220 * KY, svg);
+
+          // Destaque da rota ativa do desvio (vermelho = para o monstro, verde = reto)
+          const railMid = 10.5 * KY;
+          const hlStraight = svgEl('path', { class: 'track-hl off', stroke: '#22c55e',
+            d: hlPath([[L.JX - 70, R + railMid], [DX + 512 * KX, R + railMid]]) }, svg);
+          const bp = [[L.JX - 70, R + railMid]];
+          BRANCH_PX.forEach(([x, y]) => bp.push([DX + x * KX, R + (y - 17) * KY + railMid]));
+          const hlBranch = svgEl('path', { class: 'track-hl', stroke: '#ff3041', d: hlPath(bp) }, svg);
+
+          // Alavanca (pivo em 100,150 do PNG)
+          const lever = svgEl('g', {}, svg);
+          const leverImg = svgImg('HY-Alavanca-Trilho-Esq.png', LX, LY, 200 * LS, 220 * LS, lever);
+          const pivot = [LX + 100 * LS, LY + 150 * LS];
+
+          // Trem
+          const train = svgEl('g', { 'clip-path': 'url(#trem-boca-clip)' }, svg);
+
+          const nham = svgEl('text', { class: 'nham-text', x: MX + 300 * M, y: MY + 40, 'text-anchor': 'middle' }, svg);
+          nham.textContent = 'NHAM!';
+
+          scene = { svg, monster, hlStraight, hlBranch, lever, leverImg, pivot, train, nham, units: [], carFiles: carFiles || [], w: pw, h: ph };
+          makeUnits();
+          syncGrass();
+          return scene;
+        }
+
+        function makeUnits() {
+          const S = SCN.S;
+          scene.train.innerHTML = '';
+          scene.units = [];
+          const mk = (file, spec) => {
+            const g = svgEl('g', {}, scene.train);
+            svgImg(file, -spec.w / 2 * S, -spec.wheel * S + 8, spec.w * S, spec.h * S, g); // rodas apoiadas no trilho
+            return { g, len: spec.len * S };
+          };
+          scene.units.push(mk(UNIT.loco.file, UNIT.loco));
+          scene.carFiles.forEach(f => scene.units.push(mk(f, UNIT.car)));
+        }
+
+        // Quantas unidades do viewBox ha entre a borda direita do SVG e a borda da tela (o trem sai da TELA).
+        function screenRightUnits() {
+          if (!scene || !LAY) return 0;
+          const r = scene.svg.getBoundingClientRect();
+          if (!r.width) return 0;
+          return Math.max(0, (window.innerWidth - r.right) * (LAY.w / r.width));
+        }
+
+        // O gramado do fundo da pagina (.grass, fixo) comeca no horizonte da cena, de borda a borda.
+        function syncGrass() {
+          const grass = document.querySelector('#scenery .grass');
+          if (!grass) return;
+          const game = document.getElementById('screen-game');
+          if (!scene || !LAY || !game || !game.classList.contains('active')) { grass.style.height = ''; return; }
+          const r = scene.svg.getBoundingClientRect();
+          if (!r.height) return;
+          const top = r.top + (LAY.HZ / LAY.h) * r.height;
+          grass.style.height = Math.max(60, Math.round(window.innerHeight - top)) + 'px';
+        }
+
+        // Reconstroi a cena se a area mudar de tamanho (janela, encaixe de 95%), preservando o progresso do trem.
+        function checkSceneSize() {
+          const host = document.getElementById('track-scene');
+          if (!host || !scene) return;
+          const pw = host.clientWidth, ph = host.clientHeight;
+          if (!pw || !ph) return;
+          if (Math.abs(pw - scene.w) < 2 && Math.abs(ph - scene.h) < 2) { syncGrass(); return; }
+          const old = LAY;
+          const st = scene;
+          buildTrackScene(st.carFiles);
+          if (!scene) return;
+          // restaura o estado visual
+          if (st.hlBranch.classList.contains('off')) { scene.hlBranch.classList.add('off'); scene.hlStraight.classList.remove('off'); scene.train.removeAttribute('clip-path'); setHref(scene.leverImg, 'HY-Alavanca-Trilho-Dir.png'); }
+          const run = trainRun;
+          if (run && old) {
+            if (run.phase === 'approach') {
+              const frac = (run.front - FRONT_START) / (old.FRONT_SWITCH - FRONT_START);
+              run.front = FRONT_START + frac * (LAY.FRONT_SWITCH - FRONT_START);
+              run.speed = (LAY.FRONT_SWITCH - FRONT_START) / CHALLENGE_SECONDS;
+            } else {
+              run.front += (LAY.JX - old.JX);
+            }
+            run.cutDist = distAtX(LAY.routes.branch, LAY.CUTX);
+            placeTrain(run.route, run.front);
+          }
+        }
+        window.addEventListener('resize', () => { checkSceneSize(); syncGrass(); });
+
+        function resetScene(nCars) {
+          const files = HY.shuffle(CAR_FILES.slice()).slice(0, nCars);
+          buildTrackScene(files); // reconstroi a cena com o tamanho atual da area
+          if (!scene) return;
+          if (!sceneRO && window.ResizeObserver) {
+            sceneRO = new ResizeObserver(() => checkSceneSize());
+            sceneRO.observe(document.getElementById('track-scene'));
+          }
+        }
+
+        function placeTrain(route, front) {
+          const poly = LAY.routes[route];
+          let d = front;
+          scene.units.forEach((u, i) => {
+            if (i > 0) d -= SCN.GAP;
+            const c = d - u.len / 2;
+            const hw = u.len * 0.35;
+            const p1 = pointAt(poly, c - hw), p2 = pointAt(poly, c + hw);
+            const ang = Math.atan2(p2[1] - p1[1], p2[0] - p1[0]) * 180 / Math.PI;
+            u.g.setAttribute('transform', `translate(${((p1[0] + p2[0]) / 2).toFixed(2)} ${((p1[1] + p2[1]) / 2).toFixed(2)}) rotate(${ang.toFixed(2)})`);
+            d -= u.len;
+          });
+          return d; // distancia da traseira do ultimo vagao
+        }
+
+        function stopTrainRun() {
+          if (trainRaf) { cancelAnimationFrame(trainRaf); trainRaf = null; }
+          trainTimeouts.forEach(t => clearTimeout(t));
+          trainTimeouts = [];
+          trainRun = null;
+        }
+        function trainLater(fn, ms) {
+          const token = runToken;
+          const t = setTimeout(() => {
+            trainTimeouts = trainTimeouts.filter(x => x !== t);
+            if (token === runToken) fn();
+          }, ms);
+          trainTimeouts.push(t);
+        }
+
+        function startTrainRun() {
+          stopTrainRun();
+          const nCars = currentTrack < 4 ? 2 : 3; // 2 vagoes no 1o ano, 3 depois
+          resetScene(nCars);
+          if (!scene) return;
+          const token = runToken;
+          // Velocidade proporcional a distancia ate a encruzilhada: chega nela em CHALLENGE_SECONDS.
+          trainRun = {
+            token, route: 'branch', phase: 'approach', front: FRONT_START,
+            speed: (LAY.FRONT_SWITCH - FRONT_START) / CHALLENGE_SECONDS, elapsed: 0,
+            cutDist: distAtX(LAY.routes.branch, LAY.CUTX), last: null, frames: 0
+          };
+          placeTrain('branch', FRONT_START);
+          trainRaf = requestAnimationFrame(trainStep);
+        }
+
+        function trainStep(ts) {
+          trainRaf = null;
+          const run = trainRun;
+          if (!run || run.token !== runToken) return;
+          // dt limitado: com a aba oculta o rAF para e o trem nao "pula" ao voltar
+          const dt = run.last == null ? 0 : Math.min(0.1, (ts - run.last) / 1000);
+          run.last = ts;
+          if ((run.frames++ % 20) === 0) syncGrass(); // acompanha o encaixe de 95% (zoom) do elapsed.js
+          if (run.phase === 'approach') {
+            run.elapsed += dt;
+            run.front += run.speed * dt;
+            timeLeft = Math.max(0, Math.ceil(CHALLENGE_SECONDS - run.elapsed));
+            if (run.front >= LAY.FRONT_SWITCH) {
+              run.front = LAY.FRONT_SWITCH;
+              trainTimeUp(run);
+            }
+          } else if (run.phase === 'exit') {
+            run.speed = Math.min(900, run.speed + 650 * dt);
+            run.front += run.speed * dt;
+          } else if (run.phase === 'eaten') {
+            run.speed = Math.min(420, run.speed + 300 * dt);
+            run.front += run.speed * dt;
+          }
+          const rear = placeTrain(run.route, run.front);
+          if (run.phase === 'exit' && rear > -ROUTE_START_X + LAY.w + screenRightUnits() + 20) {
+            run.phase = 'done';
+            run.onDone && run.onDone();
+            return;
+          }
+          if (run.phase === 'eaten') {
+            if (run.front > run.cutDist && !scene.monster.classList.contains('chomp')) scene.monster.classList.add('chomp');
+            if (rear > run.cutDist + 4) {
+              run.phase = 'done';
+              run.onDone && run.onDone();
+              return;
+            }
+          }
+          if (run.phase !== 'done') trainRaf = requestAnimationFrame(trainStep);
+        }
+
+        // Alavanca vira (Esq -> Dir) e o desvio passa para o reto.
+        function flipLever() {
+          if (!scene) return;
+          const token = runToken;
+          const t0 = performance.now();
+          const D = 420;
+          let swapped = false;
+          scene.hlBranch.classList.add('off');
+          scene.hlStraight.classList.remove('off');
+          scene.train.removeAttribute('clip-path');
+          const step = (now) => {
+            if (token !== runToken || !scene) return;
+            const [px, py] = scene.pivot;
+            const t = Math.min(1, (now - t0) / D);
+            // Girar a imagem inteira inclinava a base; em vez disso a alavanca "aperta" no pivo,
+            // troca de PNG (Esq -> Dir) no meio e volta com um pequeno balanco.
+            if (t >= 0.45 && !swapped) {
+              swapped = true;
+              setHref(scene.leverImg, 'HY-Alavanca-Trilho-Dir.png');
+            }
+            const b = Math.sin(t * Math.PI);                         // 0 -> 1 -> 0
+            const wob = t < 0.45 ? 0 : 4 * Math.sin((t - 0.45) / 0.55 * Math.PI * 2) * (1 - t);
+            const sx = 1 + 0.10 * b, sy = 1 - 0.12 * b;
+            scene.lever.setAttribute('transform',
+              `translate(${px.toFixed(1)} ${py.toFixed(1)}) rotate(${wob.toFixed(2)}) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(${(-px).toFixed(1)} ${(-py).toFixed(1)})`);
+            if (t < 1) requestAnimationFrame(step);
+            else scene.lever.removeAttribute('transform');
+          };
+          requestAnimationFrame(step);
+        }
+
+        function lockOptions() {
+          document.querySelectorAll('#options .opt-btn').forEach(b => { b.disabled = true; });
+        }
+
+        // Acerto antes do desvio: alavanca vira, trem segue reto e sai pela direita.
+        function trainEscape() {
+          const run = trainRun;
+          if (!run || run.phase !== 'approach') return false;
+          run.route = 'straight';
+          run.phase = 'exit';
+          run.speed = Math.max(run.speed, 40);
+          flipLever();
+          run.onDone = () => goNextChallenge();
+          if (!trainRaf) trainRaf = requestAnimationFrame(trainStep);
+          return true;
+        }
+
+        // Trem chegou ao desvio sem acerto: segue pelo ramo e o monstro engole.
+        function trainTimeUp(run) {
+          isLocked = true;
+          lockOptions();
+          run.phase = 'eaten';
+          run.speed = Math.max(run.speed, 60);
+          run.onDone = () => {
+            scene.monster.classList.remove('chomp');
+            void scene.monster.getBoundingClientRect();
+            scene.monster.classList.add('gulp');
+            scene.nham.classList.remove('show');
+            void scene.nham.getBoundingClientRect();
+            scene.nham.classList.add('show');
+            SFX.wrong();
+            HY.playLose();
+            HY.score.wrong(); // tempo esgotado conta como erro
+            // mostra a resposta certa no vagao da conta (pista pedagogica)
+            const t = document.getElementById('target-wagon');
+            const c = trackChallenges[challengeInTrack];
+            if (t && c) {
+              t.textContent = c.op === '+' ? c.n1 + c.n2 : c.n1 - c.n2;
+              t.classList.add('missed');
+            }
+            trainLater(goNextChallenge, 1300);
+          };
+        }
+
+        function goNextChallenge() {
+          if (challengeInTrack < 4) {
+            challengeInTrack++;
+            HY.transition.next(startNextChallenge); // fade-out/fade-in entre desafios
+          } else {
+            endLevel(true); // fim da trilha: HY.result
+          }
         }
 
         const SKEY = 'math_train_v4';
@@ -139,7 +676,9 @@
 
         function createScenery() {
             const container = document.getElementById('scenery');
-            for(let i=0; i<6; i++) {
+            // Nuvens em capsula (div branca arredondada) desativadas em 21/12/2026 a pedido do usuario:
+            // ficam so as nuvens ilustradas (HY-Nuvem.png) abaixo. Loop mantido com 0 repeticoes.
+            for(let i=0; i<0; i++) {
                 const cloud = document.createElement('div');
                 cloud.className = 'cloud';
                 const size = 40 + Math.random() * 60;
@@ -150,6 +689,45 @@
                 cloud.style.animationDelay = (Math.random() * 10) + 's';
                 container.appendChild(cloud);
             }
+            // Decoracao do ceu com assets HY (21/12/2026): sol, nuvens, passaros e balao, so de fundo.
+            const sky = [
+                ['HY-Sol.png', 'sky-sun', {}],
+                ['HY-BalaoViagem.png', 'sky-balloon', {}],
+                ['HY-Nuvem.png', 'sky-cloud', { top: '6vh', animationDuration: '60s', animationDelay: '-10s' }],
+                ['HY-Nuvem.png', 'sky-cloud', { top: '20vh', animationDuration: '80s', animationDelay: '-45s' }],
+                ['HY-Nuvem.png', 'sky-cloud', { top: '12vh', animationDuration: '70s', animationDelay: '-30s', opacity: '0.7' }],
+                // passaros mais baixos (21/12/2026), entre o painel da conta e o horizonte, longe do sol. Antes: top 14vh e 22vh
+                ['HY-Passaro.png', 'sky-bird', { top: '44vh', animationDuration: '26s', animationDelay: '-4s' }],
+                ['HY-Passaro.png', 'sky-bird', { top: '49vh', animationDuration: '34s', animationDelay: '-20s' }]
+            ];
+            sky.forEach(([file, cls, st]) => {
+                // Passaro (21/12/2026): antes era um <img> HY-Passaro.png de asas fechadas. Agora e um
+                // bloco com os dois quadros de asas abertas (HY-Passaro-Voando.png / -2.png) que se alternam (CSS birdFlap).
+                if (file === 'HY-Passaro.png') {
+                    const bird = document.createElement('div');
+                    bird.setAttribute('aria-hidden', 'true');
+                    bird.className = 'sky-deco ' + cls;
+                    Object.assign(bird.style, st);
+                    // Bater de asas desativado (21/12/2026, pedido do usuario): so o quadro estatico de voo.
+                    // Antes: ['HY-Passaro-Voando.png', 'HY-Passaro-Voando-2.png'] alternados por CSS.
+                    ['HY-Passaro-Voando.png'].forEach((f, k) => {
+                        const fr = document.createElement('img');
+                        fr.src = '../assets/image/Assets/' + f;
+                        fr.alt = '';
+                        fr.className = 'bird-frame bird-frame-' + (k + 1);
+                        bird.appendChild(fr);
+                    });
+                    container.appendChild(bird);
+                    return;
+                }
+                const img = document.createElement('img');
+                img.src = '../assets/image/Assets/' + file;
+                img.alt = '';
+                img.setAttribute('aria-hidden', 'true');
+                img.className = 'sky-deco ' + cls;
+                Object.assign(img.style, st);
+                container.appendChild(img);
+            });
             const grass = document.createElement('div');
             grass.className = 'grass';
             container.appendChild(grass);
@@ -191,6 +769,7 @@
             document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
             document.getElementById('screen-' + id).classList.add('active');
             if(id === 'levels') renderLevelGrid();
+            syncGrass(); // gramado do fundo volta ao normal fora do gameplay
         }
 
         function startLevel(idx) {
@@ -205,7 +784,8 @@
             HY.score.reset();
             changeScreen('game');
             loadQuestion();
-            startTimer();
+            // startTimer(); // barra de tempo antiga (desativada em 21/12/2026: o trem marca o tempo)
+            startTrainRun();
         }
 
         function startTimer() {
@@ -222,8 +802,9 @@
             const { n1: a, op, n2: b } = trackChallenges[challengeInTrack];
             const train = document.getElementById('active-train');
             
+            // A locomotiva da linha da conta saiu (21/12/2026): o trem agora anda na cena dos trilhos.
+            // Antes: <div class="engine-box">${SVG_ENGINE}</div> como primeiro item.
             train.innerHTML = `
-                <div class="engine-box">${SVG_ENGINE}</div>
                 <div class="wagon">${a}</div>
                 <div class="wagon op">${op}</div>
                 <div class="wagon">${b}</div>
@@ -265,9 +846,11 @@
                 isLocked = true;
                 tries++;
                 clearInterval(timerInterval);
+                lockOptions();
                 SFX.correct();
                 HY.playWin();
                 HY.score.correct();
+                const escaped = trainEscape(); // alavanca vira e o trem segue reto (avanca ao sair da tela)
 
                 const token = runToken;
                 const target = document.getElementById('target-wagon');
@@ -282,7 +865,9 @@
                     if (token !== runToken) return; // jogador saiu do gameplay
                     target.textContent = selected;
                     target.classList.add('filled');
-                    pendingTimeout = setTimeout(() => { pendingTimeout = null; endLevel(true); }, 600);
+                    // Antes: modal "Na mosca!" a cada acerto (endLevel(true) apos 600 ms).
+                    // Agora o proximo desafio vem quando o trem sai pela direita (trainEscape).
+                    if (!escaped) pendingTimeout = setTimeout(() => { pendingTimeout = null; goNextChallenge(); }, 600);
                 };
 
             } else {
@@ -377,7 +962,8 @@
             timeLeft = 30;
             HY.score.startChallenge();
             loadQuestion();
-            startTimer();
+            // startTimer(); // barra de tempo antiga (desativada em 21/12/2026)
+            startTrainRun();
         }
 
         function closeModal() {

@@ -71,7 +71,8 @@
         #track-grid { width: 100%; margin-top: 10px; padding-bottom: 20px; }
 
         /* ---- Tela de jogo ---- */
-        #screen-game { justify-content: flex-start; padding-top: clamp(50px, 8vh, 68px); overflow-y: auto; }
+        /* 15/12/2026: sem rolagem (o main.js dimensiona tudo para caber); antes: overflow-y: auto */
+        #screen-game { justify-content: flex-start; padding-top: clamp(50px, 8vh, 68px); overflow: hidden; }
         .game-back-btn {
             position: absolute; top: 16px; left: 16px; z-index: 40;
             background: #fff; border: 2px solid var(--hy-purple); color: var(--hy-purple);

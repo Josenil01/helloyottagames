@@ -323,8 +323,8 @@ const { useState, useEffect, useRef } = React;
           <div className="pirate-cover min-h-screen bg-sky-300 flex flex-col items-center justify-center p-4 relative overflow-hidden">
             <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-blue-100 hover:text-blue-300 font-bold bg-blue-900/80 hover:bg-blue-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-blue-400">◀ Voltar</a>
             {/* Decoração Fundo */}
-            <div className="absolute top-10 left-10 text-8xl opacity-50">☁️</div>
-            <div className="absolute top-20 right-20 text-8xl opacity-50">☁️</div>
+            <div aria-hidden="true" className="absolute top-10 left-10 text-8xl opacity-50">☁️</div>
+            <div aria-hidden="true" className="absolute top-20 right-20 text-8xl opacity-50">☁️</div>
 
             {/* Mar */}
             <div className="absolute bottom-0 left-0 right-0 h-1/3 sea-bg flex items-end justify-center pb-10">

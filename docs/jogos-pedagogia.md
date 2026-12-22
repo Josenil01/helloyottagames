@@ -56,7 +56,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 13. [Laboratório das Poções](#13-laboratório-das-poções)
 14. [Maiúsculo vs Minúsculo](#14-maiúsculo-vs-minúsculo)
 15. [Matemática Pirata](#15-matemática-pirata)
-16. [Mercado Alien](#16-mercado-alien)
+16. [Mercado Alien](#16-mercado-alien) — agora **Alfabeto Espacial**
 17. [Mercado Maior ou Menor](#17-mercado-maior-ou-menor)
 18. [Organiza Tudo](#18-organiza-tudo)
 19. [Piratas do Troco](#19-piratas-do-troco)
@@ -273,7 +273,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Benefícios e avaliação:** reconhecer figuras planas e manter um critério de seleção durante a pilotagem. Separar reconhecimento conceitual de coordenação motora e atenção na coleta.
 
-**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha, por tabela explícita de multiplicador da velocidade das formas: 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º), sobre a velocidade-base de 10% da largura da arena por segundo.
+**Progressão efetiva:** 12 trilhas, cada uma com três escolhas entre figuras e dois voos de dez coletas. O repertório cresce de três até doze figuras. A partir da trilha 6 o alvo muda após 3 e 6 coletas; nas trilhas 9–12 algumas opções são rotacionadas. O voo acelera conforme a trilha, por tabela explícita de multiplicador da velocidade das formas: 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º), sobre a velocidade-base de 10% da largura da arena por segundo. Desde 21/12/2026 a velocidade efetiva e o ritmo de surgimento são divididos por 3 (`FLIGHT_TIME_FACTOR`), dando ao aluno cerca de 3x mais tempo para reagir e completar as dez coletas; a progressão relativa entre trilhas é mantida.
 
 **Indicadores individuais propostos:**
 
@@ -363,6 +363,32 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 ## 16. Mercado Alien
 
+> **21/12/2026 — agora é Alfabeto Espacial** (mesma pasta/URL). Ordem alfabética com asteroides + breakout de recompensa. O texto do jogo antigo segue abaixo como legado.
+
+**Entrada sugerida:** 1º–3º ano (alfabetização e consolidação). Habilidades relacionadas da BNCC: EF01LP04/EF01LP05 (conhecer o alfabeto, distinguir letras), EF01LP10 (nomear as letras na ordem), EF02LP06 (reconhecer as letras em diferentes formatos, maiúscula e minúscula).
+
+**Benefícios e avaliação:** reconhecer as 26 letras (inclusive K, W e Y) em posições giradas, saber o lugar de cada letra na sequência e relacionar maiúscula e minúscula. A montagem em qualquer ordem permite observar se o aluno parte das letras que já conhece e onde hesita.
+
+**Progressão (sempre o alfabeto inteiro):**
+- **1º ano (trilhas 1–4):** maiúsculas. Começa com todas as casas mostrando a letra apagada (é correspondência visual + ordem) e pouco giro; na trilha 3 só as vogais ficam como âncoras; na 4 as casas ficam vazias (ordem de memória), com giro de até ±45°.
+- **2º ano (trilhas 5–8):** o mesmo caminho com minúsculas, giro de ±30° a ±90° e pilha mais bagunçada. O risco de base sob cada letra mantém b/d/p/q e n/u distinguíveis.
+- **3º ano (trilhas 9–12):** troca de caixa — trilha 9 com casas-âncora maiúsculas e asteroides minúsculos, trilha 10 o inverso; trilhas 11–12 com asteroides de caixa sorteada, casas vazias, giro total e pilha mais alta e sobreposta.
+
+Tabela completa dos parâmetros em `docs/jogos-mecanicas.md` (seção 16).
+
+**Indicadores individuais:**
+
+- **[E] Trocas por letra** (asteroide X solto na casa Y): letras vizinhas na sequência versus letras parecidas na forma (b/d, p/q, M/W, n/u).
+- **[E] Ordem de montagem escolhida:** começa por A–Z, pelas vogais ou pelas letras do próprio nome.
+- **[E] Desempenho com e sem guia**, e com caixa trocada (trilhas 9–12).
+- **[E] Tempo até a primeira jogada e entre encaixes**, por letra.
+
+**Limite:** com guia em todas as casas (trilhas 1, 2, 5, 6) a tarefa é sobretudo correspondência visual; a ordem alfabética só é avaliada de fato nas trilhas sem guia. O breakout é recompensa e não mede aprendizagem. As estrelas usam o limiar de tempo padrão da plataforma, pensado para 5 desafios (3★ = sem erro e até 40 s na montagem inteira), o que é exigente para 26 encaixes.
+
+**Base local:** `Mercado Alien/main.js` (`TRACKS`, `tryPlace`).
+
+#### Legado (Mercado Alien, até 20/12/2026)
+
 **Entrada sugerida:** 1º–3º ano; etapas com expressões após compreensão de adição.
 
 **Benefícios e avaliação:** comparar magnitudes e, em parte das tarefas, calcular antes de comparar. Permite distinguir leitura de numerais, uso de sinais e comparação de uma soma com outro número.
@@ -377,7 +403,7 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 
 **Limite:** escudos perdidos misturam consequências de jogo; não substituem uma classificação dos erros matemáticos.
 
-**Base local:** `Mercado Alien/main.js` (`levels`, `generateProblem`).
+**Base local (legado):** `Mercado Alien/legacy-mercado-alien.js` (`levels`, `generateProblem`).
 
 ## 17. Mercado Maior ou Menor
 
@@ -458,6 +484,8 @@ Antes de interpretar, verificar compreensão da instrução, acesso ao teclado/m
 **Benefícios e avaliação:** exercitar cálculo de soma e diferença e relacionar a resposta à operação apresentada. Pode apoiar fluência em fatos conhecidos, desde que a pressão do timer não preceda a compreensão.
 
 **Progressão efetiva (14/12/2026):** o jogo gera as contas por trilha (`FAIXAS` em `main.js`), sempre 5 contas distintas. 1º ano: T1 soma até 5, T2 de 5 a 8, T3 de 8 a 10, T4 de 10 a 15. 2º ano: T5 subtração até 10, T6 de 10 a 15, T7 de 15 a 20, T8 soma de 15 a 21. 3º ano: T9 soma de 20 a 25, T10 subtração de 20 a 28, T11 soma de 25 a 40, T12 mistura acima de 30. Faixas do 2º e 3º ano ainda sem validação pedagógica.
+
+**Tempo e erro (21/12/2026):** o prazo é o trem andando até o desvio, 30 s por conta em todas as trilhas, como na barra antiga. A criança pode errar e tentar de novo enquanto o trem anda (cada erro conta em `HY.score.wrong`). Se o tempo acaba, o monstro engole o trem, a resposta certa aparece no vagão da conta, o caso conta como erro e o jogo passa à conta seguinte: a trilha não recomeça mais. Assim, as estrelas da trilha refletem erros e expirações. A telemetria futura deve separar a expiração (trem engolido) da resposta errada.
 
 **Indicadores individuais:**
 

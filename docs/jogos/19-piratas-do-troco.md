@@ -11,11 +11,13 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-BauTesouro.png`; objetos da capa/trilhas: treasure → HY-BauTesouro.png; coin → HY-Moeda.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/19-piratas-do-troco.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:375, jogos-pedagogia.md:418, telemetria.md:555
+- **Fontes desta ficha:** jogos-mecanicas.md:416, jogos-pedagogia.md:444, telemetria.md:555
 
 ## Mecânica e implementação
 
 > Atualização 14/12/2026: timeouts de vitória e de próximo desafio são cancelados ao sair; `moveToChest` ignora moeda já guardada (evita contar duas vezes).
+
+> Atualização 21/12/2026: arte em PNG HY. Navio de fundo = `HY-NavioPirata.png`; cada moeda = `HY-MoedaUnica.png` (o recorte CSS do antigo `HY-Moeda.png`, um monte de 3, foi desativado e ficou comentado); baú `#treasure-chest` = `HY-BauTesouro.png` (rótulo "BAU" mantido). Moedas ficam sobre painel sólido bege; estados spent/locked/selected viram brilho/opacidade. SVG/CSS antigos comentados.
 
 **Pasta:** `Piratas do Troco/`
 **Stack:** Vanilla JS

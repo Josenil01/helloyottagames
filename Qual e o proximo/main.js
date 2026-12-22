@@ -284,49 +284,90 @@ function resetSequenceLayout(seqRow, optionsRow) {
     optionsRow.querySelectorAll('.option-card').forEach(c => { c.style.cssText = ''; });
 }
 
+/* 15/12/2026 (regra 95/5): o dimensionamento agora parte do tamanho da toalha (.sequence-row).
+   Pecas e setas ocupam no maximo 95% da toalha (2,5% livres de cada lado, em largura e altura),
+   centradas; as alternativas ficam dentro da caixa de 95% da janela. Vale para desktop (toalha
+   a esquerda, alternativas empilhadas a direita) e celular (toalha em cima, alternativas embaixo).
+   A versao anterior (PAD fixo de 22px, sem descontar a borda) esta comentada abaixo. */
 function layoutSequence() {
     const seqRow = document.getElementById('sequence-row');
     const optionsRow = document.getElementById('options-row');
     if (!seqRow || !optionsRow || !currentChallenge) return;
     resetSequenceLayout(seqRow, optionsRow);
-    if (window.innerWidth < DESKTOP_MIN_W || !seqRow.getClientRects().length) return;
+    if (!seqRow.getClientRects().length) return;
 
-    // Disposicao: enunciado em cima; a esquerda a area das figuras (sequencia);
-    // a direita as 3 alternativas empilhadas.
+    const desktop = window.innerWidth >= DESKTOP_MIN_W;
     const cards = Array.from(seqRow.querySelectorAll('.sequence-card'));
     const n = cards.length;
     const layout = seqRow.parentElement;
     const TW = layout.clientWidth;
     const top = layout.getBoundingClientRect().top;
-    const H = window.innerHeight - top - 20;  // area livre ate o rodape
-    const PAD = 22;                            // respiro interno da area das figuras
-    const COL_GAP = 24;                        // espaco entre a area e as alternativas
-    const OPT_GAP = 18;                        // espaco entre as alternativas
-    const optMaxByH = Math.floor((H - 2 * OPT_GAP - 2 * PAD) / 3);
+    // area livre: ate 2,5% do rodape da janela e ate o fim util da tela de jogo (descontado o padding
+    // inferior que o elapsed.js aplica), para a pagina nunca ganhar barra de rolagem
+    const scr = document.getElementById('screen-game');
+    const scrCs = getComputedStyle(scr);
+    const scrLimit = scr.getBoundingClientRect().top + scr.clientHeight - (parseFloat(scrCs.paddingBottom) || 0);
+    const H = Math.floor(Math.min(window.innerHeight * 0.975, scrLimit) - top);
+    const BORDER = 8;   // borda branca da toalha (4px de cada lado)
+    const FILL = 0.95;                // pecas ocupam ate 95% da toalha
+    const COL_GAP = desktop ? 24 : 0;
+    const OPT_GAP = desktop ? 18 : 12;
+    const g = SEQ_GAP;
 
-    // escolhe o numero de colunas que da a maior peca (a coluna das alternativas tem ~0,9 peca)
-    let best = null;
-    for (let N = n; N >= 1; N--) {
-        const R = Math.ceil(n / N);
-        const sW = (TW - COL_GAP - 2 * PAD - (N - 1) * 2 * SEQ_GAP) / (N + ARROW_RATIO * (N - 1) + OPTION_RATIO);
-        const sH = (H - 2 * PAD - (R - 1) * 2 * SEQ_GAP) / (R + ARROW_RATIO * (R - 1));
-        const S = Math.floor(Math.min(sW, sH, CARD_MAX));
-        if (!best || S > best.S) best = { N, R, S };
+    let rowW, rowH, O, best = null;
+    if (desktop) {
+        const optMaxByH = Math.floor((H * FILL - 2 * OPT_GAP) / 3);
+        rowH = H;
+        for (let N = n; N >= 1; N--) {
+            const R = Math.ceil(n / N);
+            const sW = (FILL * (TW - COL_GAP - BORDER) - (N - 1) * 2 * g) / (N + ARROW_RATIO * (N - 1) + FILL * OPTION_RATIO);
+            const sH = (FILL * (H - BORDER) - (R - 1) * 2 * g) / (R + ARROW_RATIO * (R - 1));
+            const S = Math.floor(Math.min(sW, sH, CARD_MAX, optMaxByH / OPTION_RATIO));
+            if (!best || S > best.S) best = { N, R, S };
+        }
+        O = Math.max(48, Math.min(Math.round(best.S * OPTION_RATIO), optMaxByH));
+        rowW = TW - COL_GAP - O;
+    } else {
+        // celular: toalha em cima, 3 alternativas em fileira embaixo
+        O = Math.max(44, Math.min(Math.floor((TW - 2 * OPT_GAP) / 3), 96, Math.floor(H * 0.2)));
+        rowW = TW;
+        rowH = Math.max(80, H - O - OPT_GAP - 24);
+        for (let N = n; N >= 1; N--) {
+            const R = Math.ceil(n / N);
+            const sW = (FILL * (rowW - BORDER) - (N - 1) * 2 * g) / (N + ARROW_RATIO * (N - 1));
+            const sH = (FILL * (rowH - BORDER) - (R - 1) * 2 * g) / (R + ARROW_RATIO * (R - 1));
+            const S = Math.floor(Math.min(sW, sH, CARD_MAX));
+            if (!best || S > best.S) best = { N, R, S };
+        }
     }
-    const { N, R, S } = best;
+    const { N, R } = best;
+    const S = Math.max(14, best.S);
     const A = Math.round(S * ARROW_RATIO);
-    const O = Math.max(56, Math.min(Math.round(S * OPTION_RATIO), optMaxByH));
     const m = shapeMaxDim();
 
-    layout.style.setProperty('--opt-col', O + 'px');
-    layout.style.setProperty('--col-gap', COL_GAP + 'px');
-    seqRow.style.padding = PAD + 'px';
-    seqRow.style.height = H + 'px';
+    if (desktop) {
+        layout.style.setProperty('--opt-col', O + 'px');
+        layout.style.setProperty('--col-gap', COL_GAP + 'px');
+    }
+    // margem livre de 2,5% de cada lado da toalha
+    seqRow.style.padding = Math.round((rowH - BORDER) * 0.025) + 'px ' + Math.round((rowW - BORDER) * 0.025) + 'px';
+    seqRow.style.height = rowH + 'px';
+    seqRow.style.width = rowW + 'px';
+    seqRow.style.maxWidth = '100%';
+    seqRow.style.marginBottom = desktop ? '0' : '8px';
 
     seqRow.classList.add('serpent');
-    seqRow.style.gridTemplateColumns = Array.from({ length: 2 * N - 1 }, (_, i) => i % 2 ? `${A + 2 * SEQ_GAP}px` : `${S}px`).join(' ');
-    seqRow.style.gridTemplateRows = Array.from({ length: 2 * R - 1 }, (_, i) => i % 2 ? `${A + 2 * SEQ_GAP}px` : `${S}px`).join(' ');
+    seqRow.style.gridTemplateColumns = Array.from({ length: 2 * N - 1 }, (_, i) => i % 2 ? `${A + 2 * g}px` : `${S}px`).join(' ');
+    seqRow.style.gridTemplateRows = Array.from({ length: 2 * R - 1 }, (_, i) => i % 2 ? `${A + 2 * g}px` : `${S}px`).join(' ');
     seqRow.style.setProperty('--cell-size', cellFor(S, m) + 'px');
+    if (!desktop) {
+        // a toalha do celular recebe o mesmo acabamento da do desktop
+        seqRow.style.boxSizing = 'border-box';
+        seqRow.style.alignContent = 'center';
+        seqRow.style.border = '4px solid #fff';
+        seqRow.style.borderRadius = '22px';
+        seqRow.style.boxShadow = '0 6px 0 rgba(0,0,0,0.12)';
+    }
 
     const posOf = i => {
         const r = Math.floor(i / N), k = i % N;
@@ -337,6 +378,7 @@ function layoutSequence() {
         card.style.width = card.style.height = S + 'px';
         card.style.gridRow = String(2 * p.r + 1);
         card.style.gridColumn = String(2 * p.c + 1);
+        card.style.padding = '0';
         if (card.classList.contains('placeholder')) card.style.fontSize = Math.round(S * 0.42) + 'px';
         if (i === n - 1) return;
         const q = posOf(i + 1);
@@ -358,17 +400,109 @@ function layoutSequence() {
 
     optionsRow.style.setProperty('--cell-size-mini', cellFor(O, m) + 'px');
     optionsRow.style.gap = OPT_GAP + 'px';
+    optionsRow.style.flexWrap = 'nowrap';
     optionsRow.querySelectorAll('.option-card').forEach(card => {
         card.style.width = card.style.height = O + 'px';
+        card.style.padding = '0';
     });
 }
 
+/* --- versao anterior de layoutSequence (comentada em 15/12/2026; PAD fixo, borda nao descontada) ---
+// function layoutSequence() {
+//     const seqRow = document.getElementById('sequence-row');
+//     const optionsRow = document.getElementById('options-row');
+//     if (!seqRow || !optionsRow || !currentChallenge) return;
+//     resetSequenceLayout(seqRow, optionsRow);
+//     if (window.innerWidth < DESKTOP_MIN_W || !seqRow.getClientRects().length) return;
+// 
+//     // Disposicao: enunciado em cima; a esquerda a area das figuras (sequencia);
+//     // a direita as 3 alternativas empilhadas.
+//     const cards = Array.from(seqRow.querySelectorAll('.sequence-card'));
+//     const n = cards.length;
+//     const layout = seqRow.parentElement;
+//     const TW = layout.clientWidth;
+//     const top = layout.getBoundingClientRect().top;
+//     const H = window.innerHeight - top - 20;  // area livre ate o rodape
+//     const PAD = 22;                            // respiro interno da area das figuras
+//     const COL_GAP = 24;                        // espaco entre a area e as alternativas
+//     const OPT_GAP = 18;                        // espaco entre as alternativas
+//     const optMaxByH = Math.floor((H - 2 * OPT_GAP - 2 * PAD) / 3);
+// 
+//     // escolhe o numero de colunas que da a maior peca (a coluna das alternativas tem ~0,9 peca)
+//     let best = null;
+//     for (let N = n; N >= 1; N--) {
+//         const R = Math.ceil(n / N);
+//         const sW = (TW - COL_GAP - 2 * PAD - (N - 1) * 2 * SEQ_GAP) / (N + ARROW_RATIO * (N - 1) + OPTION_RATIO);
+//         const sH = (H - 2 * PAD - (R - 1) * 2 * SEQ_GAP) / (R + ARROW_RATIO * (R - 1));
+//         const S = Math.floor(Math.min(sW, sH, CARD_MAX));
+//         if (!best || S > best.S) best = { N, R, S };
+//     }
+//     const { N, R, S } = best;
+//     const A = Math.round(S * ARROW_RATIO);
+//     const O = Math.max(56, Math.min(Math.round(S * OPTION_RATIO), optMaxByH));
+//     const m = shapeMaxDim();
+// 
+//     layout.style.setProperty('--opt-col', O + 'px');
+//     layout.style.setProperty('--col-gap', COL_GAP + 'px');
+//     seqRow.style.padding = PAD + 'px';
+//     seqRow.style.height = H + 'px';
+// 
+//     seqRow.classList.add('serpent');
+//     seqRow.style.gridTemplateColumns = Array.from({ length: 2 * N - 1 }, (_, i) => i % 2 ? `${A + 2 * SEQ_GAP}px` : `${S}px`).join(' ');
+//     seqRow.style.gridTemplateRows = Array.from({ length: 2 * R - 1 }, (_, i) => i % 2 ? `${A + 2 * SEQ_GAP}px` : `${S}px`).join(' ');
+//     seqRow.style.setProperty('--cell-size', cellFor(S, m) + 'px');
+// 
+//     const posOf = i => {
+//         const r = Math.floor(i / N), k = i % N;
+//         return { r, c: r % 2 === 0 ? k : N - 1 - k };
+//     };
+//     cards.forEach((card, i) => {
+//         const p = posOf(i);
+//         card.style.width = card.style.height = S + 'px';
+//         card.style.gridRow = String(2 * p.r + 1);
+//         card.style.gridColumn = String(2 * p.c + 1);
+//         if (card.classList.contains('placeholder')) card.style.fontSize = Math.round(S * 0.42) + 'px';
+//         if (i === n - 1) return;
+//         const q = posOf(i + 1);
+//         const arrow = document.createElement('div');
+//         arrow.className = 'seq-arrow';
+//         arrow.innerHTML = arrowSvg();
+//         arrow.style.setProperty('--arrow', A + 'px');
+//         if (q.r === p.r) {           // mesma linha: seta para o lado
+//             arrow.classList.add(q.c > p.c ? 'to-right' : 'to-left');
+//             arrow.style.gridRow = String(2 * p.r + 1);
+//             arrow.style.gridColumn = String(2 * Math.min(p.c, q.c) + 2);
+//         } else {                     // fim da linha: seta para baixo
+//             arrow.classList.add('to-down');
+//             arrow.style.gridRow = String(2 * p.r + 2);
+//             arrow.style.gridColumn = String(2 * p.c + 1);
+//         }
+//         seqRow.appendChild(arrow);
+//     });
+// 
+//     optionsRow.style.setProperty('--cell-size-mini', cellFor(O, m) + 'px');
+//     optionsRow.style.gap = OPT_GAP + 'px';
+//     optionsRow.querySelectorAll('.option-card').forEach(card => {
+//         card.style.width = card.style.height = O + 'px';
+//     });
+// }
+// 
+*/
+
 // a faixa do topo (elapsed.js) ajusta o padding da tela no quadro seguinte: mede de novo depois
-function scheduleLayoutSequence() {
+var scheduleLayoutSequence = function () {
     layoutSequence();
     requestAnimationFrame(() => requestAnimationFrame(layoutSequence));
-}
+};
 window.addEventListener('resize', scheduleLayoutSequence);
+// o padding da tela de jogo (faixa do topo, elapsed.js) pode chegar depois do 1o layout:
+// refaz quando a area util da tela mudar e, por garantia, logo depois de montar o desafio
+if (window.ResizeObserver) {
+    const scrEl = document.getElementById('screen-game');
+    if (scrEl) new ResizeObserver(() => layoutSequence()).observe(scrEl);
+}
+const _scheduleBase = scheduleLayoutSequence;
+scheduleLayoutSequence = function () { _scheduleBase(); setTimeout(layoutSequence, 150); setTimeout(layoutSequence, 450); };
 
 /* ---------------------------------------------------------
    Arrastar e soltar: a alternativa pode ser arrastada ate o "?"

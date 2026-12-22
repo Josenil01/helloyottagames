@@ -16,9 +16,14 @@ window.HY = window.HY || {};
     var css = [
       // Faixa padrao do topo do gameplay (no maximo 20% da altura): barra de etapas (progress.js)
       // em cima e, logo abaixo, botao voltar + painel de pontos/tempo. O resto do jogo fica abaixo de --hy-band.
-      ':root{--hy-bar-top:10px;--hy-bar-h:24px;--hy-row-top:50px;--hy-band:106px}',
-      '@media (max-width:420px){:root{--hy-bar-top:8px;--hy-bar-h:20px;--hy-row-top:44px;--hy-band:94px}}',
-      '@media (max-height:520px){:root{--hy-bar-top:6px;--hy-bar-h:16px;--hy-row-top:32px;--hy-band:80px}}',
+      // Caixa de 95%: a faixa comeca a pelo menos 2,5% da altura (max(..., 2.5vh)); os valores antigos
+      // (10/50/106, 8/44/94 e 6/32/80 px) continuam valendo em telas baixas e as demais medidas acompanham.
+      ':root{--hy-bar-top:max(10px,2.5vh);--hy-bar-h:24px;--hy-row-top:calc(var(--hy-bar-top) + 40px);--hy-band:calc(var(--hy-row-top) + 56px)}',
+      '@media (max-width:420px){:root{--hy-bar-top:max(8px,2.5vh);--hy-bar-h:20px;--hy-row-top:calc(var(--hy-bar-top) + 36px);--hy-band:calc(var(--hy-row-top) + 50px)}}',
+      '@media (max-height:520px){:root{--hy-bar-top:max(6px,2.5vh);--hy-bar-h:16px;--hy-row-top:calc(var(--hy-bar-top) + 26px);--hy-band:calc(var(--hy-row-top) + 48px)}}',
+      // barra de etapas tambem respeita as margens laterais de 2,5%
+      'html.hy-box-ok,html.hy-box-ok body,html.hy-fit-ok,html.hy-fit-ok body{overflow:hidden!important}',
+      '#hy-progress{padding-left:max(16px,2.5vw)!important;padding-right:max(16px,2.5vw)!important}',
       '.hy-play-root{padding-top:var(--hy-root-pad,0px)!important;box-sizing:border-box!important}',
       // Area segura do gameplay no desktop/laptop (html.hy-fit-area, ver _fitArea): margens laterais
       // e inferior; o conteudo do desafio fica dentro dela (~85% da tela, abaixo da faixa do topo).
@@ -43,7 +48,7 @@ window.HY = window.HY || {};
       // desce com o padding da faixa): no gameplay, os ancestrais do botao nao criam esse contexto.
       'html.hy-playing *:has(> .hy-back-btn),html.hy-playing *:has(.hy-back-btn){transform:none!important;filter:none!important;',
       'backdrop-filter:none!important;-webkit-backdrop-filter:none!important;perspective:none!important;contain:none!important;will-change:auto!important}',
-      '.hy-back-btn,.hy-back-link{position:fixed!important;top:calc(var(--hy-row-top,50px) + 3px)!important;left:16px!important;right:auto!important;bottom:auto!important;z-index:10000!important;',
+      '.hy-back-btn,.hy-back-link{position:fixed!important;top:calc(var(--hy-row-top,50px) + 3px)!important;left:max(16px,2.5vw)!important;right:auto!important;bottom:auto!important;z-index:10000!important;',
       'display:inline-flex!important;align-items:center;justify-content:center;gap:5px;width:auto!important;height:38px!important;',
       'min-width:0!important;min-height:0!important;max-width:none!important;margin:0!important;padding:0 13px 0 10px!important;box-sizing:border-box!important;',
       'border-radius:999px!important;background:#fff!important;border:3px solid #ff3041!important;',
@@ -69,11 +74,11 @@ window.HY = window.HY || {};
       // .hy-back-spacer: ocupa no cabecalho do jogo o lugar que o botao (agora fixo) ocupava no fluxo.
       '.hy-back-spacer{display:block;flex:0 0 124px;width:124px;height:1px;pointer-events:none}',
       // Fora do desktop o painel fica a direita, para nao encostar no botao voltar (com texto) da esquerda.
-      '#hy-hud{left:auto!important;right:12px!important;transform:none!important}',
+      '#hy-hud{left:auto!important;right:max(12px,2.5vw)!important;transform:none!important}',
       // Painel de pontuacao e tempo (#hy-hud) no mesmo tamanho e linha do botao voltar: 44px de altura,
       // icone e texto do tamanho da seta. O display continua controlado por score.js/elapsed.js.
       '#hy-score-badge,#hy-elapsed-badge{box-sizing:border-box!important;height:44px!important;line-height:38px!important;padding:0 18px!important;min-width:120px!important;text-align:center!important;font-size:26px!important;border-width:3px!important;box-shadow:0 4px 0 rgba(0,0,0,.18)!important}',
-      '@media (max-width:420px){.hy-back-btn,.hy-back-link{left:10px!important;height:34px!important;padding:0 11px 0 8px!important;gap:4px}'
+      '@media (max-width:420px){.hy-back-btn,.hy-back-link{left:max(10px,2.5vw)!important;height:34px!important;padding:0 11px 0 8px!important;gap:4px}'
         + '.hy-back-btn::before,.hy-back-link::before{width:19px;height:14px}.hy-back-btn::after,.hy-back-link::after{font-size:14px}.hy-back-spacer{flex-basis:96px;width:96px}'
         + '#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;padding:0 12px!important;min-width:92px!important;font-size:21px!important}}',
       '@media (max-height:520px){.hy-back-btn,.hy-back-link{height:34px!important}#hy-score-badge,#hy-elapsed-badge{height:40px!important;line-height:34px!important;font-size:21px!important}}',
@@ -82,9 +87,10 @@ window.HY = window.HY || {};
       // Botao voltar na mesma linha (centralizado na altura da barra); a barra encolhe em telas medias
       // para o selo de pontos nao encostar no botao.
       '@media (min-width:1000px) and (min-height:600px){',
-      ':root{--hy-bar-top:22px;--hy-row-top:12px;--hy-band:76px;--hy-steps-w:min(720px,calc(100vw - 680px))}',
+      // (antes: bar-top 22px, row-top 12px, band 76px) - agora o painel comeca em 2,5% da altura
+      ':root{--hy-bar-top:max(32px,calc(2.5vh + 10px));--hy-row-top:calc(var(--hy-bar-top) - 10px);--hy-band:calc(var(--hy-row-top) + 64px);--hy-steps-w:min(720px,calc(100vw - 680px))}',
       '#hy-progress .hy-steps{max-width:var(--hy-steps-w)!important}',
-      '#hy-hud{top:calc(var(--hy-bar-top) + var(--hy-bar-h) / 2 - 22px)!important;left:16px!important;right:16px!important;transform:none!important;',
+      '#hy-hud{top:calc(var(--hy-bar-top) + var(--hy-bar-h) / 2 - 22px)!important;left:max(16px,2.5vw)!important;right:max(16px,2.5vw)!important;transform:none!important;',
       'display:grid!important;grid-template-columns:1fr var(--hy-steps-w) 1fr!important;column-gap:22px!important;gap:0 22px!important}',
       '#hy-score-badge{grid-column:1!important;justify-self:end!important}',
       '#hy-elapsed-badge{grid-column:3!important;justify-self:start!important}}'
@@ -164,7 +170,8 @@ window.HY = window.HY || {};
   // na mesma proporcao (CSS zoom, que refaz o layout), ate caber; nunca abaixo de 60%.
   // O zoom vai nos filhos da raiz do gameplay que nao contem o botao voltar (o botao e o painel
   // continuam no tamanho padrao). Nenhum codigo por jogo e necessario.
-  var FIT_SIDE = 0.025, FIT_BOTTOM = 0.035, FIT_MIN = 0.6;
+  // FIT_MIN era 0.6; baixado para 0.4 (caixa de 95%: nada pode ficar fora da tela, mesmo no celular)
+  var FIT_SIDE = 0.025, FIT_BOTTOM = 0.035, FIT_MIN = 0.4;
   var _playBtn = null;
   var _fitZoom = 1;
   var _fitted = [];
@@ -172,7 +179,9 @@ window.HY = window.HY || {};
   var _fitRuns = 0;
 
   function _fitEnabled() {
-    return window.innerWidth >= 900 && window.innerHeight >= 500;
+    // Caixa de 95% (15/12/2026): vale tambem no celular. (antes: so desktop/laptop >= 900x500)
+    // return window.innerWidth >= 900 && window.innerHeight >= 500;
+    return window.innerWidth >= 280 && window.innerHeight >= 280;
   }
 
   function _fitTargets(root, btn) {
@@ -198,7 +207,7 @@ window.HY = window.HY || {};
     _fitted.forEach(function (el) { _setZoom(el, 1); });
     _fitted = [];
     _fitZoom = 1;
-    document.documentElement.classList.remove('hy-fit-area');
+    document.documentElement.classList.remove('hy-fit-area', 'hy-fit-ok');
   }
 
   function _fitArea() {
@@ -243,6 +252,8 @@ window.HY = window.HY || {};
     var next = Math.min(1, Math.max(FIT_MIN, _fitZoom / ratio));
     var changed = Math.abs(next - _fitZoom) > 0.003;
     if (changed) _fitZoom = next;
+    // Gameplay todo dentro da area segura: o que sobra da pagina e espaco vazio, entao a rolagem e desligada.
+    document.documentElement.classList.toggle('hy-fit-ok', ratio <= 1.01 && !changed);
     // Aplica o zoom atual a todos os blocos (inclusive os recriados pelo jogo).
     _fitted = targets;
     targets.forEach(function (t) { _setZoom(t, _fitZoom); });
@@ -257,8 +268,247 @@ window.HY = window.HY || {};
     });
   }
 
+  // ---------------------------------------------------------------------------------------------
+  // Caixa de 95% (regra do usuario, 15/12/2026): fora do gameplay (capa, selecao de trilha, resultado),
+  // todo o conteudo visivel - exceto fundos/cenarios decorativos - fica na caixa centrada de 95% da
+  // largura e da altura do viewport (2,5% de borda livre em cada lado). Se nao couber, os blocos da raiz
+  // da tela sao reduzidos por inteiro e na mesma proporcao (CSS zoom); o fundo da raiz nao encolhe.
+  // O gameplay usa _fitArea (acima). Nenhum codigo por jogo e necessario.
+  var BOX_M = 0.025, BOX_MIN = 0.3;
+  var _boxBad = Infinity, _boxZoom = 1, _boxTargets = [], _boxRoot = null, _boxQueued = false, _boxRuns = 0;
+  // Decorativo = fundo/cenario: so classes/ids inteiros (ex.: "bg", "scene-layer"); "bg-slate-950" (Tailwind) NAO conta.
+  var _BOX_DECO = /^(bg|background|backdrop|scene|scenery|decor|deco|cloud|clouds|sky|starfield|particles?|confetti|floor|ground|waves?|sea|ocean|parallax|stars)$|[-_](bg|background|backdrop|decor|deco|layer)$|^(scene|scenery|decor|deco|cloud|clouds|starfield|particles?|confetti|parallax|backdrop)[-_]/i;
+  function _tokDeco(str) { var t = str.split(/\s+/); for (var i = 0; i < t.length; i++) if (t[i] && _BOX_DECO.test(t[i])) return true; return false; }
+  var _BOX_SKIP = /^(SCRIPT|STYLE|LINK|META|NOSCRIPT|TEMPLATE|OPTION|HEAD)$/;
+
+  function _vis(el) {
+    return el.checkVisibility ? el.checkVisibility({ opacityProperty: true, visibilityProperty: true }) : el.getClientRects().length > 0;
+  }
+
+  function _isDeco(el, stop) {
+    var W = window.innerWidth, H = window.innerHeight;
+    for (var e = el; e && e !== stop && e !== document.body; e = e.parentElement) {
+      if (e.getAttribute && e.getAttribute('aria-hidden') === 'true') return true;
+      var c = (typeof e.className === 'string' ? e.className : '') + ' ' + (e.id || '');
+      var cs = getComputedStyle(e);
+      // camada decorativa = posicionada (absolute/fixed) e com nome de fundo/cenario; a raiz "xxx-bg" relativa NAO e
+      if ((cs.position === 'fixed' || cs.position === 'absolute') && _tokDeco(c)) return true;
+      // enfeite apagado (absolute/fixed com opacidade <= 0.5, ex.: emojis nos cantos da capa) e decorativo
+      if ((cs.position === 'fixed' || cs.position === 'absolute') && parseFloat(cs.opacity) <= 0.5 && !e.querySelector('button,input,select,textarea')) return true;
+      if (cs.position === 'fixed' || cs.position === 'absolute') {
+        var r = e.getBoundingClientRect();
+        // camada de tela cheia so e fundo se nao tiver texto nem controles
+        if (r.width * r.height >= 0.85 * W * H && !(e.innerText || '').trim() && !e.querySelector('button,input,select,textarea')) return true;
+      }
+    }
+    return false;
+  }
+
+  function _hasContent(c) {
+    return !!(c.querySelector('img,svg,canvas,button,input,select,textarea') || (c.innerText || '').trim());
+  }
+
+  // Raiz da tela atual: desce enquanto houver um unico bloco com conteudo; para quando houver 2 ou mais.
+  function _boxFindRoot() {
+    var res = document.getElementById('hy-result');
+    if (res && _vis(res)) return res;
+    var el = document.body;
+    for (var d = 0; d < 8; d++) {
+      var kids = [].filter.call(el.children, function (c) {
+        if (_BOX_SKIP.test(c.tagName) || c.id === 'hy-hud' || c.id === 'hy-progress' || c.id === 'hy-result') return false;
+        if (!_vis(c) || !c.getClientRects().length) return false;
+        if (getComputedStyle(c).position === 'fixed') return false;
+        return _hasContent(c);
+      });
+      if (kids.length !== 1) return kids.length ? el : (el === document.body ? null : el);
+      el = kids[0];
+    }
+    return el;
+  }
+
+  // Recorta o retangulo pelos ancestrais com overflow hidden/clip (o que e cortado la dentro nao aparece na tela).
+  function _clipRect(el, r) {
+    var L = r.left, T = r.top, R = r.right, B = r.bottom;
+    for (var a = el.parentElement; a && a !== document.body && a !== document.documentElement; a = a.parentElement) {
+      var cs = getComputedStyle(a);
+      if (/(hidden|clip)/.test(cs.overflowX + cs.overflowY)) {
+        var q = a.getBoundingClientRect();
+        if (/(hidden|clip)/.test(cs.overflowX)) { L = Math.max(L, q.left); R = Math.min(R, q.right); }
+        if (/(hidden|clip)/.test(cs.overflowY)) { T = Math.max(T, q.top); B = Math.min(B, q.bottom); }
+      }
+    }
+    return { left: L, top: T, right: R, bottom: B, width: R - L, height: B - T };
+  }
+
+  // O retangulo do texto (ascendente+descendente da fonte) passa alguns px da linha em fontes de entrelinha curta
+  // (ex.: Luckiest Guy); o que vale e a caixa do elemento, desde que o excesso seja pequeno (<= 6px).
+  function _textRect(r, el) {
+    var q = el.getBoundingClientRect(), T = r.top, B = r.bottom;
+    if (T < q.top && q.top - T <= 6) T = q.top;
+    if (B > q.bottom && B - q.bottom <= 6) B = q.bottom;
+    return { left: r.left, right: r.right, top: T, bottom: B, width: r.width, height: B - T };
+  }
+
+  function _boxMeasure(targets) {
+    var W = window.innerWidth, H = window.innerHeight;
+    var b = { l: Infinity, t: Infinity, r: -Infinity, b: -Infinity, any: false };
+    function add(r, el) {
+      r = _clipRect(el, r);
+      if (r.width <= 0 || r.height <= 0) return;
+      b.any = true;
+      b.l = Math.min(b.l, r.left); b.t = Math.min(b.t, r.top);
+      b.r = Math.max(b.r, r.right); b.b = Math.max(b.b, r.bottom);
+    }
+    targets.forEach(function (t) {
+      var list = [t].concat([].slice.call(t.querySelectorAll('*')));
+      list.forEach(function (e) {
+        if (_BOX_SKIP.test(e.tagName)) return;
+        if (e.namespaceURI === 'http://www.w3.org/2000/svg' && e.tagName.toLowerCase() !== 'svg') return;
+        if (e.parentElement && e.parentElement.closest && e.parentElement.closest('svg')) return;
+        var tag = e.tagName.toLowerCase();
+        var media = /^(img|svg|canvas|video|input|select|textarea|button)$/.test(tag);
+        var text = false, k;
+        for (k = 0; k < e.childNodes.length; k++) {
+          if (e.childNodes[k].nodeType === 3 && e.childNodes[k].textContent.trim()) { text = true; break; }
+        }
+        if (!media && !text) return;
+        if (!_vis(e) || _isDeco(e, null)) return;
+        if (media) add(e.getBoundingClientRect(), e);
+        if (text && tag !== 'button') {
+          for (k = 0; k < e.childNodes.length; k++) {
+            var n = e.childNodes[k];
+            if (n.nodeType === 3 && n.textContent.trim()) {
+              var rg = document.createRange(); rg.selectNodeContents(n); add(_textRect(rg.getBoundingClientRect(), e), e);
+            }
+          }
+        }
+      });
+    });
+    return b;
+  }
+
+  // Zoom de um bloco da caixa de 95%. Bloco fluido (largura 100%) ocuparia a mesma largura na tela mesmo
+  // com zoom e nao encolheria em altura (cartoes com aspect-ratio): por isso a largura de antes do zoom
+  // e fixada em px (e o bloco centralizado) enquanto o zoom for menor que 1.
+  function _boxSet(el, z) {
+    if (z >= 0.999) {
+      if (el.hasAttribute('data-hy-bw')) {
+        el.style.width = el.getAttribute('data-hy-bw-w') || '';
+        el.style.marginLeft = el.getAttribute('data-hy-bw-ml') || '';
+        el.style.marginRight = el.getAttribute('data-hy-bw-mr') || '';
+        el.removeAttribute('data-hy-bw'); el.removeAttribute('data-hy-bw-w');
+        el.removeAttribute('data-hy-bw-ml'); el.removeAttribute('data-hy-bw-mr');
+      }
+      _setZoom(el, 1);
+      return;
+    }
+    if (!el.hasAttribute('data-hy-bw')) {
+      var w0 = el.getBoundingClientRect().width / (parseFloat(el.style.zoom) || 1);
+      el.setAttribute('data-hy-bw', String(w0));
+      el.setAttribute('data-hy-bw-w', el.style.width);
+      el.setAttribute('data-hy-bw-ml', el.style.marginLeft);
+      el.setAttribute('data-hy-bw-mr', el.style.marginRight);
+      el.style.width = w0 + 'px';
+      el.style.marginLeft = 'auto';
+      el.style.marginRight = 'auto';
+    }
+    _setZoom(el, z);
+  }
+
+  // Raiz que ocupa a tela toda: garante 2,5% de borda livre em volta com padding (o minimo entre o original e 2,5%).
+  var _BOX_PADS = [['paddingTop', 'padding-top', 'h'], ['paddingBottom', 'padding-bottom', 'h'], ['paddingLeft', 'padding-left', 'w'], ['paddingRight', 'padding-right', 'w']];
+  var _boxPadEl = null;
+  function _boxPad(start) {
+    var w = window.innerWidth, h = window.innerHeight, root = null;
+    // o padding vai no elemento mais proximo (da raiz para cima) que ocupa a tela toda
+    for (var a = start; a && a !== document.documentElement; a = a.parentElement) {
+      var r = a.getBoundingClientRect();
+      if (r.top <= 1 && r.left <= 1 && r.width >= w * 0.98 && r.height >= h * 0.98 && a !== document.body && a.id !== 'root') { root = a; break; }
+    }
+    if (_boxPadEl && _boxPadEl !== root) _boxUnpad(_boxPadEl);
+    _boxPadEl = root;
+    if (!root) return;
+    if (!root.hasAttribute('data-hy-boxpad')) {
+      var cs = getComputedStyle(root), saved = [];
+      _BOX_PADS.forEach(function (p) { saved.push(parseFloat(cs[p[0]]) || 0, root.style.getPropertyValue(p[1]), root.style.getPropertyPriority(p[1])); });
+      root.setAttribute('data-hy-boxpad', JSON.stringify(saved.concat([root.style.getPropertyValue('box-sizing')])));
+    }
+    var sv = JSON.parse(root.getAttribute('data-hy-boxpad'));
+    _BOX_PADS.forEach(function (p, i) {
+      var want = Math.max(sv[i * 3], (p[2] === 'h' ? h : w) * BOX_M);
+      var val = want + 'px';
+      if (root.style.getPropertyValue(p[1]) !== val) root.style.setProperty(p[1], val, 'important');
+    });
+    root.style.setProperty('box-sizing', 'border-box', 'important');
+  }
+  function _boxUnpad(root) {
+    if (!root || !root.hasAttribute('data-hy-boxpad')) return;
+    var sv = JSON.parse(root.getAttribute('data-hy-boxpad'));
+    _BOX_PADS.forEach(function (p, i) { root.style.removeProperty(p[1]); if (sv[i * 3 + 1]) root.style.setProperty(p[1], sv[i * 3 + 1], sv[i * 3 + 2]); });
+    root.style.removeProperty('box-sizing'); if (sv[12]) root.style.setProperty('box-sizing', sv[12]);
+    root.removeAttribute('data-hy-boxpad');
+  }
+
+  function _boxClear() {
+    _boxUnpad(_boxPadEl); _boxPadEl = null;
+    _boxTargets.forEach(function (el) { _boxSet(el, 1); });
+    _boxTargets = [];
+    _boxZoom = 1;
+    _boxRoot = null;
+    _boxBad = Infinity;
+    document.documentElement.classList.remove('hy-box-ok');
+  }
+
+  function _boxFit() {
+    _boxQueued = false;
+    if (_playRoot) { _boxClear(); return; }
+    var root = _boxFindRoot();
+    if (root !== _boxRoot) { _boxClear(); _boxRoot = root; }
+    if (!root) return;
+    _boxPad(root);
+    var link = null, links = root.querySelectorAll('.hy-back-link');
+    for (var i = 0; i < links.length; i++) if (links[i].getClientRects().length) { link = links[i]; break; }
+    var targets = _fitTargets(root, link).filter(function (c) { return !_BOX_SKIP.test(c.tagName) && c.getClientRects().length && _hasContent(c); });
+    // blocos que sairam da lista (tela mudou dentro da mesma raiz): volta ao tamanho normal
+    _boxTargets.forEach(function (el) { if (targets.indexOf(el) < 0) _boxSet(el, 1); });
+    _boxTargets = targets;
+    var w = window.innerWidth, h = window.innerHeight;
+    var L = w * BOX_M, R = w - L, T = h * BOX_M, B = h - T;
+    var m = _boxMeasure(targets);
+    if (!m.any) return;
+    var tol = 3; // folga: o retangulo de texto passa 1-2px da caixa da linha
+    window.HY._boxLast = { m: m, zoom: _boxZoom, root: root }; // diagnostico (auditoria headless)
+    var ratio = Math.max((m.r - m.l) / (R - L), (m.b - m.t) / (B - T));
+    var inside = m.l >= L - tol && m.r <= R + tol && m.t >= T - tol && m.b <= B + tol;
+    var next = _boxZoom;
+    if (ratio > 1.002 || !inside) _boxBad = Math.min(_boxBad, _boxZoom); // zoom em que estourou: o crescimento nao passa dele (evita oscilar)
+    if (ratio > 1.002) next = Math.max(BOX_MIN, _boxZoom / ratio * 0.995);
+    else if (!inside) {
+      // cabe em tamanho, mas esta deslocado para a margem: se so passa embaixo/na direita, encolhe o necessario
+      var fix = 0.96;
+      if (m.t >= T - tol && m.l >= L - tol) fix = Math.min(0.995, Math.min((B - m.t) / (m.b - m.t), (R - m.l) / (m.r - m.l)) * 0.995);
+      next = Math.max(BOX_MIN, _boxZoom * fix);
+    }
+    else if (_boxZoom < 1 && ratio < 0.95) next = Math.min(1, _boxZoom / ratio * 0.995, _boxBad * 0.99);
+    var changed = Math.abs(next - _boxZoom) > 0.003;
+    if (changed) _boxZoom = next;
+    // Conteudo todo dentro da caixa: o que sobra da pagina e so espaco vazio, entao a rolagem e desligada.
+    document.documentElement.classList.toggle('hy-box-ok', inside && !changed);
+    targets.forEach(function (t) { _boxSet(t, _boxZoom); });
+    if (changed && _boxRuns < 20) { _boxRuns++; _queueBox(); } else { _boxRuns = 0; }
+  }
+
+  function _queueBox() {
+    if (_boxQueued) return;
+    _boxQueued = true;
+    (window.requestAnimationFrame || setTimeout)(function () {
+      (window.requestAnimationFrame || setTimeout)(_boxFit);
+    });
+  }
+
   function _layoutBand() {
     _queued = false;
+    _queueBox(); // caixa de 95% fora do gameplay (_boxFit); no gameplay so limpa o zoom
     var btn = null;
     var list = document.querySelectorAll('.hy-back-btn');
     for (var i = 0; i < list.length; i++) {
@@ -294,6 +544,7 @@ window.HY = window.HY || {};
     window.addEventListener('resize', function () {
       if (_playRoot) _playRoot.removeAttribute('data-hy-pad0');
       _fitZoom = 1;
+      _boxClear();
       _release();
       _queueBand();
     });

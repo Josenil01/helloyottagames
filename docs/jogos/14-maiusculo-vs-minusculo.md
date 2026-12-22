@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/letters.js` → `../vendor/babel@7.26.10.min.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/shuffle.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Caderno.png`; objetos da capa/trilhas: books → HY-Livro.png; keyboard → HY-Teclado.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/14-maiusculo-vs-minusculo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:292, jogos-pedagogia.md:328, telemetria.md:451, proximos_passos.md
+- **Fontes desta ficha:** jogos-mecanicas.md:293, jogos-pedagogia.md:328, telemetria.md:451, proximos_passos.md
 
 ## Mecânica e implementação
 

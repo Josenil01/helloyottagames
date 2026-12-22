@@ -30,7 +30,7 @@
 13. [Laboratório das Poções](#13-laboratório-das-poções)
 14. [Maiúsculo vs Minúsculo](#14-maiúsculo-vs-minúsculo)
 15. [Matemática Pirata](#15-matemática-pirata)
-16. [Mercado Alien](#16-mercado-alien)
+16. [Mercado Alien](#16-mercado-alien) — agora **Alfabeto Espacial**
 17. [Mercado Maior ou Menor](#17-mercado-maior-ou-menor)
 18. [Organiza Tudo](#18-organiza-tudo)
 19. [Piratas do Troco](#19-piratas-do-troco)
@@ -249,6 +249,7 @@ A página carrega `geometry-score.js`, `geometry-core.js` e `geometry.js`, sem o
 
 **Escala do voo (15/12/2026):** nave e formas são proporcionais a `min(largura, altura)` da arena (`metrics()` em `geometry.js`): nave = 28% (proporção 4:3), forma = 19%, expostas como `--geo-ship-w/--geo-ship-h/--geo-shape` na `#geo-arena`. Antes eram 56x42 e 46 px fixos (cerca de 2,5x a nave e 2,1x as formas em desktop; 1,8x e 1,5x no celular). Hitbox = 72% x 70% da soma das meias-medidas nave+forma (proporção igual à antiga 37x31); limites da nave, surgimento e saída das formas usam as meias-medidas; velocidades continuam em função da largura (mesmo tempo de travessia) e o `ResizeObserver` recalcula tudo. Toque: deslocamento do dedo = meia altura da nave + 20 px.
 **Velocidade das formas por trilha (15/12/2026):** as formas cruzam a arena da direita para a esquerda a `largura x 0,10 x TRACK_SPEED[trilha]` px/s (tabela `TRACK_SPEED` em `geometry.js`, sem progressão interna dentro da trilha). Antes: `largura x (0,10 + trilha x 0,0035)` (1,0x a 1,39x). Tabela (trilhas 1 a 12): 1,00 / 1,09 / 1,18 / 1,27 (1º ano), 1,36 / 1,45 / 1,55 / 1,64 (2º), 1,73 / 1,82 / 1,91 / 2,00 (3º). Travessia teórica da arena: 10,0 s na trilha 1, 7,9 s na 4, 6,1 s na 8 e 5,0 s na 12. O intervalo de surgimento (`1,15 - trilha x 0,035`, mín. 0,65 s) permanece.
+**Mais tempo no voo (21/12/2026):** o voo não tem cronômetro (termina ao coletar 10 formas corretas); o que limitava o jogador era a janela de reação (formas cruzando a arena) e o ritmo de surgimento. Constante `FLIGHT_TIME_FACTOR = 3` em `geometry.js`: velocidade das formas dividida por 3 e intervalo de surgimento multiplicado por 3 (mesmo espaçamento, 3x mais tempo para reagir e para completar a fase). `TRACK_SPEED` (progressão) preservada; os valores antigos ficaram comentados. Travessia teórica passa a 30,0 s (trilha 1) a 15,0 s (trilha 12). Medição com robô no headless (1366x768): trilha 1 voos de 18,3 e 17,0 s antes; trilha 12, 21,8 e 21,7 s antes (depois, mesmo robô: trilha 1 = 68,1 e 64,6 s; trilha 12 = 48,9 e 66,9 s; 3 testes em paralelo, com ruído). Efeito colateral: as estrelas do `HY.stars` dependem do tempo de relógio, então 3 estrelas ficam mais difíceis nos voos.
 **Visual espaço:** fundo `assets/image/Assets/HY-Cenario-Espaco-Fundo.png` na página e na arena (véu escuro 40%, borda ciano), ativado só se o PNG carregar (classe `geo-bg-ok` em `<html>`; senão vale o fundo escuro pontilhado antigo, comentado como fallback). Painéis sólidos "vidro da cabine" (#101735, borda ciano) no HUD/instrução do voo (`.geo-cabin`), no reconhecimento, no resultado e na mensagem de feedback; pontuação e fase viram cápsulas sólidas.
 
 **Fontes locais:** `geometry.js`, `geometry-core.js`, `geometry-score.js`, `geometry.css`.
@@ -321,18 +322,56 @@ Sorteia de `HY.rand.NUMEROS` pelos critérios de cada trilha. O gabarito ativo �
 
 ## 16. Mercado Alien
 
+> **21/12/2026 — jogo substituído: agora é Alfabeto Espacial** (mesma pasta e URL `Mercado Alien/index.html`, contrato público). O jogo antigo (Aliens Comparadores, `<` `=` `>`) foi guardado sem uso em `legacy-mercado-alien.html` + `legacy-mercado-alien.js`. Chave de estrelas nova: `alfabeto-espacial`.
+
+**Pasta:** `Mercado Alien/` (nome público: **Alfabeto Espacial**)
+**Stack:** Vanilla JS (`index.html`, `main.js`; sem Tailwind)
+**Categoria de conteúdo:** Português — ordem alfabética e reconhecimento de letras (maiúsculas e minúsculas)
+**Estrutura ativa:** 12 trilhas × 1 montagem do alfabeto inteiro (26 letras) + recompensa breakout
+
+### Mecânica e comportamento atuais (Alfabeto Espacial)
+
+- **Fase 1, montagem:** a área de jogo (painel sólido azul-noite com borda ciano sobre `HY-Cenario-Espaco-Fundo.png`) tem no alto a grade de 26 casas redondas tracejadas (A–Z, em linhas; o número de colunas é escolhido para a maior casa possível: 13×2 no desktop largo, 9×3 em 1366×768, 5×6 no celular em pé) e embaixo, no "chão", uma **pilha** de 26 asteroides (`HY-Asteroide-1..4.png`), cada um com uma letra. A pilha é gerada por queda simulada (cada asteroide para em cima dos que já estão embaixo), com semente fixa por partida; se o monte não couber sem cobrir letras, os asteroides diminuem até caber.
+- O aluno **arrasta** (pointer events: mouse e toque) cada asteroide para a sua casa, **em qualquer ordem**. Também funciona **toque simples**: tocar no asteroide (fica com brilho amarelo) e depois na casa.
+- **Casa certa:** o asteroide encaixa, endireita (rotação 0), cresce para o tamanho da casa, brilha e solta faíscas; `HY.playWin()`.
+- **Casa errada:** a casa pisca vermelho, o asteroide passa pela casa e volta para o seu lugar na pilha; `HY.playLose()` + `HY.score.wrong()` (conta erro para as estrelas). Soltar fora de qualquer casa, ou numa casa já ocupada, só devolve o asteroide à pilha, sem erro.
+- Todas as letras têm um **risco de base** sob a letra, que gira junto com o asteroide: assim b/q, d/p, n/u e M/W continuam distinguíveis quando a pilha está girada.
+- **Pontuação e etapas:** a barra tem 5 etapas e `HY.score.correct()` também acende uma etapa. Por isso `correct()` é chamado só quando o total de letras encaixadas chega a **5, 10, 15, 20 e 26** (5 × 100 pontos + bônus, como nos jogos de 5 desafios), em vez de 26 × 100. `HY.score.startChallenge()` é chamado uma vez, no início da montagem (chamá-lo a cada grupo dispararia o fade-in automático de `elapsed.js` no meio da montagem), então o bônus de velocidade só aparece se o grupo for muito rápido.
+- **Estrelas:** `HY.stars.trackComplete()` é chamado **ao terminar a montagem** (erros e tempo da montagem); `HY.elapsed.stopTrail()` congela o ⏱ nesse momento. O breakout não conta tempo nem erro.
+- **Fase 2, recompensa breakout** (após "ALFABETO COMPLETO!", via `HY.transition.next`): canvas do tamanho da área; os 26 asteroides montados (nas mesmas casas) são os blocos; a barra é a nave do alien (`HY-Nave-Alien.png`; colisão na cabeça do alien no centro e no casco nas laterais; o ângulo de saída depende do ponto de batida, até ~60°); a bola é a bola de energia piscante (`HY-Bola-Energia.png` / `-2.png` alternando a cada 110 ms, com brilho). Ao bater, o asteroide explode em lascas (`HY-Asteroide-Fragmento.png`, 3 recortes), faíscas e um anel, e some. Controles: arrastar/mover o ponteiro na horizontal (mouse acompanha sem clicar), setas ← → do teclado; espaço, ↑ ou toque relançam. **Sem punição:** se a bola cair, volta para a nave e é relançada sozinha em 0,9 s. Termina quando todos os asteroides somem (banner "MUITO BEM!") ou no botão discreto **"Pular ▶"**; **sem limite de tempo** (o de 45 s foi removido em 21/12/2026 para o jogador quebrar todas as letras); então `HY.result.show({ stars })` com as estrelas da montagem. O loop (`requestAnimationFrame`) é cancelado ao sair, voltar ou terminar.
+- **Telas:** capa (`#screen-intro`, cartão sólido com asteroides A B C e a nave) → seleção de trilha (`HY.stars.renderGrid`, ícone de asteroide com "A", "a" ou "Aa" conforme a caixa das letras da trilha; 3 colunas no celular) → gameplay → `HY.result` ("Continuar" volta às trilhas). `.hy-back-link` na capa e nas trilhas, `.hy-back-btn` no gameplay, `.hy-instruction` no enunciado ("Arraste cada asteroide para a sua letra!" / "Destrua os asteroides com a bola de energia!").
+- **Tamanhos:** grade, pilha e canvas são recalculados por `ResizeObserver` na área de jogo; o conteúdo cabe na área segura de `elapsed.js` sem zoom em 1920×870, 1366×768 e 390×844.
+
+#### Trilhas (sempre as 26 letras)
+
+| Trilha | Ano | Casa (letra-guia) | Asteroide | Guia nas casas | Giro máx. na pilha | Bagunça da pilha |
+| --- | --- | --- | --- | --- | --- | --- |
+| 1 | 1º | maiúscula | maiúscula | todas | ±10° | 0,15 |
+| 2 | 1º | maiúscula | maiúscula | todas | ±25° | 0,30 |
+| 3 | 1º | maiúscula | maiúscula | só vogais (A E I O U) | ±35° | 0,45 |
+| 4 | 1º | — | maiúscula | nenhuma | ±45° | 0,55 |
+| 5 | 2º | minúscula | minúscula | todas | ±30° | 0,40 |
+| 6 | 2º | minúscula | minúscula | todas | ±50° | 0,55 |
+| 7 | 2º | minúscula | minúscula | só vogais | ±70° | 0,65 |
+| 8 | 2º | — | minúscula | nenhuma | ±90° | 0,75 |
+| 9 | 3º | maiúscula | minúscula | só vogais | ±120° | 0,80 |
+| 10 | 3º | minúscula | maiúscula | só vogais | ±150° | 0,85 |
+| 11 | 3º | — | misturada (sorteada por asteroide) | nenhuma | ±180° | 0,90 |
+| 12 | 3º | — | misturada | nenhuma | ±180° | 1,00 |
+
+"Bagunça" (`mess` em `TRACKS`, `main.js`): quanto maior, mais concentrado e alto é o monte, mais os asteroides se sobrepõem (distância mínima entre centros de 0,95 a 0,80 do diâmetro) e menos tentativas a queda simulada faz para achar um lugar baixo. Nas trilhas 9 e 10 a guia das vogais aparece na caixa oposta à do asteroide (correspondência maiúscula ↔ minúscula); nas 11 e 12 as casas ficam vazias e a ordem precisa vir da memória.
+
+**Fontes locais:** `Mercado Alien/main.js` (`TRACKS`, `STEP_AT`, `layout`, `computeHeap`, `tryPlace`, `update`), `Mercado Alien/index.html`.
+
+#### Legado (Mercado Alien / Aliens Comparadores, até 20/12/2026 — `legacy-mercado-alien.*`)
+
 > Atualização 14/12/2026: timeouts passam por `later()` e são cancelados em `quitGame()` e `startLevel()`; a tela de transição da nave some ao sair.
 
-**Pasta:** `Mercado Alien/`
-**Stack:** Vanilla JS
-**Categoria de conteúdo:** Matemática — comparação e cálculo de expressões
-**Estrutura ativa:** 12 trilhas × 5 comparações
+Legado: Matemática — comparação e cálculo de expressões, 12 trilhas × 5 comparações.
 
-### Mecânica e comportamento atuais
+O nome ativo continuava Mercado Alien; Duelo Alien é proposta futura. Compara valores usando maior, menor ou igual. `range` cresce de 10 a 100 e `time` cai de 15 a 7 segundos. `complex` passa a verdadeiro na trilha 7, introduzindo expressões na comparação. Possui modos de apresentação e escudos de tentativas.
 
-O nome ativo continua Mercado Alien; Duelo Alien é proposta futura. Compara valores usando maior, menor ou igual. `range` cresce de 10 a 100 e `time` cai de 15 a 7 segundos. `complex` passa a verdadeiro na trilha 7, introduzindo expressões na comparação. Possui modos de apresentação e escudos de tentativas.
-
-**Fontes locais:** `main.js` (`levels`, geração de comparações).
+**Fontes locais (legado):** `legacy-mercado-alien.js` (`levels`, geração de comparações).
 
 ---
 
@@ -378,6 +417,8 @@ Distribui objetos em caixas por cor, forma ou categoria temática, por arrastar 
 
 > Atualização 14/12/2026: timeouts de vitória e de próximo desafio são cancelados ao sair; `moveToChest` ignora moeda já guardada (evita contar duas vezes).
 
+> Atualização 21/12/2026: arte em PNG HY. Navio de fundo = `HY-NavioPirata.png`; cada moeda = `HY-MoedaUnica.png` (o recorte CSS do antigo `HY-Moeda.png`, um monte de 3, foi desativado e ficou comentado); baú `#treasure-chest` = `HY-BauTesouro.png` (rótulo "BAU" mantido). Moedas ficam sobre painel sólido bege; estados spent/locked/selected viram brilho/opacidade. SVG/CSS antigos comentados.
+
 **Pasta:** `Piratas do Troco/`
 **Stack:** Vanilla JS
 **Categoria de conteúdo:** Matemática — pagamento e troco
@@ -416,6 +457,8 @@ Usa `HY.challenges.buildLevels('sinonimos', HYWords, 12)` e os componentes compa
 **Estrutura ativa:** 12 trilhas × 5 contas sorteadas
 
 ### Mecânica e comportamento atuais
+
+**Dinâmica do trem e do monstro (21/12/2026, substitui a barra de tempo):** no gameplay, o painel sólido da estação (creme com borda marrom e toldo listrado) mostra a instrução (`.hy-instruction`), a conta (`a op b = [ ]`, sem a locomotiva, que agora anda na cena) e 3 opções. Abaixo dele, uma cena aberta, sem quadro, ocupa toda a faixa até o fim da área útil (SVG em `#track-scene`, montado por `buildTrackScene`; viewBox calculado pelo tamanho da área em `computeLayout`, sem distorção). O céu e o gramado são o próprio fundo da página: `syncGrass` alinha o topo do `.grass` fixo ao horizonte da cena. Um trem (`HY-Trem.png` + 2 vagões no 1º ano e 3 a partir da T5, `HY-Trem-Vagao-Azul/Amarelo/Verde.png`) anda da esquerda para a direita sobre `HY-Trilho-Tile.png` até a encruzilhada (`HY-Trilho-Desvio.png`), que fica no meio da largura (45% e desvio comprimido na horizontal no celular em pé). A alavanca (`HY-Alavanca-Trilho-Esq.png`) fica logo antes dela. O trem chega à encruzilhada em `CHALLENGE_SECONDS` = 30 s, o mesmo prazo da barra antiga, igual em todas as trilhas: a velocidade é a distância até o desvio dividida por 30 s. Por padrão o desvio (destaque vermelho pulsante) manda o trem pelo ramo curvo até a boca do monstro (`HY-Monstro-Boca.png`, canto inferior direito; o trem é cortado na borda da boca por `clipPath`). Errar: `HY.score.wrong()`, a opção fica apagada e a criança tenta de novo enquanto o trem anda. Acertar antes da encruzilhada: `HY.score.correct()`, o número voa para o vagão da conta, a alavanca troca para `HY-Alavanca-Trilho-Dir.png` com animação, o destaque passa a verde no reto e o trem acelera e sai pela direita; então vem a próxima conta por `HY.transition.next`. Se o trem chega à encruzilhada sem acerto, as opções travam, o trem segue pelo ramo, o monstro mastiga e mostra "NHAM!", conta como erro (`HY.score.wrong()`), a resposta certa aparece em laranja no vagão da conta e o jogo passa à próxima conta (antes, tempo esgotado reiniciava a trilha). Não há mais modal entre contas: na 5ª conta, acertando ou não, vem `HY.result`. Animações por `requestAnimationFrame` com dt limitado (aba oculta pausa o trem); sair do gameplay ou trocar de desafio cancela rAF e timeouts (`stopTrainRun`/`runToken`); a cena se refaz ao redimensionar, preservando o progresso. Decoração só de fundo (`aria-hidden`): sol, nuvens, pássaros e balão no céu (`#scenery`, também na capa e na seleção); moinho, casas e árvores pequenas no horizonte; celeiro, cerca, vaca, ovelha, árvore, flores e cogumelo no chão, longe do trilho, da alavanca e da boca. Funções antigas (`startTimer`, `.timer-container`, modal de resultado) continuam no arquivo, sem uso. Ajustes de 21/12/2026 (2ª rodada): o trilho reto vai de borda a borda da tela (retângulos com o tile, `aria-hidden`, desenhados além do viewBox com `overflow: visible`) e o trem sai pela borda da tela. O monstro fica mais abaixo e à direita, com as costas cortadas pela borda, e os chifres não ficam mais sob o trilho. Para isso, o tile e o desvio usam escala vertical `KY` = 1,6 (horizontal `K` = 1,3; 0,8 no celular em pé), e o ramo curvo termina dentro da boca. As nuvens em cápsula foram desativadas (loop com 0 repetições) e o sol pulsa devagar (`sunPulse` 3,6 s) em vez de girar. Os pássaros do céu usam só `HY-Passaro-Voando.png`, estático na pose de voo, atravessando o céu para a direita. A alternância com `-2` ficou comentada, e antes eles eram `HY-Passaro.png`, de asas fechadas. No chão há um curral (`buildFarm`): a cerca (`HY-CercaFazenda.png` repetida) sai da borda esquerda da tela até antes da alavanca, faz um canto e desce (`HY-CercaFazendaV.png`) até a borda de baixo da tela. Dentro ficam celeiro, árvore, cogumelo, vaca e ovelha; no celular em pé o curral é estreito e fica só com celeiro, vaca e ovelha. Há flores abaixo da alavanca e na grama entre a curva do ramo e a cabeça do monstro. A tela de jogo não tem mais o padding inferior do `.container`, então cerca e monstro podem sair pela borda de baixo. O canto do curral tem um mourão só: o eixo da cerca vertical passa pelo centro do último mourão da horizontal, e a tampa de cima da vertical é cortada por `clipPath`. O sol fica encostado no canto superior direito, parcialmente cortado. Os pássaros voam entre o painel da conta e o horizonte, a 44vh e 49vh, sem cruzar o sol. O sol fica sempre por cima dos pássaros (`z-index`).
 
 Desde 14/12/2026 o jogo gera o próprio banco por trilha (`FAIXAS`/`buildPool`/`pickChallenges` em `main.js`), sempre com 5 contas distintas (sem repetir conta nem resposta quando possível); `HY.rand.NUMEROS` não é mais usado (tinha só 4 itens na trilha 1). Faixas: T1 soma ≤5, T2 5–8, T3 8–10, T4 10–15 (1º ano); T5 subtração ≤10, T6 10–15, T7 15–20, T8 soma 15–21, T9 20–25, T10 subtração 20–28, T11 soma 25–40, T12 mistura >30. Alternativas embaralhadas com `HY.shuffle`; sair do gameplay cancela timer e timeouts. (Texto antigo:) Sorteia `HY.rand.NUMEROS` por `CRITERIOS`, com resultado desconhecido nas primeiras trilhas. Escolhe/preenche o vagão numérico e usa cronômetro. Mantém armazenamento próprio (`math_train_v4`) e `HY.stars`. A substituição do catálogo por palavras cruzadas permanece planejada; não há jogo de palavras cruzadas carregado nesta página.
 
@@ -765,6 +808,8 @@ function drawLineOverlay(container, key) {
 ---
 
 ## 29. Qual é o próximo
+
+> Atualização 15/12/2026 (regra 95/5): `layoutSequence()` (main.js) dimensiona a partir da toalha (`#sequence-row`): cartões e setas ocupam no máximo 95% da toalha (padding de 2,5% por lado, borda branca descontada), centrados em serpentina; vale no desktop (toalha à esquerda, alternativas à direita, dentro de 95% da janela) e no celular (toalha em cima, 3 alternativas embaixo). `#screen-game` sem rolagem (`overflow:hidden`); o cálculo desconta o padding inferior da tela e é refeito por `ResizeObserver` e timers curtos. Versão anterior comentada no código.
 
 > Atualização 14/12/2026: o embaralhamento já existia (600 sorteios: posições 195/202/203). Timeouts passam por `later()` e são cancelados ao sair; clique repetido numa opção errada não desconta de novo.
 
@@ -1303,6 +1348,8 @@ function formatCents(cents, decimalMode) {
 ## 36. O Caminho Mais Rápido
 
 > Atualização 15/12/2026 (tematização vila): pessoa e casa agora são PNGs (`HY-Menino/Menina1-3.png`, `HY-Casa1-3.png`, 76 px) sobre um aro da cor do personagem (a cor continua a pista nos desafios multi-personagem; abas mostram a pessoa com sublinhado colorido). Arestas desenhadas como ruas (3 camadas SVG: borda de terra, asfalto, faixa central tracejada) e nós como cruzamentos com a letra. Fundo `HY-Cenario-Vila-Fundo.png` (cover, gradiente de fallback); mapa em painel sólido de gramado com borda de cerca de madeira; capa e seleção em cartões sólidos; contêiner em 95% do viewport, sem rolagem (grade de trilhas em 3 colunas no celular). Regras, ids e verificação do caminho inalterados.
+
+> Atualização 21/12/2026 (grama): personagens e casas nunca ficam sobre estrada. `layoutMarkersOnGrass` testa candidatos em volta do nó (ângulos de 6° começando por baixo, distâncias crescentes de 4 em 4 px) e fica com o primeiro cuja área do sprite (raio 32 + margem) está livre de todas as estradas (meia-largura 12), de todos os nós, dos outros sprites e dentro do painel; se o grafo for denso demais, reduz o sprite por escala (0,85 a 0,48). Uma linha pontilhada da cor do aro liga o nó ao sprite (`markerPinSvg`). No multi-personagem todos os sprites são dispostos juntos. Simulação: 0 sobreposições em 2.700 sprites (12 trilhas, 1920×870, 1366×768 e 390×844; só no celular 114 de 900 usam escala menor).
 
 > Atualização 14/12/2026: as duas verificações travam a resposta após o acerto (antes o clique duplo no multi-personagem pontuava duas vezes); avanço cancelado ao sair.
 

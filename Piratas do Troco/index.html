@@ -213,6 +213,50 @@
             background: #92400e;
         }
 
+
+        /* PNG HY: moeda, bau e navio (substituem os desenhos em CSS/SVG; estilos antigos acima mantidos) */
+        .coin {
+            background: transparent;
+            border: none;
+            box-shadow: none;
+            padding: 0;
+            filter: drop-shadow(0 4px 4px rgba(0,0,0,0.35));
+        }
+        /* HY-Moeda.png mostra um monte de 3 moedas; recortamos so a moeda da frente para cada .coin valer 1 */
+        .coin { width: 72px; height: 72px; border-radius: 0; }
+        .coin img {
+            width: 100%; height: 100%; object-fit: contain; pointer-events: none; display: block;
+            /* recorte antigo (HY-Moeda.png era um monte de 3); desativado com HY-MoedaUnica.png:
+            object-view-box: inset(40% 19% 18% 27%);
+            clip-path: ellipse(48% 46% at 50% 51%); */
+        }
+        .coin.locked { animation: pulse-coin 1.6s infinite; }
+        .coin.selected {
+            border: none;
+            transform: scale(1.2) translateY(-10px);
+            filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 8px #fff) drop-shadow(0 0 4px #fde047);
+        }
+        @keyframes pulse-coin {
+            0%, 100% { filter: drop-shadow(0 4px 4px rgba(0,0,0,0.35)); }
+            50% { filter: drop-shadow(0 0 10px #fde047) drop-shadow(0 4px 4px rgba(0,0,0,0.35)); }
+        }
+        .coins-container {
+            background: #fef3c7; /* painel solido (nao deixa o navio aparecer atras) */
+            border: 4px solid #b45309;
+            border-radius: 24px;
+            min-height: 0;
+            margin: 6px 0;
+        }
+        .chest {
+            width: auto; height: 100%; max-height: 110px; aspect-ratio: 1.2;
+            background: transparent; border: none; border-radius: 0; box-shadow: none;
+            filter: drop-shadow(0 6px 6px rgba(0,0,0,0.35));
+        }
+        .chest::before { display: none; }
+        .chest-img { height: 85%; width: auto; max-width: 100%; object-fit: contain; pointer-events: none; }
+        .chest-label { font-size: 0.8rem; font-weight: 800; color: #78350f; background: #fef3c7; border-radius: 8px; padding: 0 8px; line-height: 1.2; }
+        .chest.drag-over { transform: scale(1.15); background: transparent; filter: drop-shadow(0 0 12px #fde047) drop-shadow(0 6px 6px rgba(0,0,0,0.35)); }
+
         .screen { display: none; height: 100%; flex-direction: column; align-items: center; justify-content: center; text-align: center; }
         .screen.active { display: flex; }
 
@@ -282,45 +326,48 @@
     <div class="scenery">
         <!-- Navio Pirata Baseado na Imagem Enviada -->
         <div class="ship-container">
+            <img src="../assets/image/Assets/HY-NavioPirata.png" alt="Navio pirata" width="220" style="width:100%;height:auto;display:block">
+            <!-- SVG antigo do navio (substituido pelo PNG HY-NavioPirata.png):
             <svg viewBox="0 0 200 200" width="220" xmlns="http://www.w3.org/2000/svg">
-                <!-- Casco do Navio -->
+                <!- - Casco do Navio - ->
                 <path d="M20 140 Q100 180 180 140 L165 170 Q100 190 35 170 Z" fill="#78350f" stroke="#451a03" stroke-width="2"/>
-                <!-- Canhoes -->
+                <!- - Canhoes - ->
                 <circle cx="50" cy="155" r="5" fill="#333" />
                 <circle cx="80" cy="160" r="5" fill="#333" />
                 <circle cx="120" cy="160" r="5" fill="#333" />
                 <circle cx="150" cy="155" r="5" fill="#333" />
                 
-                <!-- Mastro -->
+                <!- - Mastro - ->
                 <rect x="95" y="40" width="8" height="110" fill="#451a03" />
                 <rect x="90" y="35" width="18" height="12" fill="#5c2d12" />
                 
-                <!-- Vela Principal -->
+                <!- - Vela Principal - ->
                 <path d="M50 50 Q100 40 150 50 L145 130 Q100 120 55 130 Z" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1"/>
-                <!-- Listras na Vela -->
+                <!- - Listras na Vela - ->
                 <path d="M70 48 L73 126" stroke="#9ca3af" stroke-width="2" opacity="0.5"/>
                 <path d="M90 44 L92 122" stroke="#9ca3af" stroke-width="2" opacity="0.5"/>
                 <path d="M110 44 L112 122" stroke="#9ca3af" stroke-width="2" opacity="0.5"/>
                 <path d="M130 48 L133 126" stroke="#9ca3af" stroke-width="2" opacity="0.5"/>
 
-                <!-- Caveira na Vela -->
+                <!- - Caveira na Vela - ->
                 <circle cx="100" cy="85" r="14" fill="white" />
                 <circle cx="95" cy="83" r="3" fill="black" />
                 <circle cx="105" cy="83" r="3" fill="black" />
                 <path d="M96 92 Q100 95 104 92" fill="none" stroke="black" stroke-width="1"/>
-                <!-- Bandana Vermelha na Caveira -->
+                <!- - Bandana Vermelha na Caveira - ->
                 <path d="M86 78 Q100 70 114 78 L114 84 Q100 76 86 84 Z" fill="#ef4444" />
                 <path d="M114 78 L122 75 L120 82 Z" fill="#ef4444" />
 
-                <!-- Mastro Menor e Cordas -->
+                <!- - Mastro Menor e Cordas - ->
                 <path d="M40 142 L95 50" stroke="#451a03" stroke-width="1.5" opacity="0.6"/>
                 <path d="M160 142 L103 50" stroke="#451a03" stroke-width="1.5" opacity="0.6"/>
 
-                <!-- Bandeira no Topo -->
+                <!- - Bandeira no Topo - ->
                 <rect x="103" y="10" width="30" height="20" fill="black" />
                 <circle cx="115" cy="20" r="4" fill="white" />
                 <rect x="99" y="5" width="4" height="40" fill="#451a03" />
             </svg>
+            -->
         </div>
         <div class="wave"></div>
     </div>
@@ -358,8 +405,9 @@
 
             <div class="chest-area" id="chest-zone">
                 <div class="chest" id="treasure-chest" ondragover="allowDrop(event)" ondrop="dropCoin(event)" onclick="chestClicked()">
-                    <div class="chest-lock"></div>
-                    <span style="font-size: 0.8rem; margin-top: 5px; font-weight: 800;">BAU</span>
+                    <img class="chest-img" src="../assets/image/Assets/HY-BauTesouro.png" alt="Baú do tesouro" draggable="false">
+                    <!-- antigo: <div class="chest-lock"></div> (cadeado desenhado em CSS) -->
+                    <span class="chest-label">BAU</span>
                 </div>
             </div>
         </div>

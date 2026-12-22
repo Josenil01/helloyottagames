@@ -172,6 +172,9 @@
     }
     // Multiplicador da velocidade das formas (direita -> esquerda) por trilha. 1-4 = 1o ano, 5-8 = 2o, 9-12 = 3o.
     const TRACK_SPEED = [1.00, 1.09, 1.18, 1.27, 1.36, 1.45, 1.55, 1.64, 1.73, 1.82, 1.91, 2.00];
+    // 21/12/2026: o voo não tem cronômetro (termina ao coletar 10); o "tempo" é a janela de reação e a duração da fase.
+    // As formas ficam 3x mais tempo na tela e surgem 3x mais espaçadas (o jogador tem 3x mais tempo para completar).
+    const FLIGHT_TIME_FACTOR = 3;
     function startFlight() {
         $('geo-objects').replaceChildren();
         const w = arena.clientWidth, h = arena.clientHeight;
@@ -262,10 +265,13 @@
             flight.ship = G.moveToward(flight.ship, flight.pointer, speed, dt);
             drawShip();
             flight.spawnIn -= dt;
-            if (flight.spawnIn <= 0) { spawnShape(); flight.spawnIn = Math.max(.65, 1.15 - track * .035); }
+            // Antes: flight.spawnIn = Math.max(.65, 1.15 - track * .035);
+            // Agora: intervalo x FLIGHT_TIME_FACTOR (3), acompanhando a velocidade 3x menor (mesmo espaçamento entre formas).
+            if (flight.spawnIn <= 0) { spawnShape(); flight.spawnIn = Math.max(.65, 1.15 - track * .035) * FLIGHT_TIME_FACTOR; }
             // Antes: flight.width * (.10 + track * .0035) (1,0x a 1,39x ao longo das 12 trilhas).
             // Agora: velocidade-base (10% da largura/s) x multiplicador explícito por trilha.
-            const objectSpeed = flight.width * .10 * (TRACK_SPEED[track] || 1);
+            // Antes (21/12/2026): flight.width * .10 * (TRACK_SPEED[track] || 1);  -> agora dividido por FLIGHT_TIME_FACTOR (3x mais tempo).
+            const objectSpeed = flight.width * .10 * (TRACK_SPEED[track] || 1) / FLIGHT_TIME_FACTOR;
             for (const item of [...flight.objects]) {
                 item.x -= objectSpeed * dt;
                 const half = flight.m.shape / 2;

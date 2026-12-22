@@ -43,9 +43,9 @@ const SINGLE_PERSON_IMG = PERSON_IMGS[0];
 const SINGLE_HOUSE_IMG = HOUSE_IMGS[0];
 const MARKER_SIZE = 76;
 
-function pngMarkerSvg(x, y, file, ringColor) {
+function pngMarkerSvg(x, y, file, ringColor, sc) {
     const h = MARKER_SIZE / 2;
-    return `<g class="marker-icon" transform="translate(${x},${y})">
+    return `<g class="marker-icon" transform="translate(${x},${y}) scale(${sc || 1})">
         <ellipse cx="0" cy="${h - 4}" rx="${h * 0.8}" ry="7" fill="${ringColor}" stroke="#fff" stroke-width="2"></ellipse>
         <image href="${ASSET_BASE}${file}" x="${-h}" y="${-h}" width="${MARKER_SIZE}" height="${MARKER_SIZE}"></image>
     </g>`;
@@ -92,6 +92,93 @@ function clampMarkerAnchor(node, dims, width, height) {
     }
     const x = Math.max(dims.halfW, Math.min(width - dims.halfW, node.x));
     return { x, y };
+}
+
+/* ---------------------------------------------------------
+   Posicionamento na GRAMA: personagens e casas nunca ficam sobre estrada.
+   Testa candidatos em volta do no (varios angulos e distancias crescentes)
+   e fica com o primeiro cujo circulo do sprite (+ margem) esta livre de
+   TODAS as estradas, de todos os nos e dos outros sprites, e dentro do painel.
+--------------------------------------------------------------- */
+const ROAD_HALF = 12;        // metade da largura total da estrada (road-border 24)
+const SPRITE_R = 32;         // raio de colisao do sprite (PNG 76 + aro)
+const SPRITE_MARGIN = 3;
+const NODE_R = 15;
+
+function distPointSegment(px, py, ax, ay, bx, by) {
+    const dx = bx - ax, dy = by - ay;
+    const len2 = dx * dx + dy * dy;
+    let t = len2 ? ((px - ax) * dx + (py - ay) * dy) / len2 : 0;
+    t = Math.max(0, Math.min(1, t));
+    return Math.hypot(px - (ax + t * dx), py - (ay + t * dy));
+}
+
+// Folga do ponto (x,y) como centro de sprite: menor (distancia - raio exigido).
+// >= 0 significa livre.
+function markerClearance(x, y, nodes, adjacency, placed, width, height, sc) {
+    sc = sc || 1;
+    const R = SPRITE_R * sc;
+    let worst = Infinity;
+    // painel: caixa do PNG (38 em volta, aro ate 41 embaixo) dentro do grafo
+    worst = Math.min(worst, x - 40 * sc, width - 40 * sc - x, y - 40 * sc, height - 42 * sc - y);
+    for (let i = 0; i < nodes.length; i++) {
+        worst = Math.min(worst, Math.hypot(x - nodes[i].x, y - nodes[i].y) - (NODE_R + R));
+        adjacency[i].forEach(j => {
+            if (j > i) {
+                worst = Math.min(worst, distPointSegment(x, y, nodes[i].x, nodes[i].y, nodes[j].x, nodes[j].y) - (ROAD_HALF + R + SPRITE_MARGIN));
+            }
+        });
+    }
+    placed.forEach(p => {
+        worst = Math.min(worst, Math.hypot(x - p.x, y - p.y) - (R * 2 + SPRITE_MARGIN));
+    });
+    return worst;
+}
+
+// items: array de indices de no. Retorna ancoras {x,y,s} na mesma ordem
+// (s = escala do sprite; reduz so se o grafo estiver tao denso que nao ha grama livre).
+function layoutMarkersOnGrass(nodes, adjacency, items, width, height) {
+    const angles = [];
+    for (let a = 0; a <= 180; a += 6) { angles.push(90 + a); if (a && a < 180) angles.push(90 - a); }
+    let fallback = null;
+    for (const sc of [1, 0.85, 0.7, 0.58, 0.48]) {
+        const placed = [];
+        let ok = true;
+        const out = items.map(nodeIdx => {
+            const node = nodes[nodeIdx];
+            let best = null, bestClear = -Infinity, found = false;
+            const R = SPRITE_R * sc;
+            outer:
+            for (let d = NODE_R + R + 4; d <= 360; d += 4) {
+                for (const a of angles) {
+                    const rad = a * Math.PI / 180;
+                    const x = node.x + Math.cos(rad) * d;
+                    const y = node.y + Math.sin(rad) * d;
+                    const c = markerClearance(x, y, nodes, adjacency, placed, width, height, sc);
+                    if (c >= 0) { best = { x, y, s: sc }; found = true; break outer; }
+                    if (c > bestClear) { bestClear = c; best = { x, y, s: sc }; }
+                }
+            }
+            if (!found) ok = false;
+            const anchor = best || { x: node.x, y: node.y + MARKER_GAP, s: sc };
+            placed.push(anchor);
+            return anchor;
+        });
+        if (ok) return out;
+        fallback = out;
+    }
+    return fallback;
+}
+
+// Pino: linha curta do no ate o sprite, na cor do aro (liga sprite e no).
+function markerPinSvg(node, anchor, color) {
+    const dx = anchor.x - node.x, dy = anchor.y - node.y;
+    const len = Math.hypot(dx, dy) || 1;
+    // comeca na borda do no e termina na borda do sprite
+    const x1 = node.x + dx / len * (NODE_R + 2), y1 = node.y + dy / len * (NODE_R + 2);
+    const x2 = anchor.x - dx / len * 22 * (anchor.s || 1), y2 = anchor.y - dy / len * 22 * (anchor.s || 1);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-dasharray="0.1 9" style="pointer-events:none"></line>
+        <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${color}" stroke-width="4" stroke-linecap="round" stroke-dasharray="0.1 9" style="pointer-events:none"></line>`;
 }
 
 let currentTrack = 0;
@@ -539,10 +626,13 @@ function renderSingleGraph() {
 
     const startPos = graph.nodes[startNode];
     const housePos = graph.nodes[houseNode];
-    const personAnchor = clampMarkerAnchor(startPos, PERSON_MARKER, singleViewSize.width, singleViewSize.height);
-    const houseAnchor = clampMarkerAnchor(housePos, HOUSE_MARKER, singleViewSize.width, singleViewSize.height);
-    html += pngMarkerSvg(personAnchor.x, personAnchor.y, SINGLE_PERSON_IMG, SINGLE_CHALLENGE_COLOR);
-    html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, SINGLE_HOUSE_IMG, SINGLE_CHALLENGE_COLOR);
+    // (antes: clampMarkerAnchor colocava o sprite sempre abaixo do no, em cima de estradas)
+    const [personAnchor, houseAnchor] = layoutMarkersOnGrass(graph.nodes, graph.adjacency, [startNode, houseNode], singleViewSize.width, singleViewSize.height);
+    window.__lastAnchors = { nodes: graph.nodes, adj: graph.adjacency, anchors: [personAnchor, houseAnchor], w: singleViewSize.width, h: singleViewSize.height };
+    html += markerPinSvg(startPos, personAnchor, SINGLE_CHALLENGE_COLOR);
+    html += markerPinSvg(housePos, houseAnchor, SINGLE_CHALLENGE_COLOR);
+    html += pngMarkerSvg(personAnchor.x, personAnchor.y, SINGLE_PERSON_IMG, SINGLE_CHALLENGE_COLOR, personAnchor.s);
+    html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, SINGLE_HOUSE_IMG, SINGLE_CHALLENGE_COLOR, houseAnchor.s);
 
     svg.innerHTML = html;
 }
@@ -803,14 +893,21 @@ function renderMultiGraph() {
     const activePath = characterPaths[activeCharacterIdx];
     html += svgNodesHtml(multiGraph.nodes, activePath, 'handleMultiNodeClick');
 
+    // um unico layout para todos (sprites tambem nao se sobrepoem)
+    const multiItems = [];
+    characters.forEach(ch => { multiItems.push(ch.start, ch.house); });
+    const multiAnchors = layoutMarkersOnGrass(multiGraph.nodes, multiGraph.adjacency, multiItems, multiViewSize.width, multiViewSize.height);
+    window.__lastAnchors = { nodes: multiGraph.nodes, adj: multiGraph.adjacency, anchors: multiAnchors, w: multiViewSize.width, h: multiViewSize.height };
+    characters.forEach((ch, i) => {
+        html += markerPinSvg(multiGraph.nodes[ch.start], multiAnchors[i * 2], CHARACTERS_META[i].color);
+        html += markerPinSvg(multiGraph.nodes[ch.house], multiAnchors[i * 2 + 1], CHARACTERS_META[i].color);
+    });
     characters.forEach((ch, i) => {
         const meta = CHARACTERS_META[i];
-        const startPos = multiGraph.nodes[ch.start];
-        const housePos = multiGraph.nodes[ch.house];
-        const personAnchor = clampMarkerAnchor(startPos, PERSON_MARKER, multiViewSize.width, multiViewSize.height);
-        const houseAnchor = clampMarkerAnchor(housePos, HOUSE_MARKER, multiViewSize.width, multiViewSize.height);
-        html += pngMarkerSvg(personAnchor.x, personAnchor.y, PERSON_IMGS[i], meta.color);
-        html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, HOUSE_IMGS[i], meta.color);
+        const personAnchor = multiAnchors[i * 2];
+        const houseAnchor = multiAnchors[i * 2 + 1];
+        html += pngMarkerSvg(personAnchor.x, personAnchor.y, PERSON_IMGS[i], meta.color, personAnchor.s);
+        html += pngMarkerSvg(houseAnchor.x, houseAnchor.y, HOUSE_IMGS[i], meta.color, houseAnchor.s);
     });
 
     svg.innerHTML = html;

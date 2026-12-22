@@ -108,7 +108,9 @@ const LEVELS = [
             for(let i=0; i<total; i++) {
                 const coin = document.createElement('div');
                 coin.className = 'coin';
-                coin.innerHTML = '$';
+                // coin.innerHTML = '$'; // antigo: texto $ (agora PNG HY-Moeda.png)
+                // coin.innerHTML = '<img src="../assets/image/Assets/HY-Moeda.png" ...> (monte de 3, exigia recorte CSS)
+                coin.innerHTML = '<img src="../assets/image/Assets/HY-MoedaUnica.png" alt="Moeda" draggable="false">';
                 coin.id = 'coin-' + i;
                 coin.onclick = () => handleCoinClick(coin, cost);
                 
@@ -250,7 +252,9 @@ const LEVELS = [
             for(let i=0; i<total; i++) {
                 const coin = document.createElement('div');
                 coin.className = 'coin';
-                coin.innerHTML = '$';
+                // coin.innerHTML = '$'; // antigo: texto $ (agora PNG HY-Moeda.png)
+                // coin.innerHTML = '<img src="../assets/image/Assets/HY-Moeda.png" ...> (monte de 3, exigia recorte CSS)
+                coin.innerHTML = '<img src="../assets/image/Assets/HY-MoedaUnica.png" alt="Moeda" draggable="false">';
                 coin.id = 'coin-' + i;
                 coin.onclick = () => handleCoinClick(coin, cost);
                 coin.ondragstart = (e) => {

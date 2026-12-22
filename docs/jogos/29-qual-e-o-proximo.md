@@ -11,9 +11,11 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Prisma.png`; objetos da capa/trilhas: cube → HY-Cubo.png; cylinder → HY-Cilindro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/29-qual-e-o-proximo.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:765, jogos-pedagogia.md:604, telemetria.md:783
+- **Fontes desta ficha:** jogos-mecanicas.md:810, jogos-pedagogia.md:632, telemetria.md:783
 
 ## Mecânica e implementação
+
+> Atualização 15/12/2026 (regra 95/5): `layoutSequence()` (main.js) dimensiona a partir da toalha (`#sequence-row`): cartões e setas ocupam no máximo 95% da toalha (padding de 2,5% por lado, borda branca descontada), centrados em serpentina; vale no desktop (toalha à esquerda, alternativas à direita, dentro de 95% da janela) e no celular (toalha em cima, 3 alternativas embaixo). `#screen-game` sem rolagem (`overflow:hidden`); o cálculo desconta o padding inferior da tela e é refeito por `ResizeObserver` e timers curtos. Versão anterior comentada no código.
 
 > Atualização 14/12/2026: o embaralhamento já existia (600 sorteios: posições 195/202/203). Timeouts passam por `later()` e são cancelados ao sair; clique repetido numa opção errada não desconta de novo.
 

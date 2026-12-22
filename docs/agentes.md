@@ -55,6 +55,15 @@ A regra de modelo por tipo de tarefa vale também para a coordenadora. A execuç
 4. **Documentar:** regenerar as fichas (`node scripts/build-game-briefs.cjs`).
 5. **Devolver ao usuário:** resumo e pedido de QA no Live Server. Commit e push só quando o usuário pedir.
 
+## Checklist de layout: caixa de 95% (regra do usuário, 15/12/2026)
+
+Toda mudança em qualquer jogo deve respeitar a caixa de 95%: todo o conteúdo da página, exceto o background, fica num retângulo centrado de 95% da largura e 95% da altura do viewport (os outros 5% são bordas livres: 2,5% de cada lado). Vale para capa, seleção de trilha/fase, gameplay e resultado, em desktop (ex.: 1920×870, 1366×768) e celular (390×844), com zoom 100%. Nenhum elemento de jogo pode ficar fora da tela nem na margem.
+
+- `utils/elapsed.js` (`_boxFit`) encolhe sozinho as telas que não cabem; o agente não deve depender disso para esconder layout quebrado: evite alturas/larguras fixas grandes e `position: fixed/absolute` no conteúdo.
+- Cenários e fundos decorativos podem ocupar a tela toda (marcar com `aria-hidden="true"` ou classe `bg`/`scene`/`decor`); conteúdo jogável não.
+- A regra vale também dentro dos painéis: elementos interativos (cartões, peças, botões) cabem no painel sólido onde estão e a página não tem barra de rolagem.
+- Antes de entregar, rodar o `hy-teste-headless` nos tamanhos 1920×870, 1366×768 e 390×844 e conferir capa, trilhas e 1º desafio.
+
 ## Cuidados
 
 - **Sem conflito de arquivos:** só um agente por jogo por vez. Arquivos compartilhados ficam com a coordenadora.

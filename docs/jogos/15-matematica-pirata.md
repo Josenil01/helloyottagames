@@ -9,9 +9,9 @@
 - **Stack:** React 18 + Babel standalone — **GRUPO DE RISCO React+Babel**: ler a seção do grupo de risco no CLAUDE.md antes de editar; nunca alterar `<script type="text/babel" src="main.js">` nem a ordem dos scripts
 - **Arquivos do jogo:** `cannon-feedback.css`, `cannon-feedback.js`, `index.html`, `main.js`, `pirate-assets.css`, `pirate-assets.js`
 - **Scripts carregados (em ordem):** `https://cdn.tailwindcss.com` → `../vendor/react@18.3.1.production.min.js` → `../vendor/react-dom@18.3.1.production.min.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `../vendor/babel@7.26.10.min.js` → `pirate-assets.js` → `cannon-feedback.js` → `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `main.js`
-- **Arte (utils/visual-manifest.js):** capa `HY-Navio.png`; objetos da capa/trilhas: ship → HY-Navio.png; treasure → HY-BauTesouro.png
+- **Arte (utils/visual-manifest.js):** capa `HY-NavioPirata.png`; objetos da capa/trilhas: ship → HY-Navio.png; treasure → HY-BauTesouro.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/15-matematica-pirata.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:307, jogos-pedagogia.md:346, telemetria.md:471
+- **Fontes desta ficha:** jogos-mecanicas.md:308, jogos-pedagogia.md:346, telemetria.md:471
 
 ## Mecânica e implementação
 

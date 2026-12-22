@@ -226,10 +226,10 @@ const { useState, useEffect } = React;
           <div className="min-h-screen galaxy-bg flex flex-col items-center justify-center p-4 relative overflow-hidden">
             <a href="../index.html" className="hy-back-link absolute top-4 left-4 text-violet-200 hover:text-violet-400 font-bold bg-violet-900/80 hover:bg-violet-800 px-4 py-2 rounded-full transition-colors z-20 border-2 border-violet-400">◀ Voltar</a>
             {/* Decoração Estelar */}
-            <div className="absolute top-10 left-10 text-6xl opacity-40 star-anim">⭐</div>
-            <div className="absolute top-32 right-10 text-7xl opacity-40 star-anim" style={{animationDelay: '1s'}}>🪐</div>
-            <div className="absolute bottom-10 left-20 text-6xl opacity-40 star-anim" style={{animationDelay: '2s'}}>🚀</div>
-            <div className="absolute bottom-32 right-32 text-4xl opacity-40 star-anim" style={{animationDelay: '0.5s'}}>✨</div>
+            <div aria-hidden="true" className="absolute top-10 left-10 text-6xl opacity-40 star-anim">⭐</div>
+            <div aria-hidden="true" className="absolute top-32 right-10 text-7xl opacity-40 star-anim" style={{animationDelay: '1s'}}>🪐</div>
+            <div aria-hidden="true" className="absolute bottom-10 left-20 text-6xl opacity-40 star-anim" style={{animationDelay: '2s'}}>🚀</div>
+            <div aria-hidden="true" className="absolute bottom-32 right-32 text-4xl opacity-40 star-anim" style={{animationDelay: '0.5s'}}>✨</div>
 
             <div className="bg-white/10 backdrop-blur-md p-10 rounded-[3rem] shadow-[0_0_50px_rgba(124,58,237,0.5)] flex flex-col items-center text-center z-10 max-w-xl w-full border-4 border-violet-400 mb-10">
               <div className="text-8xl mb-4">🌌</div>

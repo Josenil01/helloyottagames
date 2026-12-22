@@ -32,13 +32,6 @@ Match exactly the style of the attached reference images.
 
 ## Prioridade 1 — desenho errado para a cena (substituir)
 
-### - [ ] `HY-NavioPirata.png` — galeão pirata (512×512)
-- **Onde:** Matemática Pirata (navio do cenário, feedback do canhão, capa e emblema da trilha 11).
-- **Hoje:** usa `HY-Navio.png`, que é um navio de cruzeiro moderno com chaminés.
-- **Desenhar:** galeão pirata de madeira dos séculos XV–XVII, de lado (três-quartos), casco marrom com faixa e janelinhas de canhão, 2–3 mastros com velas creme remendadas e bandeira pirata preta com caveira simpática no mastro mais alto. O mar não aparece, só o navio. Pode ter rosto discreto na proa, ou nenhum.
-- **Referências:** `HY-Navio.png` (proporção), `HY-BandeiraPirata.png`, `HY-BauTesouro.png`.
-- **Prompt:** `Subject: a cute wooden pirate galleon (15th–17th century), three-quarter side view, brown hull with a stripe and small cannon windows, two or three masts with patched cream sails, black pirate flag with a friendly skull on the top mast. No sea, no water. Main colors: warm brown wood, cream sails, black flag, gold details.`
-
 ### - [ ] `HY-BoteRemo.png` — bote a remo de madeira (300×300)
 - **Onde:** Matemática Pirata (emblema da trilha 7).
 - **Hoje:** usa `HY-Barco.png`, um barquinho de brinquedo moderno, azul e branco, com boias.
@@ -250,6 +243,32 @@ Referências vetoriais do `hy-arte`. A versão definitiva, gerada pela LLM de as
 - **Referência criada:** `HY-Cenario-Espaco-Fundo.svg` (+ `.png` opaco). Degradê #0b1030→#2a1458, nebulosas suaves rosa/azul nos cantos, estrelas de vários tamanhos e brilhos ✦ amarelo-claro com contorno. Planeta rosa-salmão (#ff9f8f) com anel amarelo-claro (#ffe680) e rostinho (canto sup. esquerdo; trocado do lilás para não confundir com o círculo lilás do jogo), lua com crateras (sup. direito), cometa amarelo com cauda (topo), planeta azul-céu pequeno (direita), planeta laranja grande com rostinho saindo pelo canto inf. direito, planeta rosa com rostinho (inf. esquerdo), satélite com painéis azuis (inferior). Centro escurecido (vinheta radial) e limpo, sem verde-menta, lilás ou ciano no meio.
 - **Prompt:** `Flat 2D cartoon sticker-style game background, 16:9, cute outer space: deep navy-to-purple gradient sky, soft nebula clouds, many small stars and four-point sparkles, kawaii pastel planets with tiny faces (salmon ringed planet with pale yellow ring, orange planet, pink planet, small sky-blue planet), cratered moon, comet with tail, small satellite, all elements around the edges and corners, dark clean empty center, thick dark outlines, no text.` + base de estilo.
 
+## Galáxia Geométrica: formas geométricas como PNG (pedido do usuário, 21/12/2026) — PENDENTE
+
+Hoje o jogo desenha as formas em SVG inline (`Galáxia da Matemática/geometry-core.js`, `SHAPES` + `PALETTE`, borda branca). Devem virar PNGs Hello Yotta. A forma é pista pedagógica: as proporções precisam ser geometricamente corretas e reconhecíveis (48 px incluído). NENHUMA forma tem rosto (rosto atrapalha a leitura da geometria). Todas: 512×512, fundo transparente, sticker kawaii, contorno marrom-escuro grosso (#4a2a1a), leve brilho interno, forma centralizada ocupando ~85% do quadro, sem texto.
+
+**12 formas** (ordem de dificuldade do jogo), cada uma nas **5 cores da paleta** do jogo (o jogo sorteia a cor): Ciano #67e8f9, Rosa #f9a8d4, Amarelo #fde68a, Menta #a7f3d0, Lilás #c4b5fd. Nome: `HY-Forma-<Forma>-<Cor>.png` (Cor = Ciano, Rosa, Amarelo, Menta, Lilas). Total 60 arquivos; prioridade: primeiro todas em Ciano.
+
+| Arquivo base | Forma | Proporção obrigatória |
+| --- | --- | --- |
+| `HY-Forma-Circulo-*` | Círculo | perfeitamente redondo, 1:1 |
+| `HY-Forma-Quadrado-*` | Quadrado | 4 lados e ângulos iguais, 1:1, cantos levemente arredondados |
+| `HY-Forma-Triangulo-*` | Triângulo | isósceles, ponta para cima, base larga (~82×76) |
+| `HY-Forma-Retangulo-*` | Retângulo | deitado, ~88×46 (quase 2:1), claramente diferente do quadrado |
+| `HY-Forma-Oval-*` | Oval | elipse deitada, ~88×54, sem pontas |
+| `HY-Forma-Losango-*` | Losango | vertical, 4 lados iguais, ~58 de largura × 90 de altura, pontas em cima/baixo/lados |
+| `HY-Forma-Estrela-*` | Estrela | 5 pontas, ponta para cima, simétrica |
+| `HY-Forma-Trapezio-*` | Trapézio | base maior embaixo (88) e menor em cima (44), altura ~60, lados iguais |
+| `HY-Forma-Pentagono-*` | Pentágono | regular, 5 lados iguais, ponta para cima |
+| `HY-Forma-Hexagono-*` | Hexágono | regular, 6 lados iguais, ponta para cima |
+| `HY-Forma-Heptagono-*` | Heptágono | regular, 7 lados iguais, ponta para cima |
+| `HY-Forma-Octogono-*` | Octógono | regular, 8 lados iguais (como placa de pare, sem texto) |
+
+Observação: não há formas 3D no jogo.
+
+- **Prompt (um por forma/cor, trocar SHAPE e COLOR):** `Flat 2D cartoon sticker-style game asset: a single perfectly geometric SHAPE (exact proportions: PROPORTION), filled with flat pastel COLOR (hex), thick dark-brown outline (#4a2a1a), subtle soft inner highlight, no face, no eyes, no text, centered, fills about 85% of a square 512x512 canvas, transparent background, clean sharp edges, consistent line thickness.` + base de estilo (skill hy-asset-style).
+- Conferir: todos os lados/ângulos iguais nas regulares; retângulo e oval nunca confundidos com quadrado/círculo; legível a 48 px.
+
 ## Enigmas da Esfinge — tematização Egito (15/12/2026, estado de exceção)
 
 ### - [x] `HY-Cenario-Egito-Fundo.png`: Egito antigo ao entardecer (1920×1080, opaco)
@@ -321,3 +340,38 @@ Os demais objetos já usam `HY-*.png`. Faltam (mesmo estilo, fundo transparente,
 - [x] `HY-Trompete.png` (🎺), trilha 12, caixa Instrumentos.
 - [x] Ícones de caixa (criados 15/12/2026 como `HY-Icone-Circulo/Quadrado/Triangulo/Cabeca/Corpo/Pes/Chama.png`; cama usa o `HY-Cama.png` existente): `HY-Icone-Circulo.png`, `HY-Icone-Quadrado.png`, `HY-Icone-Triangulo.png` (trilha 3), `HY-Bone.png` (Cabeça), `HY-Icone-Corpo-Camiseta.png` (se preferir outra arte além de `HY-Camiseta.png`), `HY-Icone-Pes.png` (trilha 5), `HY-Fogo.png` (chama simples, trilha 7) e `HY-Quarto-Icone.png` (cama, trilha 10; hoje 🛏️).
 - Opcional: `HY-Gelo.png` e `HY-Balao-Vermelho.png`, se quiser recuperar os objetos originais.
+
+---
+
+## Concluídos
+
+- [x] **Trem da Soma e Subtração — passarinho voando de asas abertas** (21/12/2026, hy-arte/Opus, estado de exceção; SVG à mão renderizado no Edge headless, fundo transparente, contorno #3b2414). Nenhum pássaro em voo de asas abertas existia na biblioteca (HY-Passaro, Arara, Tucano e Coruja estão pousados).
+  - `HY-Passaro-Voando.png` (512x384), refeito em 21/12/2026 no molde do `HY-Passaro.png`: pisco marrom com rosto laranja, barriga creme, bico cinza, olho grande e bochecha rosa, contorno marrom-escuro, sombra e brilho. Está de lado, virado para a DIREITA, com o corpo na horizontal e as duas asas abertas para cima, em leque de penas. Caixa útil (alfa): 43,10 → 460,279. A versão azul antiga está em `assets/image/Assets/_substituidas/HY-Passaro-Voando-svg-antigo.png`. Atenção: o `-2` abaixo ainda é o pássaro azul antigo e não combina com este. Não alternar os dois.
+  - `HY-Passaro-Voando-2.png` (512x384): mesmo pássaro, mesma posição de corpo, asas abaixadas (quadro 2 do bater de asas; alternar os dois). Caixa útil 47,128 → 483,375.
+
+- [x] **Alfabeto Espacial (substitui Mercado Alien) — asteroides, nave e bola de energia** (21/12/2026, hy-arte/Opus, estado de exceção; SVG à mão renderizado no Edge headless, fundo transparente, contorno #4a2a1a).
+  - `HY-Asteroide-1.png` … `-4.png` (256x256): lilás, marrom, azul-acinzentado e rosado, crateras só na borda. **Área segura da letra:** disco claro central de raio 72 px (centro 128,128), ou seja ~56% do lado; letra sobreposta por CSS com até ~45% da altura do asteroide, branca com contorno escuro (testada A/B/C/M, legível também a 48 px como objeto).
+  - `HY-Nave-Alien.png` (512x256): disco voador magenta com cúpula e o mesmo alienzinho verde de `HY-Alienigena.png` pilotando. Casco (área de colisão da barra) de y≈112 a 204 px; cúpula/alien acima; faixa inferior y>210 é transparente.
+  - `HY-Bola-Energia.png` e `HY-Bola-Energia-2.png` (128x128): esfera ciano com raio amarelo e faíscas; a `-2` tem núcleo amarelado e faíscas giradas 30°, para alternar e piscar. Núcleo de colisão: raio ~36 px no centro.
+  - `HY-Asteroide-Fragmento.png` (256x256): três lascas (lilás, azul, marrom) para a explosão.
+  - Reaproveitáveis já existentes: `HY-Alienigena.png`, `HY-Meteoro.png`, `HY-espaco_nave.png`, `HY-Astronauta.png`.
+
+### - [x] Trem da Soma e Subtração — kit da encruzilhada com monstro (21/12/2026)
+- **Onde:** Trem da Soma e Subtração (nova dinâmica: trem anda até o desvio; a alavanca muda o trilho; sem acerto o trem cai na boca do monstro).
+- **Arquivos (hy-arte, estado de exceção, SVG à mão + PNG via Edge headless, transparente):** `HY-Trem-Vagao-Azul.png`, `HY-Trem-Vagao-Amarelo.png`, `HY-Trem-Vagao-Verde.png` (300×220, vagão aberto, roda igual à de `HY-Trem.png`, voltado para a direita); `HY-Trilho-Tile.png` (256×48, vista lateral, repetível na horizontal; topo do trilho em y≈6–22, dormentes y≈20–42); `HY-Alavanca-Trilho-Esq.png` / `-Dir.png` (200×220, base em y≈136–214, manopla vermelha); `HY-Monstro-Boca.png` (600×560, boca centro em 50%×64%, região escura 28–72% × 54–75%); `HY-Trilho-Desvio.png` (512×220, trilho reto no topo y≈20–36 contínuo com o tile; ramo sai em x≈96 e termina à direita em y≈190).
+- Já existiam e continuam: `HY-Trem.png` (locomotiva usada pelo jogo), `HY-VagaoTrem.png` (vagão de passageiros), `HY-Trilhos.png` (vista de cima, não repetível).
+
+### - [x] `HY-MoedaUnica.png` — uma moeda de ouro de frente (512×512)
+- **Onde:** Piratas do Troco (moeda individual).
+- **O que é:** moeda única no visual da moeda da frente de `HY-Moeda.png` (ouro, coroa em relevo, borda grossa marrom, brilho, sem número). Criada pela hy-arte no estado de exceção (21/12/2026), PNG por código + `HY-MoedaUnica.svg`.
+
+### - [x] `HY-NavioPirata.png` — galeão pirata (512×512)
+- **Onde:** Matemática Pirata (navio do cenário, feedback do canhão, capa e emblema da trilha 11).
+- **Hoje:** usa `HY-Navio.png`, que é um navio de cruzeiro moderno com chaminés.
+- **Desenhar:** galeão pirata de madeira dos séculos XV–XVII, de lado (três-quartos), casco marrom com faixa e janelinhas de canhão, 2–3 mastros com velas creme remendadas e bandeira pirata preta com caveira simpática no mastro mais alto. O mar não aparece, só o navio. Pode ter rosto discreto na proa, ou nenhum.
+- **Referências:** `HY-Navio.png` (proporção), `HY-BandeiraPirata.png`, `HY-BauTesouro.png`.
+- **Prompt:** `Subject: a cute wooden pirate galleon (15th–17th century), three-quarter side view, brown hull with a stripe and small cannon windows, two or three masts with patched cream sails, black pirate flag with a friendly skull on the top mast. No sea, no water. Main colors: warm brown wood, cream sails, black flag, gold details.`
+- **Feito:** 21/12/2026, desenhado em SVG pela hy-arte (estado de exceção) e normalizado em `assets/image/Assets/HY-NavioPirata.png`.
+
+### - [x] Piratas do Troco — moedas e baú
+- Já existiam na biblioteca: `HY-Moeda.png` (o jogo usa moedas sem valor, todas iguais) e `HY-BauTesouro.png` (o baú só tem um estado). Nada novo foi criado.

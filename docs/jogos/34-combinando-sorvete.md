@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-Sorvete.png`; objetos da capa/trilhas: food-ice-cream → HY-Sorvete.png; food-ice-cream-cne → HY-Sorvete.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/34-combinando-sorvete.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:1146, jogos-pedagogia.md:706, telemetria.md:890
+- **Fontes desta ficha:** jogos-mecanicas.md:1203, jogos-pedagogia.md:734, telemetria.md:890
 
 ## Mecânica e implementação
 

@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-RoboBraco.png`; objetos da capa/trilhas: conveyor → HY-Esteira.png; robot-arm → HY-RoboBraco.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/30-fabrica-das-formas.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:836, jogos-pedagogia.md:622, telemetria.md:802
+- **Fontes desta ficha:** jogos-mecanicas.md:883, jogos-pedagogia.md:650, telemetria.md:802
 
 ## Mecânica e implementação
 

@@ -11,7 +11,7 @@
 - **Scripts carregados (em ordem):** `../utils/visual-manifest.js` → `../utils/visual-assets.js` → `../utils/audio.js` → `../utils/score.js` → `../utils/elapsed.js` → `../utils/progress.js` → `../utils/stars.js` → `../utils/result.js` → `../utils/shuffle.js` → `../utils/rand.js` → `main.js`
 - **Arte (utils/visual-manifest.js):** capa `HY-RelogioEstacao.png`; objetos da capa/trilhas: house → HY-Casa1.png
 - **Documentação completa (escrita a partir do código):** `docs/jogos/documentacao/31-que-horas-sao.md` — leia antes de mudar o jogo
-- **Fontes desta ficha:** jogos-mecanicas.md:916, jogos-pedagogia.md:640, telemetria.md:824
+- **Fontes desta ficha:** jogos-mecanicas.md:963, jogos-pedagogia.md:668, telemetria.md:824
 
 ## Mecânica e implementação
 
@@ -24,6 +24,12 @@
 #### Descrição
 
 Relógio analógico desenhado em SVG. Nos desafios 1-3 ("drag"), o jogo mostra um horário por extenso e o jogador arrasta os ponteiros de hora e minuto até a posição certa. Nos desafios 4-5 ("type"), o relógio já mostra as horas e o jogador digita o horário em campos numéricos. A granularidade dos minutos aceitos aumenta por trilha (só :00/:30 no fácil, até qualquer minuto no difícil).
+
+##### Tema e layout (15/12/2026)
+
+Tematizado como relojoaria antiga: fundo `HY-Cenario-Relojoaria-Fundo.png` (capa, trilhas e jogo). O mostrador SVG fica dentro do relógio de pêndulo `HY-Relogio-Pendulo.png`: o SVG (66% da largura da caixa, centro em 50% / 23,57%) fica atrás do PNG, cuja abertura transparente o enquadra. Desktop: pêndulo à esquerda (altura = viewport menos faixa do topo) e painel de resposta de madeira/creme à direita (instrução, dica, campos h:min, VERIFICAR). Celular (≤700 px): coluna, com recorte da cabeça do pêndulo para o mostrador ficar grande. Capa e trilhas em cartões sólidos.
+
+Correção: no tipo "drag" o mostrador aparecia sem ponteiros e sem botão (os ponteiros só nascem ao arrastar a partir do centro, sem explicação). Agora há dica passo a passo (`updateDragHint`), o ponto central pulsa em vermelho até os dois ponteiros serem colocados e o botão VERIFICAR fica visível (desativado) desde o início. Mecânica e validação inalteradas.
 
 #### Mecânicas
 
